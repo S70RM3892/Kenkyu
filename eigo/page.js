@@ -35,7 +35,7 @@ const eigoPage = (() => {
   /* ── 部品 ── */
   const en = t => h("span", { lang: "en", class: "eg-en" }, t), link = c => h("a", { class: "cause", href: "#eigo-c-" + c }, C[c].name);
   const back = (...x) => h("nav", { class: "crumb", "aria-label": "いまの場所" }, h("a", { href: "#eigo" }, "英語"), x);
-  const tabs = on => h("nav", { class: "eg-tabs", "aria-label": "英語編" }, [["", "問題"], ["genin", "崩れる原因"], ["keikou", "出題傾向"]].map(([k, t]) => h("a", { href: "#eigo" + (k && "-" + k), "aria-current": on === k ? "page" : null }, t)));
+  const tabs = on => h("nav", { class: "eg-tabs", "aria-label": "英語編" }, [["", EIGO.kaku ? "訳す" : "問題"], EIGO.kaku && ["kaku", "書く"], ["genin", "崩れる原因"], ["keikou", "出題傾向"]].filter(Boolean).map(([k, t]) => h("a", { href: "#eigo" + (k && "-" + k), "aria-current": on === k ? "page" : null }, t)));
   const fb = (ok, text, c, tag = "このずれの原因：") => h("div", { class: "fb " + (ok ? "ok" : "ng") }, h("div", {}, rich("p", "", text), !ok && c && h("p", { class: "tag" }, tag, link(c))));
   const label = o => o.sv ? h("span", { class: "eg-sv" }, h("span", {}, h("small", {}, "主語"), " ", en(o.sv[0])), " ", h("span", {}, h("small", {}, "動詞"), " ", en(o.sv[1]))) : o.en ? en(o.en) : rich("span", "", o.t);
   const said = ok => ok ? "正解です。" : "ちがいます。選んだ所の下に理由があります。";
@@ -226,10 +226,14 @@ ${Object.keys(C).filter(c => !C[c].ex.ja).map(c => c + "＝" + C[c].name).join("
           h("tbody", {}, K.years.map(([y, ex, bl, wr, wd, memo]) => h("tr", {}, h("th", { scope: "row" }, String(y)), [W.filter(r => r[0] === y).length, ex, bl, J.filter(r => r[0] === y).length].map(v => h("td", {}, n0(v))), h("td", {}, wd.toLocaleString()), h("td", { class: "eg-w" }, wr || h("span", { class: "eg-none" }, "なし"), memo && h("small", {}, memo))))))));
   }
 
+  /* 「書く」の画面（kaku.js）に貸す部品。kaku.js を読んでいないときは、タブも出さない */
+  EIGO.ui = { SITE, STATE, LV, own, load, edit, add, run, evs, done, clean, en, link, back, tabs, fb, choices, said, saved: () => stored };
+
   return (main, arg = "") => {
     const box = h("div", { class: "ex eg" }), c = arg.startsWith("c-") ? arg.slice(2) : ""; main.append(box);
     if (own(BY, arg)) return problem(box, BY[arg]);
     if (own(C, c)) return cause(box, c);
+    if (EIGO.kaku?.(box, arg)) return;
     const page = { genin: causes, keikou }[arg]; box.append(tabs(page ? arg : "")); (page || home)(box);
   };
 })();

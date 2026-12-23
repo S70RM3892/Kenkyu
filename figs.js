@@ -1,8 +1,8 @@
 /* 動く図。FIGS[id](host) が canvas と操作部を作り、片付け用の関数を返す */
 const FIGS = (() => {
-  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const theme = () => ({ ink: css("--ink"), sub: css("--sub"), line: css("--line"), noki: css("--noki"), red: css("--red"), wash: css("--wash"), paper: css("--sheet"), fill: css("--fill"), redfill: css("--redfill") });
-  const FONT = '"BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", sans-serif';
+  /* 色は図を置いた場所の変数から取る。教科の色の上でも合う */
+  const theme = el => { const cs = getComputedStyle(el), css = n => cs.getPropertyValue(n).trim(); return { ink: css("--ink"), sub: css("--sub"), line: css("--line"), noki: css("--noki"), red: css("--red"), wash: css("--wash"), paper: css("--sheet"), fill: css("--fill"), redfill: css("--redfill") }; };
+  const FONT = '"Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif';
   const TAU = Math.PI * 2;
 
   function make(host, o) {
@@ -38,7 +38,7 @@ const FIGS = (() => {
       const h = typeof o.h === "function" ? o.h(w) : o.h, d = Math.min(3, devicePixelRatio || 1);
       if (W !== w || H !== h || cv.width !== Math.round(w * d)) { W = w; H = h; cv.style.height = h + "px"; cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
       const x = cv.getContext("2d"); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h); x.lineJoin = x.lineCap = "round"; x.font = "13px " + FONT; x.textBaseline = "middle";
-      o.draw(x, w, h, st, theme()); if (kb?.on) { const c = theme(); x.setLineDash([]); x.beginPath(); x.arc(kb.x, kb.y, kb.held ? 9 : 13, 0, 7); x.lineWidth = kb.held ? 4 : 2.5; x.strokeStyle = c.red; x.stroke(); } const r = o.read ? o.read(st) : ""; if (read.dataset.r !== r) { read.dataset.r = r; read.replaceChildren(...r.split(/\^(.)/).map((t, i) => { if (!(i % 2)) return t; const u = document.createElement("sup"); u.textContent = t; return u; })); }
+      o.draw(x, w, h, st, theme(cv)); if (kb?.on) { const c = theme(cv); x.setLineDash([]); x.beginPath(); x.arc(kb.x, kb.y, kb.held ? 9 : 13, 0, 7); x.lineWidth = kb.held ? 4 : 2.5; x.strokeStyle = c.red; x.stroke(); } const r = o.read ? o.read(st) : ""; if (read.dataset.r !== r) { read.dataset.r = r; read.replaceChildren(...r.split(/\^(.)/).map((t, i) => { if (!(i % 2)) return t; const u = document.createElement("sup"); u.textContent = t; return u; })); }
     }); };
     if (o.drag) {
       let last = null;

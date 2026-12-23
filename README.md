@@ -33,7 +33,7 @@
 | `figs.js` | 動く図 |
 | `expr.js` | 入力した式の読み取りと答え合わせ |
 | `exam.js` | 時間を計る模試 |
-| `app.js`, `app.css`, `index.html` | 画面 |
+| `app.js`, `hero.js`, `app.css`, `index.html` | 画面 |
 | `eigo/` | 英語の問題、出題傾向、画面 |
 
 ## 注意
