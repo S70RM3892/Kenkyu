@@ -91,7 +91,7 @@ FIG_TASKS.sankakuGousei = ["a を −1、b を 1 にして、点が第何象限�
   };
 
 MICHI.add({
-  sub: "sugaku", id: "sankaku", name: "三角関数", course: "数学II", order: 100, need: ["suushiki", "nijikansuu"],
+  sub: "sugaku", id: "sankaku", name: "三角関数", course: "数学II", order: 100, need: ["nijikansuu", "keiryou"],
   goal: "角を回った量としてとらえ、サイン、コサイン、タンジェントのグラフ、方程式、最大・最小を、単位円と加法定理から自分で組み立てて解けるようになる。",
 
   lesson: [
