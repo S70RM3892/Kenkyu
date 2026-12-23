@@ -92,7 +92,7 @@ const causeLink = c => h("a", { class: "cause", href: "#c-" + c }, CAUSES[c].nam
 const KY = typeof KYOKA === "undefined" ? [] : KYOKA.list;
 const SUBJECTS = [
   { id: "sugaku", name: "数学", n: PROBLEMS.length, say: "証明と計算" },
-  typeof EIGO !== "undefined" && { id: "eigo", name: "英語", n: EIGO.wayaku.length, say: "下線部和訳" },
+  typeof EIGO !== "undefined" && { id: "eigo", name: "英語", n: EIGO.wayaku.length + (EIGO.waei?.length || 0) + (EIGO.jiyu?.length || 0), say: EIGO.waei ? "和訳と英作文" : "下線部和訳" },
   typeof PPROBLEMS !== "undefined" && { id: "butsuri", name: "物理", n: PPROBLEMS.length, say: "場面と法則" },
   ...KY.map(k => ({ id: k.id, name: k.name, n: k.problems.length, say: { kagaku: "理論と計算", kokugo: "読解と記述" }[k.id] || "" }))
 ].filter(Boolean);
