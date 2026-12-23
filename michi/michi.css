@@ -7,7 +7,7 @@
 main:has(> .mi) { min-height: calc(100vh - 130px); align-content: start; }
 
 /* 文字の飾り */
-.mi rt, .mi-band rt { font-size: .5em; line-height: 1; user-select: none; } /* 短い式は行の途中で折らない。1 行に入らないときだけ折る。分数の行どうしは少し離す */ .mi-nb { display: inline-block; max-width: 100%; text-indent: 0; } .mi .katex .base { margin-block: .12em; } .mi-u { text-decoration-thickness: 1.5px; text-underline-offset: .28em; } .mi p:has(> .mi-math), .mi dt, .mi dd, .mi-q { overflow-x: auto; overflow-y: hidden; }
+.mi rt, .mi-band rt { font-size: .5em; line-height: 1; user-select: none; } /* 短い式は行の途中で折らない。1 行に入らないときだけ折る。分数の行どうしは少し離す */ .mi-nw { white-space: nowrap; } .mi-nb { display: inline-block; max-width: 100%; text-indent: 0; } .mi .katex .base { margin-block: .12em; } .mi-u { text-decoration-thickness: 1.5px; text-underline-offset: .28em; } .mi p:has(> .mi-math), .mi dt, .mi dd, .mi-q { overflow-x: auto; overflow-y: hidden; }
 .mi-bl { display: inline-block; font-weight: 700; } span.mi-bl:not(.katex *) { border: 1.5px solid currentColor; border-radius: 3px; padding: 0 .35em; margin: 0 .15em; line-height: 1.45; } .mi-bl, .mi-bl.on { color: var(--noki); } .mi-bl.ng { color: var(--red); } .mi-bl .fbox { border-width: 1.5px !important; }
 /* 選ぶ欄は二重の枠、2 度目に出た空欄は細い枠 */
 /* 分数や根号の入った答えは、枠との間を空ける */ span.mi-bl:not(.katex *):has(.mfrac, .sqrt, .op-limits) { padding-block: .2em; margin-block: .15em; } span.mi-bl.sel:not(.katex *) { border: 3.5px double currentColor; } .mi-bl.sel .fbox { border: 3.5px double !important; } span.mi-bl.re:not(.katex *) { border: 1px solid currentColor; } .mi-bl.re { font-weight: 400; } .mi-bl.re .fbox { border: 1px solid !important; }

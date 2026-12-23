@@ -99,7 +99,17 @@ const michiPage = (() => {
       else if (m[4]) out.push(h("ruby", {}, word(m[4]), h("rp", {}, "（"), h("rt", {}, m[5]), h("rp", {}, "）")));
       else if (m[6]) { const b = cell(m[6], o); out.push(h("span", { class: "mi-bl " + b.c }, ...(b.t === undefined ? [b.v.join("").replace("-", "−")] : brief(b.t) || b.i === undefined ? bits(b.t) : [num_(b)]))); } else out.push(h("br"));
     }
-    if (i < s.length) out.push(...word(s.slice(i))); return out;
+    if (i < s.length) out.push(...word(s.slice(i))); return glue(out);
+  }
+  /* 折れない箱の前後ではどこでも行が折れるので、続く「、」「。」と、前の「（」を箱と一緒に包む */
+  const SHUT = /^[、。，．）」』】？！：；)]+/, OPEN = /[（「『【(]+$/;
+  function glue(L) {
+    L.forEach((e, i) => {
+      if (!e.matches?.(".mi-nb") && !(e.matches?.(".mi-bl") && width(e.textContent) <= 12)) return;
+      const at = (j, re) => { const m = typeof L[j] === "string" && L[j].match(re)?.[0] || ""; if (m) L[j] = re === OPEN ? L[j].slice(0, -m.length) : L[j].slice(m.length); return m; };
+      const a = at(i - 1, OPEN), z = at(i + 1, SHUT); if (a || z) L[i] = h("span", { class: "mi-nw" }, a, e, z);
+    });
+    return L;
   }
   const isEn = t => { const s = String(t ?? "").replace(/\$[^$]*\$|[\s*_]/g, ""); return s.length > 3 && (s.match(/[A-Za-z]/g) || []).length > s.length * .7; };
   const tx = (tag, cls, t, o) => h(tag, { class: cls || null, lang: o?.en || isEn(t) ? "en" : null }, bits(t, o));
