@@ -42,7 +42,7 @@ const butsuriPage = (() => {
   const fb = (ok, text, c = [], t) => h("div", { class: "fb " + (ok ? "ok" : "ng") }, h("div", {}, rich("p", "", text), !ok && tag(uniq([].concat(c ?? [])), t)));
   /* 見出しを、教科の色の帯（app.js が先に置く .band）の中に書く。帯がなければ本文の上に書く。sub は教科の中の移動 */
   const top = (box, ...x) => { const b = $(".band .in", box); b ? b.replaceChildren(...x.filter(Boolean)) : box.append(...x.filter(Boolean)); };
-  const sub = on => h("nav", { class: "sub", "aria-label": "物理のメニュー" }, [["", "問題"], ["-genin", "崩れる原因"]].map(([a, t]) => h("a", { href: "#butsuri" + a, "aria-current": on === a ? "page" : null }, t)));
+  const sub = () => subMenu("butsuri");
   const back = (...x) => h("nav", { class: "crumb", "aria-label": "いまの場所" }, h("a", { href: "#butsuri" }, "物理"), x);
   const tick = () => h("i", { class: "bt-tick", "aria-hidden": "true" });
   const said = ok => ok ? "正解です。" : "ちがいます。理由を出しました。";

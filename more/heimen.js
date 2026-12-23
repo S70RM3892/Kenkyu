@@ -69,19 +69,28 @@ FIGS.g14 = host => { const cmp = (fn, a) => { const v = a.map(d => fn(d / 2 * RA
     read(st) { const a = ang(st), t = fn => cmp(fn, a).ok ? "作れる" : "作れない"; return `C = ${a[2]}°　(P) ${t(Math.cos)}　(Q) ${t(Math.sin)}`; } }); };
 FIG_TASKS.g14 = ["(Q) の棒が赤くなる三角形 ABC を見つける", "円の中の青い三角形の角は、A, B, C とどんな関係か調べる"];
 
-/* g15: 弦を1辺とする正方形の頂点 R の跡 */
-FIGS.g15 = host => { const R0 = (th, al, d) => { const a = [Math.cos(al * RAD), Math.sin(al * RAD)], b = [Math.cos((al + th) * RAD), Math.sin((al + th) * RAD)], u = [-d * (b[1] - a[1]), d * (b[0] - a[0])]; return { a, b, r: [b[0] + u[0], b[1] + u[1]], s: [a[0] + u[0], a[1] + u[1]] }; };
-  const move = st => { if (st.d !== st.ld) st.tr.push(null); const n = Math.max(1, Math.ceil(Math.max(Math.abs(st.th - st.lt), Math.abs(st.al - st.la)) / 2)); for (let i = 0; i <= n; i++) st.tr.push(R0(st.lt + (st.th - st.lt) * i / n, st.la + (st.al - st.la) * i / n, st.d).r); st.lt = st.th; st.la = st.al; st.ld = st.d; if (st.tr.length > 9000) st.tr.splice(0, 3000); };
-  return make(host, { id: "g15", label: "単位円の弦PQを1辺とする正方形PQRSと、頂点Rの跡", h: w => Math.min(370, w), state: { th: 120, al: 200, d: 1, lt: 120, la: 200, ld: 1, tr: [] },
-    controls: [{ id: "th", label: "P から Q への角", min: 5, max: 355, step: 5, fmt: v => v + "°", on: move }, { id: "al", label: "全体の向き", min: 0, max: 360, step: 5, fmt: v => v + "°", on: move }, { type: "choice", id: "d", label: "正方形の向き", options: [[1, "反時計回り"], [-1, "時計回り"]] },
-      { type: "button", label: "形を変えずに 1 周", act: st => { st.tr.push(null); for (let i = 0; i <= 120; i++) st.tr.push(R0(st.th, st.al + 3 * i, st.d).r); st.tr.push(null); } }, { type: "button", label: "跡を消す", act: st => { st.tr = []; } }],
-    draw(x, w, h, st, c) { const s = (Math.min(w, h) / 2 - 16) / 2.42, to = p => [w / 2 + s * p[0], h / 2 - s * p[1]], q = R0(st.th, st.al, st.d), V = [q.a, q.b, q.r, q.s], O = to([0, 0]);
-      x.globalAlpha = .5; path(x, st.tr.map(p => p && to(p)), c.red, 3); x.globalAlpha = 1; ring(x, O, s, c.sub, 1.6);
-      x.globalAlpha = .75; poly(x, V.map(to), c.fill); x.globalAlpha = 1; poly(x, V.map(to), null, c.noki, 2); seg(x, O, to(q.r), c.red, 1.6, [5, 4]); dot(x, O, 3, c.ink);
-      const m = [(q.a[0] + q.r[0]) / 2, (q.a[1] + q.r[1]) / 2]; V.forEach((p, i) => { const g = to(p), k = to(m), L = Math.hypot(g[0] - k[0], g[1] - k[1]) || 1, e = 13 / L; dot(x, g, i === 2 ? 6 : 4.5, i === 2 ? c.red : c.noki, c.paper); txt(x, "PQRS"[i], [g[0] + (g[0] - k[0]) * e, g[1] + (g[1] - k[1]) * e], c.ink, { a: "center", b: 1, s: 14, halo: c.paper }); });
-      const l = Math.hypot(O[0] - to(m)[0], O[1] - to(m)[1]) || 1; txt(x, "O", [O[0] + (O[0] - to(m)[0]) / l * 12, O[1] + (O[1] - to(m)[1]) / l * 12], c.sub, { a: "center", halo: c.paper }); },
-    read(st) { const q = R0(st.th, st.al, st.d); return `OR = ${f(Math.hypot(...q.r), 3)}`; } }); };
-FIG_TASKS.g15 = ["「P から Q への角」を動かし、OR が最大と最小になる形を探す", "形を決めて 1 周させ、角を変えてまた 1 周させる。塗れない場所はどこか"];
+/* g15: P, Q, R から三角形 ABC をもどす。直角二等辺三角形が外側か内側か、面積はいくらか */
+FIGS.g15 = host => {
+  const calc = st => { const u = st.t / Math.SQRT2, d = st.d, A = [d * u, 1 - u], B = [1 - d * u, u], C = [u, d * u - 1]; return { u, A, B, C, P: [0, 0], Q: [1, 0], R: [u, d * u], S: ((B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0])) / 2 }; };
+  const mark = st => { const k = Math.round(st.t * 100); for (let i = Math.min(k, st.last); i <= Math.max(k, st.last); i++) st.seen[st.d][i] = 1; st.last = k; };
+  return make(host, { id: "g15", label: "PQ=1、角QPR=45度の三角形PQRからもどした三角形ABCと、PRに対する面積のグラフ", h: w => w > 520 ? 330 : 470, state: { t: 1, d: 1, last: 100, seen: { "1": [], "-1": [] } },
+    controls: [{ id: "t", label: "PR の長さ", min: .5, max: 1.6, step: .01, fmt: v => v.toFixed(2), on: mark }, { type: "choice", id: "d", label: "R のある側", options: [[1, "R は PQ の上側"], [-1, "R は PQ の下側"]] }, { type: "button", label: "跡を消す", act: st => { st.seen[1] = []; st.seen[-1] = []; } }],
+    draw(x, w, h, st, c) { mark(st);
+      const g = calc(st), up = st.d > 0, ok = g.S > 1e-9, two = w > 520, W = two ? w * .5 : w, H = two ? h : 300, [x0, x1, y0, y1] = up ? [-.14, 1.14, -.65, 1.14] : [-1.14, 2.14, -2.14, 1.14], s = Math.min((W - 52) / (x1 - x0), (H - 48) / (y1 - y0)), T = p => [W / 2 + s * (p[0] - (x0 + x1) / 2), H / 2 - s * (p[1] - (y0 + y1) / 2)], q = {};
+      for (const k of "ABCPQR") q[k] = T(g[k]);
+      poly(x, [q.A, q.B, q.C], c.wash); x.globalAlpha = ok ? 1 : .6; for (const [a, m, b] of ["BPC", "CQA", "ARB"]) poly(x, [q[a], q[m], q[b]], ok ? c.fill : c.redfill, ok ? c.noki : c.red, 1.4); x.globalAlpha = 1;
+      for (const [a, m, b] of ["BPC", "CQA", "ARB"]) { const L = Math.hypot(q[a][0] - q[m][0], q[a][1] - q[m][1]); if (L > 24) { const e = k => [(q[k][0] - q[m][0]) / L * 8, (q[k][1] - q[m][1]) / L * 8], i = e(a), j = e(b); path(x, [[q[m][0] + i[0], q[m][1] + i[1]], [q[m][0] + i[0] + j[0], q[m][1] + i[1] + j[1]], [q[m][0] + j[0], q[m][1] + j[1]]], ok ? c.noki : c.red, 1); } }
+      seg(x, q.P, q.Q, c.sub, 1.4, [5, 4]); seg(x, q.P, q.R, c.sub, 1.4, [5, 4]); x.beginPath(); x.arc(...q.P, 20, up ? -Math.PI / 4 : 0, up ? 0 : Math.PI / 4); x.strokeStyle = c.sub; x.lineWidth = 1.4; x.stroke(); txt(x, "45°", [q.P[0] + 37, q.P[1] + (up ? -14 : 14)], c.sub, { a: "center", s: 12 });
+      poly(x, [q.A, q.B, q.C], null, c.ink, 2.6);
+      const off = up ? { A: g.u < .5 ? [-14, -4] : g.u > 1 ? [14, 7] : [14, -5], B: g.u < .5 ? [14, 0] : [-14, -4], C: g.u > 1 ? [14, -5] : [-4, 15], P: [-12, 11], Q: g.u > 1 ? [-9, 13] : [13, 11], R: g.u < .5 ? [-12, 11] : [3, -15] } : { A: [-14, -4], B: [14, -4], C: [0, 15], P: [-12, 11], Q: [13, 11], R: [14, 4] };
+      for (const k of "PQRABC") dot(x, q[k], "ABC".includes(k) ? 4.5 : 5.5, "ABC".includes(k) ? c.ink : c.noki, c.paper); for (const k in off) txt(x, k, [q[k][0] + off[k][0], q[k][1] + off[k][1]], "ABC".includes(k) ? c.ink : c.noki, { a: "center", b: 1, s: 15, halo: c.paper });
+      const B = two ? [W + 46, 44, w - W - 62, h - 86] : [46, 338, w - 62, h - 380], P = plot(B, [.5, 1.6], [0, .14]), base = B[1] + B[3], seen = st.seen[st.d], val = i => calc({ t: i / 100, d: st.d }).S;
+      txt(x, "三角形 ABC の面積（赤は内側にできる所）", [two ? W + 12 : 10, B[1] - 20], c.sub, { s: 12 }); [0, .05, .1].forEach(v => { seg(x, P(.5, v), P(1.6, v), v ? c.line : c.sub, 1); txt(x, v ? v.toFixed(2) : "0", [B[0] - 7, P(0, v)[1]], c.sub, { a: "right", s: 12 }); });
+      [.6, .8, 1, 1.2, 1.4, 1.6].forEach(v => txt(x, v.toFixed(1), [P(v, 0)[0], base + 15], c.sub, { a: "center", s: 12 })); txt(x, "PR", [P(.5, 0)[0], base + 15], c.sub, { a: "center", s: 12 });
+      seen.forEach((_, i) => { if (val(i) <= 1e-9) seg(x, P(Math.max(.5, (i - .5) / 100), 0), P(Math.min(1.6, (i + .5) / 100), 0), c.red, 4); }); path(x, Array.from({ length: 161 }, (_, i) => seen[i] && val(i) > 1e-9 ? P(i / 100, val(i)) : null), c.noki, 2.4);
+      const z = P(st.t, ok ? g.S : 0); if (ok) seg(x, z, [z[0], base], c.sub, 1, [3, 3]); dot(x, z, 6, ok ? c.noki : c.red, c.paper); },
+    read(st) { const g = calc(st), a = Math.hypot(g.B[0] - g.A[0], g.B[1] - g.A[1]), b = Math.hypot(g.C[0] - g.A[0], g.C[1] - g.A[1]); return g.S > 1e-9 ? `外側にできる　角 A = ${f(Math.acos(((g.B[0] - g.A[0]) * (g.C[0] - g.A[0]) + (g.B[1] - g.A[1]) * (g.C[1] - g.A[1])) / a / b) / RAD, 0)}°　面積 ${f(g.S, 4)}` : "直角二等辺三角形が内側にできるので、不適"; } }); };
+FIG_TASKS.g15 = ["PR を端から端まで動かす。外側にできる範囲の両端では、どの 2 点が重なるか", "面積が最大になるのは、PR が PQ と同じ 1 のときか"];
 
 PROBLEMS.push(
 { id: "g11", field: "平面図形", title: "2 辺の積が一定の三角形", scope: "文理共通", min: 30, lv: 3, fig: "g11",
@@ -226,39 +235,42 @@ PROBLEMS.push(
     R`どちらも正の数の 2 乗だから $\sin15^\circ+\sin15^\circ<\sin60^\circ$ となり、2 辺の和が残りの 1 辺より小さい。よって、このとき (Q) の三角形は存在しない。` ],
   note: R`図形でも説明できます。三角形 ABC を、内接円の半径が $\frac12$ になるように拡大または縮小します。内接円と 3 辺の接点を結ぶと、その三角形の辺の長さがちょうど $\cos\frac A2,\cos\frac B2,\cos\frac C2$ になります。動く図の円の中にあるのが、この三角形です。` },
 
-{ id: "g15", field: "平面図形", title: "弦の上に立つ正方形", scope: "理系", min: 25, lv: 2, fig: "g15",
-  st: R`複素数平面上で、原点を中心とする半径 1 の円の周上を、異なる 2 点 P, Q が自由に動く。線分 PQ を 1 辺とする正方形 PQRS を考えるとき、頂点 R が動く範囲を求め、その面積を求めよ。`,
+{ id: "g15", field: "平面図形", title: "外側にできる 3 つの直角二等辺三角形", scope: "理系", min: 30, lv: 3, fig: "g15",
+  st: R`平面上に三角形 ABC がある。辺 BC, CA, AB をそれぞれ斜辺とする直角二等辺三角形 PBC, QCA, RAB を、三角形 ABC の外側につくったところ、$PQ=1,\ \angle QPR=45^\circ$ となった。このとき、線分 PR の長さのとりうる値の範囲を求めよ。また、三角形 ABC の面積の最大値を求めよ。`,
   plan: { q: "最初の一手として、いちばん見込みがあるのは？", opts: [
-    { t: R`P, Q を表す複素数 $\alpha,\beta$ で R を表し、$\frac\beta\alpha$ が決める大きさと、$\alpha$ が決める回転に分ける`, ok: 1, why: R`R を表す数は $\alpha\times(\frac\beta\alpha\text{ だけの式})$ と書けます。形を決める動きと、全体を回す動きを別々に調べられます。` },
-    { t: "P を点 1 に固定し、Q を 1 周させたときの R の軌跡を答えとする", c: "case", why: "固定して調べるのは良い始め方です。ただし P も動くので、得られた曲線を原点のまわりに回転させたものまで考えます。" },
-    { t: "OR が最大になる位置を求め、その距離を半径とする円の内部全体を答えとする", c: "ground", why: "原点の近くまで R が来られるかどうかを調べていません。最小値も必要です。" },
-    { t: "P, Q の座標を文字でおき、R の座標から文字を消去する", c: "fix", why: R`間違いではありませんが、4 つの文字と 2 つの円の条件を扱うことになります。複素数なら $90^\circ$ の回転が $i$ をかけるだけで済みます。` } ] },
-  key: { q: R`P, Q, R を表す複素数を $\alpha,\beta,\gamma$ とする。P, Q, R, S が反時計回りに並ぶとき、$\gamma$ は？`, opts: [
-    { t: R`$\beta+i(\beta-\alpha)$`, ok: 1, why: R`$\overrightarrow{QR}$ は $\overrightarrow{PQ}$ を $90^\circ$ 回転したものなので、$\gamma-\beta=i(\beta-\alpha)$ です。` },
-    { t: R`$\alpha+i(\beta-\alpha)$`, c: "trans", why: "これは P を始点にしているので、頂点 S を表します。R は Q の隣です。" },
-    { t: R`$\beta-i(\beta-\alpha)$`, c: "alg", why: R`$-i$ をかけると $-90^\circ$ の回転で、時計回りに並ぶ場合になります。` },
-    { t: R`$i\beta$`, c: "trans", why: "原点を中心とした回転になっています。回転の中心は Q です。" } ] },
+    { t: R`P, Q, R を先に置き、$90^\circ$ の回転の式を連立して、A, B, C を表す複素数を R の位置で表す`, ok: 1, why: R`長さと角の条件は、P, Q, R の側についています。$90^\circ$ の回転は $i$ のかけ算なので、A, B, C についての 1 次の連立方程式になります。` },
+    { t: R`どんな P, Q, R に対しても A, B, C が 1 組決まるから、PR はすべての正の値をとるとする`, c: "nec", why: R`回転の式から A, B, C が 1 組決まるのは正しいです。ただし、決まった三角形の内側に直角二等辺三角形ができる場合や、2 点が重なる場合があります。` },
+    { t: R`$PQ=PR$ のときに図形が対称になるから、そのときの面積を最大値とする`, c: "ground", why: R`$PR=1$ のときの面積は $\frac{3\sqrt2-4}2=0.121\cdots$ です。$PR$ をもう少し長くすると、面積はこれより大きくなります。` },
+    { t: R`$BC=a,\ CA=b,\ AB=c$ とおき、余弦定理で $PQ=1$ と $\angle QPR=45^\circ$ を $a,b,c$ の式に直す`, c: "fix", why: R`間違いではありませんが、$PQ^2=\frac{a^2+b^2}2+ab\sin C$ のように角が残り、文字が多くなります。回転の式なら、A, B, C が R の位置だけで決まります。` } ] },
+  key: { q: R`三角形 ABC の頂点 A, B, C がこの順に反時計回りに並ぶとする。A, B, R を表す複素数を $\alpha,\beta,\rho$ とするとき、成り立つ式は？`, opts: [
+    { t: R`$\alpha-\rho=i(\beta-\rho)$`, ok: 1, why: R`R は直線 AB について C と反対側にあります。このとき、R のまわりに B を $90^\circ$ 回転すると A に重なります。` },
+    { t: R`$\beta-\rho=i(\alpha-\rho)$`, c: "trans", why: R`R のまわりに A を $90^\circ$ 回転して B に重なるのは、R が C と同じ側、つまり内側にあるときです。` },
+    { t: R`$\rho-\alpha=i(\beta-\alpha)$`, c: "trans", why: R`A のまわりの $90^\circ$ の回転を表す式です。これでは直角の頂点が A になります。直角の頂点は R です。` },
+    { t: R`$\alpha=i\beta$`, c: "trans", why: R`原点のまわりの $90^\circ$ の回転を表す式です。R が原点にあるとき以外は、$\rho$ を引いてから $i$ をかけます。` } ] },
   calc: [
-    { q: "OR の最大値は？", ans: "1+sqrt(2)", hint: R`$\gamma=(1+i)\beta-i\alpha$ とまとめ、三角不等式を使います。`,
-      traps: [["3", R`$OQ=1$ と $QR\le2$ を足しています。$QR=2$ のとき PQ は直径で、OQ と QR は垂直なので、等号は成り立ちません。`, "eq"], ["sqrt(5)", "PQ が直径のときの値です。1 辺が最も長いときに OR も最大になるとは限りません。", "ground"]], after: R`$|(1+i)\beta|=\sqrt2,\ |i\alpha|=1$ なので、$|\gamma|\le\sqrt2+1$ です。` },
-    { q: "OR の最小値は？", ans: "sqrt(2)-1", hint: R`三角不等式の左側 $|\gamma|\ge\bigl||(1+i)\beta|-|i\alpha|\bigr|$ を使います。`,
-      traps: [["1", R`正方形が円に内接するときの値です。PQ をもう少し短くすると、R は円の内側に入ります。`, "ground"], ["0", R`$(1+i)\beta$ と $i\alpha$ は大きさが違うので、差は 0 になりません。`, "eq"]], after: R`$\frac\beta\alpha=\cos45^\circ+i\sin45^\circ$ のときです。` },
-    { q: "R が動く範囲の面積は？", ans: "4*sqrt(2)*pi", hint: R`2 つの円の間の面積です。$(\sqrt2+1)^2-(\sqrt2-1)^2$ を計算します。`,
-      traps: [["(3+2*sqrt(2))*pi", "内側の、R が来られない円の内部を引いていません。", "nec"], ["4*pi", R`半径の差を 2 乗しています。2 乗してから引きます。`, "alg"]], after: R`$(3+2\sqrt2)-(3-2\sqrt2)=4\sqrt2$ です。` } ],
+    { q: R`条件をみたす三角形 ABC では、$\angle BAC$ の大きさがいつも同じ値になる。何度？`, ans: "135", hint: R`P を $0$、Q を $1$、R を $u(1+i)$ として、$\dfrac{\gamma-\alpha}{\beta-\alpha}$ を計算します（$\alpha,\beta,\gamma$ は A, B, C を表す複素数）。`,
+      traps: [["45", R`$\dfrac{\gamma-\alpha}{\beta-\alpha}=k(-1+i)$ で、$k<0$ としたときの角です。このとき A, B, C は時計回りになり、直角二等辺三角形は内側にできます。`, "case"]], after: R`$\dfrac{\gamma-\alpha}{\beta-\alpha}=\dfrac{1-u}{2u-1}(-1+i)$ です。$-1+i$ の偏角は $135^\circ$ です。` },
+    { q: R`PR のとりうる値の範囲は $m<PR<M$ となる。$m$ と $M$ の値は？（コンマで区切る）`, ans: ["sqrt(2)/2", "sqrt(2)"], hint: R`$PR=|u(1+i)|=\sqrt2u$ です。$\dfrac{1-u}{2u-1}>0$ となる $u$ の範囲を調べます。`,
+      traps: [[["1/2", "1"], R`それは $u$ の範囲です。$PR=\sqrt2u$ に直します。`, "trans"], [["0", "sqrt(2)"], R`分子の $1-u$ の符号だけを調べています。$u<\frac12$ では分母の $2u-1$ が負になり、A, B, C が時計回りに並びます。`, "case"]], after: R`$PR=\frac{\sqrt2}2$ では A と B が、$PR=\sqrt2$ では A と C が重なります。どちらの端も範囲に入りません。` },
+    { q: "三角形 ABC の面積の最大値は？", ans: "1/8", hint: R`$AB=\sqrt2(2u-1),\ AC=2(1-u),\ \angle BAC=135^\circ$ です。`,
+      traps: [["(3*sqrt(2)-4)/2", R`$PR=PQ=1$ のときの面積です。対称な形で最大になるとは限りません。`, "ground"], ["1/4", R`面積の公式の $\frac12$ を忘れています。`, "alg"], ["sqrt(2)/8", R`$\frac12AB\cdot AC$ の最大値です。$\sin135^\circ$ をかけ忘れています。`, "alg"]], after: R`面積は $(2u-1)(1-u)$ で、$u=\frac34$、つまり $PR=\frac{3\sqrt2}4$ のときに最大です。` } ],
   hole: { lines: [
-    { t: R`P, Q, R を表す複素数を $\alpha,\beta,\gamma$ とすると、$\gamma-\beta=\pm i(\beta-\alpha)$ より $\gamma=(1\pm i)\beta\mp i\alpha$（複号同順）である。`, why: "反時計回りと時計回りの両方を扱っています。" },
-    { t: R`$|(1\pm i)\beta|=\sqrt2,\ |i\alpha|=1$ だから、三角不等式より $\sqrt2-1\le|\gamma|\le\sqrt2+1$ である。`, why: "両側の評価とも正しいです。" },
-    { t: R`反時計回りの場合、$\frac\beta\alpha$ の偏角が $45^\circ$ のとき $|\gamma|=\sqrt2-1$、$225^\circ$ のとき $|\gamma|=\sqrt2+1$ となるから、最小値と最大値が確かに存在する。`, why: R`$45^\circ$ のとき $(1+i)\beta$ と $i\alpha$ の向きがそろい、$225^\circ$ のとき逆向きになります。` },
-    { t: R`したがって、R が動く範囲は $\sqrt2-1\le|z|\le\sqrt2+1$ の全体で、面積は $4\sqrt2\pi$ である。`, bad: 1 } ],
-    c: "nec", fix: R`答えは合っています。ただし、ここまでで示したのは「R はこの範囲にある」ことと、両端の大きさをとることだけです。範囲内のどの点にも R が来ることを示していません。$\frac\beta\alpha$ を動かすと $|\gamma|$ が途中の値をすべてとること、$\alpha$ を回すと R が円周全体を動くことを書きます。` },
+    { t: R`三角形 ABC を裏返しても、P, Q, R の間の長さと角、三角形 ABC の面積は変わらない。だから、A, B, C は反時計回りに並ぶとしてよい。P を原点、Q を点 1 とし、A, B, C, R を表す複素数を $\alpha,\beta,\gamma,\rho$ とする。`, why: R`裏返して向きをそろえるのは正しいです。$PQ=1$ なので、P と Q をこの位置に置けます。` },
+    { t: R`直角二等辺三角形はどれも外側にあるから、R, P, Q のまわりの $90^\circ$ の回転で、それぞれ B が A に、C が B に、A が C に移る。よって $\alpha-\rho=i(\beta-\rho),\ \beta=i\gamma,\ \gamma-1=i(\alpha-1)$ で、これを解くと $\alpha=i(1-\rho),\ \beta=1+i\rho,\ \gamma=\rho-i$ となる。`, why: "代入すると、3 つの式が成り立つことを確かめられます。解はこの 1 組だけです。" },
+    { t: R`$\angle QPR=45^\circ$ であり、裏返しても条件は変わらないから、$\rho=u(1+i)\ (u>0)$ とおいてよい。`, bad: 1 },
+    { t: R`このとき $\beta-\alpha=(2u-1)(-1+i),\ \gamma-\alpha=-2(1-u)i$ である。$u=\frac12$ では A と B が、$u=1$ では A と C が重なる。それ以外の $u$ では $\frac{\gamma-\alpha}{\beta-\alpha}=\frac{1-u}{2u-1}(-1+i)$ だから、A, B, C が反時計回りに並ぶのは $\frac{1-u}{2u-1}>0$、つまり $\frac12<u<1$ のときである。`, why: R`反時計回りに並ぶのは、$\frac{\gamma-\alpha}{\beta-\alpha}$ の虚部が正のときです。$u=\frac12,\,1$ を先に分けているので、0 で割ることもありません。` },
+    { t: R`この範囲のどの $u$ でも、回転の式と向きの条件がともに成り立つから、条件をみたす三角形 ABC ができる。$PR=\sqrt2u$ だから $\frac{\sqrt2}2<PR<\sqrt2$ である。また $AB=\sqrt2(2u-1),\ AC=2(1-u),\ \angle BAC=135^\circ$ だから、面積は $(2u-1)(1-u)=-2\left(u-\frac34\right)^2+\frac18$ で、最大値は $\frac18$ である。`, why: R`逆の確認も書けています。$-1+i$ の偏角が $135^\circ$ で、$u=\frac34$ は範囲に入っています。` } ],
+    c: "case", fix: R`答えは合っています。ただし、裏返せることは、A, B, C を反時計回りにそろえるときに使い終わっています。もう一度裏返すと、A, B, C は時計回りになってしまいます。だから、$\rho=u(1-i)$ の場合も調べる必要があります。このときは $\beta-\alpha=(1+2u)+(2u-1)i,\ \gamma-\alpha=2u-2i$ となり、A, B, C はどの $u>0$ でも時計回りに並びます。したがって、この場合は条件をみたしません。` },
   model: [
-    R`P, Q, R を表す複素数をそれぞれ $\alpha,\beta,\gamma$ とする。$|\alpha|=|\beta|=1,\ \alpha\ne\beta$ である。P, Q, R, S が反時計回りに並ぶとき、$\gamma-\beta=i(\beta-\alpha)$ より $\gamma=(1+i)\beta-i\alpha$。`,
-    R`$\dfrac\beta\alpha=w$ とおくと $\gamma=\alpha\{(1+i)w-i\}$。$w=\cos\theta+i\sin\theta\ (0^\circ<\theta<360^\circ)$ と表せて、$\alpha$ と $\theta$ は独立に動ける。`,
-    R`$(1+i)w-i=(\cos\theta-\sin\theta)+(\cos\theta+\sin\theta-1)i$ だから、$|\gamma|^2=(\cos\theta-\sin\theta)^2+(\cos\theta+\sin\theta-1)^2=3-2(\cos\theta+\sin\theta)=3-2\sqrt2\cos(\theta-45^\circ)$。`,
-    R`$45^\circ\le\theta\le225^\circ$ の範囲で、$\cos(\theta-45^\circ)$ は 1 から $-1$ までのすべての値をとる。よって $|\gamma|^2$ のとりうる値の範囲は $3-2\sqrt2\le|\gamma|^2\le3+2\sqrt2$、すなわち $\sqrt2-1\le|\gamma|\le\sqrt2+1$ である。`,
-    R`$\theta$ を固定すると、$\gamma$ は 0 でない定数と $\alpha$ の積である。$\alpha$ が単位円周上をすべて動くと、R は原点を中心とする半径 $|\gamma|$ の円周上をすべて動く。したがって、R が動く範囲は $\sqrt2-1\le|z|\le\sqrt2+1$ の全体である。`,
-    R`P, Q, R, S が時計回りに並ぶ場合は、反時計回りの場合を実軸について対称に移したものである。単位円も上の範囲も実軸について対称だから、R が動く範囲は同じである。`,
-    R`以上より、求める範囲は、原点を中心とする半径 $\sqrt2-1$ の円と半径 $\sqrt2+1$ の円にはさまれた部分（境界を含む）で、面積は $\pi\{(\sqrt2+1)^2-(\sqrt2-1)^2\}=4\sqrt2\pi$。` ],
-  note: R`「異なる 2 点」なので $\theta=0^\circ$ は除きます。そのとき $|\gamma|=1$ ですが、$\theta=90^\circ$ でも $|\gamma|=1$ になるので、範囲に抜けはできません。除いた値が結果に影響するかどうかは、答案を書く前に必ず確かめましょう。` }
+    R`三角形 ABC を裏返しても、P, Q, R の間の長さと角、三角形 ABC の面積は変わらないから、A, B, C はこの順に反時計回りに並ぶとしてよい。$PQ=1$ だから、P, Q を表す複素数がそれぞれ $0,1$ となるように複素数平面をとり、A, B, C, R を表す複素数を $\alpha,\beta,\gamma,\rho$ とする。`,
+    R`**回転の式** R は直線 AB について C と反対側にあり、$RA=RB,\ \angle ARB=90^\circ$ だから、R のまわりに B を $90^\circ$ 回転した点が A である。同様に、P のまわりに C を $90^\circ$ 回転した点が B、Q のまわりに A を $90^\circ$ 回転した点が C である。よって $\alpha-\rho=i(\beta-\rho),\ \beta=i\gamma,\ \gamma-1=i(\alpha-1)$ …①。逆に、反時計回りに並ぶ三角形 ABC が①をみたせば、P, Q, R は条件のとおり外側につくった直角二等辺三角形の頂点である。`,
+    R`①の第 3 式より $\gamma=i\alpha+1-i$、第 2 式より $\beta=-\alpha+1+i$。第 1 式に代入して $(1+i)\alpha=(1-i)(\rho-1)$、すなわち $\alpha=-i(\rho-1)$。よって①は $\alpha=i(1-\rho),\ \beta=1+i\rho,\ \gamma=\rho-i$ …② と同値である。`,
+    R`$PR=\sqrt2u\ (u>0)$ とおくと、$\angle QPR=45^\circ$ より $\rho=u(1+i)$ または $\rho=u(1-i)$ である。したがって、②で定まる A, B, C が反時計回りに並ぶ三角形をつくるような $u$ の範囲を求めればよい。`,
+    R`$w=(\gamma-\alpha)\overline{(\beta-\alpha)}$ とおく。$\alpha,\beta$ が異なり、$\alpha,\gamma$ も異なるとき、$|w|=AB\cdot AC$ で、$w$ の偏角は半直線 AB から半直線 AC へ反時計回りに測った角である。よって、A, B, C が反時計回りに並ぶ三角形をつくるための条件は、$w$ の虚部が正であることである。`,
+    R`**(i) $\rho=u(1+i)$ のとき** ②より $\alpha=u+(1-u)i,\ \beta=(1-u)+ui,\ \gamma=u-(1-u)i$ だから、$\beta-\alpha=(2u-1)(-1+i),\ \gamma-\alpha=-2(1-u)i$。よって $w=2(1-u)(2u-1)(-1+i)$ となり、虚部が正である条件は $(1-u)(2u-1)>0$、すなわち $\dfrac12<u<1$。`,
+    R`**(ii) $\rho=u(1-i)$ のとき** ②より $\alpha=-u+(1-u)i,\ \beta=(1+u)+ui,\ \gamma=u-(1+u)i$ だから、$\beta-\alpha=(1+2u)+(2u-1)i,\ \gamma-\alpha=2u-2i$。$w$ の虚部は $-2(1+2u)-2u(2u-1)=-(4u^2+2u+2)<0$ となり、条件をみたす $u$ はない。`,
+    R`(i), (ii) より、$u$ のとりうる値の範囲は $\dfrac12<u<1$ である。$PR=\sqrt2u$ だから、求める範囲は $\dfrac{\sqrt2}2<PR<\sqrt2$。`,
+    R`三角形 ABC の面積を $S$ とすると、$S=\dfrac12AB\cdot AC\sin\angle BAC$ は $w$ の虚部の $\dfrac12$ 倍だから、$S=(1-u)(2u-1)=-2\left(u-\dfrac34\right)^2+\dfrac18$。$u=\dfrac34$ は $\dfrac12<u<1$ をみたすから、$S$ の最大値は $\dfrac18$（$PR=\dfrac{3\sqrt2}4$ のとき）である。` ],
+  note: R`(i) の $w$ の偏角から、$\angle BAC$ はいつも $135^\circ$ とわかります。$AB=\sqrt2(2u-1),\ AC=2(1-u)$ なので、この問題の条件は「$\angle BAC=135^\circ$ かつ $AC+\frac{AB}{\sqrt2}=1$」と同じです。範囲の両端では、A と B、A と C がそれぞれ重なります。検算にはこの 2 点の一致が使えます。` }
 );
 }

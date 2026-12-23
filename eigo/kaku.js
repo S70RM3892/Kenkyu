@@ -4,7 +4,7 @@
      log の p は "k-…"、s は段階（設問が 2 つある段階は後ろに番号）、k は減点の理由（TYPE）。
      text は "k-…"（欄が 2 つなら "k-…-1"）ごとの英文。self は確認表の印（0 合っている・1 ずれている・2 書かれていない） */
 EIGO.kaku = (() => {
-  const { SITE, STATE, LV, own, load, edit, add, run, evs, done, clean, en, link, back, tabs, fb, choices, said, saved } = EIGO.ui;
+  const { SITE, STATE, LV, own, load, edit, add, run, evs, done, clean, en, link, back, fb, choices, said, saved } = EIGO.ui;
   const TYPE = {
     suji: ["問いとのずれ", "問いに答えていない所や、理由や例が意見を支えていない所です。"],
     imi: ["意味が伝わらない", "読んだ人が、言いたいことと違う意味に取る所です。"],
@@ -33,7 +33,7 @@ EIGO.kaku = (() => {
 
   /* ── 題の一覧 ── */
   function home(box) {
-    document.title = "英語を書く" + SITE; box.append(tabs("kaku"));
+    document.title = "英語を書く" + SITE;
     const s = load(), at = p => Math.max(0, marks(s, p, last(s, p)) ? s.self[p.id].t : 0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p) && !all(s, p)), fresh = P.find(p => !at(p)), any = P.some(at), next = going || fresh || [...P].sort((a, b) => at(a) - at(b))[0];
     const n = {}; P.forEach(p => Object.entries(reasons(s, p, last(s, p))).forEach(([k, x]) => { n[k] = (n[k] || 0) + x; })); const w = sorted(n);
     box.append(h("h1", {}, "英語を書く"), h("p", { class: "lead" }, "和文英訳と自由英作文です。書く前に決めることを 1 つずつ確かめ、自分の英文を書いてから、例と見比べます。"));

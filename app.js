@@ -100,11 +100,17 @@ const SUBJECTS = [
 const MI = typeof MICHI !== "undefined" && typeof michiPage === "function" ? MICHI.list : [], units = id => MI.filter(u => u.sub === id).length;
 const art = id => { const e = h("div", { class: "art" }); e.innerHTML = ART[id] || ""; return e; };
 /* 教科の色の帯。big は教科の入口、ふだんは細い帯 */
-const subNav = id => [...(units(id) ? [["#m-" + id, "単元の道"]] : []), ...(id === "sugaku" ? [["#sugaku", units(id) ? "二次の問題" : "問題"], ["#basics", units(id) ? "答案の基礎" : "基礎"], ["#exam", "模試"], ["#own", "過去問の添削"]] : units(id) ? [["#" + id, "二次の問題"]] : [])];
+/* 教科のメニュー。どの教科も同じ並び：単元の道 → 二次の問題 → 原因 → 傾向 */
+const KK = typeof KEIKOU !== "undefined" && typeof keikouPage === "function" ? KEIKOU : {};
+const subNav = id => [units(id) && ["#m-" + id, "単元の道"], ...({
+  sugaku: [["#sugaku", "二次の問題"], ["#basics", "答案の基礎"], ["#exam", "模試"], ["#own", "過去問の添削"]],
+  eigo: [["#eigo", "二次の和訳"], typeof EIGO !== "undefined" && EIGO.kaku && ["#eigo-kaku", "二次の英作文"], ["#eigo-genin", "崩れる原因"], ["#eigo-keikou", "出題傾向"]]
+}[id] || [["#" + id, "二次の問題"], ["#" + id + "-genin", "崩れる原因"]]), KK[id] && ["#keikou-" + id, "出題傾向"]].filter(Boolean);
+/* いまの画面にあたる項目に印を付けたメニュー。教科ごとの画面も、これを呼ぶ */
+const subMenu = id => { const here = "#" + view.id; return h("nav", { class: "sub", "aria-label": SUBJECTS.find(x => x.id === id).name + "のメニュー" }, subNav(id).map(([a, t]) => h("a", { href: a, "aria-current": a === here || (a === "#m-" + id && view.name === "m") || (a === "#basics" && view.name === "c") || (a === "#exam" && view.name === "exam") || (a.endsWith("-genin") && view.id.startsWith(id + "-c-")) ? "page" : null }, t))); };
 function band(id, kids, big) {
-  const s = SUBJECTS.find(x => x.id === id), here = "#" + view.id, nav = view.name === "p" ? [] : subNav(id);
-  return h("header", { class: "band full" + (big ? " big" : "") }, big && art(id), h("div", { class: "in" }, kids || h("p", { class: "band-name" }, s.name),
-    nav.length > 0 && h("nav", { class: "sub", "aria-label": s.name + "のメニュー" }, nav.map(([a, t]) => h("a", { href: a, "aria-current": a === here || (a === "#m-" + id && view.name === "m") || (a === "#" + id && view.name === id) || (a === "#basics" && view.name === "c") || (a === "#exam" && view.name === "exam") ? "page" : null }, t)))));
+  const s = SUBJECTS.find(x => x.id === id);
+  return h("header", { class: "band full" + (big ? " big" : "") }, big && art(id), h("div", { class: "in" }, kids || h("p", { class: "band-name" }, s.name), view.name !== "p" && subMenu(id)));
 }
 
 /* ── 次に解く 1 題 ── */
@@ -125,6 +131,11 @@ function home() {
       h("div", { class: "row" }, h("a", { class: "btn primary", href: "#p-" + (any ? nx.p.id : "s21") }, any ? nx.lead + "：" + nx.p.title : "この問題を解く"), any && h("a", { class: "btn", href: "#p-s21" }, "この問題を解く")))));
   cleanup.push(heroFig(hero, (v, b) => { sum.textContent = v.toFixed(2); best.textContent = b.toFixed(2); }));
   main.append(hero, h("nav", { class: "shelf full", "aria-label": "教科", style: "--n:" + SUBJECTS.length }, SUBJECTS.map(s => h("a", { href: "#" + s.id, "data-kyoka": s.id }, art(s.id), h("span", { class: "shelf-name" }, s.name), h("span", { class: "shelf-n" }, h("span", {}, s.say), h("b", {}, (units(s.id) ? units(s.id) + " 単元・" : "") + s.n + " 題"))))));
+
+  /* 単元の道への入口。教科ごとに、最初の単元から二次までの 4 段 */
+  const roads = SUBJECTS.filter(s => units(s.id)); if (roads.length) main.append(h("section", { class: "road", "aria-labelledby": "h-road" }, h("div", {}, ph("h2", "はじめて習う所から、|京大の二次まで"), h("p", {}, "1 つの単元を 4 段で進みます。例から入り、基礎の問題、共テ形式の大問、二次への橋へとつながります。"),
+    h("ol", { class: "road-dan" }, ["はじめて", "基礎", "共テ形式", "二次"].map(t => h("li", {}, t)))),
+    h("ul", { class: "road-list" }, roads.map(s => { const u = MI.filter(x => x.sub === s.id).sort((a, b) => a.order - b.order); return h("li", { "data-kyoka": s.id }, h("a", { href: "#m-" + s.id }, h("b", {}, s.name), h("span", {}, u.slice(0, 3).map(x => x.name).join("、") + (u.length > 3 ? "など" : "")), h("i", {}, u.length + " 単元"))); }))));
 
   /* 診断のしくみ。1 つの答案で見せる */
   const step = (n, t, bad) => h("li", { class: bad ? "bad" : "" }, h("span", {}, n), h("b", {}, t), mark(!bad));
@@ -344,6 +355,7 @@ function route() {
   const go = (name, f, s) => { view = { name, id }; run = f; if (s) sub = s; };
   if ((m = id.match(/^p-(\w+)$/)) && Object.hasOwn(PB, m[1])) go("p", () => problem(PB[m[1]])); else if ((m = id.match(/^c-(\w+)$/)) && Object.hasOwn(CAUSES, m[1])) go("c", () => cause(m[1])); else if (id === "own") go("own", ownPage); else if (id === "basics") go("basics", basics); else if ((m = id.match(/^exam(?:-(\d+))?$/))) go("exam", () => EXAM.page(m[1])); else if (id === "sugaku") go("sugaku", sugaku);
   else if ((m = id.match(/^m-([a-z]+)(?:-([\w-]+))?$/)) && units(m[1])) go("m", () => michiPage(main, m[1], m[2]), m[1]);
+  else if ((m = id.match(/^keikou-([a-z]+)$/)) && Object.hasOwn(KK, m[1])) go("keikou", () => keikouPage(main, m[1]), m[1]);
   else if ((m = id.match(/^([a-z]+)(?:-([\w-]+))?$/)) && m[1] !== "sugaku" && SUBJECTS.some(s => s.id === m[1])) go(m[1], () => ({ eigo: () => eigoPage(main, m[2]), butsuri: () => butsuriPage(main, m[2]) }[m[1]] || (() => kyokaPage(main, m[1], m[2])))(), m[1]);
   else { view = { name: "home", id: "home" }; run = home; sub = "home"; }
   document.body.dataset.view = view.name; document.body.dataset.kyoka = sub;

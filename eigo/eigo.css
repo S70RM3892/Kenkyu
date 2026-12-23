@@ -2,7 +2,7 @@
 .eg { --eng: "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif; }
 .eg-en, .eg-text { font-family: var(--eng); } .eg-en { font-size: 1.06em; overflow-wrap: break-word; }
 .eg h1:focus, .eg h2:focus, .eg .stage:focus { outline: none; } .eg .stage h2, .eg .eg-model h2 { margin: 0; } .eg .ax, .eg .fixed { flex: none; white-space: nowrap; } .eg small { font-size: 13px; color: var(--sub); }
-.eg-tabs { display: flex; flex-wrap: wrap; gap: 0 22px; border-bottom: 1px solid var(--line); } .eg-tabs a { padding: 8px 0 6px; min-height: 44px; text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1px; } .eg-tabs a[aria-current] { font-weight: 700; border-color: var(--noki); }
+
 .eg-lead { font-size: 15px; } .eg-weak { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px 36px; margin-bottom: 10px; } .eg-weak small { margin-left: 10px; }
 
 /* 英文 */

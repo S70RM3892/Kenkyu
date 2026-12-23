@@ -44,7 +44,7 @@ const FIGS = (() => {
       let last = null;
       const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
       cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); last = pos(e); cv.style.cursor = "grabbing"; o.drag(st, { ...last, dx: 0, dy: 0, w: W, h: H, start: true }); paint(); };
-      cv.onpointermove = e => { if (!last) return; const p = pos(e); o.drag(st, { ...p, dx: p.x - last.x, dy: p.y - last.y, w: W, h: H }); last = p; paint(); };
+      cv.onpointermove = e => { if (!last) return; const p = pos(e); o.drag(st, { ...p, dx: p.x - last.x, dy: p.y - last.y, w: W, h: H }); last = p; sync(); paint(); };
       cv.onpointerup = cv.onpointercancel = () => { last = null; cv.style.cursor = "grab"; };
       /* キーボード。位置を使わない図（回すだけ）は矢印でそのまま回す。ほかは印を動かし、Enter でつかむ・放す */
       const turn = !/\be\.(x|y|start)\b/.test(String(o.drag)), step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, hint = document.createElement("p");

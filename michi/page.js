@@ -1,0 +1,526 @@
+/* 単元の道の画面。michiPage(main, 教科の id, 引数) を呼ぶと main に描く。引数は #m-<教科id>- の後ろ：
+   なし = 単元の地図、<単元id> = 単元の入口とまとめ、<単元id>-<段>（-番号）= その段。番号は 1 から（hajime-2 は 2 つ目の節、kyote-1 は 1 つ目の大問）。
+   データは MICHI.list（形は tools/BRIEF-michi.md）。app.js の $, h, mark, seeded, cleanup と expr.js を使う（呼ばれるのは app.js を読んだ後）。
+   データの文字は、すべて文字のまま DOM に入れる。HTML として読むのは KaTeX が数式を描くときだけ。
+   記録は localStorage の kyodai-michi だけに書く。ほかの教科の記録は、二次の問題の済み具合を見るために読むだけ：
+   { v: 1, view: "h"（縦書きの本文を横書きで読む）, u: { "<教科>.<単元>": {
+       t: 最後に触れた時刻,
+       q: { <問の名前>: { h: 問の文の印, a: [答え, …], ok: 1 正解した, sk: 1 説明を見た } },   名前は h0（節の確かめ）, b0（基礎）, n0（橋）, k<大問id>.0（共テ形式を 1 問ずつ）
+       ex: { <節>: 例題を何行まで開いたか }, b, n: { set: [この回に解く問], i: いま何番目か, r: 何回目か, fin: 1 度は最後まで解いた },
+       k: { <大問id>: { h, st: "on" 解いている・"fin" 採点した, m: "all"・"each", a: { 設問: 答え }, ms: かかった時間, at: 時計が動いているときの最後の時刻, log: [{ t, ms, ok, n, m }] } } } } }
+   問の文を直すと印 h が変わり、その問の古い答えは使わない */
+const michiPage = (() => {
+  const KEY = "kyodai-michi", SITE = " — 京大 答案診断", NAMES = { sugaku: "数学", eigo: "英語", butsuri: "物理", kagaku: "化学", kokugo: "国語" };
+  const DAN = { hajime: "はじめて", kiso: "基礎", kyote: "共テ形式", niji: "二次" }, DANS = Object.keys(DAN), KANA = [..."アイウエオカキク"];
+  const own = (o, k) => typeof k === "string" && o != null && Object.hasOwn(o, k), obj = x => x && typeof x === "object" && !Array.isArray(x) ? x : {}, arr = x => Array.isArray(x) ? x : [], str = x => typeof x === "string" ? x : "";
+  const all = (...k) => k.flat(Infinity).filter(x => x != null && x !== false && x !== ""), el = (tag, a, ...kids) => h(tag, typeof a === "string" ? { class: a || null } : a, all(kids));
+  const later = f => { if (typeof cleanup !== "undefined") cleanup.push(f); }, nk = s => String(s).normalize("NFKC"), calm = matchMedia("(prefers-reduced-motion: reduce)"), narrow = matchMedia("(max-width: 960px)");
+  const units = sub => arr(typeof MICHI === "undefined" ? [] : MICHI.list).filter(u => u && u.sub === sub && u.id && arr(u.lesson).length && arr(u.basic).length).sort((a, b) => a.order - b.order);
+
+  /* ── 記録 ── */
+  let mem = null, stored = true;
+  function read() {
+    let o = mem; if (stored) try { o = JSON.parse(localStorage.getItem(KEY) || "null"); } catch { /* 読めない記録は使わない */ }
+    o = obj(o); return { v: 1, view: o.view === "h" ? "h" : "v", u: { ...obj(o.u) } };
+  }
+  const write = s => { mem = s; try { localStorage.setItem(KEY, JSON.stringify(s)); stored = true; } catch { stored = false; } };
+  const rec = (s, u) => { const r = obj(s.u[u.sub + "." + u.id]); return { t: r.t > 0 ? r.t : 0, q: { ...obj(r.q) }, ex: { ...obj(r.ex) }, b: { ...obj(r.b) }, n: { ...obj(r.n) }, k: { ...obj(r.k) } }; };
+  const look = u => rec(read(), u), edit = (u, fn) => { const s = read(), r = rec(s, u); fn(r); r.t = Date.now(); s.u[u.sub + "." + u.id] = r; write(s); return r; };
+
+  /* 問の文の印と、1 問の記録 */
+  const hash = s => { let x = 7; for (const c of s) x = (x * 31 + c.codePointAt(0)) >>> 0; return x.toString(36); }, SIG = new WeakMap();
+  const sig = g => { if (!SIG.has(g)) SIG.set(g, hash(JSON.stringify([g.type, g.q, g.ans, arr(g.opts).map(o => [o.t, !!o.ok]), g.items]))); return SIG.get(g); };
+  const valid = (g, a) => { try { return own(KIND, g.type) && KIND[g.type].valid(g, a); } catch { return false; } };
+  const one = (r, k, g) => { const x = obj(r.q[k]); return x.h === sig(g) ? { a: arr(x.a).filter(v => valid(g, v)), ok: !!x.ok, sk: !!x.sk } : { a: [], ok: false, sk: false }; };
+  const fin = z => z.ok || z.sk, clean = z => z.ok && !z.sk && z.a.length < 2;
+  const store = (u, k, g) => ({
+    get: () => one(look(u), k, g), clear: () => edit(u, r => { delete r.q[k]; }), skip: () => edit(u, r => { const z = one(r, k, g); r.q[k] = { h: sig(g), a: z.a, sk: 1 }; }),
+    put: (a, ok) => edit(u, r => { const z = one(r, k, g); r.q[k] = { h: sig(g), a: [...z.a, a].slice(-12), ...(ok ? { ok: 1 } : {}), ...(z.sk ? { sk: 1 } : {}) }; })
+  });
+
+  /* 共テ形式の大問の記録 */
+  const bigSig = k => hash(arr(k.qs).map(sig).join()), big = (r, k) => { const x = obj(r.k[k.id]), ok = x.h === bigSig(k); return { h: bigSig(k), st: ok && (x.st === "on" || x.st === "fin") ? x.st : "", m: x.m === "each" ? "each" : "all", a: ok ? { ...obj(x.a) } : {}, ms: ok && x.ms > 0 ? x.ms : 0, at: ok && x.at > 0 ? x.at : 0, off: ok && !!x.off, run: x.run > 0 ? x.run : 0, log: ok ? arr(x.log).filter(e => e && e.t > 0) : [] }; };
+
+  /* ── 二次の問題へのつながり ── この版にない問題は出さない。済み具合は 0 まだ・1 途中・2 解き終えた */
+  function probs(u) {
+    const ids = arr(u.niji?.ids), LV = ["", "基本", "標準", "やや難"], meta = (...x) => all(x).join("・");
+    if (u.sub === "sugaku") return ids.flatMap(id => {
+      if (typeof PB === "undefined" || !own(PB, id)) return []; const p = PB[id]; let st = 0;
+      try { st = finished(id) || Store.run(id) > 0 ? 2 : stagesOf(p).some(s => evs(id, s).length) ? 1 : 0; } catch { /* 記録が読めなければ、まだとして出す */ }
+      return [{ href: "#p-" + id, title: p.title, meta: meta(p.field, p.min && p.min + " 分", LV[p.lv]), st }];
+    });
+    const P = u.sub === "eigo" ? (typeof EIGO === "undefined" ? [] : [EIGO.wayaku, EIGO.waei, EIGO.jiyu].flatMap(arr)) : u.sub === "butsuri" ? (typeof BUTSURI === "undefined" ? [] : arr(BUTSURI.problems)) : arr(typeof KYOKA === "undefined" ? [] : KYOKA.list).filter(k => k.id === u.sub).flatMap(k => arr(k.problems));
+    let s = {}; try { s = obj(JSON.parse(localStorage.getItem("kyodai-" + u.sub) || "null")); } catch { /* 記録が読めなければ、まだとして出す */ }
+    return ids.flatMap(id => {
+      const p = P.find(p => p.id === id); if (!p) return []; const log = arr(s.log).filter(e => e && e.p === id), run = obj(s.runs)[id] > 0 ? obj(s.runs)[id] : 0;
+      const keys = p.stages ? p.stages.map((_, i) => "s" + i) : p.calc && p.hole ? [...["plan", "force", "key"].filter(k => p[k]), ...p.calc.map((_, i) => "c" + i), "hole"] : arr(EIGO_STEPS[p.kind] || (u.sub === "eigo" && EIGO_STEPS.wayaku));
+      const done = keys.length ? keys.every(k => log.some(e => e.r === run && String(e.s).startsWith(k) && (e.ok || e.a === "skip"))) : own(obj(s.self), id);
+      return [{ href: `#${u.sub}-${id}`, title: p.title, meta: meta(p.topic || p.field, p.min && p.min + " 分", LV[p.lv]), st: run > 0 || done ? 2 : log.length ? 1 : 0 }];
+    });
+  }
+  const EIGO_STEPS = { wayaku: ["bone", "link", "mean", "slip"], waei: ["sv", "iikae", "err"], jiyu: ["suji", "tsunagi", "weak"] };
+
+  /* ── 進み具合 ── */
+  function state(u, r = look(u)) {
+    const sec = u.lesson.map((s, i) => one(r, "h" + i, s.check)), bas = u.basic.map((g, i) => one(r, "b" + i, g)), big_ = arr(u.kyote).map(k => big(r, k)), br = arr(u.niji?.bridge).map((g, i) => one(r, "n" + i, g)), ps = probs(u);
+    const hd = sec.filter(fin).length, bd = r.b.fin ? bas.length : bas.filter(fin).length, kd = big_.filter(k => k.log.length).length, nd = r.n.fin ? br.length : br.filter(fin).length, pd = ps.filter(p => p.st === 2).length;
+    const miss = bas.flatMap((z, i) => (r.b.fin || fin(z)) && !clean(z) ? [i] : []);
+    const S = { hajime: [hd, sec.length], kiso: [bd, bas.length], kyote: [kd, big_.length], niji: [nd + pd, br.length + ps.length] };
+    const live = { hajime: sec.some(z => z.a.length) || Object.keys(r.ex).length > 0, kiso: bas.some(z => z.a.length), kyote: big_.some(k => k.st), niji: br.some(z => z.a.length) || ps.some(p => p.st) };
+    return { r, sec, bas, big: big_, br, ps, miss, dan: Object.fromEntries(DANS.map(d => [d, { d: S[d][0], n: S[d][1], p: S[d][1] ? S[d][0] / S[d][1] : 0, done: S[d][1] > 0 && S[d][0] >= S[d][1], on: live[d] }])), any: Object.values(live).some(Boolean), bridge: nd >= br.length, pd };
+  }
+  const at = (u, ...x) => "#" + ["m", u.sub, u.id, ...x].join("-");
+  /* その単元で次にやること。二次は、橋の小問とつながる問題 1 題までを通ったら次の単元へ進む */
+  function step(u, s = state(u)) {
+    const D = s.dan, h_ = s.sec.findIndex(z => !fin(z)), b = s.bas.findIndex(z => !fin(z)), k = s.big.findIndex(k => !k.log.length), p = s.ps.find(p => p.st === 1) || s.ps.find(p => !p.st);
+    if (h_ >= 0) return { dan: "hajime", href: at(u, "hajime", h_ + 1), t: `第 ${h_ + 1} 節　${plain(u.lesson[h_].name)}`, go: D.hajime.on || h_ ? `第 ${h_ + 1} 節から続ける` : "はじめる" };
+    if (!D.kiso.done) return { dan: "kiso", href: at(u, "kiso"), t: `基礎の ${u.basic.length} 問`, go: D.kiso.on ? `基礎の問 ${b + 1} から続ける` : "基礎を解く" };
+    if (k >= 0) return { dan: "kyote", href: at(u, "kyote", k + 1), t: `共テ形式　${plain(u.kyote[k].title)}`, go: s.big[k].st === "on" ? "続きを解く" : `共テ形式の第 ${k + 1} 問を解く` };
+    if (!s.bridge) return { dan: "niji", href: at(u, "niji"), t: "二次への橋", go: D.niji.on ? "橋の小問を続ける" : "橋の小問を解く" };
+    if (p && !s.pd) return { dan: "niji", href: p.href, t: `二次の問題　${plain(p.title)}`, go: p.st ? "続きを解く" : "二次の問題を解く" };
+    return null;
+  }
+  const passed = (u, s = state(u)) => s.dan.hajime.done && s.dan.kiso.done, needs = u => arr(u.need).map(id => units(u.sub).find(x => x.id === id)).filter(Boolean);
+
+  /* ── 文字の飾り ── $数式$、**太字**、__傍線__、{漢字|かんじ}、[ア]（空欄）、改行。o.blank(名前) は空欄の中身、o.word は飾りのない部分の差しかえ */
+  const TOKEN = /\$([^$]+)\$|\*\*([\s\S]+?)\*\*|__([\s\S]+?)__|\{([^{}|]+)\|([^{}|]+)\}|\[([ア-ン]+)\]|\n/g;
+  const cell = (n, o) => o.blank ? o.blank(n) : { v: [...n], c: "" };
+  function math(t, o = {}) {
+    const e = h("span", { class: "mi-math" + (width(t) <= 13 ? " mi-nb" : "") }), s = t.replace(/\[([ア-ン]+)\]/g, (_, n) => { const b = cell(n, o); return `\\htmlClass{mi-bl ${b.c}}{\\boxed{${b.v.map(c => /\d/.test(c) ? c : c === "-" ? "{-}" : `\\text{${c}}`).join("")}}}`; });
+    try { katex.render(s, e, { throwOnError: false, strict: "ignore", trust: s !== t }); } catch { e.textContent = t; } return e;
+  }
+  function bits(text, o = {}) {
+    const s = String(text ?? ""), word = o.word || (x => [x]), out = []; let i = 0;
+    for (const m of s.matchAll(TOKEN)) {
+      if (m.index > i) out.push(...word(s.slice(i, m.index))); i = m.index + m[0].length;
+      if (m[1]) out.push(math(m[1], o)); else if (m[2]) out.push(h("b", {}, ...bits(m[2], o))); else if (m[3]) out.push(h("u", { class: "mi-u" }, ...bits(m[3], o)));
+      else if (m[4]) out.push(h("ruby", {}, word(m[4]), h("rp", {}, "（"), h("rt", {}, m[5]), h("rp", {}, "）")));
+      else if (m[6]) { const b = cell(m[6], o); out.push(h("span", { class: "mi-bl " + b.c }, b.v.join("").replace("-", "−"))); } else out.push(h("br"));
+    }
+    if (i < s.length) out.push(...word(s.slice(i))); return out;
+  }
+  const isEn = t => { const s = String(t ?? "").replace(/\$[^$]*\$|[\s*_]/g, ""); return s.length > 3 && (s.match(/[A-Za-z]/g) || []).length > s.length * .7; };
+  const tx = (tag, cls, t, o) => h(tag, { class: cls || null, lang: o?.en || isEn(t) ? "en" : null }, bits(t, o));
+  /* 選ぶ言葉がどれも英語なら、短い語も英語の書体にそろえる */
+  const enAll = L => ({ en: L.some(isEn) && L.every(t => /^[^\u0080-\uffff$]*[A-Za-z][^\u0080-\uffff$]*$/.test(t)) });
+  const plain = t => String(t ?? "").replace(/\{([^{}|]+)\|([^{}|]+)\}/g, "$1").replace(/\*\*|__/g, "").replace(/\$([^$]*)\$/g, "$1");
+  /* 表示したときのおおよその文字数。短い選択肢を 2 列に並べるのに使う */
+  const width = t => [...String(t).replace(/\\(?:d?frac|sqrt|left|right|text|mathrm|,|;)/g, "").replace(/\\[a-z]+/gi, "x").replace(/[{}$^_*]/g, "")].reduce((a, c) => a + (/[\u0000-\u024f]/.test(c) ? .55 : 1), 0);
+
+  /* ── 入力の読み取り ── */
+  /* expr.js の書き方の式を TeX にする。計算の順番の決まりは Expr と同じ。先に Expr.parse で読めたものだけに使う */
+  function texOf(src, vars = []) {
+    const s = nk(src.replace(/²/g, "^2").replace(/³/g, "^3").replace(/ⁿ/g, "^n")).replace(/[−–—ー]/g, "-").replace(/[×・]/g, "*").replace(/÷/g, "/").replace(/[{[]/g, "(").replace(/[}\]]/g, ")").replace(/π/g, "pi").replace(/√/g, "sqrt").replace(/\s+/g, "").replace(/\*\*/g, "^");
+    const T = s.match(/\d+(?:\.\d+)?|sqrt|pi|[a-z]|[-+*/^()]/gi) || []; let i = 0;
+    const bare = n => n.in ?? n.t, starts = () => T[i] && !/^[-+*/^)]$/.test(T[i]);
+    const sum = () => { let a = prod(); while (T[i] === "+" || T[i] === "-") { const o = T[i++]; a = { t: a.t + o + prod().t }; } return a; };
+    const prod = () => { let a = unary(); for (;;) { if (T[i] === "*") { i++; const b = unary(); a = { t: a.t + (/^[\d-]/.test(b.t) ? "\\cdot " : " ") + b.t }; } else if (T[i] === "/") { i++; const b = unary(); a = { t: `\\dfrac{${bare(a)}}{${bare(b)}}` }; } else if (starts()) { const d = /^\d/.test(T[i]), b = pow(); a = { t: a.t + (d ? "\\cdot " : " ") + b.t }; } else return a; } };
+    const unary = () => T[i] === "-" ? (i++, { t: "-" + unary().t }) : T[i] === "+" ? (i++, unary()) : pow();
+    const pow = () => { const a = atom(); if (T[i] === "^") { i++; return { t: `{${a.t}}^{${bare(unary())}}` }; } return a; };
+    const atom = () => { const k = T[i++]; if (k === "sqrt") return { t: `\\sqrt{${bare(atom())}}` }; if (k === "pi") return { t: "\\pi" }; if (k === "(") { const a = sum(); i++; return { t: `\\left(${a.t}\\right)`, in: a.t }; } return { t: k ?? "" }; };
+    return sum().t;
+  }
+  const readable = (v, V) => { try { Expr.parse(v, V); return true; } catch { return false; } };
+  const show = (v, V) => readable(String(v), V) ? math(texOf(String(v), V)) : String(v);
+  const unitKey = t => nk(t || "").replace(/[$\s\\{}^]|mathrm|text|cdot|・|·/g, "").toLowerCase();
+  /* 数の入力。{ v } か { err } を返す */
+  function num(src, unit) {
+    let t = nk(src).replace(/[−–—‐ー]/g, "-").replace(/,(?=\d{3}(?!\d))/g, "").replace(/[×*x]\s*10\s*\^/gi, "*10^").trim(); const U = unitKey(unit);
+    if (U) { const m = t.match(/^([-+\d.*^()/ ]*?\d\)?)\s*([^\d\s.*^()/+-].*)$/); if (m && unitKey(m[2]) === U) t = m[1]; else if (m && !/^(sqrt|√|pi|π|e[-+]?\d)/i.test(m[2])) return { err: "単位は右に付いています。数だけを入力してください。" }; }
+    t = t.replace(/(\d)e([-+]?\d+)$/i, "$1*10^($2)"); try { const v = Expr.parse(t, [])({}); if (Number.isFinite(v)) return { v }; } catch { /* 下で書き方を案内する */ }
+    return { err: "数として読めませんでした。12、-3、5/2、1.8×10^-5 のように入力してください。" };
+  }
+  const near = (a, b, tol) => Math.abs(a - b) <= (tol || 0) * Math.abs(b) + 1e-9 * (Math.abs(b) || 1);
+  const figure = n => { const a = Math.abs(n); if (!a || (a >= 1e-3 && a < 1e6)) return String(+n.toPrecision(8)); const [m, e] = n.toExponential().split("e"); return `${+(+m).toPrecision(6)}\\times10^{${+e}}`; };
+  const same = s => nk(s).replace(/[‘’´`]/g, "'").replace(/[“”]/g, '"').trim().toLowerCase().replace(/\s+/g, " ").replace(/\s*[.。]$/, "");
+
+  /* ── 問の部品 ── */
+  const fb = (ok, t, x, end) => h("div", { class: "fb " + (ok ? "ok" : "ng") }, el("div", "", tx("p", "", t), end && x?.back?.()));
+  const msgLine = () => h("p", { class: "msg", role: "alert" });
+  const go = f => h("button", { type: "button", class: "btn primary mi-go", onclick: f }, "答え合わせ");
+  const rest = os => os.length > 0 && h("details", { class: "mi-rest" }, h("summary", {}, "ほかの選択肢がちがう理由"), h("ul", {}, os.map(o => h("li", {}, tx("p", "mi-o", o.t), tx("p", "", o.why)))));
+  /* 入力欄。x.put（その場で答え合わせ）か x.set（あとでまとめて採点）のどちらかで動く */
+  function field(g, x, o) {
+    const id = "mi-in-" + x.id, msg = msgLine(), see = h("p", { class: "mi-see", "aria-live": "off" }), last = x.tries.at(-1); msg.id = id + "-m";
+    const inp = h("input", { id, type: "text", inputmode: "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false", placeholder: o.hint, lang: o.lang, "aria-describedby": msg.id }); inp.value = x.set ? str(x.value) : str(last);
+    const preview = () => { const v = inp.value.trim(), on = o.preview && v && /[^\d.\s-]/.test(v) && readable(v, o.vars); see.replaceChildren(...(on ? ["読み取り", math(texOf(v, o.vars))] : [])); };
+    const type = t => { const a = inp.selectionStart ?? inp.value.length, b = inp.selectionEnd ?? a; inp.setRangeText(t, a, b, "end"); inp.focus(); inp.oninput(); };
+    inp.oninput = () => { msg.textContent = ""; preview(); x.set?.(inp.value.trim().slice(0, 80) || undefined); };
+    if (x.set) inp.onchange = () => { const v = inp.value.trim(), r = v && KIND[g.type].judge(g, v); if (r && r.err) msg.textContent = r.err; };
+    const send = e => { e.preventDefault(); const v = inp.value.trim().slice(0, 80); const r = v ? x.put(v) : { err: "答えを入力してください。" }; if (r?.err) { msg.textContent = r.err; inp.focus(); } };
+    const keys = o.keys && el("div", { class: "mi-keys", role: "group", "aria-label": "記号を入れる" }, o.keys.map(([t, n]) => h("button", { type: "button", "aria-label": n, onclick: () => type(t) }, t))), unit = g.unit && tx("span", "mi-tani", g.unit), row = [h("label", { for: id }, "答え"), el("span", "mi-field", inp, unit)]; preview();
+    return [x.set ? el("div", "ans", row) : h("form", { class: "ans", onsubmit: send }, ...row, h("button", { class: "btn primary", type: "submit" }, "答え合わせ")), keys, see, msg];
+  }
+  /* 入力した誤答と、その理由 */
+  const missLine = (g, x, a, shown, why, end) => h("div", { class: "miss" + (end && x.fresh ? " fresh" : "") }, el("p", "ansline", el("span", "mi-was", shown), mark(false)), fb(false, why || "この答えになる、よくある間違い方は見つかりませんでした。途中の式を 1 行ずつ確かめましょう。", x, end));
+  const ansLine = (x, shown, good) => el("p", "ansline" + (x.fresh ? " fresh" : ""), h("span", { class: "mi-k" }, "答え"), el("b", "", shown), good && mark(true));
+  /* 入力の問（num, expr, word）に共通の並べ方 */
+  const typed = (g, x, o) => { const J = a => KIND[g.type].judge(g, a), bad = x.tries.filter(a => !J(a).ok), good = x.tries.find(a => J(a).ok), out = bad.map((a, i) => missLine(g, x, a, o.shown(a), J(a).why, !x.fin && i === bad.length - 1 || x.review && i === bad.length - 1));
+    return x.fin ? [out, ansLine(x, good !== undefined ? o.shown(good) : o.right, good !== undefined), h("div", { class: "mi-flat" }, fb(true, g.after))] : [out, field(g, x, o)]; };
+
+  /* 種類ごとに、記録の答えの形（valid）、判定（judge → ok, why, err）、画面（view）を持つ。
+     x = { id, seed, tries: これまでの答え, fin: 終わったか, review: 採点後か, fresh: いま答えたばかりか, put(a), set(a), value, back() } */
+  const KIND = {
+    choice: {
+      valid: (g, a) => Number.isInteger(a) && a >= 0 && a < g.opts.length, judge: (g, a) => ({ ok: !!g.opts[a].ok }),
+      view(g, x) {
+        const last = x.review ? x.tries.filter(i => !g.opts[i].ok).at(-1) : x.tries.at(-1), wide = Math.max(...g.opts.map(o => width(o.t))), box = el("div", "opts" + (wide <= 15 ? " mi-two" : "") + (wide > 8 ? " mi-long" : "")), B = [];
+        seeded(g.opts.length, x.seed).forEach((i, j) => {
+          const o = g.opts[i], t = x.tries.includes(i), on = t || (x.fin && o.ok), b = h("button", { type: "button", class: "opt" + (on ? (o.ok ? " ok" : " ng") : "") + (x.fresh && i === last ? " fresh" : ""), disabled: x.fin || t, ...(x.set ? { "aria-pressed": String(x.value === i) } : {}) }, tx("span", "", o.t, enAll(g.opts.map(o => o.t))), on && mark(!!o.ok));
+          b.onclick = () => { if (!x.set) return x.put(i); const off = b.getAttribute("aria-pressed") === "true"; B.forEach(c => c.setAttribute("aria-pressed", String(c === b && !off))); x.set(off ? undefined : i); };
+          B.push(b); const f = on && fb(!!o.ok, o.why, x, !o.ok && i === last); if (f && j % 2) f.classList.add("mi-r"); box.append(...all(b, f));
+        });
+        return [box, x.fin && rest(g.opts.filter((o, i) => !o.ok && !x.tries.includes(i)))];
+      }
+    },
+
+    multi: {
+      valid: (g, a) => Array.isArray(a) && a.every(i => Number.isInteger(i) && i >= 0 && i < g.opts.length),
+      judge: (g, a) => a.length ? { ok: g.opts.every((o, i) => !!o.ok === a.includes(i)) } : { err: "当てはまるものを選んでください。" },
+      view(g, x) {
+        const last = arr(x.tries.at(-1)), seen = new Set(x.tries.flat().filter(i => !g.opts[i].ok)), kept = last.filter(i => g.opts[i].ok), pick = new Set(x.set ? arr(x.value) : kept), msg = msgLine(), left = g.opts.filter(o => o.ok).length - kept.length;
+        const box = el("div", "opts", seeded(g.opts.length, x.seed).map(i => {
+          const o = g.opts[i], hit = !x.set && kept.includes(i), on = seen.has(i) || hit || (x.fin && o.ok), b = h("button", { type: "button", class: "opt mi-check" + (on ? (o.ok ? " ok" : " ng") : "") + (x.fresh && last.includes(i) ? " fresh" : ""), disabled: x.fin || on, "aria-pressed": String(pick.has(i)) }, h("i", { class: "mi-box", "aria-hidden": "true" }), tx("span", "", o.t, enAll(g.opts.map(o => o.t))), on && mark(!!o.ok));
+          b.onclick = () => { pick.delete(i) || pick.add(i); b.setAttribute("aria-pressed", String(pick.has(i))); msg.textContent = ""; x.set?.(pick.size ? [...pick].sort((a, b) => a - b) : undefined); };
+          return [b, on && (x.fin || !o.ok) && fb(!!o.ok, o.why, x, !o.ok && (x.review ? i === [...seen].at(-1) : last.includes(i)))];
+        }));
+        const send = () => { const r = pick.size > kept.length || !x.tries.length || !left ? x.put([...pick].sort((a, b) => a - b)) : { err: "もう一度選んでから、答え合わせをしてください。" }; if (r?.err) msg.textContent = r.err; };
+        return [!/すべて/.test(g.q) && h("p", { class: "mi-how" }, "当てはまるものをすべて選びます。"), box, !x.fin && x.tries.length > 0 && el("div", "mi-more", left > 0 ? `正しいものが、あと ${left} つあります。` : "正しいものはそろっています。このまま答え合わせをしてください。", left > 0 && !last.some(i => !g.opts[i].ok) && x.back?.()), x.put && !x.fin && go(send), msg, x.fin && rest(g.opts.filter((o, i) => !o.ok && !seen.has(i)))];
+      }
+    },
+
+    order: {
+      valid: (g, a) => Array.isArray(a) && a.length === g.items.length && a.every(i => i === null || (Number.isInteger(i) && i >= 0 && i < g.items.length)) && new Set(a.filter(i => i !== null)).size === a.filter(i => i !== null).length,
+      judge: (g, a) => a.includes(null) ? { err: `あと ${a.filter(i => i === null).length} つ並べてください。` } : { ok: a.every((v, i) => v === i) },
+      view(g, x) {
+        const n = g.items.length, E = enAll(g.items), short = g.items.every(t => width(t) <= 11); let mix = seeded(n, x.seed); if (mix.every((v, i) => v === i)) mix = [...mix.slice(1), mix[0]];
+        const name = i => KANA[mix.indexOf(i)], chip = i => h("span", { class: "mi-kana" }, name(i)), cls = short ? " mi-short" : "", bad = x.tries.filter(a => a.some((v, i) => v !== i)), last = bad.at(-1), k = last ? last.findIndex((v, i) => v !== i) : 0, keep = x.set ? 0 : k;
+        const row = (j, i, end) => all(h("span", { class: "mi-sn" }, String(j + 1)), chip(i), tx("span", "mi-t", g.items[i], E), end);
+        const was = last && !x.set && h("div", { class: "miss" + (x.fresh && !x.fin ? " fresh" : "") }, el("p", "ansline mi-seq", el("span", "", last.map(name).join(" → ")), mark(false)), !(x.fin && !x.review) && fb(false, k ? `${k} 番目までは合っています。${k + 1} 番目からがちがいます。` : "1 番目からちがいます。最初に来るものを決め直しましょう。", x, true));
+        if (x.fin) return [was, h("ol", { class: "mi-slots" + cls }, g.items.map((_, i) => h("li", {}, h("div", { class: "mi-slot ok" }, row(i, i))))), el("p", "mi-done" + (x.fresh ? " fresh" : ""), "正しい順番です。", x.tries.some(a => a.every((v, i) => v === i)) && mark(true)), h("div", { class: "mi-flat" }, fb(true, g.why))];
+        const start = x.set ? arr(x.value) : [], slots = g.items.map((_, i) => x.set ? start[i] ?? null : i < keep ? i : null), msg = msgLine(), say = h("p", { class: "vh", role: "status" }), list = h("ol", { class: "mi-slots" + cls, "aria-label": "並べた順" }), pool = h("div", { class: "opts mi-pool" + cls, role: "group", "aria-label": "まだ並べていないもの" }), ok = x.put && go(() => { const r = x.put([...slots]); if (r?.err) msg.textContent = r.err; });
+        const set = (t, f) => { msg.textContent = ""; paint(); x.set?.(slots.every(i => i === null) ? undefined : [...slots]); say.textContent = t; f()?.focus({ preventScroll: true }); }, slot = j => $(`[data-j="${j}"]`, list);
+        const put = i => { const j = slots.indexOf(null), q = mix.filter(v => !slots.includes(v)).indexOf(i); slots[j] = i; set(`${j + 1} 番目に${name(i)}を入れました。`, () => pool.children[Math.min(q, pool.children.length - 1)] || ok || slot(j)); };
+        const off = j => { const i = slots[j]; slots[j] = null; set(`${name(i)}を戻しました。`, () => $(`[data-i="${i}"]`, pool)); };
+        const move = (j, d) => { const q = j + d; if (q < keep || q >= n) return;[slots[j], slots[q]] = [slots[q], slots[j]]; set(`${name(slots[q])}を ${q + 1} 番目に動かしました。`, () => slot(q)); };
+        function paint() {
+          list.replaceChildren(...slots.map((i, j) => h("li", {}, i === null ? el("div", "mi-slot no", h("span", { class: "mi-sn" }, String(j + 1))) : j < keep ? h("div", { class: "mi-slot ok" }, row(j, i, mark(true)))
+            : h("button", { type: "button", class: "mi-slot", "data-j": j, title: "押すと戻ります。矢印キーで入れかえられます", onclick: () => off(j), onkeydown: e => { const d = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); move(j, d); } else if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); off(j); } } }, row(j, i, h("span", { class: "mi-x", "aria-hidden": "true" }))))));
+          pool.replaceChildren(...mix.filter(i => !slots.includes(i)).map(i => h("button", { type: "button", class: "opt mi-card", "data-i": i, onclick: () => put(i) }, chip(i), tx("span", "", g.items[i], E)))); pool.hidden = !pool.children.length;
+        }
+        paint(); return [h("p", { class: "mi-how" }, "先に来るものから順に押します。並べたものを押すと戻ります。"), was, el("div", short ? "mi-lay" : "mi-lay mi-side2", list, pool), ok, msg, say];
+      }
+    },
+
+    num: {
+      valid: (g, a) => typeof a === "string",
+      judge(g, a) { const r = num(a, g.unit); if (r.err) return r; if (near(r.v, g.ans, g.tol)) return { ok: true }; const t = arr(g.traps).find(t => near(r.v, t[0], g.tol)); return { ok: false, why: t && str(t[1]) }; },
+      view: (g, x) => typed(g, x, { hint: "例：12、-3、5/2", vars: [], preview: true, shown: a => [/[\^/√π*×]|sqrt|pi/i.test(a) && readable(a, []) ? show(a, []) : a.replace(/^-/, "−"), !unitKey(g.unit) || unitKey(a).endsWith(unitKey(g.unit)) ? null : tx("span", "mi-tani", g.unit)], right: [math(figure(g.ans)), g.unit && tx("span", "mi-tani", g.unit)] })
+    },
+
+    expr: {
+      valid: (g, a) => typeof a === "string",
+      judge(g, a) {
+        const V = arr(g.vars); let ok; if (/[,、，]/.test(a) && !Array.isArray(g.ans)) return { err: "答えは 1 つの式で入力してください。" };
+        try { ok = Expr.match(a, g.ans, V); } catch (e) { return { err: `${e.message}。${V.length ? "2x^2+3x、(x+1)/2" : "3√2/4、-5/3、π/6"} のように入力してください。` }; } if (ok) return { ok };
+        if (Expr.looseDenominator(a, g.ans, V)) return { err: "分母がどこまでか読み取れません。1/(2(x+1)) のように、分母全体をかっこで囲んでください。" };
+        for (const [v, y] of arr(g.traps)) try { if (Expr.match(a, v, V)) return { ok, why: str(y) }; } catch { /* 形がちがう誤答は照合しない */ } return { ok };
+      },
+      view: (g, x) => typed(g, x, { hint: arr(g.vars).length ? `${g.vars.join("、")} の式` : "例：3√2/4、-5/3", vars: arr(g.vars), preview: true, keys: [["√", "ルート"], ["π", "パイ"], ["^", "累乗"], ["/", "分数"], ["(", "かっこを開く"], [")", "かっこを閉じる"]], shown: a => show(a, arr(g.vars)), right: [g.ans].flat().flatMap((a, i) => [i > 0 && "、", show(a, arr(g.vars))]) })
+    },
+
+    word: {
+      valid: (g, a) => typeof a === "string",
+      judge(g, a) {
+        const v = same(a), A = arr(g.ans).map(same); if (A.includes(v)) return { ok: true }; const t = arr(g.traps).find(t => same(t[0]) === v); if (t) return { ok: false, why: str(t[1]) };
+        if (A.every(x => /^[\x20-\x7e]*$/.test(x)) && /[^\x20-\x7e]/.test(v)) return { err: "英語のつづりで入力してください。" }; if (A.every(x => /[ぁ-ん一-龠]/.test(x)) && /^[\x20-\x7e]*$/.test(v)) return { err: "日本語で入力してください。" }; return { ok: false };
+      },
+      view(g, x) { const en = arr(g.ans).some(isEn) || arr(g.ans).every(a => /^[\x20-\x7e]*$/.test(a)); return typed(g, x, { hint: null, lang: en ? "en" : null, shown: a => h("span", { lang: en ? "en" : null, class: "mi-w" }, a), right: h("span", { lang: en ? "en" : null, class: "mi-w" }, String(arr(g.ans)[0])) }); }
+    },
+
+    digits: {
+      names: g => [...new Set([...String(g.q).matchAll(/\[([ア-ン]+)\]/g)].map(m => m[1]))].filter(n => own(g.ans, n)),
+      valid: (g, a) => a && typeof a === "object" && !Array.isArray(a) && Object.entries(a).every(([k, v]) => own(g.ans, k) && typeof v === "string" && /^[-0-9 ]*$/.test(v) && v.length <= k.length),
+      judge: (g, a) => { const N = KIND.digits.names(g), left = N.filter(n => str(a[n]).replace(/ /g, "").length < n.length), bad = N.filter(n => a[n] !== g.ans[n]); return left.length ? { err: `空欄 ${left.join("、")} が埋まっていません。` } : { ok: !bad.length, bad }; },
+      view(g, x) {
+        const N = KIND.digits.names(g), J = a => KIND.digits.judge(g, a), last = x.tries.at(-1), good = x.fin ? !!last && !J(last).err && J(last).ok : false, right = n => last && last[n] === g.ans[n], now = Object.fromEntries(N.map(n => [n, [...n].map((_, i) => { const v = x.fin ? g.ans[n] : x.set ? str(obj(x.value)[n]) : right(n) ? g.ans[n] : ""; return v[i] && v[i] !== " " ? v[i] : ""; })])), msg = msgLine();
+        const paint = () => x.q.replaceChildren(...bits(g.q, { blank: n => own(now, n) ? { v: [...n].map((c, i) => now[n][i] || c), c: x.fin ? (x.sk || right(n) ? "ok" : "ng") : now[n].every(Boolean) ? "on" : "" } : { v: [...n], c: "" } })); paint();
+        const was = last && !x.set && !good && el("div", "miss" + (x.fresh ? " fresh" : ""), el("p", "ansline mi-dig", N.map(n => el("span", "", h("small", {}, n), " ", str(last[n]).replace("-", "−").trim() || "空き", mark(right(n))))), !x.fin && fb(false, N.some(right) ? `${N.filter(right).join("、")} は合っています。${N.filter(n => !right(n)).join("、")} を直しましょう。` : "式を立てる所から確かめましょう。", x, true), x.review && x.back?.());
+        if (x.fin) return [was, good && el("p", "ansline mi-dig" + (x.fresh ? " fresh" : ""), h("span", { class: "mi-k" }, "答え"), N.map(n => el("span", "", h("small", {}, n), " ", g.ans[n].replace("-", "−"))), mark(true)), !good && el("p", "ansline mi-dig", h("span", { class: "mi-k" }, "答え"), N.map(n => el("span", "", h("small", {}, n), " ", g.ans[n].replace("-", "−")))), h("div", { class: "mi-flat" }, fb(true, g.after))];
+        const cells = [], sent = () => Object.fromEntries(N.map(n => [n, now[n].map(c => c || " ").join("").trimEnd()])), changed = () => { msg.textContent = ""; paint(); const v = sent(); x.set?.(N.some(n => v[n]) ? v : undefined); };
+        const fillFrom = (j, t) => { const s = nk(t).replace(/[−–—‐ー]/g, "-").replace(/[^-0-9]/g, ""); if (!s) return false; [...s].forEach((c, i) => { const q = cells[j + i]; if (q) { q.inp.value = c; now[q.n][q.i] = c; } }); changed(); (cells[j + s.length]?.inp || cells.at(-1).inp).focus(); return true; };
+        let at_ = 0; const box = el("div", { class: "mi-cells", role: "group", "aria-label": "空欄に入れる数字" }, N.map(n => h("div", { class: "mi-cellset", role: "group", "aria-label": "空欄 " + n }, h("span", { class: "mi-cn", "aria-hidden": "true" }, n), h("span", { class: "mi-cr" }, [...n].map((_, i) => {
+          const j = cells.length, inp = h("input", { type: "text", inputmode: "numeric", autocomplete: "off", class: "mi-cell" + (now[n][i] && !x.set ? " ok" : ""), "aria-label": `${n} の ${i + 1} けた目` }); inp.value = now[n][i]; cells.push({ inp, n, i });
+          inp.onfocus = () => { at_ = j; inp.select(); }; const took = () => { if (!inp.value) { now[n][i] = ""; changed(); return; } if (!fillFrom(j, inp.value)) { inp.value = now[n][i]; msg.textContent = "0 から 9 の数字か、マイナス（-）を入れてください。"; } };
+          inp.oninput = e => { if (!e.isComposing) took(); }; inp.addEventListener("compositionend", took);
+          inp.onkeydown = e => { const to = d => { e.preventDefault(); cells[j + d]?.inp.focus(); }; if (e.key === "ArrowLeft") to(-1); else if (e.key === "ArrowRight") to(1); else if (e.key === "Backspace" && !inp.value && j) { to(-1); const q = cells[j - 1]; q.inp.value = now[q.n][q.i] = ""; changed(); } else if (e.key === "Enter" && x.put) { e.preventDefault(); send(); } };
+          return inp;
+        })))), h("button", { type: "button", class: "mi-minus", "aria-label": "マイナスを入れる", onclick: () => fillFrom(at_, "-") }, "−"));
+        const send = () => { const r = x.put(sent()); if (r?.err) { msg.textContent = r.err; cells.find(q => !now[q.n][q.i])?.inp.focus(); } };
+        return [was, box, x.put && go(send), msg];
+      }
+    }
+  };
+
+  /* 問 1 つ：問い、答える所、解説 */
+  function ask(g, x) {
+    const q = tx("div", "mi-q", g.q); if (!own(KIND, g.type)) return [q, h("p", { class: "msg" }, "この問は表示できません。")];
+    return all(q, KIND[g.type].view(g, { ...x, q }));
+  }
+
+  /* 戻る節へのリンク。節の側に、元の問へ帰るリンクを出す */
+  let ret = null;
+  const back = (u, to, from) => () => { const s = u.lesson[to]; return s && h("p", { class: "mi-back" }, h("a", { href: at(u, "hajime", to + 1), onclick: () => { ret = { key: u.sub + u.id, href: location.hash, t: from }; } }, `第 ${to + 1} 節「`, ...bits(s.name), "」に戻る")); };
+
+  /* その場で答え合わせをする問。o = { id, seed, store, from: 問の呼び名, say, next: 終わった後に焦点を移す先を返す, changed(z) } */
+  function live(u, g, o) {
+    const box = h("div", { class: "mi-live" });
+    const draw = fresh => {
+      const z = o.store.get(), done = fin(z);
+      box.replaceChildren(...all(ask(g, { id: o.id, seed: o.seed, tries: z.a, fin: done, sk: z.sk, fresh, back: back(u, g.to, o.from), put: a => {
+        const r = KIND[g.type].judge(g, a); if (r.err) return r; o.store.put(a, r.ok); after(r.ok ? "正解です。" : "ちがいます。理由を出しました。もう一度解けます。");
+      } }), z.sk && h("p", { class: "quiet" }, "説明を見て進みました。"), !done && h("button", { class: "link", type: "button", onclick: () => { o.store.skip(); after("説明を開きました。"); } }, "わからないので説明を見る")));
+    };
+    const after = t => { const y = box.getBoundingClientRect().top; draw(true); o.say(t); const z = o.store.get(); o.changed?.(z); const f = fin(z) ? o.next?.() : $("input:not(.ok), .opt:not(:disabled), button.mi-slot", box); f?.focus({ preventScroll: true }); const d = box.getBoundingClientRect().top - y; if (Math.abs(d) > 1) scrollBy(0, d); if (f) reveal(f); };
+    draw(false); return box;
+  }
+  /* 焦点を移した先が画面の下に隠れているときだけ、見える所まで送る */
+  const reveal = f => { const b = f.getBoundingClientRect(); if (b.bottom > innerHeight - 16) scrollBy({ top: Math.min(b.bottom - innerHeight + 40, b.top - 120), behavior: calm.matches ? "auto" : "smooth" }); };
+  /* 1 問だけの画面では、数字か英字のキーで選択肢を選べる */
+  function hotkeys(box) {
+    const f = e => { if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing || e.target.closest?.("input, textarea, select, [role=application]")) return; const k = e.key.toLowerCase(), i = /^[1-8]$/.test(k) ? k - 1 : /^[a-h]$/.test(k) ? k.charCodeAt(0) - 97 : -1, b = i >= 0 && box.querySelectorAll(".mi-live .opts:not(.mi-pool) .opt")[i]; if (b && !b.disabled) { e.preventDefault(); b.click(); } };
+    document.addEventListener("keydown", f); later(() => document.removeEventListener("keydown", f));
+  }
+
+  /* 図。なければ何も出さない */
+  function figBox(id) {
+    if (typeof FIGS === "undefined" || !own(FIGS, id) || typeof FIGS[id] !== "function") return null;
+    const f = h("div", { class: "fig panel" }), t = typeof FIG_TASKS !== "undefined" && own(FIG_TASKS, id) ? arr(FIG_TASKS[id]) : [], box = h("section", { class: "figbox mi-fig", "aria-label": "動く図" }, f, t.length > 0 && h("ul", { class: "tasks" }, t.map(x => tx("li", "", x))));
+    try { const end = FIGS[id](f); if (typeof end === "function") later(end); } catch { return h("p", { class: "quiet" }, "図を表示できませんでした。"); } return box;
+  }
+  function table(t) {
+    const rows = arr(t.rows), n = arr(t.head).map((_, j) => rows.every(r => /^\s*(?:\$?[-−+]?[\d０-９]|[-–—―ー]\s*$)/.test(String(r?.[j] ?? ""))));
+    const c = (tag, x, j, a = {}) => h(tag, { ...a, class: n[j] ? "n" : null }, bits(x));
+    return h("div", { class: "mi-wide", tabindex: "0", role: "region", "aria-label": plain(t.cap) || "表" }, h("table", { class: "mi-table" }, t.cap && h("caption", {}, bits(t.cap)), h("thead", {}, h("tr", {}, arr(t.head).map((x, j) => c("th", x, j, { scope: "col" })))), h("tbody", {}, rows.map(r => h("tr", {}, arr(r).map((x, j) => c(j ? "td" : "th", x, j, j ? {} : { scope: "row" })))))));
+  }
+
+  /* ── 本文 ── 縦書きは右から左へ送る。縦中横は、2 けたまでの数字と !? */
+  const tate = s => s.split(/(\(\d{1,2}\)|\d{1,2}|[!?]{2})(?!\d)/).flatMap((x, i) => !x ? [] : i % 2 ? [h("span", { class: "mi-tcy" }, x)] : [x]);
+  function reader(t) {
+    let v = t.v === true && read().view !== "h"; const box = h("section", { class: "mi-text", "aria-label": "本文" });
+    function draw() {
+      const o = v ? { word: tate } : {}, body = el("div", "mi-body", arr(t.body).map(p => tx("p", /^[　「『（]/.test(p) || isEn(p) ? "" : "in", p, o)), arr(t.notes).length > 0 && el("div", "mi-notes", arr(t.notes).map(([w, n]) => h("p", {}, h("b", {}, ...bits(w, o)), "　", ...bits(n, o)))), t.src && el("p", "mi-src", bits(t.src, o)));
+      const sc = h("div", { class: "mi-roll" + (v ? " tate" : ""), tabindex: "0", role: "region", "aria-label": v ? "本文。縦書き。左右の矢印キーで送れます" : "本文" }, body);
+      const page = d => sc.scrollBy({ left: -d * (sc.clientWidth - 60), behavior: calm.matches ? "auto" : "smooth" }), next = h("button", { type: "button", class: "btn small", onclick: () => page(1) }, "← 続き"), prev = h("button", { type: "button", class: "btn small", onclick: () => page(-1) }, "前へ →");
+      const nav = el("div", "mi-turn", next, prev), where = () => { const m = sc.scrollWidth - sc.clientWidth; nav.hidden = !v || m < 4; prev.setAttribute("aria-disabled", String(sc.scrollLeft > -4)); next.setAttribute("aria-disabled", String(-sc.scrollLeft > m - 4)); };
+      sc.onscroll = where; sc.addEventListener("wheel", e => { if (!v || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return; const a = sc.scrollLeft; sc.scrollLeft -= e.deltaY; if (sc.scrollLeft !== a) e.preventDefault(); }, { passive: false });
+      const seg = t.v === true && h("div", { class: "seg", role: "group", "aria-label": "本文の向き" }, [[true, "縦書き"], [false, "横書き"]].map(([k, n]) => h("button", { type: "button", "aria-pressed": String(k === v), onclick: () => { if (k === v) return; v = k; const s = read(); s.view = v ? "v" : "h"; write(s); draw(); $(`.seg button[aria-pressed="true"]`, box).focus(); } }, n)));
+      box.replaceChildren(...all(el("div", "mi-tbar", seg, nav), sc)); ro.disconnect(); ro.observe(sc); box.where = where; where();
+    }
+    const ro = new ResizeObserver(() => box.where?.()); later(() => ro.disconnect()); document.fonts?.ready.then(() => box.where?.()); draw(); return box;
+  }
+  /* 問題文の段落。「太郎：」のような発言が 2 つ以上あれば、話す人をそろえて並べる */
+  function lead(ps) {
+    const T = /^((?:\*\*)?[^\s：:「」。、$*]{1,8}(?:\*\*)?)[：:]\s*([\s\S]+)$/, talk = ps.filter(p => T.test(p)).length > 1;
+    return ps.map(p => { const m = talk && String(p).match(T); return m ? h("p", { class: "mi-say" }, h("b", {}, plain(m[1])), tx("span", "", m[2])) : tx("p", "", p); });
+  }
+
+  /* ── 画面の骨組み ── */
+  /* 教科の色の帯。app.js が置いた帯があれば、中身をこの画面のものに替える */
+  function band(main, cls, ...kids) { let b = $(":scope > .band > .in", main); if (!b) { b = h("div", { class: "in" }); main.prepend(h("header", { class: "band full" }, b)); } b.parentElement.className = "band full mi-band " + cls; b.parentElement.querySelectorAll(":scope > .art").forEach(x => x.remove()); b.replaceChildren(...all(kids)); return b.parentElement; }
+  const crumb = (...x) => el("nav", { class: "crumb", "aria-label": "いまの場所" }, x), title = (t, max = 9) => { const n = width(t); return h("h1", { tabindex: "-1", class: n <= max ? "xl" : n <= 14 ? "l" : null }, bits(t)); };
+  const list = u => h("a", { href: "#m-" + u.sub }, NAMES[u.sub] + "の単元"), home = u => h("a", { href: at(u) }, ...bits(u.name));
+  /* 進みの線。S = [状態, 読み上げる名前] の列 */
+  const dots = (S, name) => h("ol", { class: "steps mi-steps", "aria-label": "進み具合" }, S.map(([c, t], i) => h("li", { class: c || null, "aria-current": c === "cur" ? "step" : null }, String(i + 1), h("span", { class: "vh" }, `${name(i)}${{ ok: "：一度で正解", ng: "：直した", cur: "：いまここ" }[c] || t || "：まだ"}`))));
+  const colour = z => fin(z) ? (clean(z) ? "ok" : "ng") : "";
+  /* 左に見出し、右に中身を置く 1 段 */
+  const part = (cls, side, ...kids) => el("section", "mi-part " + cls, el("div", "mi-side", side), el("div", "mi-main", kids));
+  const pill = (href, t, primary) => h("a", { class: "btn" + (primary ? " primary" : ""), href }, t);
+
+  /* 4 段の階段。進んだ分だけ、段の上の線が左から白くなる */
+  function stairs(u, s, st) {
+    const say = { hajime: `${u.lesson.length} 節`, kiso: `${u.basic.length} 問`, kyote: `大問 ${arr(u.kyote).length} つ`, niji: s.ps.length ? `橋 ${s.br.length} 問と|${s.ps.length} 題` : `橋 ${s.br.length} 問` }, fold = t => t.replace(/ /g, "\u00a0").split("|").flatMap((x, i) => i ? [h("wbr"), x] : [x]);
+    return h("ol", { class: "mi-stairs" }, DANS.map((d, i) => { const D = s.dan[d], cur = st?.dan === d; return h("li", { style: `--i:${i};--p:${D.p}`, class: (D.done ? "done" : cur ? "cur" : "") + (i && s.dan[DANS[i - 1]].done ? " up" : "") },
+      h("a", { href: d === "hajime" || d === "kyote" ? (cur ? st.href : at(u, d)) : at(u, d) }, h("b", {}, DAN[d]), h("span", {}, ...fold(say[d])), h("em", {}, D.done ? "済み" : D.d ? `${D.d} / ${D.n}` : cur ? "ここから" : ""))); }));
+  }
+
+  /* ── 単元の地図 ── */
+  function map(main, box, sub) {
+    const U = units(sub), nm = NAMES[sub]; document.title = nm + "の単元" + SITE;
+    if (!U.length) { band(main, "", h("h1", { class: "band-name", tabindex: "-1" }, nm + "の単元")); box.append(h("p", { class: "lead" }, "この教科の単元は、まだ用意できていません。")); return; }
+    const S = new Map(U.map(u => [u, state(u)])), N = new Map(U.map(u => [u, step(u, S.get(u))])), open = U.filter(u => N.get(u)), last = open.filter(u => S.get(u).any).sort((a, b) => S.get(b).r.t - S.get(a).r.t)[0];
+    const ready = open.find(u => needs(u).every(x => passed(x, S.get(x)))) || open[0], next = last || ready, any = U.some(u => S.get(u).any), end = U.filter(u => !N.get(u)).length, redo = !next && U.filter(u => S.get(u).miss.length).sort((a, b) => S.get(b).miss.length - S.get(a).miss.length)[0], st = next && N.get(next);
+    const nav = $(":scope > .band .sub", main) || crumb(own(NAMES, sub) && h("a", { href: "#" + sub }, nm + "の問題")); /* 教科のメニューがあれば、そのまま残す */
+    band(main, "mi-top", h("h1", { class: "mi-h", tabindex: "-1" }, nm + "の単元", end > 0 && h("span", {}, `${U.length} 単元のうち ${end} 単元を通過`)), nav,
+      next ? [el("div", "mi-next", h("p", { class: "mi-k" }, last ? "続き" : any ? "次の単元" : "はじめの単元"), (e => { e.removeAttribute("tabindex"); return e; })(h("h2", { class: width(next.name) <= 5 ? "xl" : width(next.name) <= 9 ? "l" : null }, bits(next.name))), tx("p", "band-lead", st.t), pill(st.href, st.go, true)), stairs(next, S.get(next), st)]
+        : el("div", "mi-next", h("h2", { class: "l" }, "すべての単元を通過しました"), redo ? pill(at(redo, "kiso"), `「${plain(redo.name)}」で落とした問を解き直す`, true) : pill("#" + sub, nm + "の問題へ", true)));
+    if (!stored) box.append(noStore());
+    const courses = [...new Set(U.map(u => u.course))];
+    box.append(...courses.map((c, ci) => { const us = U.filter(u => u.course === c); return h("section", { class: "mi-course", "aria-labelledby": "mi-c" + ci }, h("h2", { id: "mi-c" + ci }, bits(c)), el("div", "mi-units", h("p", { class: "mi-legend", "aria-hidden": "true" }, DANS.map(d => h("span", {}, DAN[d]))), us.map(u => {
+      const s = S.get(u), n = N.get(u), lack = needs(u).filter(x => !passed(x, S.get(x)));
+      const note = !n ? (s.miss.length ? `落とした問 ${s.miss.length}` : "通過") : s.any ? [n.dan === "hajime" ? `第 ${s.sec.findIndex(z => !fin(z)) + 1} 節から` : DAN[n.dan] + (s.dan[n.dan].on ? "の続きから" : "へ"), s.miss.length > 0 && `落とした問 ${s.miss.length}`].filter(Boolean).join("・") : lack.length ? `先に ${lack.map(x => plain(x.name)).join("、")}` : u === next ? "ここから" : "";
+      return h("a", { class: "mi-unit" + (u === next ? " mi-now" : ""), href: at(u) }, h("span", { class: "mi-name" }, h("b", {}, bits(u.name)), note && h("small", {}, note)), h("span", { class: "mi-low" }, DANS.map((d, i) => h("i", { style: `--i:${i};--p:${s.dan[d].p}`, class: s.dan[d].p ? "on" : null })), h("span", { class: "vh" }, DANS.map(d => `${DAN[d]}：${s.dan[d].done ? "済み" : s.dan[d].d ? `${s.dan[d].n} のうち ${s.dan[d].d}` : "まだ"}`).join("、"))));
+    }))); }));
+  }
+  const noStore = () => h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、進み具合は消えます。");
+
+  /* ── 単元の入口とまとめ ── */
+  function entry(main, box, u) {
+    const s = state(u), st = step(u, s), need = needs(u); document.title = plain(u.name) + SITE;
+    band(main, "mi-door", crumb(list(u), h("span", {}, bits(u.course))), title(u.name), tx("p", "band-lead", u.goal), need.length > 0 && el("p", "mi-need", "先にやるとよい単元　", need.flatMap((x, i) => [i > 0 && "、", h("a", { href: at(x) }, ...bits(x.name)), passed(x) && "（済み）"])), stairs(u, s, st));
+    if (!stored) box.append(noStore());
+    box.append(...all(part("mi-toc", h("h2", {}, `${u.lesson.length} つの節`), h("ol", {}, u.lesson.map((x, i) => h("li", {}, h("a", { href: at(u, "hajime", i + 1) }, h("span", { class: "no" }, String(i + 1)), tx("span", "ti", x.name), fin(s.sec[i]) && h("span", { class: "me" }, "済み")))))),
+      s.miss.length > 0 && part("mi-toc", h("h2", {}, "落とした問"), h("p", {}, `基礎で、一度で正解できなかった問が ${s.miss.length} 問あります。`), el("div", "row", pill(at(u, "kiso"), "基礎の結果を見る"))),
+      el("article", "mi-sheet", h("p", { class: "mi-only" }, `${NAMES[u.sub]}　${plain(u.course)}　${plain(u.name)}`),
+        part("mi-points", [h("h2", {}, "まとめ"), h("button", { type: "button", class: "link", onclick: () => print() }, "印刷する")], h("dl", {}, arr(u.points).map(([a, b]) => h("div", {}, tx("dt", "", a), tx("dd", "", b))))),
+        part("mi-miss", h("h2", {}, "よくある間違い"), h("ul", {}, arr(u.miss).map(([a, b, to]) => h("li", {}, mark(false), el("div", "", tx("p", "mi-bad", a), tx("p", "", b), u.lesson[to] && h("a", { href: at(u, "hajime", to + 1) }, `第 ${to + 1} 節 `, ...bits(u.lesson[to].name))))))))));
+  }
+
+  /* ── はじめて ── 1 画面に 1 節 */
+  function lesson(main, box, u, n) {
+    const s = state(u), first = s.sec.findIndex(z => !fin(z)), i = n ? Math.min(n, u.lesson.length) - 1 : Math.max(0, first), x = u.lesson[i], K = "h" + i, last = i === u.lesson.length - 1, say = h("p", { class: "vh", role: "status" }), from = ret && ret.key === u.sub + u.id ? ret : null;
+    document.title = `${plain(x.name)}（${plain(u.name)}）` + SITE; if (!n) try { history.replaceState(history.state, "", at(u, "hajime", i + 1)); } catch { /* 番号のない URL のまま続ける */ }
+    const home_ = () => from && pill(from.href, from.t + "に戻る", true);
+    const steps = () => dots(u.lesson.map((_, j) => { const z = one(look(u), "h" + j, u.lesson[j].check); return [j === i ? "cur" : colour(z)]; }), j => `第 ${j + 1} 節 ${plain(u.lesson[j].name)}`);
+    let S = steps(); band(main, "mi-in", crumb(list(u), home(u), from && h("a", { href: from.href }, from.t + "に戻る")), title(x.name, 0), S);
+    box.append(say); const fig = x.fig && figBox(x.fig);
+    const toc = h("nav", { class: "mi-nav", "aria-label": "節" }, h("ol", {}, u.lesson.map((y, j) => h("li", {}, h("a", { href: at(u, "hajime", j + 1), "aria-current": j === i ? "page" : null }, h("span", { class: "no" }, String(j + 1)), tx("span", "", y.name))))));
+    const read_ = el("div", "mi-read" + (fig ? " two" : ""), el("div", "mi-prose", arr(x.body).map(t => tx("p", "", t))), fig);
+
+    /* 例題。開いた行の数を記録しておき、続きから開く */
+    let ex = null; if (x.ex) {
+      const N = arr(x.ex.steps), lines = h("ol", { class: "mi-lines" }), tail = el("div", "mi-tail"); let k = Math.min(N.length, Math.max(1, +look(u).ex[i] || 0));
+      const save = () => edit(u, r => { r.ex[i] = k; });
+      const paint = (a, fresh) => { lines.append(...N.slice(a, k).map(([t, y]) => h("li", { class: fresh ? "new" : null }, tx("p", "mi-line", t), tx("p", "mi-why", y))));
+        tail.replaceChildren(...all(k < N.length ? [more, h("button", { type: "button", class: "link", onclick: () => open(N.length) }, `残りの ${N.length - k} 行をすべて開く`)] : h("p", { class: "mi-ans", tabindex: "-1" }, h("span", { class: "mi-k" }, "答え"), tx("span", "", x.ex.a)))); };
+      const open = to => { const a = k; k = to; paint(a, true); save(); const end = k === N.length; say.textContent = N.slice(a, k).map(l => `${plain(l[0])}。${plain(l[1])}`).join("。") + (end ? `。答え、${plain(x.ex.a)}` : ""); (end ? $(".mi-ans", tail) : more).focus({ preventScroll: true }); reveal(end ? tail : more); };
+      const more = h("button", { type: "button", class: "btn", onclick: () => open(k + 1) }, "次の行"); paint(0);
+      ex = el("section", "mi-ex", h("h2", {}, "例題"), tx("p", "mi-exq", x.ex.q), lines, tail);
+    }
+
+    /* 確かめの 1 問と、次へ進む所 */
+    const foot = h("div", { class: "row mi-foot" }), z = store(u, K, x.check), nextHref = last ? at(u, "kiso") : at(u, "hajime", i + 2), nextT = last ? "基礎へ進む" : `次は、${plain(u.lesson[i + 1].name)}`;
+    const feet = () => { const done = fin(z.get()); foot.replaceChildren(...all(home_(), pill(nextHref, done || last ? nextT : "あとで確かめて次の節へ", done && !from), i > 0 && !done && pill(at(u, "hajime", i), "前の節"), done && h("button", { type: "button", class: "link", onclick: () => { z.clear(); chk.replaceWith(chk = quiz()); feet(); redraw(); $("input, .opt", chk)?.focus(); } }, "確かめをもう一度解く"))); };
+    const redraw = () => { const t = steps(); S.replaceWith(t); S = t; };
+    const quiz = () => live(u, x.check, { id: K, seed: u.id + K, store: z, from: `第 ${i + 1} 節`, say: t => { say.textContent = t; }, changed: () => { feet(); redraw(); }, next: () => $("a", foot) });
+    let chk = quiz(); feet(); hotkeys(box);
+    box.append(el("div", "mi-lesson", el("div", "mi-side", toc), el("div", "mi-main", read_, ex, el("section", "mi-panel", h("h2", {}, "確かめ"), chk), foot)));
+  }
+
+  /* ── 1 問ずつ解く ── 基礎（b）と二次への橋（n）。o = { key, qs, from(i), end(state) } */
+  function runner(u, o) {
+    const Q = o.qs, box = h("div", { class: "mi-run" }), say = h("p", { class: "vh", role: "status" }), P = r => { const x = r[o.key], set = arr(x.set).filter(i => Number.isInteger(i) && i >= 0 && i < Q.length); return { set: set.length ? [...new Set(set)] : Q.map((_, i) => i), i: Number.isInteger(x.i) && x.i >= 0 ? x.i : null, r: x.r > 0 ? x.r : 0, fin: !!x.fin }; };
+    const z = (r, i) => one(r, o.key + i, Q[i]);
+    /* 解き直し。set の問の答えを消して、もう 1 回りする */
+    const again = set => { edit(u, r => { set.forEach(i => { delete r.q[o.key + i]; }); r[o.key] = { ...r[o.key], set, i: 0, r: P(r).r + 1 }; }); draw(true); };
+    const move = i => { edit(u, r => { r[o.key].i = i; }); draw(true); };
+    function draw(focus) {
+      const r = look(u), p = P(r), left = p.set.findIndex(i => !fin(z(r, i))), j = left >= 0 && (p.i === null || p.i >= p.set.length) ? left : Math.min(p.i ?? 0, p.set.length); o.steps?.(p, r, j);
+      if (left < 0 && j >= p.set.length) { if (!p.fin) edit(u, r => { r[o.key].fin = 1; }); box.replaceChildren(...all(o.end({ again, all: Q.map((_, i) => i), miss: Q.flatMap((_, i) => clean(z(r, i)) ? [] : [i]), set: p.set, round: p.r, z: i => z(r, i) }))); if (focus) { const t = $("h2", box); t.tabIndex = -1; t.focus({ preventScroll: true }); scrollTo({ top: Math.min(scrollY, Math.max(0, box.getBoundingClientRect().top + scrollY - 260)) }); say.textContent = "すべて解き終えました。"; } return; }
+      const q = Math.min(j, p.set.length - 1), i = p.set[q], g = Q[i], foot = h("div", { class: "row mi-foot" });
+      const feet = () => { const R = look(u), done = fin(z(R, i)), open = p.set.findIndex((v, k) => k > q && !fin(z(R, v))), wrap = p.set.findIndex(v => !fin(z(R, v))), to = open >= 0 ? open : wrap >= 0 ? wrap : p.set.length;
+        foot.replaceChildren(...all(done && h("button", { type: "button", class: "btn primary mi-nx", onclick: () => move(to) }, to < p.set.length ? "次の問" : "結果を見る"), q > 0 && h("button", { type: "button", class: "btn", onclick: () => move(q - 1) }, "前の問"))); };
+      const quiz = live(u, g, { id: o.key + i, seed: u.id + o.key + i + p.r, store: store(u, o.key + i, g), from: o.from(i), say: t => { say.textContent = t; }, changed: () => { feet(); o.steps?.(P(look(u)), look(u), q); }, next: () => $(".mi-nx", foot) });
+      const head = h("h2", { class: "mi-no", tabindex: "-1" }, h("small", {}, "問"), String(i + 1), h("span", {}, p.set.length < Q.length ? `解き直し ${q + 1} / ${p.set.length}` : `/ ${Q.length}`));
+      feet(); box.replaceChildren(part("mi-one", head, el("div", "mi-panel", quiz), foot)); if (focus) { head.focus({ preventScroll: true }); const y = box.getBoundingClientRect().top; if (y < 0 || y > innerHeight * .5) scrollBy(0, y - 24); }
+    }
+    draw(false); hotkeys(box); return el("div", "mi-runbox", say, box);
+  }
+  /* 弱い節。間違えた問の戻る節を数える */
+  const weak = (u, gs) => { const n = {}; gs.forEach(g => { if (u.lesson[g.to]) n[g.to] = (n[g.to] || 0) + 1; }); return Object.entries(n).map(([k, v]) => [+k, v]).sort((a, b) => b[1] - a[1] || a[0] - b[0]); };
+  const weakList = (u, w) => h("ul", { class: "mi-weak" }, w.map(([i, n]) => h("li", {}, h("a", { href: at(u, "hajime", i + 1) }, h("span", { class: "no" }, String(i + 1)), tx("span", "ti", u.lesson[i].name)), h("span", { class: "me" }, `${n} 問`))));
+  /* 大きな点。満点なら朱の丸で囲む */
+  const score = (ok, n, unit) => h("p", { class: "mi-score" + (ok === n ? " full fresh" : "") }, h("b", {}, String(ok)), h("span", {}, `/ ${n} ${unit}`), ok === n && mark(true, true));
+
+  function kiso(main, box, u) {
+    const name = plain(u.name) + "の基礎"; document.title = name + SITE; let S = h("ol"); band(main, "mi-in", crumb(list(u), home(u)), h("h1", { tabindex: "-1" }, bits(u.name), "の基礎"), S);
+    box.append(runner(u, { key: "b", qs: u.basic, from: i => `基礎の問 ${i + 1}`,
+      steps: (p, r, j) => { const t = dots(u.basic.map((g, i) => [p.set[j] === i ? "cur" : colour(one(r, "b" + i, g))]), i => `問 ${i + 1}`); S.replaceWith(t); S = t; },
+      end: e => { const n = u.basic.length, m = e.miss, w = weak(u, m.map(i => u.basic[i])), on = pill(at(u, "kyote"), "共テ形式へ進む", !m.length);
+        return part("mi-end", h("h2", {}, e.round && e.set.length < n ? "解き直しの結果" : "基礎の結果"), score(n - m.length, n, "問を一度で正解"),
+          m.length > 0 && el("div", "mi-half", el("div", "", h("h3", {}, "落とした問"), h("ul", { class: "mi-weak" }, m.map(i => h("li", {}, el("span", "mi-line1", h("span", { class: "no" }, String(i + 1)), tx("span", "ti", u.basic[i].q)))))), el("div", "", h("h3", {}, "弱い節"), weakList(u, w))),
+          el("div", "row", m.length > 0 && h("button", { type: "button", class: "btn primary", onclick: () => e.again(m) }, `落とした ${m.length} 問を解き直す`), on, h("button", { type: "button", class: "link", onclick: () => e.again(e.all) }, "はじめから解き直す"))); } }));
+  }
+
+  /* ── 二次 ── */
+  function niji(main, box, u) {
+    const N = obj(u.niji), ps = probs(u), ST = ["", "途中", "解き終えた"]; document.title = plain(u.name) + "の二次" + SITE; band(main, "mi-in", crumb(list(u), home(u)), h("h1", { tabindex: "-1" }, bits(u.name), "の二次"));
+    box.append(part("mi-note", h("h2", {}, "二次で問われる形"), tx("p", "lead", N.note)));
+    if (arr(N.bridge).length) box.append(runner(u, { key: "n", qs: N.bridge, from: i => `橋の問 ${i + 1}`, end: e => { const n = N.bridge.length, m = e.miss, w = weak(u, m.map(i => N.bridge[i]));
+      return part("mi-end", h("h2", {}, "橋の小問の結果"), score(n - m.length, n, "問を一度で正解"), w.length > 0 && el("div", "", h("h3", {}, "弱い節"), weakList(u, w)), el("div", "row", m.length > 0 && h("button", { type: "button", class: "btn", onclick: () => e.again(m) }, `落とした ${m.length} 問を解き直す`), h("button", { type: "button", class: "link", onclick: () => e.again(e.all) }, "はじめから解き直す"))); } }));
+    if (ps.length) box.append(part("mi-probs", h("h2", {}, "二次の問題"), h("ul", {}, ps.map(p => h("li", {}, h("a", { href: p.href }, tx("span", "ti", p.title), h("span", { class: "me" }, p.meta), p.st > 0 && h("span", { class: "mi-st" + (p.st === 2 ? " ok" : "") }, ST[p.st])))))));
+    box.append(el("div", "row", pill(at(u), "この単元のまとめを見る")));
+  }
+
+  /* ── 共テ形式 ── 大問ごと */
+  const clock = ms => `${Math.floor(ms / 6e4)}:${String(Math.floor(ms / 1e3) % 60).padStart(2, "0")}`;
+  function kyote(main, box, u, n) {
+    const L = arr(u.kyote), s0 = state(u); if (!L.length) { box.append(h("p", { class: "lead" }, "この単元の共テ形式は、まだ用意できていません。")); return; }
+    const on = s0.big.findIndex(k => k.st === "on"), un = s0.big.findIndex(k => !k.log.length), idx = n ? Math.min(n, L.length) - 1 : on >= 0 ? on : Math.max(0, un), k = L[idx], Q = arr(k.qs), key = i => `k${k.id}.${i}`, now = () => big(look(u), k), save = fn => edit(u, r => { const x = big(r, k); fn(x, r); r.k[k.id] = x; });
+    document.title = `${plain(k.title)}（${plain(u.name)}）` + SITE; if (!n) try { history.replaceState(history.state, "", at(u, "kyote", idx + 1)); } catch { /* 番号のない URL のまま続ける */ }
+    band(main, "mi-in", crumb(list(u), home(u)), title(k.title, 0), h("nav", { class: "sub", "aria-label": "共テ形式の大問" }, L.map((x, i) => h("a", { href: at(u, "kyote", i + 1), "aria-current": i === idx ? "page" : null }, `第 ${i + 1} 問`, s0.big[i].log.length > 0 && h("span", { class: "vh" }, "（済み）")))));
+    const say = h("p", { class: "vh", role: "status" }), body = h("div", { class: "mi-kyote" }); box.append(say, body); let tick = 0, ends = []; const stop = () => { clearInterval(tick); ends.splice(0).forEach(f => f()); }; later(stop);
+    const total = x => x.ms + (x.at ? Math.min(Math.max(0, Date.now() - x.at), 12e4) : 0);
+    const draw = focus => { stop(); const x = now(); body.replaceChildren(...all(x.st === "on" ? solve(x) : x.st === "fin" ? review(x) : cover(x))); if (focus) { const t = $("h2, .mi-time, legend", body); t.tabIndex = -1; t.focus({ preventScroll: true }); if (body.getBoundingClientRect().top < 0) scrollBy(0, body.getBoundingClientRect().top - 24); } };
+
+    /* はじめる前。解き方と、時間を計るかを決める */
+    function cover(x) {
+      const best = x.log.at(-1); let m = x.m; const pick = [["all", "全部答えてから採点する", "本番と同じ進め方"], ["each", "1 問ずつ確かめる", "解説を読みながら進む"]];
+      const start = timed => { save((y, r) => { Q.forEach((_, i) => { delete r.q[key(i)]; }); Object.assign(y, { st: "on", m, a: {}, ms: 0, at: timed ? Date.now() : 0, off: !timed, run: y.run + 1 }); }); draw(true); };
+      return part("mi-cover", [h("p", { class: "mi-big" }, String(k.min), h("small", {}, "分")), h("p", { class: "quiet" }, `設問 ${Q.length} つ`)],
+        h("fieldset", { class: "mi-mode" }, h("legend", {}, "解き方"), pick.map(([v, a, b]) => h("label", {}, h("input", { type: "radio", name: "mi-mode", value: v, checked: m === v, onchange: () => { m = v; } }), h("span", {}, h("b", {}, a), h("small", {}, b))))),
+        el("div", "row", h("button", { type: "button", class: "btn primary", onclick: () => start(true) }, "時間を計って始める"), h("button", { type: "button", class: "btn", onclick: () => start(false) }, "計らずに始める")),
+        best && h("p", { class: "quiet" }, `前回は ${best.n} 問のうち ${best.ok} 問正解${best.ms ? `、${clock(best.ms)}` : ""}`));
+    }
+
+    /* 問題文。広い画面では左に残り、狭い画面では下から引き出せる。shut_ なら、狭い画面でははじめから閉じておく（採点のあと） */
+    function pane(shut_) {
+      const shut = h("button", { type: "button", class: "btn small", onclick: () => close(true) }, "閉じる"), fig = k.fig && figBox(k.fig), inner = el("div", "mi-paper", el("div", "mi-pbar", h("b", {}, "問題文"), shut), el("div", "mi-lead", lead(arr(k.lead)), k.text && reader(k.text), k.table && table(k.table), fig));
+      const peek = h("button", { type: "button", class: "btn primary mi-peek", onclick: () => open() }, "問題文を見る"), wrap = h("section", { class: "mi-pane" + (shut_ ? " mi-shut" : ""), "aria-label": "問題文" }, inner, peek); inner.tabIndex = -1;
+      const open = () => { wrap.style.minHeight = wrap.offsetHeight + "px"; wrap.classList.add("up"); inner.focus({ preventScroll: true }); }, close = f => { if (!wrap.classList.contains("up")) return; wrap.classList.remove("up"); wrap.style.minHeight = ""; if (f) peek.focus({ preventScroll: true }); };
+      wrap.onkeydown = e => { if (e.key === "Escape") close(true); }; const io = new IntersectionObserver(es => { const e = es.at(-1), b = e.boundingClientRect; wrap.classList.toggle("past", !e.isIntersecting && b.bottom < 90); if (e.isIntersecting && b.bottom > 200) close(false); }, { rootMargin: "-80px 0px 0px 0px", threshold: [0, .02] }); io.observe(wrap);
+      const wide = () => { if (!narrow.matches) close(false); }; narrow.addEventListener("change", wide); ends.push(() => { io.disconnect(); narrow.removeEventListener("change", wide); }); return wrap;
+    }
+    const head = (i, end) => h("h3", { class: "mi-qh", id: "mi-q" + (i + 1), tabindex: "-1" }, `問 ${i + 1}`, end);
+
+    function solve(x0) {
+      const each = x0.m === "each", ans = { ...x0.a }, run = u.id + k.id + x0.run, time = h("p", { class: "mi-time" }), toggle = h("button", { type: "button", class: "btn small" }), count = h("p", { class: "mi-count" }), msg = msgLine(); let dirty = 0, warned = "";
+      Object.keys(ans).forEach(i => { if (!Q[i] || !valid(Q[i], ans[i])) delete ans[i]; });
+      /* 時計。5 秒ごとに書きとめ、2 分より長く途切れたら（閉じていた、端末が眠っていた）そこで止める */
+      const paint = () => { const y = now(), run = !!y.at; time.replaceChildren(y.off ? "計っていません" : clock(total(y)), h("small", {}, `めやす ${k.min} 分`)); toggle.textContent = run ? "止める" : y.off || !y.ms ? "計り始める" : "再開する"; toggle.setAttribute("aria-pressed", String(run)); };
+      const beat = force => { const y = now(); if (!y.at) return; const d = Date.now() - y.at; if (d > 12e4) { save(z => { z.at = 0; }); say.textContent = "時計を止めました。"; } else if (force || d >= 5e3) save(z => { z.ms += d; z.at = Date.now(); }); };
+      toggle.onclick = () => { const y = now(); if (y.at) { save(z => { z.ms = total(z); z.at = 0; }); say.textContent = "時計を止めました。"; } else { save(z => { z.at = Date.now(); z.off = false; }); say.textContent = "時計を動かしました。"; } paint(); };
+      if (x0.at && Date.now() - x0.at > 3e4) save(z => { z.at = 0; }); tick = setInterval(() => { beat(false); paint(); }, 1000); paint();
+      const flush = () => { clearTimeout(dirty); if (dirty) { dirty = 0; save(z => { z.a = { ...ans }; }); } }, hide = () => { flush(); beat(true); }; addEventListener("pagehide", hide); ends.push(() => { flush(); removeEventListener("pagehide", hide); });
+      const empty = i => ans[i] === undefined || !!KIND[Q[i].type]?.judge(Q[i], ans[i]).err, Z = i => one(look(u), key(i), Q[i]), tally = () => { const d = Q.filter((_, i) => each ? fin(Z(i)) : !empty(i)).length; count.textContent = `${d} / ${Q.length} 問`; return d; };
+      const finish = () => { flush(); save((z, r) => { z.ms = total(z); z.at = 0; z.st = "fin"; const ok = Q.filter((g, i) => each ? clean(one(r, key(i), g)) : z.a[i] !== undefined && KIND[g.type].judge(g, z.a[i]).ok).length; z.log = [...z.log, { t: Date.now(), ms: Math.round(z.ms), ok, n: Q.length, m: z.m }].slice(-10); }); draw(true); say.textContent = "採点しました。"; };
+      const end = h("button", { type: "button", class: "btn primary", onclick: () => { if (each) return finish(); const e = Q.flatMap((_, i) => empty(i) ? [i] : []), w = e.join(); if (e.length && warned !== w) { warned = w; msg.replaceChildren(...e.flatMap((i, j) => [j > 0 && "、", h("a", { href: "#mi-q" + (i + 1), onclick: ev => { ev.preventDefault(); const t = $("#mi-q" + (i + 1), body); t.scrollIntoView({ block: "center" }); t.focus({ preventScroll: true }); } }, `問 ${i + 1}`)]).filter(Boolean), "がまだ答えられていません。もう一度押すと、このまま採点します。"); return; } finish(); } }, each ? "結果を見る" : "採点する");
+      const foot = h("div", { class: "mi-foot" }, end, msg), upd = () => { const d = tally(); foot.hidden = each && d < Q.length; if (!each) msg.textContent = ""; }; upd();
+      const qs = h("ol", { class: "mi-qs" }, Q.map((g, i) => h("li", {}, head(i), each ? live(u, g, { id: "k" + i, seed: run + i, store: store(u, key(i), g), from: `共テ形式 第 ${idx + 1} 問の問 ${i + 1}`, say: t => { say.textContent = t; }, changed: upd, next: () => fin(Z(i)) && $(`#mi-q${i + 2}`, body) || end })
+        : h("div", { class: "mi-live" }, ...ask(g, { id: "k" + i, seed: run + i, tries: [], value: ans[i], set: a => { if (a === undefined) delete ans[i]; else ans[i] = a; clearTimeout(dirty); dirty = setTimeout(flush, 250); upd(); } })))));
+      return [el("div", "mi-clock", time, toggle, count), el("div", "mi-desk", pane(), el("div", "", qs, foot))];
+    }
+
+    /* 採点のあと。設問ごとの正誤と解説 */
+    function review(x) {
+      const r = look(u), each = x.m === "each", run = u.id + k.id + x.run, res = Q.map((g, i) => { if (each) { const z = one(r, key(i), g); return { ok: clean(z), a: z.a, z }; } const a = valid(g, x.a[i]) ? x.a[i] : undefined; return { ok: a !== undefined && !!KIND[g.type].judge(g, a).ok, a: a === undefined ? [] : [a], none: a === undefined }; });
+      const ok = res.filter(z => z.ok).length, w = weak(u, Q.filter((_, i) => !res[i].ok)), nx = idx + 1 < L.length, prev = x.log.at(-2);
+      return [part("mi-end", [h("h2", {}, "採点の結果")], el("div", "mi-sums", score(ok, Q.length, "問 正解"), x.ms > 0 && h("p", { class: "mi-score" }, h("b", {}, clock(x.ms)), h("span", {}, `めやす ${k.min} 分`))), prev && h("p", { class: "quiet" }, `前の回は ${prev.ok} 問正解${prev.ms ? `、${clock(prev.ms)}` : ""}`),
+        w.length > 0 && el("div", "", h("h3", {}, "弱い節"), weakList(u, w)), el("div", "row", nx ? pill(at(u, "kyote", idx + 2), `第 ${idx + 2} 問へ進む`, true) : pill(at(u, "niji"), "二次へ進む", true), h("button", { type: "button", class: "btn", onclick: () => { save(y => { y.st = ""; }); draw(true); } }, "もう一度解く"))),
+        el("div", "mi-desk", pane(true), h("ol", { class: "mi-qs" }, Q.map((g, i) => h("li", {}, head(i, res[i].none ? h("small", {}, "答えていません") : mark(res[i].ok)), h("div", { class: "mi-live" }, ...ask(g, { id: "k" + i, seed: run + i, tries: res[i].a, fin: true, review: true, sk: res[i].z?.sk, back: back(u, g.to, `共テ形式 第 ${idx + 1} 問`) }), res[i].none && back(u, g.to, `共テ形式 第 ${idx + 1} 問`)())))))];
+    }
+    draw(false);
+  }
+
+  /* ── 入口 ── */
+  let seen = false;
+  const page = (main, sub, arg = "") => {
+    const [id, dan, no] = String(arg || "").split("-"), box = h("div", { class: "mi" }); main.append(box);
+    if (dan !== "hajime") ret = null; const u = id && units(sub).find(u => u.id === id), n = /^[1-9]\d*$/.test(no || "") ? +no : 0;
+    if (id && !u) { document.title = "準備中" + SITE; band(main, "mi-in", crumb(h("a", { href: "#m-" + sub }, (NAMES[sub] || "") + "の単元")), h("h1", { tabindex: "-1" }, "この単元は準備中です")); box.append(h("p", { class: "lead" }, "単元の地図から、いま学べる単元を選んでください。"), el("div", "row", pill("#m-" + sub, "単元の地図へ", true))); }
+    else if (!u) map(main, box, sub); else ({ hajime: lesson, kiso, kyote, niji }[dan] || entry)(main, box, u, n);
+    if (seen && (document.activeElement === document.body || !document.activeElement)) $("h1", main)?.focus({ preventScroll: true }); seen = true;
+  };
+  /* app.js の route() が、この教科の画面を出せるかを確かめるのに使う */
+  page.has = sub => own(NAMES, sub); page.count = sub => units(sub).length; return page;
+})();
