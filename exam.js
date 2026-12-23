@@ -3,7 +3,7 @@
    1 回分の形：{ t: 開始, end: 終了時刻, fin: 終えた時刻, kind, ids: [問題 id], ev: [[時刻, 問題 id, 印]], m: { 問題 id: { 観点: 点 } } }
    印は 0 = なし、1 = 手をつけた（戻ったときも）、2 = 書けた。残り時間は end から、題ごとの時間は ev から計算する */
 const EXAM = (() => {
-  const KEY = "kyodai-exam", MIN = 6e4, FULL = 5, SITE = " — 京大 答案診断", AX = Object.keys(AXES);
+  const KEY = "kyodai-exam", MIN = 6e4, FULL = 5, SITE = " — 石段", AX = Object.keys(AXES);
   const KINDS = {
     sci: { name: "理系", n: 6, min: 150, from: "すべての題から選びます。", ok: () => true },
     hum: { name: "文系", n: 5, min: 120, from: "文理共通の題だけから選びます。", ok: p => p.scope === "文理共通" } };

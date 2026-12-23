@@ -10,7 +10,7 @@
        k: { <大問id>: { h, st: "on" 解いている・"fin" 採点した, m: "all"・"each", a: { 設問: 答え }, ms: かかった時間, at: 時計が動いているときの最後の時刻, log: [{ t, ms, ok, n, m }] } } } } }
    問の文を直すと印 h が変わり、その問の古い答えは使わない */
 const michiPage = (() => {
-  const KEY = "kyodai-michi", SITE = " — 京大 答案診断", NAMES = { sugaku: "数学", eigo: "英語", butsuri: "物理", kagaku: "化学", kokugo: "国語" };
+  const KEY = "kyodai-michi", SITE = " — 石段", NAMES = { sugaku: "数学", eigo: "英語", butsuri: "物理", kagaku: "化学", kokugo: "国語" };
   const DAN = { hajime: "はじめて", kiso: "基礎", kyote: "共テ形式", niji: "二次" }, DANS = Object.keys(DAN), KANA = [..."アイウエオカキク"];
   const own = (o, k) => typeof k === "string" && o != null && Object.hasOwn(o, k), obj = x => x && typeof x === "object" && !Array.isArray(x) ? x : {}, arr = x => Array.isArray(x) ? x : [], str = x => typeof x === "string" ? x : "";
   const all = (...k) => k.flat(Infinity).filter(x => x != null && x !== false && x !== ""), el = (tag, a, ...kids) => h(tag, typeof a === "string" ? { class: a || null } : a, all(kids));
@@ -49,7 +49,7 @@ const michiPage = (() => {
       try { st = finished(id) || Store.run(id) > 0 ? 2 : stagesOf(p).some(s => evs(id, s).length) ? 1 : 0; } catch { /* 記録が読めなければ、まだとして出す */ }
       return [{ href: "#p-" + id, title: p.title, meta: meta(p.field, p.min && p.min + " 分", LV[p.lv]), st }];
     });
-    const P = u.sub === "eigo" ? (typeof EIGO === "undefined" ? [] : [EIGO.wayaku, EIGO.waei, EIGO.jiyu].flatMap(arr)) : u.sub === "butsuri" ? (typeof BUTSURI === "undefined" ? [] : arr(BUTSURI.problems)) : arr(typeof KYOKA === "undefined" ? [] : KYOKA.list).filter(k => k.id === u.sub).flatMap(k => arr(k.problems));
+    const P = u.sub === "eigo" ? (typeof EIGO === "undefined" ? [] : [EIGO.wayaku, EIGO.waei, EIGO.jiyu].flatMap(arr)) : u.sub === "butsuri" ? (typeof PPROBLEMS === "undefined" ? [] : arr(PPROBLEMS)) : arr(typeof KYOKA === "undefined" ? [] : KYOKA.list).filter(k => k.id === u.sub).flatMap(k => arr(k.problems));
     let s = {}; try { s = obj(JSON.parse(localStorage.getItem("kyodai-" + u.sub) || "null")); } catch { /* 記録が読めなければ、まだとして出す */ }
     return ids.flatMap(id => {
       const p = P.find(p => p.id === id); if (!p) return []; const log = arr(s.log).filter(e => e && e.p === id), run = obj(s.runs)[id] > 0 ? obj(s.runs)[id] : 0;

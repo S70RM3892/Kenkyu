@@ -5,8 +5,8 @@
    { v: 1, log: [{ t, p: 題の id か "drill", r: 何回目か, s: 段階, ok, c: 原因の id, a: 選んだ番号か "skip" }],
      runs: { 題: 回数 }, text: { 題: 自分の訳 }, self: { 題: { r, t, v: { 原因の id: 0 合っている・1 ずれている・2 書かれていない } } } } */
 const eigoPage = (() => {
-  const KEY = "kyodai-eigo", SITE = " — 京大 答案診断", C = EIGO.causes, P = EIGO.wayaku, K = EIGO.keikou, BY = Object.fromEntries(P.map((p, i) => [p.id, Object.assign(p, { no: i + 1 })]));
-  const STEPS = [["bone", "骨組み"], ["link", "結び付き"], ["mean", "意味"], ["slip", "訳のずれ"]], STATE = ["合っている", "ずれている", "書かれていない"], LV = ["", "基本", "標準", "やや難"];
+  const KEY = "kyodai-eigo", SITE = " — 石段", C = EIGO.causes, P = EIGO.wayaku, K = EIGO.keikou, BY = Object.fromEntries(P.map((p, i) => [p.id, Object.assign(p, { no: i + 1 })]));
+  const STEPS = [["bone", "骨組み"], ["link", "結び付き"], ["mean", "意味"], ["slip", "訳のずれ"]], STATE = ["合っている", "ずれている", "書かれていない"], LV = ["", "基本", "標準", "やや難", "難"];
   const HEAD = { 骨組み: "骨組みをとる", かかり先: "かかり先を決める", 省略: "省略を戻す", 指示内容: "指す内容を決める", 語義: "意味を決める", 訳のずれ: "ずれた訳を見つける" };
   const own = Object.hasOwn, obj = x => x && typeof x === "object" && !Array.isArray(x) ? x : {};
 
@@ -206,7 +206,7 @@ ${Object.keys(C).filter(c => !C[c].ex.ja).map(c => c + "＝" + C[c].name).join("
     const W = flat(K.wayaku), J = flat(K.waei), late = W.filter(r => r[0] >= 2015).length, old = W.length - late, ys = K.years.map(y => y[0]), lateY = ys.filter(y => y >= 2015).length, words = K.years.map(y => y[4]).sort((a, b) => a - b), n0 = v => v ? String(v) : h("span", { class: "eg-none" }, "0");
     const m = tally(K.marks.map(x => x[0]), W), ty = tally(K.types.map(x => x[0]), J), rel = W.filter(r => r[2].some(t => t.includes("関係詞"))).length, grow = x => x.late / late - x.old / old;
     const up = m.filter(x => x.all >= 10).sort((a, b) => grow(b) - grow(a)).slice(0, 2).map(x => `「${x.n}」（${pct(x.old, old)} から ${pct(x.late, late)}）`).join("と");
-    box.append(h("h1", {}, "京大英語の出題傾向"), h("p", { class: "lead" }, `京大の英語を ${ys.length} 年分（2004〜2019 年度と 2023〜2026 年度）数えました。2020〜2022 年度は資料がなく、入っていません。`),
+    box.append(typeof keikouSwitch === "function" ? keikouSwitch("eigo") || "" : "", h("h1", {}, "京大英語の出題傾向"), h("p", { class: "lead" }, `京大の英語を ${ys.length} 年分（2004〜2019 年度と 2023〜2026 年度）数えました。2020〜2022 年度は資料がなく、入っていません。`),
       h("section", { class: "eg-note", "aria-labelledby": "h-eg-how" }, h("h2", { id: "h-eg-how" }, "数え方と注意"), h("p", {}, K.how.care), h("ul", { class: "tasks" }, K.how.tag.map(t => h("li", {}, t)))),
       h("section", { "aria-labelledby": "h-eg-m" }, h("h2", { id: "h-eg-m" }, "下線部和訳に出る構文"),
         h("ul", { class: "tasks" }, h("li", {}, `関係詞の 3 つの印を合わせると、${W.length} 問中 ${rel} 問（${pct(rel, W.length)}）に出ています。`), h("li", {}, `2014 年度までより割合が大きく増えたのは、${up}です。${K.how.few}`)),

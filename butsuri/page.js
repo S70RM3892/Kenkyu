@@ -6,7 +6,7 @@
    { v: 1, log: [{ t, p: 題の id か "drill", r: 何回目か, s: 段階, ok, c: [原因の id], a: 答え }], runs: { 題: 回数 }, draft: { "題-段階": 入力途中の式 }, text: { 題: 自分の答案 } }
    a の形：plan は 0 と 1 を欄の順に並べた文字列、force は選んだ番号の列、key と hole は番号、計算は入力した式、説明を見て進んだら "skip" */
 const butsuriPage = (() => {
-  const KEY = "kyodai-butsuri", SITE = " — 京大 答案診断", C = PCAUSES, P = PPROBLEMS, LV = ["", "基本", "標準", "やや難"];
+  const KEY = "kyodai-butsuri", SITE = " — 石段", C = PCAUSES, P = PPROBLEMS, LV = ["", "基本", "標準", "やや難"];
   const AX = { plan: ["方針", "場面を分け、使える法則を選ぶ"], form: ["立式", "力と条件を式に直す"], calc: ["計算", "文字式を正しく最後まで運ぶ"], logic: ["論理", "条件と答えを確かめる"] };
   const HEAD = { plan: "場面の表", force: "はたらく力", key: "鍵になる式", hole: "答案の誤り" }, STEP = [["plan", "場面の表"], ["force", "力"], ["key", "鍵の式"], ["c", "計算"], ["hole", "誤りの行"]];
   const own = Object.hasOwn, obj = x => x && typeof x === "object" && !Array.isArray(x) ? x : {}, uniq = a => [...new Set(a)].filter(c => own(C, c ?? ""));
@@ -42,7 +42,6 @@ const butsuriPage = (() => {
   const fb = (ok, text, c = [], t) => h("div", { class: "fb " + (ok ? "ok" : "ng") }, h("div", {}, rich("p", "", text), !ok && tag(uniq([].concat(c ?? [])), t)));
   /* 見出しを、教科の色の帯（app.js が先に置く .band）の中に書く。帯がなければ本文の上に書く。sub は教科の中の移動 */
   const top = (box, ...x) => { const b = $(".band .in", box); b ? b.replaceChildren(...x.filter(Boolean)) : box.append(...x.filter(Boolean)); };
-  const sub = () => subMenu("butsuri");
   const back = (...x) => h("nav", { class: "crumb", "aria-label": "いまの場所" }, h("a", { href: "#butsuri" }, "物理"), x);
   const tick = () => h("i", { class: "bt-tick", "aria-hidden": "true" });
   const said = ok => ok ? "正解です。" : "ちがいます。理由を出しました。";
@@ -63,7 +62,7 @@ const butsuriPage = (() => {
     const next = going || fresh || [...P].sort((a, b) => at(a) - at(b))[0], fields = [...new Set(P.map(p => p.field))];
     const dots = p => { const r = run(s, p.id), on = begun(s, p), rr = !on && r > 0 ? r - 1 : r; return (on || r > 0) && h("span", { class: "dots" }, Object.entries(AX).map(([a, [n]]) => { const ks = stagesOf(p).filter(k => axisOf(k) === a), d = ks.every(k => done(s, p.id, k, rr)), ok = d && ks.every(k => clean(s, p.id, k, rr)), t = n + (d ? (ok ? "：一度で正解" : "：つまずきあり") : "：まだ"); return h("i", { class: d ? (ok ? "ok" : "ng") : "", title: t, role: "img", "aria-label": t }); })); };
     top(box, h("h1", { class: "band-name" }, "物理"), h("p", { class: "band-lead" }, "場面に分け、使える法則を選び、文字式で答える ", h("b", {}, P.length + " 題"), "。"),
-      h("div", { class: "row" }, h("a", { class: "btn primary", href: "#butsuri-" + next.id }, (going ? "続きから：" : !any ? "はじめの題：" : fresh ? "次の題：" : "もう一度解く：") + next.title)), sub(""));
+      h("div", { class: "row" }, h("a", { class: "btn primary", href: "#butsuri-" + next.id }, (going ? "続きから：" : !any ? "はじめの題：" : fresh ? "次の題：" : "もう一度解く：") + next.title)), subMenu("butsuri"));
     if (!stored) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と答案は消えます。"));
     box.append(h("section", { class: "index", "aria-labelledby": "h-bt-list" }, h("h2", { id: "h-bt-list" }, "問題"), h("div", { class: "fields" }, fields.map(f => h("section", { class: "field" }, h("h3", {}, f), h("div", { class: "list" }, P.filter(p => p.field === f).map(p => h("a", { class: "item", href: "#butsuri-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, meta(p)), dots(p)))))))),
       h("section", { class: "index", "aria-labelledby": "h-bt-weak" }, h("h2", { id: "h-bt-weak" }, "戻るとよい原因"), w.length ? h("ol", { class: "weak" }, w.slice(0, 4).map(([c, n]) => h("li", {}, link(c), h("span", {}, C[c].lead, h("i", { class: "bt-n" }, `（${n} 回）`))))) : h("p", { class: "quiet" }, any ? "いまのところ、残っている間違いはありません。" : "1 題解くと、間違えた原因がここに並びます。"),
@@ -286,7 +285,7 @@ ${Object.keys(C).map(c => c + "＝" + C[c].name).join("、")}`;
   const causesOf = p => new Set([...p.plan.rows.map(r => r.c), ...(p.force?.opts || []).map(o => o.c), ...(p.key?.opts || []).map(o => o.c), p.hole.c, ...p.calc.flatMap(q => ["unit", q.limits?.length && "ext", ...(q.traps || []).map(t => t[2])])]);
   function causes(box) {
     document.title = "力学で崩れる原因" + SITE; const w = Object.fromEntries(weak(load())), ids = Object.keys(C);
-    ($(".band .in", box) || box).append(sub("-genin")); box.append(h("h1", {}, "力学で崩れる原因"), h("p", { class: "lead" }, `答案が崩れる原因を ${ids.length} に分けました。どれも短い説明と確認問題つきです。`),
+    box.append(h("h1", {}, "力学で崩れる原因"), h("p", { class: "lead" }, `答案が崩れる原因を ${ids.length} に分けました。どれも短い説明と確認問題つきです。`),
       h("div", { class: "basics" }, Object.entries(AX).map(([a, [n, t]]) => h("section", {}, h("h2", {}, n), h("p", { class: "quiet" }, t), h("ul", {}, ids.filter(c => C[c].ax === a).map(c => h("li", {}, link(c), w[c] && h("span", { class: "now bt-n" }, `いまの弱点（${w[c]} 回）`), h("p", {}, C[c].lead))))))));
   }
   function cause(box, c) {

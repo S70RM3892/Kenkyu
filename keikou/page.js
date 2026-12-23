@@ -3,9 +3,9 @@ const keikouPage = (() => {
   const SHOW = 16;
   return (main, id) => {
     const D = KEIKOU[id], Y = Array.from({ length: D.to - D.from + 1 }, (_, i) => D.from + i), last = Y.slice(-5), yy = y => "’" + String(y).slice(2), short = D.name.replace(/（.*/, "");
-    document.title = `京大${short}の出題傾向 — 京大 答案診断`; const box = h("div", { class: "kk" });
+    document.title = `京大${short}の出題傾向 — 石段`; const box = h("div", { class: "kk" });
     const qs = s => [...s].join("・");
-    box.append(h("header", { class: "kk-head" }, ph("h1", `京大${short}、|${Y.length} 年で|何が出たか`), h("p", { class: "lead" }, `${D.from} 年度から ${D.to} 年度の${D.name}を読んで数えました。`)),
+    box.append(h("header", { class: "kk-head" }, typeof keikouSwitch === "function" && keikouSwitch(id), ph("h1", `京大${short}、|${Y.length} 年で|何が出たか`), h("p", { class: "lead" }, `${D.from} 年度から ${D.to} 年度の${D.name}を読んで数えました。`)),
       h("ul", { class: "kk-facts" }, D.facts.map(([n, t]) => h("li", {}, h("b", {}, n.split(" ／ ")[0], h("small", {}, " ／ " + n.split(" ／ ")[1])), h("p", {}, t)))));
 
     /* 単元 × 年度の表。塗られたますの数字は大問の番号 */

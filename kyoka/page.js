@@ -7,7 +7,7 @@
      runs: { 題: 回数 }, text: { 題: 自分の答案 }, self: { 題: { r, t, v: { 要素の番号: 0 書けている・1 あいまい・2 書けていない } } } }
    答え a の形：choice と lines は番号、multi は選んだ番号の配列、order は並べた番号の配列、num は入力した文字 */
 const kyokaPage = (() => {
-  const SITE = " — 京大 答案診断", STATE = ["書けている", "あいまい", "書けていない"], LV = ["", "基本", "標準", "やや難"], KANA = "アイウエオカキク";
+  const SITE = " — 石段", STATE = ["書けている", "あいまい", "書けていない"], LV = ["", "基本", "標準", "やや難"], KANA = "アイウエオカキク";
   const own = (o, k) => typeof k === "string" && Object.hasOwn(o, k), obj = x => x && typeof x === "object" && !Array.isArray(x) ? x : {}, arr = x => Array.isArray(x) ? x : [], str = x => typeof x === "string" ? x : "";
   const fill = (box, ...kids) => box.append(...kids.flat().filter(x => x != null && x !== false)); // append は null を文字にしてしまう
   const later = f => { if (typeof cleanup !== "undefined") cleanup.push(f); };
@@ -29,9 +29,10 @@ const kyokaPage = (() => {
   const done = (s, p, k, r) => evs(s, p, k, r).some(e => e.ok || e.a === "skip"), clean = (s, p, k, r) => !!evs(s, p, k, r)[0]?.ok;
   const keys = p => p.stages.map((_, i) => "s" + i), finished = (s, p, r) => keys(p).every(k => done(s, p.id, k, r)), begun = (s, p, r) => keys(p).some(k => evs(s, p.id, k, r).length > 0);
 
-  /* ── 文字の飾り ── $数式$、**太字**、__傍線__、{漢字|かんじ}、改行。
+  /* ── 文字の飾り ── $数式$、**太字**、__傍線__、{漢字|かんじ}、[[構造式]]（書き方は kouzou.js）、改行。
      o.word(文字) は飾りのない部分を、o.u(要素) は傍線を、o.ruby(漢字, かな) はふりがなを、o.term(注の番号, 中身, もとの文字) は注のある言葉を、差しかえるときに使う */
-  const TOKEN = /\uE000(\d+)\uE001([^\uE002]+)\uE002|\$([^$]+)\$|\*\*([\s\S]+?)\*\*|__([\s\S]+?)__|\{([^{}|]+)\|([^{}|]+)\}|\n/g;
+  const TOKEN = /\uE000(\d+)\uE001([^\uE002]+)\uE002|\$([^$]+)\$|\*\*([\s\S]+?)\*\*|__([\s\S]+?)__|\{([^{}|]+)\|([^{}|]+)\}|\[\[([^\[\]]+)\]\]|\n/g;
+  const KZ = typeof KOUZOU !== "undefined" ? KOUZOU : null, flat = t => KZ ? KZ.plain(t) : String(t ?? "");
   function math(t) { const e = h("span", { class: "ky-math" }); try { katex.render(t, e, { throwOnError: false, strict: "ignore" }); } catch { e.textContent = t; } return e; }
   const ruby = (a, b, word = s => [s]) => h("ruby", {}, word(a), h("rp", {}, "（"), h("rt", {}, b), h("rp", {}, "）"));
   function bits(text, o = {}) {
@@ -39,7 +40,7 @@ const kyokaPage = (() => {
     for (const m of s.matchAll(TOKEN)) {
       if (m.index > at) out.push(...word(s.slice(at, m.index))); at = m.index + m[0].length;
       if (m[1]) out.push(...[o.term ? o.term(+m[1], bits(m[2], o), m[2]) : bits(m[2], o)].flat()); else if (m[3]) out.push(math(m[3])); else if (m[4]) out.push(h("b", {}, bits(m[4], o)));
-      else if (m[5]) { const u = h("u", { class: "ky-u" }); o.u?.(u); u.append(...bits(m[5], o)); out.push(u); } else if (m[6]) out.push((o.ruby || ruby)(m[6], m[7])); else out.push(h("br"));
+      else if (m[5]) { const u = h("u", { class: "ky-u" }); o.u?.(u); u.append(...bits(m[5], o)); out.push(u); } else if (m[6]) out.push((o.ruby || ruby)(m[6], m[7])); else if (m[8]) out.push(KZ ? KZ.node(m[8]) : m[8]); else out.push(h("br"));
     }
     if (at < s.length) out.push(...word(s.slice(at))); return out;
   }
@@ -60,7 +61,7 @@ const kyokaPage = (() => {
     });
   }
   /* 依頼文と字数のための、飾りを外した文字 */
-  const plain = t => String(t ?? "").replace(/\{([^{}|]+)\|([^{}|]+)\}/g, "$1").replace(/\*\*|__/g, ""), letter = t => String(t ?? "").replace(/\{([^{}|]+)\|([^{}|]+)\}/g, "$1（$2）").replace(/\*\*/g, "").replace(/__([\s\S]+?)__/g, "【$1】");
+  const plain = t => flat(t).replace(/\{([^{}|]+)\|([^{}|]+)\}/g, "$1").replace(/\*\*|__/g, ""), letter = t => flat(t).replace(/\{([^{}|]+)\|([^{}|]+)\}/g, "$1（$2）").replace(/\*\*/g, "").replace(/__([\s\S]+?)__/g, "【$1】");
   const quote = t => "「" + plain(t).replace(/「/g, "『").replace(/」/g, "』") + "」";
   const count = t => [...plain(t).replace(/\s/g, "")].length;
 
