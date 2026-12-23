@@ -37,7 +37,7 @@ MICHI.zu = (() => {
     const lines = (d, a, b) => { const out = []; for (let i = Math.ceil(a / d - 1e-9); i * d <= b + 1e-9; i++) out.push(i * d); return out; }, grid = o.grid ? [...lines(o.grid[0], xa, xb).map(v => line(X(v), Y(ya), X(v), Y(yb), "grid")), ...lines(o.grid[1], ya, yb).map(v => line(X(xa), Y(v), X(xb), Y(v), "grid"))] : [];
     const body = [f(G)].flat(9), areas = body.filter(s => typeof s === "string" && / class="[^"]*\barea\b/.test(s)), rest = body.filter(s => !areas.includes(s)), yw = wide(ny);
     return svg(w, h, grid, areas, xt.filter(t => t[2] !== undefined).map(t => line(X(t[0]), Y(y0), X(t[0]), Y(t[2]), "thin dash")), yt.filter(t => t[2] !== undefined).map(t => line(X(x0), Y(t[0]), X(t[2]), Y(t[0]), "thin dash")), arrow(X(xa), Y(y0), X(xb) + 8, Y(y0)), arrow(X(x0), Y(ya), X(x0), Y(yb) - 8),
-      short ? text(X(xb) + 11, Y(y0) + 5, nx, "start") : text(w - 2, h - 4, nx, "end"), text(Math.min(w - yw - 2, Math.max(2, X(x0) - yw / 2)), 12, ny, "start"), o.o === false ? "" : text(X(x0) - 4, Y(y0) + 14, "O", "end"),
+      short ? text(X(xb) + 11, Y(y0) + 5, nx, "start") : text(w - 2, h - 4, nx, "end"), text(Math.min(w - yw - 2, Math.max(2, X(x0) - yw / 2)), /\^\{/.test(ny) ? 15 : 12, ny, "start"), o.o === false ? "" : text(X(x0) - 4, Y(y0) + 14, "O", "end"),
       xt.map(t => (t[0] === x0 ? "" : line(X(t[0]), Y(y0) - 3, X(t[0]), Y(y0) + 3)) + text(X(t[0]), Y(y0) + 16, t[1])), yt.map(t => (t[0] === y0 ? "" : line(X(x0) - 3, Y(t[0]), X(x0) + 3, Y(t[0]))) + text(X(x0) - 6, Y(t[0]) + 5, t[1], "end")), rest);
   }
   const z = { svg, graph, line, path, chain, poly, circle, dot, rect, text, arrow, span, wall, spring, group };
