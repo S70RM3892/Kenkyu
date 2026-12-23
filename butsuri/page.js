@@ -147,10 +147,10 @@ const butsuriPage = (() => {
       return [h("button", { type: "button", role: "checkbox", class: "opt bt-check" + (on ? (x.ok ? " ok" : " ng") : ""), "aria-checked": String(d ? !!x.ok : sel.has(i)), disabled: d || bad.has(i), onclick: e => { flip(e.currentTarget, !sel.has(i)) ? sel.add(i) : sel.delete(i); } }, tick(), rich("span", "", x.t), on && mark(!!x.ok)), on && fb(!!x.ok, x.why, x.c)];
     })));
     if (d) return;
-    if (past.length) sec.append(left ? fb(false, `はたらいている力が、あと ${left} つあります。物体に触れているものと重力を、もう一度数えてみましょう。加速する物体から見るときは、慣性力も数えます。`, "fbd") : h("p", { class: "hint" }, "余分な力を外しました。印が残っているものでよければ、もう一度答え合わせをしてください。"));
+    if (past.length) sec.append(left ? fb(false, `はたらいている力が、あと ${left} つあります。${{ "力学": "物体に触れているものと重力を、もう一度数えてみましょう。加速する物体から見るときは、慣性力も数えます。", "電磁気": "触れているものから受ける力、重力、電場や磁場から受ける力を、もう一度数えてみましょう。" }[p.field] || "物体に触れているものから受ける力と重力を、もう一度数えてみましょう。"}`, "fbd") : h("p", { class: "hint" }, "余分な力を外しました。印が残っているものでよければ、もう一度答え合わせをしてください。"));
     sec.append(h("div", { class: "row" }, h("button", { type: "button", class: "btn primary", onclick: () => {
       if (!sel.size) { msg.textContent = "はたらいている力を、すべて選んでください。"; return; }
-      const a = [...sel].sort((x, y) => x - y), extra = a.filter(i => !o[i].ok), lack = o.some((x, i) => x.ok && !sel.has(i)); put({ ok: !extra.length && !lack, a, c: [...extra.map(i => o[i].c), ...(lack ? ["fbd"] : [])] }); } }, "答え合わせ"), h("span", { class: "quiet" }, "あてはまるものは、1 つとは限りません。")), msg);
+      const a = [...sel].sort((x, y) => x - y), extra = a.filter(i => !o[i].ok), lack = o.some((x, i) => x.ok && !sel.has(i)); put({ ok: !extra.length && !lack, a, c: [...extra.map(i => o[i].c), ...(lack ? ["fbd"] : [])] }); } }, "答え合わせ"), h("span", { class: "quiet" }, "いくつ選んでもかまいません。")), msg);
   }
 
   function keyBody(sec, p, k, es, d, put) { sec.append(rich("p", "q", p.key.q), choices(p.key.opts, p.id + k + run(load(), p.id), new Set(es.map(e => e.a)), d, (i, o) => put({ ok: o.ok, a: i, c: o.c }))); }
@@ -284,8 +284,8 @@ ${Object.keys(C).map(c => c + "＝" + C[c].name).join("、")}`;
   /* 次元（unit）と極端な場合（ext）は、計算の答え合わせでも使う */
   const causesOf = p => new Set([...p.plan.rows.map(r => r.c), ...(p.force?.opts || []).map(o => o.c), ...(p.key?.opts || []).map(o => o.c), p.hole.c, ...p.calc.flatMap(q => ["unit", q.limits?.length && "ext", ...(q.traps || []).map(t => t[2])])]);
   function causes(box) {
-    document.title = "力学で崩れる原因" + SITE; const w = Object.fromEntries(weak(load())), ids = Object.keys(C);
-    box.append(h("h1", {}, "力学で崩れる原因"), h("p", { class: "lead" }, `答案が崩れる原因を ${ids.length} に分けました。どれも短い説明と確認問題つきです。`),
+    document.title = "物理で崩れる原因" + SITE; const w = Object.fromEntries(weak(load())), ids = Object.keys(C);
+    box.append(h("h1", {}, "物理で崩れる原因"), h("p", { class: "lead" }, `答案が崩れる原因を ${ids.length} に分けました。どれも短い説明と確認問題つきです。`),
       h("div", { class: "basics" }, Object.entries(AX).map(([a, [n, t]]) => h("section", {}, h("h2", {}, n), h("p", { class: "quiet" }, t), h("ul", {}, ids.filter(c => C[c].ax === a).map(c => h("li", {}, link(c), w[c] && h("span", { class: "now bt-n" }, `いまの弱点（${w[c]} 回）`), h("p", {}, C[c].lead))))))));
   }
   function cause(box, c) {

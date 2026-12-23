@@ -46,13 +46,14 @@ const FIGS = (() => {
       cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); last = pos(e); cv.style.cursor = "grabbing"; o.drag(st, { ...last, dx: 0, dy: 0, w: W, h: H, start: true }); paint(); };
       cv.onpointermove = e => { if (!last) return; const p = pos(e); o.drag(st, { ...p, dx: p.x - last.x, dy: p.y - last.y, w: W, h: H }); last = p; sync(); paint(); };
       cv.onpointerup = cv.onpointercancel = () => { last = null; cv.style.cursor = "grab"; };
-      /* キーボード。位置を使わない図（回すだけ）は矢印でそのまま回す。ほかは印を動かし、Enter でつかむ・放す */
+      /* キーボード。位置を使わない図（回すだけ）は矢印でそのまま回す。ほかは印を動かし、Enter でつかむ・放す。
+         説明の行は、一度出したら図から離れても残す。消すと下のボタンが動き、押した所からずれるため */
       const turn = !/\be\.(x|y|start)\b/.test(String(o.drag)), step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, hint = document.createElement("p");
       const say = () => { hint.textContent = turn ? "矢印キーで回せます。" : kb.held ? "つかんでいます。矢印キーで動かし、Enter で放します。" : "矢印キーで丸い印を動かし、Enter でつかみます。Shift を押すと細かく動きます。"; };
       hint.className = "fig-hint"; hint.id = "fig-hint-" + o.id; hint.hidden = true; hint.setAttribute("role", "status"); cv.after(hint);
       cv.tabIndex = 0; cv.setAttribute("role", "application"); cv.setAttribute("aria-describedby", hint.id);
-      cv.onfocus = () => { if (!cv.matches(":focus-visible")) return; kb = kb || { x: W / 2, y: H / 2 }; kb.on = !turn; kb.held = false; hint.hidden = false; say(); read.setAttribute("aria-live", "polite"); paint(); };
-      cv.onblur = () => { if (kb) kb.on = kb.held = false; hint.hidden = true; read.setAttribute("aria-live", "off"); paint(); };
+      cv.onfocus = () => { if (!cv.matches(":focus-visible")) return; hint.style.minHeight = ""; kb = kb || { x: W / 2, y: H / 2 }; kb.on = !turn; kb.held = false; hint.hidden = false; say(); read.setAttribute("aria-live", "polite"); paint(); };
+      cv.onblur = () => { if (kb) kb.on = kb.held = false; if (!hint.hidden) { hint.style.minHeight = hint.offsetHeight + "px"; say(); } read.setAttribute("aria-live", "off"); paint(); };
       cv.onkeydown = e => {
         const d = step[e.key], go = e.key === "Enter" || e.key === " "; if (!(d || (go && !turn)) || e.ctrlKey || e.altKey || e.metaKey) return;
         e.preventDefault(); if (!kb || hint.hidden) { kb = kb || { x: W / 2, y: H / 2 }; hint.hidden = false; } kb.on = !turn;
