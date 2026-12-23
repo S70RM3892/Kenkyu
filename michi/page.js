@@ -103,6 +103,9 @@ const michiPage = (() => {
   }
   const isEn = t => { const s = String(t ?? "").replace(/\$[^$]*\$|[\s*_]/g, ""); return s.length > 3 && (s.match(/[A-Za-z]/g) || []).length > s.length * .7; };
   const tx = (tag, cls, t, o) => h(tag, { class: cls || null, lang: o?.en || isEn(t) ? "en" : null }, bits(t, o));
+  /* 問いの中の (1) (2) … と、A: B: の会話は、行を分ける。文の途中に出てくる (1) は分けない */
+  const PART = /(?<=[。．.?？!！」”"])\s*(?=(?:\(\d\)|（\d）))/g, TALK = /\s+(?=[A-D]: )/g;
+  const wake = q => { let s = String(q ?? ""); if (/(?:^|[。．.?？!！」”"])\s*(?:\(1\)|（1）)/.test(s) && /(?:\(2\)|（2）)/.test(s)) s = s.replace(PART, "\n"); if (/(?:^|\s)A: /.test(s) && /\sB: /.test(s)) s = s.replace(TALK, "\n"); return s.replace(/^\n/, ""); };
   /* 選ぶ言葉がどれも英語なら、短い語も英語の書体にそろえる */
   const enAll = L => ({ en: L.some(isEn) && L.every(t => /^[^\u0080-\uffff$]*[A-Za-z][^\u0080-\uffff$]*$/.test(t)) });
   const plain = t => String(t ?? "").replace(/\{([^{}|]+)\|([^{}|]+)\}/g, "$1").replace(/\*\*|__/g, "").replace(/\$([^$]*)\$/g, "$1");
@@ -165,9 +168,11 @@ const michiPage = (() => {
 
   /* 選択肢 1 つの中身。言葉、図、空欄の組（1 行ぶん）のどれか */
   const inner = (g, o, E) => o.draw ? still(o) : Array.isArray(o.t) ? el("span", "mi-cols", o.t.map((t, j) => el("span", "", h("span", { class: "vh" }, g.cols[j] + " "), bits(t)))) : tx("span", "", o.t, E);
+  /* 答案の行を選ぶ問など、選択肢に ① や「1 行目」の番号が付いているときは、混ぜずに番号の順に出す */
+  const lined = g => { const N = g.opts.map(o => typeof o?.t === "string" ? /^[*_]*(?:([①-⑨])|[(（]([ア-コ1-9])[)）]|([1-9]) ?行目)/.exec(o.t)?.slice(1).find(Boolean) : null); return N.every(Boolean) && new Set(N).size === N.length ? N.map((n, i) => [n, i]).sort((p, q) => p[0] < q[0] ? -1 : 1).map(p => p[1]) : null; };
   /* 並べる順。ふつうは混ぜる。組の表は、列ごとに語の順を決めてから並べるので、いつも同じ語が続く。数の列は大きさの順（書いた順）をくずさず、向きだけを変える */
   function order_(g, seed) {
-    if (!arr(g.cols).length) return seeded(g.opts.length, seed); const V = g.cols.map((_, j) => { const v = [...new Set(g.opts.map(o => o.t[j]))]; return v.every(t => /^\$?[-−]?\d/.test(t)) ? (seeded(2, seed + "/" + j)[0] ? v.reverse() : v) : seeded(v.length, seed + "/" + j).map(i => v[i]); });
+    if (!arr(g.cols).length) return lined(g) || seeded(g.opts.length, seed); const V = g.cols.map((_, j) => { const v = [...new Set(g.opts.map(o => o.t[j]))]; return v.every(t => /^\$?[-−]?\d/.test(t)) ? (seeded(2, seed + "/" + j)[0] ? v.reverse() : v) : seeded(v.length, seed + "/" + j).map(i => v[i]); });
     return g.opts.map((_, i) => i).sort((a, b) => { for (let j = 0; j < V.length; j++) { const d = V[j].indexOf(g.opts[a].t[j]) - V[j].indexOf(g.opts[b].t[j]); if (d) return d; } return a - b; });
   }
   /* 空欄ごとの誤答の理由。g.traps の [空欄, 入れた答え, 理由] */
@@ -222,7 +227,7 @@ const michiPage = (() => {
       judge: (g, a) => a.length ? { ok: g.opts.every((o, i) => !!o.ok === a.includes(i)) } : { err: "当てはまるものを選んでください。" },
       view(g, x) {
         const last = arr(x.tries.at(-1)), seen = new Set(x.tries.flat().filter(i => !g.opts[i].ok)), kept = last.filter(i => g.opts[i].ok), pick = new Set(x.set ? arr(x.value) : kept), msg = msgLine(), left = g.opts.filter(o => o.ok).length - kept.length;
-        const box = g.opts.some(o => o.draw) ? shelf(g) : el("div", "opts"), E = enAll(g.opts.map(o => o.t)); box.append(...all(seeded(g.opts.length, x.seed).map(i => {
+        const box = g.opts.some(o => o.draw) ? shelf(g) : el("div", "opts"), E = enAll(g.opts.map(o => o.t)); box.append(...all((lined(g) || seeded(g.opts.length, x.seed)).map(i => {
           const o = g.opts[i], hit = !x.set && kept.includes(i), on = seen.has(i) || hit || (x.fin && o.ok), b = h("button", { type: "button", class: "opt mi-check" + (on ? (o.ok ? " ok" : " ng") : "") + (x.fresh && last.includes(i) ? " fresh" : ""), disabled: x.fin || on, "data-i": i, "aria-pressed": String(pick.has(i)) }, h("i", { class: "mi-box", "aria-hidden": "true" }), inner(g, o, E), on && mark(!!o.ok));
           b.onclick = () => { pick.delete(i) || pick.add(i); b.setAttribute("aria-pressed", String(pick.has(i))); msg.textContent = ""; x.set?.(pick.size ? [...pick].sort((a, b) => a - b) : undefined); };
           return [b, on && (x.fin || !o.ok) && fb(!!o.ok, o.why, x, !o.ok && (x.review ? i === [...seen].at(-1) : last.includes(i)))];
@@ -321,7 +326,7 @@ const michiPage = (() => {
 
   /* 問 1 つ：問い、答える所、解説 */
   function ask(g, x) {
-    const q = tx("div", "mi-q", g.q); if (!own(KIND, g.type)) return [q, h("p", { class: "msg" }, "この問は表示できません。")];
+    const q = tx("div", "mi-q", wake(g.q)); if (!own(KIND, g.type)) return [q, h("p", { class: "msg" }, "この問は表示できません。")];
     return all(q, zus(g.fig), KIND[g.type].view(g, { ...x, q }));
   }
 
@@ -442,7 +447,7 @@ const michiPage = (() => {
     let S = steps(); band(main, "mi-in", crumb(list(u), home(u), from && h("a", { href: from.href }, from.t + "に戻る")), title(x.name, 0), S);
     box.append(say); const fig = x.fig && figBox(x.fig);
     const toc = h("nav", { class: "mi-nav", "aria-label": "節" }, h("ol", {}, u.lesson.map((y, j) => h("li", {}, h("a", { href: at(u, "hajime", j + 1), "aria-current": j === i ? "page" : null }, h("span", { class: "no" }, String(j + 1)), tx("span", "", y.name))))));
-    const read_ = el("div", "mi-read" + (fig ? " two" : ""), el("div", "mi-prose", arr(x.body).map(t => tx("p", "", t))), fig);
+    const read_ = el("div", "mi-read" + (fig ? " two" : ""), el("div", "mi-prose", arr(x.body).map(t => typeof t?.draw === "function" ? zu(t) : tx("p", "", t))), fig);
 
     /* 例題。開いた行の数を記録しておき、続きから開く */
     let ex = null; if (x.ex) {
@@ -452,7 +457,7 @@ const michiPage = (() => {
         tail.replaceChildren(...all(k < N.length ? [more, h("button", { type: "button", class: "link", onclick: () => open(N.length) }, `残りの ${N.length - k} 行をすべて開く`)] : h("p", { class: "mi-ans", tabindex: "-1" }, h("span", { class: "mi-k" }, "答え"), tx("span", "", x.ex.a)))); };
       const open = to => { const a = k; k = to; paint(a, true); save(); const end = k === N.length; say.textContent = N.slice(a, k).map(l => `${plain(l[0])}。${plain(l[1])}`).join("。") + (end ? `。答え、${plain(x.ex.a)}` : ""); (end ? $(".mi-ans", tail) : more).focus({ preventScroll: true }); reveal(end ? tail : more); };
       const more = h("button", { type: "button", class: "btn", onclick: () => open(k + 1) }, "次の行"); paint(0);
-      ex = el("section", "mi-ex", h("h2", {}, "例題"), tx("p", "mi-exq", x.ex.q), lines, tail);
+      ex = el("section", "mi-ex", h("h2", {}, "例題"), tx("p", "mi-exq", wake(x.ex.q)), zus(x.ex.fig), lines, tail);
     }
 
     /* 確かめの 1 問と、次へ進む所 */
