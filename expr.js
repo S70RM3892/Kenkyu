@@ -55,7 +55,10 @@ const Expr = (() => {
   const near = (a, b) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
   function same(a, b, vars = []) {
     const f = parse(a, vars), g = parse(b, vars);
-    return (vars.length ? PTS : [{}]).every(v => near(f(v), g(v)));
+    if (vars.every(x => x === "n" || x === "p")) return (vars.length ? PTS : [{}]).every(v => near(f(v), g(v)));
+    /* x や a などの文字は、ばらばらの正の値で比べる。根号の中が負になるなど、答えの値が決まらない点は飛ばす */
+    const pts = [.37, .81, 1.43, 2.29, 3.71, 5.17].map((s, i) => Object.fromEntries(vars.map((x, j) => [x, s * (1 + j * (i % 2 ? .618 : -.271))]))).filter(v => Number.isFinite(g(v)));
+    return pts.length > 1 && pts.every(v => near(f(v), g(v)));
   }
   /* 答えが配列なら、順序を問わない値の集合として比べる */
   function match(input, ans, vars = []) {

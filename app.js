@@ -93,16 +93,18 @@ const KY = typeof KYOKA === "undefined" ? [] : KYOKA.list;
 const SUBJECTS = [
   { id: "sugaku", name: "数学", n: PROBLEMS.length, say: "証明と計算" },
   typeof EIGO !== "undefined" && { id: "eigo", name: "英語", n: EIGO.wayaku.length, say: "下線部和訳" },
-  typeof BUTSURI !== "undefined" && { id: "butsuri", name: "物理", n: BUTSURI.problems.length, say: "場面と法則" },
+  typeof PPROBLEMS !== "undefined" && { id: "butsuri", name: "物理", n: PPROBLEMS.length, say: "場面と法則" },
   ...KY.map(k => ({ id: k.id, name: k.name, n: k.problems.length, say: { kagaku: "理論と計算", kokugo: "読解と記述" }[k.id] || "" }))
 ].filter(Boolean);
+/* 単元の道（michi/）。まだ単元がないうちは、入口を出さない */
+const MI = typeof MICHI !== "undefined" && typeof michiPage === "function" ? MICHI.list : [], units = id => MI.filter(u => u.sub === id).length;
 const art = id => { const e = h("div", { class: "art" }); e.innerHTML = ART[id] || ""; return e; };
 /* 教科の色の帯。big は教科の入口、ふだんは細い帯 */
-const MATH_NAV = [["#sugaku", "問題"], ["#basics", "基礎"], ["#exam", "模試"], ["#own", "過去問の添削"]];
+const subNav = id => [...(units(id) ? [["#m-" + id, "単元の道"]] : []), ...(id === "sugaku" ? [["#sugaku", units(id) ? "二次の問題" : "問題"], ["#basics", units(id) ? "答案の基礎" : "基礎"], ["#exam", "模試"], ["#own", "過去問の添削"]] : units(id) ? [["#" + id, "二次の問題"]] : [])];
 function band(id, kids, big) {
-  const s = SUBJECTS.find(x => x.id === id), here = "#" + view.id;
+  const s = SUBJECTS.find(x => x.id === id), here = "#" + view.id, nav = view.name === "p" ? [] : subNav(id);
   return h("header", { class: "band full" + (big ? " big" : "") }, big && art(id), h("div", { class: "in" }, kids || h("p", { class: "band-name" }, s.name),
-    id === "sugaku" && view.name !== "p" && h("nav", { class: "sub", "aria-label": "数学のメニュー" }, MATH_NAV.map(([a, t]) => h("a", { href: a, "aria-current": a === here || (a === "#basics" && view.name === "c") || (a === "#exam" && view.name === "exam") ? "page" : null }, t)))));
+    nav.length > 0 && h("nav", { class: "sub", "aria-label": s.name + "のメニュー" }, nav.map(([a, t]) => h("a", { href: a, "aria-current": a === here || (a === "#m-" + id && view.name === "m") || (a === "#" + id && view.name === id) || (a === "#basics" && view.name === "c") || (a === "#exam" && view.name === "exam") ? "page" : null }, t)))));
 }
 
 /* ── 次に解く 1 題 ── */
@@ -122,7 +124,7 @@ function home() {
       h("p", { class: "hero-sum" }, h("span", {}, "いまの合計 ", sum), h("span", {}, "最大の記録 ", best)),
       h("div", { class: "row" }, h("a", { class: "btn primary", href: "#p-" + (any ? nx.p.id : "s21") }, any ? nx.lead + "：" + nx.p.title : "この問題を解く"), any && h("a", { class: "btn", href: "#p-s21" }, "この問題を解く")))));
   cleanup.push(heroFig(hero, (v, b) => { sum.textContent = v.toFixed(2); best.textContent = b.toFixed(2); }));
-  main.append(hero, h("nav", { class: "shelf full", "aria-label": "教科", style: "--n:" + SUBJECTS.length }, SUBJECTS.map(s => h("a", { href: "#" + s.id, "data-kyoka": s.id }, art(s.id), h("span", { class: "shelf-name" }, s.name), h("span", { class: "shelf-n" }, h("span", {}, s.say), h("b", {}, s.n + " 題"))))));
+  main.append(hero, h("nav", { class: "shelf full", "aria-label": "教科", style: "--n:" + SUBJECTS.length }, SUBJECTS.map(s => h("a", { href: "#" + s.id, "data-kyoka": s.id }, art(s.id), h("span", { class: "shelf-name" }, s.name), h("span", { class: "shelf-n" }, h("span", {}, s.say), h("b", {}, (units(s.id) ? units(s.id) + " 単元・" : "") + s.n + " 題"))))));
 
   /* 診断のしくみ。1 つの答案で見せる */
   const step = (n, t, bad) => h("li", { class: bad ? "bad" : "" }, h("span", {}, n), h("b", {}, t), mark(!bad));
@@ -341,10 +343,11 @@ function route() {
   const id = decodeURIComponent(location.hash.slice(1)) || "home"; cleanup.splice(0).forEach(f => f()); history_ = () => {}; main.replaceChildren(); let m, sub = "sugaku", run;
   const go = (name, f, s) => { view = { name, id }; run = f; if (s) sub = s; };
   if ((m = id.match(/^p-(\w+)$/)) && Object.hasOwn(PB, m[1])) go("p", () => problem(PB[m[1]])); else if ((m = id.match(/^c-(\w+)$/)) && Object.hasOwn(CAUSES, m[1])) go("c", () => cause(m[1])); else if (id === "own") go("own", ownPage); else if (id === "basics") go("basics", basics); else if ((m = id.match(/^exam(?:-(\d+))?$/))) go("exam", () => EXAM.page(m[1])); else if (id === "sugaku") go("sugaku", sugaku);
+  else if ((m = id.match(/^m-([a-z]+)(?:-([\w-]+))?$/)) && units(m[1])) go("m", () => michiPage(main, m[1], m[2]), m[1]);
   else if ((m = id.match(/^([a-z]+)(?:-([\w-]+))?$/)) && m[1] !== "sugaku" && SUBJECTS.some(s => s.id === m[1])) go(m[1], () => ({ eigo: () => eigoPage(main, m[2]), butsuri: () => butsuriPage(main, m[2]) }[m[1]] || (() => kyokaPage(main, m[1], m[2])))(), m[1]);
   else { view = { name: "home", id: "home" }; run = home; sub = "home"; }
   document.body.dataset.view = view.name; document.body.dataset.kyoka = sub;
-  if (!["home", "sugaku", "p"].includes(view.name)) main.append(band(sub, null, id === sub)); run();
+  if (!["home", "sugaku", "p"].includes(view.name)) main.append(band(sub, null, id === sub || id === "m-" + sub)); run();
   document.querySelectorAll(".top nav a").forEach(a => a.hash === "#" + sub ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }
 $(".top nav").append(...SUBJECTS.map(s => h("a", { href: "#" + s.id, "data-kyoka": s.id }, s.name)));
