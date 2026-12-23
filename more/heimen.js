@@ -1,0 +1,264 @@
+/* 追加問題: 平面図形 g11〜g15 */
+{
+const { make, seg, poly, path, dot, txt, f, plot, curve, clip, TAU } = FIGS.kit;
+const RAD = Math.PI / 180;
+const ring = (x, p, r, col, w = 1.5) => { x.beginPath(); x.arc(p[0], p[1], r, 0, TAU); x.strokeStyle = col; x.lineWidth = w; x.stroke(); };
+
+/* g11: 円に内接し、AB・AC が一定の三角形と、面積のグラフ */
+FIGS.g11 = host => {
+  const tri = st => { const A = st.a * RAD, q = st.k / 2 - Math.cos(A); if (q > 1 + 1e-9) return null; const D = Math.acos(Math.min(1, q)); return { A, B: (Math.PI - A + D) / 2, C: (Math.PI - A - D) / 2 }; };
+  return make(host, { id: "g11", label: "半径1の円に内接しAB・ACがkの三角形と、角Aに対する面積のグラフ", h: w => w > 440 ? 290 : 510, state: { k: 1, a: 60 },
+    controls: [{ id: "k", label: "k = AB・AC", min: .5, max: 3.5, step: .1, fmt: v => v.toFixed(1) }, { id: "a", label: "角 A", min: 10, max: 150, step: 1, fmt: v => v + "°" }],
+    draw(x, w, h, st, c) {
+      const two = w > 440, R = two ? Math.min(105, w * .19) : 100, O = two ? [w * .25, h / 2] : [w / 2, 130], t = tri(st);
+      ring(x, O, R, c.sub); dot(x, O, 2.5, c.sub);
+      if (t) { const at = (g, r) => [O[0] + r * Math.cos(g), O[1] - r * Math.sin(g)], g0 = 1.5 * Math.PI, G = [g0 + t.A + 2 * t.B, g0 - t.A, g0 + t.A], V = G.map(g => at(g, R));
+        poly(x, V, c.fill, c.noki, 2.2); V.forEach((p, i) => { dot(x, p, 4.5, i ? c.noki : c.red, c.paper); txt(x, "ABC"[i], at(G[i], R + 16), c.ink, { a: "center", b: 1, s: 15 }); }); }
+      else txt(x, "この角 A では作れません", [O[0], O[1] - 18], c.red, { a: "center", s: 13 });
+      const B = two ? [w * .5 + 34, 34, w * .5 - 50, h - 72] : [36, 292, w - 54, h - 330], P = plot(B, [0, 180], [0, 1.8]), S = d => st.k / 2 * Math.sin(d * RAD), lim = Math.acos(Math.max(-1, st.k / 2 - 1)) / RAD;
+      x.strokeStyle = c.line; x.lineWidth = 1; x.strokeRect(...B); txt(x, "三角形 ABC の面積", [B[0], B[1] - 14], c.sub, { s: 12 });
+      [0, 90, 180].forEach(v => txt(x, v + "°", [P(v, 0)[0], B[1] + B[3] + 13], c.sub, { a: "center", s: 12 })); txt(x, "角 A", [P(45, 0)[0], B[1] + B[3] + 13], c.sub, { a: "center", s: 12 });
+      [0, .5, 1, 1.5].forEach(v => txt(x, String(v), [B[0] - 6, P(0, v)[1]], c.sub, { a: "right", s: 11 }));
+      seg(x, P(90, 0), P(90, 1.8), c.line, 1, [4, 4]); path(x, curve(P, S, 0, 180, [0, 2]), c.sub, 1.2, [3, 5]); path(x, curve(P, S, 0, lim, [0, 2]), c.noki, 3);
+      dot(x, P(st.a, S(st.a)), 6, t ? c.red : c.paper, t ? c.paper : c.red); },
+    read(st) { const t = tri(st); return t ? `AB = ${f(2 * Math.sin(t.C), 2)}　AC = ${f(2 * Math.sin(t.B), 2)}　面積 = ${f(st.k / 2 * Math.sin(t.A), 3)}` : "点線の部分です。条件をみたす三角形がありません。"; } }); };
+FIG_TASKS.g11 = ["k = 1 で、面積が最大になる三角形は二等辺三角形か確かめる", "k を大きくすると、いつから A = 90° が使えなくなるか探す"];
+
+/* g12: 2点(0,1),(0,-1)を通る円の通過範囲 */
+FIGS.g12 = host => { const N = 50, scale = w => Math.min((w - 20) / 3.9, 104), init = { p: .5, i: 25, seen: Array(N + 1).fill(0) }; init.seen[25] = 1;
+  return make(host, { id: "g12", label: "中心がx軸上を0から1まで動き、点(0,1)を通る円の通った跡", h: w => Math.round(scale(w) * 3.1 + 10), state: init,
+    controls: [{ id: "p", label: "中心の x 座標 p", min: 0, max: 1, step: .02, fmt: v => v.toFixed(2), on: st => { const i = Math.round(st.p * N); for (let j = Math.min(i, st.i); j <= Math.max(i, st.i); j++) st.seen[j] = 1; st.i = i; } },
+      { type: "button", label: "跡を消す", act: st => { st.seen.fill(0); st.seen[st.i] = 1; } }],
+    draw(x, w, h, st, c) { const s = scale(w), ox = (w - 3.9 * s) / 2 + 1.3 * s, oy = h / 2, circ = (p, col, lw) => ring(x, [ox + p * s, oy], s * Math.hypot(1, p), col, lw);
+      const all = col => st.seen.forEach((v, i) => { if (v) circ(i / N, col, 2.4); });
+      x.globalAlpha = .45; clip(x, [0, 0, ox, h], () => all(c.red)); clip(x, [ox, 0, w - ox, h], () => all(c.noki)); x.globalAlpha = 1;
+      seg(x, [0, oy], [w, oy], c.line, 1); seg(x, [ox, 0], [ox, h], c.line, 1); seg(x, [ox, oy], [ox + s, oy], c.ink, 3);
+      circ(st.p, c.ink, 2); [[1, -1], [-1, 1]].forEach(([y, k]) => { dot(x, [ox, oy - y * s], 4, c.ink); txt(x, y > 0 ? "(0, 1)" : "(0, −1)", [ox - 6, oy - y * s + k * 13], c.ink, { a: "right", s: 12, halo: c.paper }); });
+      txt(x, "O", [ox - 8, oy + 12], c.sub, { a: "right" }); txt(x, "1", [ox + s, oy + 17], c.sub, { a: "center", halo: c.paper }); dot(x, [ox + st.p * s, oy], 6, c.red, c.paper); txt(x, "P", [ox + st.p * s, oy - 16], c.ink, { a: "center", b: 1, halo: c.paper }); },
+    read(st) { return `P (${f(st.p, 2)}, 0)　半径 ${f(Math.hypot(1, st.p), 3)}`; } }); };
+FIG_TASKS.g12 = ["p を 0 から 1 まで動かし、円が通った跡を塗る", "y 軸の右と左で、円のふくらみ方がどう違うか見る"];
+
+/* g13: 正三角形の3直線までの距離の和 */
+FIGS.g13 = host => { const q3 = Math.sqrt(3), H = q3 / 2, n = [[0, 1], [-H, -.5], [H, -.5]], dist = ([X, Y]) => [Y, (H - q3 * X - Y) / 2, (H + q3 * X - Y) / 2], sum = p => dist(p).reduce((a, d) => a + Math.abs(d), 0);
+  const T = (w, h) => { const s = Math.min(w / 2.9, h / 2.6); return { s, to: ([X, Y]) => [w / 2 + s * X, h / 2 - s * (Y - .43)], back: (a, b) => [(a - w / 2) / s, (h / 2 - b) / s + .43] }; };
+  const vert = (d, o) => { const v = [0, 0, 0]; v[d] = -H / 2; v[o] = 1.5 * H; return [(v[2] - v[1]) / q3, v[0]]; };
+  return make(host, { id: "g13", label: "正三角形の3辺を延長した直線と、動かせる点Pから3直線への垂線", h: w => w < 420 ? 300 : 380, state: { p: [.78, .36], tr: [], show: 0 },
+    drag(st, e) { if (!e.w) return; const p = T(e.w, e.h).back(Math.max(8, Math.min(e.w - 8, e.x)), Math.max(8, Math.min(e.h - 8, e.y))); st.p = p; st.tr.push(p); if (st.tr.length > 1500) st.tr.shift(); },
+    controls: [{ type: "choice", id: "show", label: "範囲の表示", options: [[0, "範囲をかくす"], [1, "範囲を見せる"]] }, { type: "button", label: "跡を消す", act: st => { st.tr = []; } }],
+    draw(x, w, h, st, c) { const { to } = T(w, h), V = [[0, H], [-.5, 0], [.5, 0]], p = to(st.p), d = dist(st.p);
+      if (st.show) poly(x, [vert(0, 1), vert(0, 2), vert(1, 2), vert(1, 0), vert(2, 0), vert(2, 1)].map(to), c.fill, c.noki, 1.2);
+      x.globalAlpha = .4; st.tr.forEach(q => { const k = sum(q) <= q3; dot(x, to(q), k ? 5 : 2.5, k ? c.noki : c.sub); }); x.globalAlpha = 1;
+      [[1, 2], [2, 0], [0, 1]].forEach(([i, j]) => { const a = V[i], b = V[j], u = [b[0] - a[0], b[1] - a[1]]; seg(x, to([a[0] - 4 * u[0], a[1] - 4 * u[1]]), to([b[0] + 4 * u[0], b[1] + 4 * u[1]]), c.sub, 1); });
+      poly(x, V.map(to), null, c.ink, 2.2);
+      d.forEach((v, i) => { const g = to([st.p[0] - v * n[i][0], st.p[1] - v * n[i][1]]); seg(x, p, g, v < -1e-9 ? c.red : c.noki, 2.6); dot(x, g, 3, v < -1e-9 ? c.red : c.noki); });
+      [["A", 0, 0, -18], ["B", 1, 0, 17], ["C", 2, 0, 17]].forEach(([s, i, a, b]) => { const g = to(V[i]); txt(x, s, [g[0] + a, g[1] + b], c.ink, { a: "center", b: 1, s: 15, halo: c.paper }); });
+      dot(x, p, 7, sum(st.p) <= q3 ? c.noki : c.paper, sum(st.p) <= q3 ? c.paper : c.sub); txt(x, "P", [p[0] + (p[0] > w - 26 ? -13 : 13), p[1] + (p[1] < 20 ? 12 : -12)], c.ink, { a: "center", b: 1, halo: c.paper }); },
+    read(st) { const s = sum(st.p), k = dist(st.p).filter(v => v < -1e-9).length; return `距離の和 ${f(s, 3)} ${s <= q3 ? "≦" : "＞"} √3　赤い垂線 ${k} 本`; } }); };
+FIG_TASKS.g13 = ["P を三角形の中で動かし、距離の和がどう変わるか見る", "赤い垂線が 1 本の場所と 2 本の場所で、和の増え方を比べる"];
+
+/* g14: 内接円の接点三角形と、辺の長さの比較 */
+FIGS.g14 = host => { const cmp = (fn, a) => { const v = a.map(d => fn(d / 2 * RAD)).sort((p, q) => q - p); return { v, ok: v[0] < v[1] + v[2] - 1e-12 }; }, ang = st => [st.A, st.B, 180 - st.A - st.B];
+  return make(host, { id: "g14", label: "三角形ABCの内接円の接点を結ぶ三角形と、最長の辺と残り2辺の和を比べる棒", h: 366, state: { A: 70, B: 60 },
+    controls: [{ id: "A", label: "角 A", min: 10, max: 160, step: 1, fmt: v => v + "°", on: st => { st.B = Math.min(st.B, 170 - st.A); } }, { id: "B", label: "角 B", min: 10, max: 160, step: 1, fmt: v => v + "°", on: st => { st.A = Math.min(st.A, 170 - st.B); } }],
+    draw(x, w, h, st, c) { const r = 62, O = [w / 2, 150], a = ang(st), gD = 270, gE = gD + 180 - a[2], gF = gE + 180 - a[0], at = (g, R) => [O[0] + R * Math.cos(g * RAD), O[1] - R * Math.sin(g * RAD)], K = [gD, gE, gF], box = [0, 0, w, 238];
+      clip(x, box, () => { K.forEach(g => { const p = at(g, r), u = [Math.sin(g * RAD), Math.cos(g * RAD)]; seg(x, [p[0] - 900 * u[0], p[1] - 900 * u[1]], [p[0] + 900 * u[0], p[1] + 900 * u[1]], c.sub, 1.3); });
+        [[(gE + gF) / 2, a[0], "A"], [(gF + gD + 360) / 2, a[1], "B"], [(gD + gE) / 2, a[2], "C"]].forEach(([g, d, s]) => { const R = r / Math.sin(d / 2 * RAD), p = at(g, R), o = at(g, R + 14), q = o[0] > 9 && o[0] < w - 9 && o[1] > 9 && o[1] < 231 ? o : at(g, R - 24); if (p[0] > 4 && p[0] < w - 4 && p[1] > 4) txt(x, s, q, c.ink, { a: "center", b: 1, s: 15, halo: c.paper }); }); });
+      ring(x, O, r, c.line, 1.5); poly(x, K.map(g => at(g, r)), c.fill, c.noki, 2.4); K.forEach(g => dot(x, at(g, r), 4, c.noki, c.paper));
+      const u = (w - 24) / 2; [["(P) cos", Math.cos, 252], ["(Q) sin", Math.sin, 316]].forEach(([s, fn, y]) => { const { v, ok } = cmp(fn, a), col = ok ? c.noki : c.red;
+        txt(x, `${s}：最長 ${f(v[0], 2)}、残り 2 辺の和 ${f(v[1] + v[2], 2)}`, [12, y], c.ink, { s: 13 }); x.fillStyle = col; x.fillRect(12, y + 13, u * v[0], 9); x.fillStyle = c.sub; x.fillRect(12, y + 26, u * v[1] - 1, 9); x.fillRect(12 + u * v[1] + 1, y + 26, u * v[2] - 1, 9); }); },
+    read(st) { const a = ang(st), t = fn => cmp(fn, a).ok ? "作れる" : "作れない"; return `C = ${a[2]}°　(P) ${t(Math.cos)}　(Q) ${t(Math.sin)}`; } }); };
+FIG_TASKS.g14 = ["(Q) の棒が赤くなる三角形 ABC を見つける", "円の中の青い三角形の角は、A, B, C とどんな関係か調べる"];
+
+/* g15: 弦を1辺とする正方形の頂点 R の跡 */
+FIGS.g15 = host => { const R0 = (th, al, d) => { const a = [Math.cos(al * RAD), Math.sin(al * RAD)], b = [Math.cos((al + th) * RAD), Math.sin((al + th) * RAD)], u = [-d * (b[1] - a[1]), d * (b[0] - a[0])]; return { a, b, r: [b[0] + u[0], b[1] + u[1]], s: [a[0] + u[0], a[1] + u[1]] }; };
+  const move = st => { if (st.d !== st.ld) st.tr.push(null); const n = Math.max(1, Math.ceil(Math.max(Math.abs(st.th - st.lt), Math.abs(st.al - st.la)) / 2)); for (let i = 0; i <= n; i++) st.tr.push(R0(st.lt + (st.th - st.lt) * i / n, st.la + (st.al - st.la) * i / n, st.d).r); st.lt = st.th; st.la = st.al; st.ld = st.d; if (st.tr.length > 9000) st.tr.splice(0, 3000); };
+  return make(host, { id: "g15", label: "単位円の弦PQを1辺とする正方形PQRSと、頂点Rの跡", h: w => Math.min(370, w), state: { th: 120, al: 200, d: 1, lt: 120, la: 200, ld: 1, tr: [] },
+    controls: [{ id: "th", label: "P から Q への角", min: 5, max: 355, step: 5, fmt: v => v + "°", on: move }, { id: "al", label: "全体の向き", min: 0, max: 360, step: 5, fmt: v => v + "°", on: move }, { type: "choice", id: "d", label: "正方形の向き", options: [[1, "反時計回り"], [-1, "時計回り"]] },
+      { type: "button", label: "形を変えずに 1 周", act: st => { st.tr.push(null); for (let i = 0; i <= 120; i++) st.tr.push(R0(st.th, st.al + 3 * i, st.d).r); st.tr.push(null); } }, { type: "button", label: "跡を消す", act: st => { st.tr = []; } }],
+    draw(x, w, h, st, c) { const s = (Math.min(w, h) / 2 - 16) / 2.42, to = p => [w / 2 + s * p[0], h / 2 - s * p[1]], q = R0(st.th, st.al, st.d), V = [q.a, q.b, q.r, q.s], O = to([0, 0]);
+      x.globalAlpha = .5; path(x, st.tr.map(p => p && to(p)), c.red, 3); x.globalAlpha = 1; ring(x, O, s, c.sub, 1.6);
+      x.globalAlpha = .75; poly(x, V.map(to), c.fill); x.globalAlpha = 1; poly(x, V.map(to), null, c.noki, 2); seg(x, O, to(q.r), c.red, 1.6, [5, 4]); dot(x, O, 3, c.ink);
+      const m = [(q.a[0] + q.r[0]) / 2, (q.a[1] + q.r[1]) / 2]; V.forEach((p, i) => { const g = to(p), k = to(m), L = Math.hypot(g[0] - k[0], g[1] - k[1]) || 1, e = 13 / L; dot(x, g, i === 2 ? 6 : 4.5, i === 2 ? c.red : c.noki, c.paper); txt(x, "PQRS"[i], [g[0] + (g[0] - k[0]) * e, g[1] + (g[1] - k[1]) * e], c.ink, { a: "center", b: 1, s: 14, halo: c.paper }); });
+      const l = Math.hypot(O[0] - to(m)[0], O[1] - to(m)[1]) || 1; txt(x, "O", [O[0] + (O[0] - to(m)[0]) / l * 12, O[1] + (O[1] - to(m)[1]) / l * 12], c.sub, { a: "center", halo: c.paper }); },
+    read(st) { const q = R0(st.th, st.al, st.d); return `OR = ${f(Math.hypot(...q.r), 3)}`; } }); };
+FIG_TASKS.g15 = ["「P から Q への角」を動かし、OR が最大と最小になる形を探す", "形を決めて 1 周させ、角を変えてまた 1 周させる。塗れない場所はどこか"];
+
+PROBLEMS.push(
+{ id: "g11", field: "平面図形", title: "2 辺の積が一定の三角形", scope: "文理共通", min: 30, lv: 3, fig: "g11",
+  st: R`$k$ を $0<k<4$ をみたす定数とする。半径 1 の円に内接する三角形 ABC が、$AB\cdot AC=k$ をみたしながら動く。三角形 ABC の面積の最大値を $k$ を用いて表せ。`,
+  plan: { q: "最初の一手として、いちばん見込みがあるのは？", opts: [
+    { t: R`面積を $\frac k2\sin A$ と表し、条件をみたす三角形で角 $A$ が動ける範囲を調べる`, ok: 1, why: R`積 $AB\cdot AC$ が決まっているので、面積を決めるのは $\sin A$ だけです。残る仕事は $A$ の範囲を求めることです。` },
+    { t: R`$\sin A\le1$ だから、最大値は $\frac k2$ とする`, c: "eq", why: R`$A=90^\circ$ の三角形が条件をみたすとは限りません。直角なら $AB^2+AC^2=4$ なので、$AB\cdot AC$ は 2 以下です。` },
+    { t: R`$B$ と $C$ は対等だから、$AB=AC$ のときに最大になるとする`, c: "ground", why: R`$k=1$ のとき、$AB=AC$ の三角形の面積は $\frac{\sqrt3}4$ ですが、直角三角形なら $\frac12$ になります。対称な形が最大とは限りません。` },
+    { t: R`$AB=x,\ AC=\frac kx$ とおき、$BC$ も $x$ で表して面積を $x$ の関数にする`, c: "fix", why: R`間違いではありませんが、余弦定理と外接円の条件を組み合わせると根号の入った式になります。面積が $\sin A$ だけで決まることを使うと避けられます。` } ] },
+  key: { q: R`条件をみたす三角形が作れるための、角 $A$ についての条件は？`, opts: [
+    { t: R`$\cos A\ge\frac k2-1$`, ok: 1, why: R`$4\sin B\sin C=k$ を積和の公式で直すと $\cos(B-C)+\cos A=\frac k2$ です。$\cos(B-C)\le1$ からこの条件が出ます。` },
+    { t: R`$\cos A\le\frac k2-1$`, c: "alg", why: R`$\cos A=\frac k2-\cos(B-C)$ で、引く量が 1 以下です。だから $\cos A$ は $\frac k2-1$ 以上になります。` },
+    { t: R`$\cos A=\frac k2-1$`, c: "case", why: R`これは $B=C$ のときだけの式です。$B\ne C$ の三角形も条件をみたします。` },
+    { t: R`条件はなく、$0^\circ<A<180^\circ$ のすべてで作れる`, c: "dom", why: R`$k=3$ で $A=90^\circ$ とすると $AB\cdot AC\le2$ となり、作れません。$A$ には制限があります。` } ] },
+  calc: [
+    { q: R`$A=90^\circ$ の三角形が条件をみたすような $k$ のうち、最大のものは？`, ans: "2", hint: R`$A=90^\circ$ なら BC は直径で、$AB^2+AC^2=4$ です。`,
+      traps: [["4", R`$AB\le2,\ AC\le2$ を別々に使っています。直角のときに両方が 2 になることはありません。`, "eq"], ["sqrt(2)", R`それは $AB=AC$ のときの辺の長さです。$k$ は 2 辺の積です。`, "trans"]], after: R`$AB\cdot AC\le\frac{AB^2+AC^2}2=2$ です。$k=2$ が場合分けの境目になります。` },
+    { q: R`$k=1$ のとき、面積の最大値は？`, ans: "1/2", hint: R`$\cos A\ge-\frac12$ なので、$A=90^\circ$ が使えます。`,
+      traps: [["sqrt(3)/4", R`$AB=AC$ の三角形（$A=120^\circ$）の面積です。$A=90^\circ$ にするともっと大きくなります。`, "ground"], ["1", R`面積の公式の $\frac12$ を忘れています。`, "alg"]], after: R`$AB\cdot AC=1,\ AB^2+AC^2=4$ をみたす、二等辺でない直角三角形です。` },
+    { q: R`$k=3$ のとき、面積の最大値は？`, ans: "3*sqrt(3)/4", hint: R`$\cos A\ge\frac12$ です。この範囲で $\sin A$ が最大になるのは、どんなときですか。`,
+      traps: [["3/2", R`$A=90^\circ$ としています。$k=3$ では $\cos A\ge\frac12$ なので、$A\le60^\circ$ です。`, "dom"], ["3*sqrt(3)/2", R`面積の公式の $\frac12$ を忘れています。`, "alg"]], after: R`$A=60^\circ,\ AB=AC=\sqrt3$ の正三角形です。` } ],
+  hole: { lines: [
+    { t: R`正弦定理より $AB=2\sin C,\ AC=2\sin B$ で、三角形 ABC の面積は $S=\frac k2\sin A$ である。`, why: R`外接円の半径が 1 なので、辺の長さは正弦の 2 倍です。面積の式も正しいです。` },
+    { t: R`$4\sin B\sin C=k$ と $B+C=180^\circ-A$ より $\cos(B-C)+\cos A=\frac k2$ である。`, why: R`$2\sin B\sin C=\cos(B-C)-\cos(B+C)$ で、$\cos(B+C)=-\cos A$ です。` },
+    { t: R`$\cos(B-C)\le1$ より、$\cos A\ge\frac k2-1$ である。`, why: "必要条件として正しいです。" },
+    { t: R`$\sin A$ は $A=90^\circ$ のとき最大値 1 をとるから、$S$ の最大値は $\frac k2$ である。`, bad: 1 },
+    { t: R`たとえば $k=1$ のとき、この値は $\frac12$ で、$AB=AC$ の三角形の面積 $\frac{\sqrt3}4$ より大きい。`, why: R`$k=1$ で $AB=AC$ なら $A=120^\circ$、面積は $\frac12\sin120^\circ=\frac{\sqrt3}4$ です。比べ方は正しいです。` } ],
+    c: "dom", fix: R`$A=90^\circ$ が前の行の範囲に入るのは $0\ge\frac k2-1$、つまり $k\le2$ のときだけです。$k>2$ では $A$ は鋭角に限られ、$\cos A=\frac k2-1$ のときに最大になります。$k\le2$ の場合も、$A=90^\circ$ の三角形が実際に作れることを書く必要があります。` },
+  model: [
+    R`外接円の半径が 1 だから、正弦定理より $AB=2\sin C,\ AC=2\sin B$。よって条件は $4\sin B\sin C=k$ と同値である。また、三角形 ABC の面積を $S$ とすると $S=\dfrac12AB\cdot AC\sin A=\dfrac k2\sin A$。`,
+    R`$2\sin B\sin C=\cos(B-C)-\cos(B+C)=\cos(B-C)+\cos A$ だから、条件は $\cos(B-C)+\cos A=\dfrac k2$ …① と書ける。`,
+    R`**$A$ の範囲** ①と $\cos(B-C)\le1$ より $\cos A\ge\dfrac k2-1$ …② が必要である。逆に、$0^\circ<A<180^\circ$ が②をみたすとする。$k>0$ だから $-\cos A<\dfrac k2-\cos A\le1$ であり、$-\cos A=\cos(180^\circ-A)$ だから、$\cos\delta=\dfrac k2-\cos A,\ 0^\circ\le\delta<180^\circ-A$ をみたす $\delta$ がある。`,
+    R`$B=\dfrac{180^\circ-A+\delta}2,\ C=\dfrac{180^\circ-A-\delta}2$ とすると、$B>0^\circ,\ C>0^\circ,\ A+B+C=180^\circ$ で①が成り立つ。3 つの角が $A,B,C$ で半径 1 の円に内接する三角形は、条件をみたす。したがって、$A$ のとりうる範囲は②である。`,
+    R`**(i) $0<k\le2$ のとき** $\dfrac k2-1\le0$ だから、$A=90^\circ$ は②をみたす。$\sin A\le1$ だから、$S$ は $A=90^\circ$ のとき最大値 $\dfrac k2$ をとる。`,
+    R`**(ii) $2<k<4$ のとき** $0<\dfrac k2-1<1$ だから、②をみたす $A$ は鋭角である。このとき $\sin A=\sqrt{1-\cos^2A}$ は $\cos A$ が最小のとき最大で、最大値は $\sqrt{1-\left(\dfrac k2-1\right)^2}=\dfrac{\sqrt{k(4-k)}}2$。よって $S$ の最大値は $\dfrac{k\sqrt{k(4-k)}}4$。`,
+    R`以上より、最大値は $0<k\le2$ のとき $\dfrac k2$、$2<k<4$ のとき $\dfrac{k\sqrt{k(4-k)}}4$。` ],
+  note: R`2 つの式は $k=2$ でどちらも 1 になり、つながっています。場合分けの境目で値が一致するかは、10 秒でできる検算です。$k>2$ で最大になるのは $B=C$、つまり二等辺三角形のときです。対称な形が最大になるかどうかが、$k$ の値で変わります。` },
+
+{ id: "g12", field: "平面図形", title: "2 点を通りながら動く円", scope: "文理共通", min: 25, lv: 2, fig: "g12",
+  st: R`座標平面上で、点 P が 2 点 $(0,0),\ (1,0)$ を結ぶ線分上（両端を含む）を動く。P を中心とし、点 $(0,1)$ を通る円の円周が通過する範囲を求め、その面積を求めよ。`,
+  plan: { q: "最初の一手として、いちばん見込みがあるのは？", opts: [
+    { t: R`P$(p,0)$ とし、円の方程式を $p$ の方程式と見て、$0\le p\le1$ に解をもつ条件を求める`, ok: 1, why: R`「点 $(x,y)$ を通る円がある」を「$p$ が存在する」と言いかえます。$p^2$ が消えて $p$ の 1 次方程式になるので、計算も軽くなります。` },
+    { t: R`いちばん大きい円といちばん小さい円の間だから、面積は $2\pi-\pi$ とする`, c: "ground", why: R`大きい円が小さい円を含んでいれば正しい考えです。この 2 つの円は 2 点で交わっていて、小さい円の一部は大きい円の外にあります。` },
+    { t: R`$p=\dfrac{x^2+y^2-1}{2x}$ として、$0\le p\le1$ から $0\le x^2+y^2-1\le2x$ とする`, c: "case", why: R`$p$ について解く方針は良いのですが、分母を払うところで $x$ の符号を見ていません。$x<0$ では不等号の向きが逆になり、$x=0$ では割れません。` },
+    { t: R`$p=0,\ \frac12,\ 1$ の円を描き、間を埋めた形を答えとする`, c: "ground", why: "予想を立てるには良い方法です。ただし、間の円がその範囲からはみ出さないことと、範囲を埋めつくすことの説明が要ります。" } ] },
+  key: { q: R`円の方程式は $x^2+y^2-1=2px$ となる。$x<0$ の点 $(x,y)$ を通る円が $0\le p\le1$ にあるための条件は？`, opts: [
+    { t: R`$2x\le x^2+y^2-1\le0$`, ok: 1, why: R`$x<0$ のとき、$p$ が 0 から 1 まで動くと $2px$ は 0 から $2x$ まで減ります。` },
+    { t: R`$0\le x^2+y^2-1\le2x$`, c: "case", why: R`$x<0$ なら $2x<0$ なので、これをみたす点はありません。負の数をかけると不等号の向きが変わります。` },
+    { t: R`$x^2+y^2-1\le0$`, c: "nec", why: R`$p\ge0$ だけを使った条件です。$p\le1$ からもう 1 つ不等式が出ます。` },
+    { t: R`$x<0$ の点は通らない`, c: "ground", why: R`$p=0$ の円は単位円で、$x<0$ の部分も通ります。中心が右に動いても、円の左側は残ります。` } ] },
+  calc: [
+    { q: R`通過範囲のうち、$x<0$ の部分の面積は？`, ans: "1", hint: R`単位円の左半分から、円 $(x-1)^2+y^2=2$ の $x<0$ の部分（弓形）を引きます。弓形の中心角は $90^\circ$ です。`,
+      traps: [["pi/2", R`単位円の左半分をそのまま答えています。$p\le1$ の条件から、弓形の部分は通りません。`, "nec"], ["pi/2-1", R`それは引くほうの弓形の面積です。`, "trans"]], after: R`弓形は $\frac14\cdot2\pi-1=\frac\pi2-1$ なので、$\frac\pi2-\left(\frac\pi2-1\right)=1$ です。` },
+    { q: "通過範囲全体の面積は？", ans: "pi+2", hint: R`$x>0$ の部分は、円 $(x-1)^2+y^2=2$ の $x>0$ の部分から単位円の右半分を除いたものです。`,
+      traps: [["pi+1", R`$x<0$ の部分が抜けています。`, "case"], ["pi", R`円の面積の差 $2\pi-\pi$ です。小さい円の一部は、大きい円の外にはみ出しています。`, "ground"], ["3*pi/2+2", R`$x>0$ の部分から、単位円の右半分を除くのを忘れています。$p\ge0$ の条件です。`, "nec"]], after: R`$x>0$ の部分は $2\pi-\left(\frac\pi2-1\right)-\frac\pi2=\pi+1$ で、左の 1 と合わせて $\pi+2$ です。` } ],
+  hole: { lines: [
+    { t: R`P$(p,0)\ (0\le p\le1)$ とすると、円の方程式は $(x-p)^2+y^2=p^2+1$、すなわち $x^2+y^2-1=2px$ …① である。`, why: R`半径の 2 乗は、P と $(0,1)$ の距離の 2 乗 $p^2+1$ です。` },
+    { t: R`点 $(x,y)$ が求める範囲に含まれる条件は、①をみたす $p$ が $0\le p\le1$ に存在することである。`, why: "通過範囲を、存在する条件に言いかえています。" },
+    { t: R`$x=0$ のとき、①は $p$ によらず $y^2=1$ だから、範囲に含まれるのは $(0,1),\ (0,-1)$ だけである。`, why: R`$x=0$ を別に調べています。どの円もこの 2 点を通ります。` },
+    { t: R`$x\ne0$ のとき、$p=\frac{x^2+y^2-1}{2x}$ だから、$0\le p\le1$ より $0\le x^2+y^2-1\le2x$ である。`, bad: 1 },
+    { t: R`よって、求める範囲は円 $x^2+y^2=1$ の周と外部、かつ円 $(x-1)^2+y^2=2$ の周と内部で、面積は $\pi+1$ である。`, why: "上の行を認めれば、範囲の読みかえも面積の計算も正しいです。" } ],
+    c: "case", fix: R`$2x$ をかけるとき、$x<0$ なら不等号の向きが変わり、$2x\le x^2+y^2-1\le0$ となります。これは単位円の内部で円 $(x-1)^2+y^2=2$ の外部という三日月形で、面積は 1 です。正しい面積は $\pi+2$ です。` },
+  model: [
+    R`P$(p,0)\ (0\le p\le1)$ とする。円の半径の 2 乗は $p^2+1$ だから、円の方程式は $(x-p)^2+y^2=p^2+1$、すなわち $x^2+y^2-1=2px$ …①。点 $(x,y)$ が求める範囲に含まれるための必要十分条件は、①をみたす $p$ が $0\le p\le1$ に存在することである。`,
+    R`**(i) $x=0$ のとき** ①は $y^2=1$ となるから、含まれる点は $(0,1),\ (0,-1)$ である。`,
+    R`**(ii) $x>0$ のとき** $2px$ は 0 から $2x$ までのすべての値をとるから、条件は $0\le x^2+y^2-1\le2x$、すなわち $x^2+y^2\ge1$ かつ $(x-1)^2+y^2\le2$。`,
+    R`**(iii) $x<0$ のとき** $2px$ は $2x$ から 0 までのすべての値をとるから、条件は $2x\le x^2+y^2-1\le0$、すなわち $x^2+y^2\le1$ かつ $(x-1)^2+y^2\ge2$。`,
+    R`$C_1:x^2+y^2=1$、$C_2:(x-1)^2+y^2=2$ とおくと、2 円はともに $(0,1),\ (0,-1)$ を通る。求める範囲は、$x\ge0$ では $C_1$ の周と外部かつ $C_2$ の周と内部、$x\le0$ では $C_1$ の周と内部かつ $C_2$ の周と外部である（境界はすべて含む）。`,
+    R`**面積** $C_2$ の中心 $(1,0)$ から 2 点 $(0,1),\ (0,-1)$ を見る角は $90^\circ$ だから、$C_2$ の内部で $x<0$ の部分は弓形で、その面積は $\dfrac14\cdot2\pi-\dfrac12(\sqrt2)^2=\dfrac\pi2-1$。`,
+    R`$x>0$ では $x^2+y^2\le1$ なら $x^2+y^2\le1+2x$ だから、$C_1$ の内部は $C_2$ の内部に含まれる。よって面積は $\left\{2\pi-\left(\dfrac\pi2-1\right)\right\}-\dfrac\pi2=\pi+1$。$x<0$ では同様に $C_2$ の内部が $C_1$ の内部に含まれるから、面積は $\dfrac\pi2-\left(\dfrac\pi2-1\right)=1$。`,
+    R`したがって、求める面積は $(\pi+1)+1=\pi+2$。` ],
+  note: R`①が $p$ の 1 次式になるのは、どの円も 2 点 $(0,\pm1)$ を通るからです。左側の三日月形の面積は、3 点 $(1,0),\ (0,1),\ (0,-1)$ を頂点とする直角二等辺三角形の面積 1 と等しくなっています。これは「ヒポクラテスの月形」とよばれる図形です。` },
+
+{ id: "g13", field: "平面図形", title: "3 直線までの距離の和", scope: "文理共通", min: 35, lv: 3, fig: "g13",
+  st: R`1 辺の長さが 1 の正三角形 ABC がある。この三角形を含む平面上の点 P に対し、P から 3 直線 BC, CA, AB までの距離の和を $s$ とする。$s\le\sqrt3$ をみたす点 P 全体がつくる図形の面積を求めよ。`,
+  plan: { q: "最初の一手として、いちばん見込みがあるのは？", opts: [
+    { t: "距離に符号をつけ（三角形のある側を正とする）、符号つきの和が一定であることを使って場合を分ける", ok: 1, why: "符号つきの距離の和は、P がどこにあっても三角形の高さに等しくなります。すると、直線を越えた分だけが和を増やすとわかります。" },
+    { t: R`正三角形では 3 辺までの距離の和は高さに等しいから、$s$ はつねに $\frac{\sqrt3}2$ とする`, c: "ground", why: "その性質が使えるのは、P が三角形の周か内部にあるときです。外部では和が高さより大きくなります。" },
+    { t: "座標を入れて絶対値を 3 つ含む不等式を作り、絶対値を外して領域を 1 つずつ図示する", c: "fix", why: "間違いではなく、最後まで進めば同じ答えになります。ただし 7 つの領域ごとに直線の式が出ます。符号つきの和が一定であることと対称性を使うと、3 種類で済みます。" },
+    { t: "3 直線について対称だから、図形は三角形の中心を中心とする円だと考える", c: "ground", why: R`$120^\circ$ の回転で重なる図形は、円に限りません。距離は座標の 1 次式の絶対値なので、境界は線分の集まりになります。` } ] },
+  key: { q: R`三角形の高さを $h$ とし、P から直線 BC までの符号つき距離を $x$ とする。P が直線 BC だけを越えて $x<0$ であるとき、$s$ は？`, opts: [
+    { t: R`$h-2x$`, ok: 1, why: R`残りの 2 つの距離の和は $h-x$ で、BC までの距離は $-x$ です。足すと $h-2x$ になります。` },
+    { t: R`$h$`, c: "ground", why: R`一定なのは符号つきの和です。$x<0$ のとき、実際の距離は $-x$ です。` },
+    { t: R`$h-x$`, c: "case", why: R`それは CA と AB までの距離の和です。BC までの距離 $-x$ も足します。` },
+    { t: R`$h+2x$`, c: "alg", why: R`$x<0$ なので、これでは高さ $h$ より小さくなります。符号の外し方を見直しましょう。` } ] },
+  calc: [
+    { q: R`P が直線 BC だけを越えた側にあるとき、$s\le\sqrt3$ となるのは、BC からの距離がいくつ以下のとき？`, ans: "sqrt(3)/4", hint: R`$h=\frac{\sqrt3}2$ で、BC からの距離を $d$ とすると $s=h+2d$ です。`,
+      traps: [["sqrt(3)/2", R`$s=h+d$ としています。BC から $d$ だけ離れると、残りの 2 つの距離の和も $d$ だけ増えます。`, "alg"], ["sqrt(3)", "BC までの距離だけで考えています。CA と AB までの距離も足します。", "trans"]], after: R`この部分は、平行な 2 辺が 1 と $\frac32$、高さが $\frac{\sqrt3}4$ の台形で、面積は $\frac{5\sqrt3}{16}$ です。` },
+    { q: R`P が 2 直線 BC, CA の両方を越えた側（頂点 C の先）にあるとき、条件をみたす部分の面積は？`, ans: "sqrt(3)/16", hint: R`AB からの符号つき距離を $z$ とすると $s=2z-h$ です。$z$ はいくつ以下ですか。`,
+      traps: [["sqrt(3)/4", R`$s=z$ として $z\le2h$ としています。BC と CA までの距離も足します。`, "trans"], ["sqrt(3)/8", R`もとの三角形との相似比が $\frac12$ なので、面積比は $\frac14$ です。`, "alg"]], after: R`$z\le\frac32h$ なので、C を頂点とする高さ $\frac h2$ の正三角形です。` },
+    { q: "求める図形の面積は？", ans: "11*sqrt(3)/8", hint: "三角形 1 つ、台形 3 つ、小さい正三角形 3 つの和です。",
+      traps: [["19*sqrt(3)/16", "2 直線を越えた側、つまり頂点の先の 3 つの部分が抜けています。", "case"], ["25*sqrt(3)/16", R`大きい正三角形の全体を答えています。2 直線を越えた側では、$z\le\frac32h$ の条件で角が切り落とされます。`, "case"], ["sqrt(3)/4", "三角形 ABC の周と内部だけを数えています。", "case"]], after: R`$\frac{\sqrt3}4+3\cdot\frac{5\sqrt3}{16}+3\cdot\frac{\sqrt3}{16}=\frac{22\sqrt3}{16}$ です。図形は六角形になります。` } ],
+  hole: { lines: [
+    { t: R`$A\left(0,\frac{\sqrt3}2\right),\ B\left(-\frac12,0\right),\ C\left(\frac12,0\right)$ と座標をとる。P$(X,Y)$ と直線 BC の距離に、A と同じ側なら正、反対側なら負の符号をつけたものを $x$ とし、CA, AB についても同様に $y,z$ を定める。$x=Y,\ y=\frac{\sqrt3-2\sqrt3X-2Y}4,\ z=\frac{\sqrt3+2\sqrt3X-2Y}4$ だから、$x+y+z$ はつねに三角形の高さ $\frac{\sqrt3}2$ に等しい。`, why: R`符号つきの距離を座標の 1 次式で表しています。足すと $X,Y$ が消えて、一定になります。` },
+    { t: R`P が三角形の周または内部にあるとき、$s=x+y+z=\frac{\sqrt3}2\le\sqrt3$ だから、すべて条件をみたす。`, why: "符号がすべて 0 以上なので、和がそのまま距離の和です。" },
+    { t: R`P が三角形の外部にあるとき、$x,y,z$ のうち 1 つだけが負である。たとえば $x<0$ なら $s=\frac{\sqrt3}2-2x$ だから、条件は $-x\le\frac{\sqrt3}4$ となる。`, bad: 1 },
+    { t: R`$x<0,\ y\ge0,\ z\ge0$ でこの条件をみたす部分は、平行な 2 辺が $1,\ \frac32$、高さが $\frac{\sqrt3}4$ の台形で、面積は $\frac{5\sqrt3}{16}$ である。`, why: R`直線 AB, AC の延長にはさまれた部分なので、A からの高さの比 $1:\frac32$ が辺の比になります。` },
+    { t: R`3 つの辺について同様だから、面積は $\frac{\sqrt3}4+3\cdot\frac{5\sqrt3}{16}=\frac{19\sqrt3}{16}$ である。`, why: "上の行までを認めれば、足し算は正しいです。" } ],
+    c: "case", fix: R`頂点の先では、2 つが同時に負になります。たとえば $x<0,\ y<0$ のとき $s=-x-y+z=2z-\frac{\sqrt3}2$ で、条件は $z\le\frac{3\sqrt3}4$ です。この部分は 1 辺 $\frac12$ の正三角形で、面積 $\frac{\sqrt3}{16}$ が 3 つ加わります。` },
+  model: [
+    R`$h=\dfrac{\sqrt3}2$ とし、$A(0,h),\ B\left(-\dfrac12,0\right),\ C\left(\dfrac12,0\right)$ と座標をとる。P$(X,Y)$ に対し $x=Y,\ y=\dfrac{h-\sqrt3X-Y}2,\ z=\dfrac{h+\sqrt3X-Y}2$ とおくと、P から直線 BC, CA, AB までの距離は、それぞれ $|x|,\ |y|,\ |z|$ である。符号は、P が直線について三角形と同じ側にあるとき正、反対側にあるとき負である。`,
+    R`このとき $x+y+z=h$ …① が、P の位置によらず成り立つ。①より、$x,y,z$ がすべて負になることはない。条件は $|x|+|y|+|z|\le\sqrt3=2h$ である。もとの三角形の面積を $T=\dfrac{\sqrt3}4$ とする。`,
+    R`**(i) $x,y,z$ がすべて 0 以上のとき** P は三角形 ABC の周または内部にあり、$s=h\le2h$ だからすべて条件をみたす。面積は $T$。`,
+    R`**(ii) 1 つだけが負のとき** $x<0$ とすると $s=-x+y+z=h-2x$ だから、条件は $x\ge-\dfrac h2$。P の範囲は、直線 AB, AC と、BC に平行で A からの距離が $\dfrac32h$ の直線で囲まれた正三角形から、三角形 ABC を除いた部分である。面積は $\left(\dfrac94-1\right)T=\dfrac54T$。`,
+    R`$y<0$ のとき、$z<0$ のときも同じ形になるから、(ii) の面積の和は $\dfrac{15}4T$。`,
+    R`**(iii) 2 つが負のとき** $x<0,\ y<0$ とすると $s=-x-y+z=2z-h$ だから、条件は $z\le\dfrac32h$。C は $z=h$ の点だから、P の範囲は、直線 BC, CA と、AB に平行で C から $\dfrac h2$ だけ離れた直線で囲まれた正三角形である。三角形 ABC との相似比は $\dfrac12$ だから、面積は $\dfrac14T$。ほかの 2 つの頂点でも同様だから、和は $\dfrac34T$。`,
+    R`境界の線分の面積は 0 だから、求める面積は $T+\dfrac{15}4T+\dfrac34T=\dfrac{11}2T=\dfrac{11\sqrt3}8$。` ],
+  note: R`場合分けを減らす方法もあります。$|x|+|y|+|z|$ は、$\pm x\pm y\pm z$ の 8 通りの値のうち最大のものです。だから、条件は「8 通りがすべて $2h$ 以下」と同値です。①を使うと、$x,y,z$ がすべて $-\frac h2$ 以上 $\frac32h$ 以下、とまとまります。` },
+
+{ id: "g14", field: "平面図形", title: "半角の余弦と正弦でつくる三角形", scope: "文理共通", min: 30, lv: 3, fig: "g14",
+  st: R`三角形 ABC の 3 つの内角の大きさを $A,B,C$ とする。次の (P), (Q) は、それぞれ、どのような三角形 ABC に対しても成り立つか。理由をつけて答えよ。(P) 3 辺の長さが $\cos\dfrac A2,\ \cos\dfrac B2,\ \cos\dfrac C2$ である三角形が存在する。(Q) 3 辺の長さが $\sin\dfrac A2,\ \sin\dfrac B2,\ \sin\dfrac C2$ である三角形が存在する。`,
+  plan: { q: "(P) について、いちばん見込みがある考え方は？", opts: [
+    { t: R`$\cos\frac A2=\sin\left(90^\circ-\frac A2\right)$ と直し、正弦定理から 3 つの角を読みとる`, ok: 1, why: R`正弦定理から、3 辺の比は 3 つの角の正弦の比です。$90^\circ-\frac A2$ などの和が $180^\circ$ になるので、三角形の形が直接わかります。` },
+    { t: "正三角形、直角二等辺三角形など、代表的な三角形で確かめて結論を出す", c: "ground", why: R`「どのような三角形に対しても」という主張は、例を調べても証明できません。例が役に立つのは、成り立たないことを示す (Q) のほうです。` },
+    { t: R`$A$ を最大の角とし、$\cos\frac A2<\cos\frac B2+\cos\frac C2$ だけを示す`, c: "case", why: R`余弦は角が大きいほど小さくなるので、$\cos\frac A2$ は 3 辺のうち最も短い辺です。いちばん大切な不等式が残っています。` },
+    { t: "三角形の成立条件の不等式 3 つを、和積の公式で証明する", c: "fix", why: "間違いではなく、証明もできます。角を読みとる方法なら、不等式を使わずに三角形の存在まで一度に言えます。" } ] },
+  key: { q: R`(P) の三角形で、長さ $\cos\frac A2$ の辺に向かい合う角の大きさは？`, opts: [
+    { t: R`$90^\circ-\frac A2$`, ok: 1, why: R`3 つの角 $90^\circ-\frac A2,\ 90^\circ-\frac B2,\ 90^\circ-\frac C2$ の和は $270^\circ-90^\circ=180^\circ$ です。正弦は $\cos\frac A2$ などになります。` },
+    { t: R`$\frac A2$`, c: "alg", why: R`$\sin\frac A2$ と $\cos\frac A2$ を取り違えています。$\frac A2,\frac B2,\frac C2$ の和は $90^\circ$ なので、三角形の角にもなりません。` },
+    { t: R`$180^\circ-A$`, c: "trans", why: R`$180^\circ-A$ などの和は $360^\circ$ になり、三角形の角になりません。` },
+    { t: R`$A$`, c: "ground", why: R`もとの三角形と相似だとすると、辺の比は $\sin A:\sin B:\sin C$ です。$\cos\frac A2:\cos\frac B2:\cos\frac C2$ とは、一般に違います。` } ] },
+  calc: [
+    { q: R`$A=100^\circ$ のとき、(P) の三角形で $\cos\frac A2$ の辺に向かい合う角は何度？`, ans: "40", hint: R`$\cos50^\circ=\sin\theta$ となる鋭角 $\theta$ です。`,
+      traps: [["50", R`$\cos50^\circ=\sin40^\circ$ です。正弦定理で使うのは正弦です。`, "alg"], ["80", R`$180^\circ-A$ としています。3 つの角の和が $180^\circ$ になるか確かめましょう。`, "trans"]], after: R`$90^\circ-\frac A2$ はいつも $90^\circ$ より小さいので、(P) の三角形は必ず鋭角三角形です。` },
+    { q: "(P) の三角形の外接円の半径は？（どの三角形 ABC でも同じ値になる）", ans: "1/2", hint: R`正弦定理 $\dfrac a{\sin\alpha}=2R$ に、$a=\cos\frac A2,\ \alpha=90^\circ-\frac A2$ を代入します。`,
+      traps: [["1", R`それは直径 $2R$ の値です。`, "alg"]], after: R`3 つの角を決めてから半径 $\frac12$ の円に内接させると、辺の長さがちょうど (P) の値になります。` },
+    { q: R`(Q) で $A=120^\circ,\ B=C=30^\circ$ とする。短い 2 辺の和の 2 乗 $(\sin15^\circ+\sin15^\circ)^2$ の値は？`, ans: "2-sqrt(3)", hint: R`$4\sin^215^\circ=2(1-\cos30^\circ)$ です。`,
+      traps: [["1/4", R`$\sin15^\circ+\sin15^\circ$ を $\sin30^\circ$ としています。角を足しても、正弦の和にはなりません。`, "alg"], ["(2-sqrt(3))/2", R`$2\sin^215^\circ$ の値です。$(2\sin15^\circ)^2=4\sin^215^\circ$ です。`, "alg"], ["2+sqrt(3)", R`半角の公式の符号が逆です。それは $4\cos^215^\circ$ の値です。`, "alg"]], after: R`$2-\sqrt3=0.267\cdots$ で、$\sin^260^\circ=\frac34$ より小さい値です。2 辺の和が残りの 1 辺より短いので、三角形になりません。` } ],
+  hole: { lines: [
+    { t: R`$0^\circ<\frac A2,\frac B2,\frac C2<90^\circ$ だから、$\cos\frac A2,\cos\frac B2,\cos\frac C2$ はすべて正である。`, why: "辺の長さになるための、最初の確認です。" },
+    { t: R`(P) の条件は $A,B,C$ の入れ替えで変わらないから、$A\ge B\ge C$ としてよい。`, why: "条件が対称なので、大小を仮定できます。" },
+    { t: R`このとき最も長い辺は $\cos\frac A2$ だから、$\cos\frac A2<\cos\frac B2+\cos\frac C2$ を示せば、三角形の存在がわかる。`, bad: 1 },
+    { t: R`$\frac A2=90^\circ-\frac{B+C}2$ だから $\cos\frac A2=\sin\frac{B+C}2=\sin\frac B2\cos\frac C2+\cos\frac B2\sin\frac C2$ である。`, why: R`$A+B+C=180^\circ$ と加法定理から出る、正しい式です。` },
+    { t: R`$0<\sin\frac B2<1,\ 0<\sin\frac C2<1$ だから、$\cos\frac A2<\cos\frac C2+\cos\frac B2$ が成り立つ。`, why: "不等式そのものは正しく示せています。穴は、これだけで十分だとした行にあります。" } ],
+    c: "ground", fix: R`$0^\circ$ から $90^\circ$ では、角が大きいほど余弦は小さくなります。$A\ge B\ge C$ なら最も長い辺は $\cos\frac C2$ で、必要なのは $\cos\frac C2<\cos\frac A2+\cos\frac B2$ です。最後の 2 行の計算は大小の仮定を使っていないので、文字を入れ替えれば残りの不等式も示せます。それを書けば完成します。` },
+  model: [
+    R`**(P) はどのような三角形 ABC に対しても成り立つ。** $\alpha=90^\circ-\dfrac A2,\ \beta=90^\circ-\dfrac B2,\ \gamma=90^\circ-\dfrac C2$ とおく。$0^\circ<A,B,C<180^\circ$ より $\alpha,\beta,\gamma$ はすべて $0^\circ$ より大きく $90^\circ$ より小さい。また $\alpha+\beta+\gamma=270^\circ-\dfrac{A+B+C}2=180^\circ$。`,
+    R`よって、3 つの内角が $\alpha,\beta,\gamma$ の三角形が存在する。これを拡大または縮小して、外接円の半径が $\dfrac12$ の三角形をとる。`,
+    R`正弦定理より、その 3 辺の長さは $2\cdot\dfrac12\sin\alpha=\sin\left(90^\circ-\dfrac A2\right)=\cos\dfrac A2$、同様に $\cos\dfrac B2,\ \cos\dfrac C2$ である。したがって、(P) の三角形は存在する。`,
+    R`**(Q) は成り立つとは限らない。** 反例として $A=120^\circ,\ B=C=30^\circ$ の三角形 ABC をとる。3 つの長さは $\sin60^\circ,\ \sin15^\circ,\ \sin15^\circ$ となる。`,
+    R`$(\sin15^\circ+\sin15^\circ)^2=4\sin^215^\circ=2(1-\cos30^\circ)=2-\sqrt3$。一方 $\sin^260^\circ=\dfrac34$ で、$\sqrt3>\dfrac54$ より $2-\sqrt3<\dfrac34$。`,
+    R`どちらも正の数の 2 乗だから $\sin15^\circ+\sin15^\circ<\sin60^\circ$ となり、2 辺の和が残りの 1 辺より小さい。よって、このとき (Q) の三角形は存在しない。` ],
+  note: R`図形でも説明できます。三角形 ABC を、内接円の半径が $\frac12$ になるように拡大または縮小します。内接円と 3 辺の接点を結ぶと、その三角形の辺の長さがちょうど $\cos\frac A2,\cos\frac B2,\cos\frac C2$ になります。動く図の円の中にあるのが、この三角形です。` },
+
+{ id: "g15", field: "平面図形", title: "弦の上に立つ正方形", scope: "理系", min: 25, lv: 2, fig: "g15",
+  st: R`複素数平面上で、原点を中心とする半径 1 の円の周上を、異なる 2 点 P, Q が自由に動く。線分 PQ を 1 辺とする正方形 PQRS を考えるとき、頂点 R が動く範囲を求め、その面積を求めよ。`,
+  plan: { q: "最初の一手として、いちばん見込みがあるのは？", opts: [
+    { t: R`P, Q を表す複素数 $\alpha,\beta$ で R を表し、$\frac\beta\alpha$ が決める大きさと、$\alpha$ が決める回転に分ける`, ok: 1, why: R`R を表す数は $\alpha\times(\frac\beta\alpha\text{ だけの式})$ と書けます。形を決める動きと、全体を回す動きを別々に調べられます。` },
+    { t: "P を点 1 に固定し、Q を 1 周させたときの R の軌跡を答えとする", c: "case", why: "固定して調べるのは良い始め方です。ただし P も動くので、得られた曲線を原点のまわりに回転させたものまで考えます。" },
+    { t: "OR が最大になる位置を求め、その距離を半径とする円の内部全体を答えとする", c: "ground", why: "原点の近くまで R が来られるかどうかを調べていません。最小値も必要です。" },
+    { t: "P, Q の座標を文字でおき、R の座標から文字を消去する", c: "fix", why: R`間違いではありませんが、4 つの文字と 2 つの円の条件を扱うことになります。複素数なら $90^\circ$ の回転が $i$ をかけるだけで済みます。` } ] },
+  key: { q: R`P, Q, R を表す複素数を $\alpha,\beta,\gamma$ とする。P, Q, R, S が反時計回りに並ぶとき、$\gamma$ は？`, opts: [
+    { t: R`$\beta+i(\beta-\alpha)$`, ok: 1, why: R`$\overrightarrow{QR}$ は $\overrightarrow{PQ}$ を $90^\circ$ 回転したものなので、$\gamma-\beta=i(\beta-\alpha)$ です。` },
+    { t: R`$\alpha+i(\beta-\alpha)$`, c: "trans", why: "これは P を始点にしているので、頂点 S を表します。R は Q の隣です。" },
+    { t: R`$\beta-i(\beta-\alpha)$`, c: "alg", why: R`$-i$ をかけると $-90^\circ$ の回転で、時計回りに並ぶ場合になります。` },
+    { t: R`$i\beta$`, c: "trans", why: "原点を中心とした回転になっています。回転の中心は Q です。" } ] },
+  calc: [
+    { q: "OR の最大値は？", ans: "1+sqrt(2)", hint: R`$\gamma=(1+i)\beta-i\alpha$ とまとめ、三角不等式を使います。`,
+      traps: [["3", R`$OQ=1$ と $QR\le2$ を足しています。$QR=2$ のとき PQ は直径で、OQ と QR は垂直なので、等号は成り立ちません。`, "eq"], ["sqrt(5)", "PQ が直径のときの値です。1 辺が最も長いときに OR も最大になるとは限りません。", "ground"]], after: R`$|(1+i)\beta|=\sqrt2,\ |i\alpha|=1$ なので、$|\gamma|\le\sqrt2+1$ です。` },
+    { q: "OR の最小値は？", ans: "sqrt(2)-1", hint: R`三角不等式の左側 $|\gamma|\ge\bigl||(1+i)\beta|-|i\alpha|\bigr|$ を使います。`,
+      traps: [["1", R`正方形が円に内接するときの値です。PQ をもう少し短くすると、R は円の内側に入ります。`, "ground"], ["0", R`$(1+i)\beta$ と $i\alpha$ は大きさが違うので、差は 0 になりません。`, "eq"]], after: R`$\frac\beta\alpha=\cos45^\circ+i\sin45^\circ$ のときです。` },
+    { q: "R が動く範囲の面積は？", ans: "4*sqrt(2)*pi", hint: R`2 つの円の間の面積です。$(\sqrt2+1)^2-(\sqrt2-1)^2$ を計算します。`,
+      traps: [["(3+2*sqrt(2))*pi", "内側の、R が来られない円の内部を引いていません。", "nec"], ["4*pi", R`半径の差を 2 乗しています。2 乗してから引きます。`, "alg"]], after: R`$(3+2\sqrt2)-(3-2\sqrt2)=4\sqrt2$ です。` } ],
+  hole: { lines: [
+    { t: R`P, Q, R を表す複素数を $\alpha,\beta,\gamma$ とすると、$\gamma-\beta=\pm i(\beta-\alpha)$ より $\gamma=(1\pm i)\beta\mp i\alpha$（複号同順）である。`, why: "反時計回りと時計回りの両方を扱っています。" },
+    { t: R`$|(1\pm i)\beta|=\sqrt2,\ |i\alpha|=1$ だから、三角不等式より $\sqrt2-1\le|\gamma|\le\sqrt2+1$ である。`, why: "両側の評価とも正しいです。" },
+    { t: R`反時計回りの場合、$\frac\beta\alpha$ の偏角が $45^\circ$ のとき $|\gamma|=\sqrt2-1$、$225^\circ$ のとき $|\gamma|=\sqrt2+1$ となるから、最小値と最大値が確かに存在する。`, why: R`$45^\circ$ のとき $(1+i)\beta$ と $i\alpha$ の向きがそろい、$225^\circ$ のとき逆向きになります。` },
+    { t: R`したがって、R が動く範囲は $\sqrt2-1\le|z|\le\sqrt2+1$ の全体で、面積は $4\sqrt2\pi$ である。`, bad: 1 } ],
+    c: "nec", fix: R`答えは合っています。ただし、ここまでで示したのは「R はこの範囲にある」ことと、両端の大きさをとることだけです。範囲内のどの点にも R が来ることを示していません。$\frac\beta\alpha$ を動かすと $|\gamma|$ が途中の値をすべてとること、$\alpha$ を回すと R が円周全体を動くことを書きます。` },
+  model: [
+    R`P, Q, R を表す複素数をそれぞれ $\alpha,\beta,\gamma$ とする。$|\alpha|=|\beta|=1,\ \alpha\ne\beta$ である。P, Q, R, S が反時計回りに並ぶとき、$\gamma-\beta=i(\beta-\alpha)$ より $\gamma=(1+i)\beta-i\alpha$。`,
+    R`$\dfrac\beta\alpha=w$ とおくと $\gamma=\alpha\{(1+i)w-i\}$。$w=\cos\theta+i\sin\theta\ (0^\circ<\theta<360^\circ)$ と表せて、$\alpha$ と $\theta$ は独立に動ける。`,
+    R`$(1+i)w-i=(\cos\theta-\sin\theta)+(\cos\theta+\sin\theta-1)i$ だから、$|\gamma|^2=(\cos\theta-\sin\theta)^2+(\cos\theta+\sin\theta-1)^2=3-2(\cos\theta+\sin\theta)=3-2\sqrt2\cos(\theta-45^\circ)$。`,
+    R`$45^\circ\le\theta\le225^\circ$ の範囲で、$\cos(\theta-45^\circ)$ は 1 から $-1$ までのすべての値をとる。よって $|\gamma|^2$ のとりうる値の範囲は $3-2\sqrt2\le|\gamma|^2\le3+2\sqrt2$、すなわち $\sqrt2-1\le|\gamma|\le\sqrt2+1$ である。`,
+    R`$\theta$ を固定すると、$\gamma$ は 0 でない定数と $\alpha$ の積である。$\alpha$ が単位円周上をすべて動くと、R は原点を中心とする半径 $|\gamma|$ の円周上をすべて動く。したがって、R が動く範囲は $\sqrt2-1\le|z|\le\sqrt2+1$ の全体である。`,
+    R`P, Q, R, S が時計回りに並ぶ場合は、反時計回りの場合を実軸について対称に移したものである。単位円も上の範囲も実軸について対称だから、R が動く範囲は同じである。`,
+    R`以上より、求める範囲は、原点を中心とする半径 $\sqrt2-1$ の円と半径 $\sqrt2+1$ の円にはさまれた部分（境界を含む）で、面積は $\pi\{(\sqrt2+1)^2-(\sqrt2-1)^2\}=4\sqrt2\pi$。` ],
+  note: R`「異なる 2 点」なので $\theta=0^\circ$ は除きます。そのとき $|\gamma|=1$ ですが、$\theta=90^\circ$ でも $|\gamma|=1$ になるので、範囲に抜けはできません。除いた値が結果に影響するかどうかは、答案を書く前に必ず確かめましょう。` }
+);
+}
