@@ -170,7 +170,26 @@ const michiPage = (() => {
     const make = n => { if (typeof n === "string") return n; const e = document.createElementNS("http://www.w3.org/2000/svg", n.tag); for (const k in n.a) e.setAttribute(k, k === "class" ? n.a[k].split(" ").map(c => "z-" + c).join(" ") : n.a[k]); e.append(...n.k.map(make)); return e; };
     try { const n = MICHI.zu(o.draw), e = make(n); e.setAttribute("class", "mi-svg"); e.setAttribute("role", "img"); e.setAttribute("aria-label", plain(o.t)); e.style.setProperty("--w", n.w); return e; } catch { return h("span", { class: "quiet" }, "図を表示できませんでした。"); }
   }
-  const zu = o => el("figure", "mi-zu", still(o), o.cap && tx("figcaption", "", o.cap)), zus = f => [f].flat().filter(o => typeof o?.draw === "function").map(zu), sizeOf = os => Math.max(...os.map(o => { try { return MICHI.zu(o.draw).w; } catch { return 130; } }));
+  /* ── 音声 ── { koe: [[話す人, 英文], …], n: 本番で読まれる回数 }。図と同じ所に置ける。端末の読み上げ（Web Speech API）で、1 文ずつ読む */
+  const TTS = window.speechSynthesis, sentences = t => plain(t).replace(/\b(Mr|Mrs|Ms|Dr|St)\.\s/g, "$1 ").replace(/([.!?]["”’]?)\s+(?=["“]?[A-Z])/g, "$1\n").split("\n");
+  function voices() {
+    const L = TTS ? TTS.getVoices().filter(v => /^en\b/i.test(v.lang)) : [], us = L.filter(v => /US|GB/i.test(v.lang)), A = us.length ? us : L, by = r => A.find(v => r.test(v.name));
+    const W = by(/zira|jenny|aria|samantha|female|karen|moira|susan|hazel/i) || A[0], M = by(/david|mark|guy|daniel|\bmale|alex|fred|george/i) || A.find(v => v !== W) || W; return W ? { W, M } : null;
+  }
+  function voice(o) {
+    let on = 0, heard = 0, slow = false; const who = [...new Set(o.koe.map(l => l[0]))], go = h("button", { type: "button", class: "btn small" }), note = h("span", { class: "mi-heard", role: "status" }), none = h("p", { class: "quiet", hidden: "" }, "この端末には英語の音声が入っていません。「英文を見る」を開き、声に出して読んでから答えてください。");
+    const paint = () => { go.textContent = on ? "止める" : heard ? "もう一度聞く" : "音声を聞く"; note.textContent = [heard ? `聞いた回数 ${heard}` : "", o.n ? `本番は ${o.n} 回` : ""].filter(Boolean).join("　"); };
+    const stop = () => { if (!on) return; on = 0; TTS.cancel(); paint(); };
+    const play = () => {
+      const V = voices(); if (!V) { none.hidden = false; return; } none.hidden = true; TTS.cancel(); const run = on = Date.now(); paint();
+      const S = o.koe.flatMap(([w, t]) => sentences(t).map(x => { const y = new SpeechSynthesisUtterance(x.trim()), man = /^M/.test(w) || (!/^W/.test(w) && who.indexOf(w) % 2 === 1); y.voice = man ? V.M : V.W; y.lang = y.voice.lang; y.rate = slow ? .75 : .95; y.pitch = V.M === V.W && man ? .7 : 1; return y; }));
+      S.at(-1).onend = () => { if (on !== run) return; on = 0; heard++; paint(); }; S.forEach(y => { y.onerror = e => { if (on === run && !/interrupted|canceled/.test(e.error)) { on = 0; none.hidden = false; paint(); } }; TTS.speak(y); });
+    };
+    go.onclick = () => on ? stop() : play(); later(stop); paint(); if (TTS) TTS.getVoices();
+    const seg = h("div", { class: "seg", role: "group", "aria-label": "読む速さ" }, [[false, "ふつう"], [true, "ゆっくり"]].map(([k, t]) => h("button", { type: "button", "aria-pressed": String(k === slow), onclick: e => { slow = k; [...seg.children].forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); if (on) play(); } }, t)));
+    return el("div", "mi-koe", el("div", "mi-kbar", go, seg, note), none, h("details", { class: "mi-rest" }, h("summary", {}, "英文を見る"), el("div", "mi-script", o.koe.map(([w, t]) => h("p", { lang: "en" }, w && who.length > 1 && h("b", {}, w), h("span", {}, bits(t, { en: true })))))));
+  }
+  const pic = o => typeof o?.draw === "function" || Array.isArray(o?.koe), zu = o => o.koe ? voice(o) : el("figure", "mi-zu", still(o), o.cap && tx("figcaption", "", o.cap)), zus = f => [f].flat().filter(pic).map(zu), sizeOf = os => Math.max(...os.map(o => { try { return MICHI.zu(o.draw).w; } catch { return 130; } }));
 
   /* ── 問の部品 ── */
   const fb = (ok, t, x, end) => h("div", { class: "fb " + (ok ? "ok" : "ng") }, el("div", "", [t].flat().filter(Boolean).map(t => tx("p", "", t)), end && x?.back?.()));
@@ -396,7 +415,7 @@ const michiPage = (() => {
   /* 問題文の段落。「太郎：」のような発言が 2 つ以上あれば、話す人をそろえて並べる */
   function lead(ps) {
     const T = /^((?:\*\*)?[^\s：:「」。、$*]{1,8}(?:\*\*)?)[：:]\s*([\s\S]+)$/, P = ps.map(p => String(p).match(T)).filter(Boolean), talk = P.length > 1, n = Math.max(...P.map(m => plain(m[1]).length));
-    return ps.map(p => { if (typeof p?.draw === "function") return zu(p); const m = talk && String(p).match(T); return m ? h("p", { class: "mi-say", style: "--n:" + n }, h("b", {}, plain(m[1])), tx("span", "", m[2])) : tx("p", "", p); });
+    return ps.map(p => { if (pic(p)) return zu(p); const m = talk && String(p).match(T); return m ? h("p", { class: "mi-say", style: "--n:" + n }, h("b", {}, plain(m[1])), tx("span", "", m[2])) : tx("p", "", p); });
   }
 
   /* ── 画面の骨組み ── */
@@ -459,7 +478,7 @@ const michiPage = (() => {
     let S = steps(); band(main, "mi-in", crumb(list(u), home(u), from && h("a", { href: from.href }, from.t + "に戻る")), title(x.name, 0), S);
     box.append(say); const fig = x.fig && figBox(x.fig);
     const toc = h("nav", { class: "mi-nav", "aria-label": "節" }, h("ol", {}, u.lesson.map((y, j) => h("li", {}, h("a", { href: at(u, "hajime", j + 1), "aria-current": j === i ? "page" : null }, h("span", { class: "no" }, String(j + 1)), tx("span", "", y.name))))));
-    const read_ = el("div", "mi-read" + (fig ? " two" : ""), el("div", "mi-prose", arr(x.body).map(t => typeof t?.draw === "function" ? zu(t) : tx("p", "", t))), fig);
+    const read_ = el("div", "mi-read" + (fig ? " two" : ""), el("div", "mi-prose", arr(x.body).map(t => pic(t) ? zu(t) : tx("p", "", t))), fig);
 
     /* 例題。開いた行の数を記録しておき、続きから開く */
     let ex = null; if (x.ex) {
@@ -554,7 +573,11 @@ const michiPage = (() => {
       const open = () => { wrap.style.minHeight = wrap.offsetHeight + "px"; wrap.classList.add("up"); inner.focus({ preventScroll: true }); }, close = f => { if (!wrap.classList.contains("up")) return; wrap.classList.remove("up"); wrap.style.minHeight = ""; if (f) peek.focus({ preventScroll: true }); };
       wrap.onkeydown = e => { if (e.key === "Escape") close(true); }; const io = new IntersectionObserver(es => { const e = es.at(-1), b = e.boundingClientRect; wrap.classList.toggle("past", !e.isIntersecting && b.bottom < 90); if (e.isIntersecting && b.bottom > 200) close(false); }, { rootMargin: "-80px 0px 0px 0px", threshold: [0, .02] }); io.observe(wrap);
       /* 広い画面で少しだけはみ出すときは、字と行をつめて、中を送らずに読めるようにする。つめても収まらない長い文は、そのままの大きさで送る */
-      const text = $(".mi-lead", inner), fit = () => { inner.classList.remove("mi-tight"); if (narrow.matches || inner.scrollHeight <= inner.clientHeight + 1) return; inner.classList.add("mi-tight"); if (inner.scrollHeight > inner.clientHeight + 1) inner.classList.remove("mi-tight"); };
+      const text = $(".mi-lead", inner), over = () => inner.scrollHeight > inner.clientHeight + 1, fit = () => {
+        /* 欄からはみ出すときは、まず字を詰める。まだ出るなら縦書きの箱を残りの高さにする。残りが 320px より低いときは、どちらもせずに欄の中を送る */
+        inner.classList.remove("mi-tight"); inner.style.removeProperty("--nokori"); if (narrow.matches || !over()) return; inner.classList.add("mi-tight"); if (!over()) return;
+        const roll = $(".mi-roll.tate", inner), rest = roll ? Math.floor(inner.clientHeight - inner.scrollHeight + roll.offsetHeight) : 0; if (rest >= 320) inner.style.setProperty("--nokori", rest + "px"); else inner.classList.remove("mi-tight");
+      };
       let due = 0; const soon = () => { cancelAnimationFrame(due); due = requestAnimationFrame(fit); }, ro = new ResizeObserver(soon); ro.observe(text); addEventListener("resize", soon); ends.push(() => { cancelAnimationFrame(due); ro.disconnect(); removeEventListener("resize", soon); });
       const wide = () => { if (!narrow.matches) close(false); }; narrow.addEventListener("change", wide); ends.push(() => { io.disconnect(); narrow.removeEventListener("change", wide); }); return wrap;
     }

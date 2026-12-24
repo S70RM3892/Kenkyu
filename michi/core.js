@@ -48,7 +48,7 @@ MICHI.zu = (() => {
   const z = { svg, graph, line, path, chain, poly, circle, dot, rect, text, arrow, span, wall, spring, group, kouzou };
 
   function read(draw) {
-    const s = draw(z); if (typeof s !== "string") throw Error("draw が SVG の文字列を返していない"); if (/NaN|undefined|Infinity|url\(|null/.test(s)) throw Error("図の中に壊れた値がある");
+    const s = draw(z); if (typeof s !== "string") throw Error("draw が SVG の文字列を返していない"); if (/NaN(?!O)|undefined|Infinity|url\(|null/.test(s)) throw Error("図の中に壊れた値がある");
     const root = { tag: "", a: {}, k: [] }, st = [root], RE = /<(\/?)([a-z]+)((?:\s+[a-zA-Z0-9-]+="[^"<>]*")*)\s*(\/?)>|([^<>]+)/gy, un = t => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&"); let m, end = 0;
     while ((m = RE.exec(s))) {
       end = RE.lastIndex; const top = st.at(-1);
