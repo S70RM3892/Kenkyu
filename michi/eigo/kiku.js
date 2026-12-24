@@ -63,7 +63,7 @@ const kaikei = { t: "折れ線グラフ。横が品物の数、縦が払い終�
   draw: z => z.svg(130, 142, z.text(65, 14, "Minutes to pay"), z.line(14, 102, 126, 102), z.line(14, 102, 14, 22), z.line(14, 70, 122, 50, "bold"), z.line(14, 96, 122, 30, "main"), z.line(75, 59, 75, 102, "thin dash"), z.text(18, 60, "staff", "start"), z.text(108, 32, "machine", "end"), z.text(75, 118, "15"), z.text(65, 137, "items")) };
 
 MICHI.add({
-  sub: "eigo", id: "kiku", name: "聞き取り", course: "英語を聞く", order: 150, need: ["bunkei", "jisei", "tango1"],
+  sub: "eigo", id: "kiku", name: "聞き取り", course: "英語を聞く", order: 150, need: ["jisei", "tango2"],
   goal: "選択肢から聞くことを先に決め、弱い語やつながる音を文法で補いながら、対話、講義、3 人の話し合いの要点を聞き取れるようになる。",
 
   lesson: [
@@ -185,8 +185,8 @@ MICHI.add({
     { name: "言いかえを見抜く",
       body: [
         "共通テストの正しい選択肢は、聞こえた語をそのまま使わず、別の言い方にしていることが多くあります。反対に、誤りの選択肢には、聞こえた語がよく入っています。",
-        "言いかえには、よくある型があります。\n**(1) 反対の語と否定**：It isn't open. → It's closed.\n**(2) まとめる語**：apples and pears → fruit\n**(3) 行動と、その結果**：I've lost my key. → She can't open the door.",
-        "**(4) 理由から分かること**：I only paid for my father. なら、自分の分は払っていません。言っていないことでも、必ずそうなるなら正解になります。",
+        "「語のつながりと言いかえ」の単元で見た型は、聞き取りでも使います。反対の語と否定（It isn't open. → It's closed.）と、広い語でまとめる形（apples and pears → fruit）です。ここでは、あと 2 つ足します。\n**(1) 行動と、その結果**：I've lost my key. → She can't open the door.",
+        "**(2) 理由から分かること**：I only paid for my father. なら、自分の分は払っていません。言っていないことでも、必ずそうなるなら正解になります。",
         "一方、「そうかもしれない」だけのことは選びません。He likes old films. から He doesn't like new films. とは言えません。",
         "手順は、聞いた内容を短い日本語で言ってみて、それと同じ意味の選択肢をさがす、です。耳に残った単語でさがすと、誤りの選択肢に引っかかります。" ],
       ex: { q: "話している人について分かることを、1 つ選びなさい。\n(ア) The speaker is under eighteen.\n(イ) The speaker's father is a guide at the museum.\n(ウ) The speaker went to the museum alone.",

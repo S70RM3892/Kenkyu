@@ -1,6 +1,6 @@
 /* 英語 準動詞。英文、設問、解説はすべて自作。事実と語法の確かめは review/michi-eigo-juntai.md */
 MICHI.add({
-  sub: "eigo", id: "juntai", name: "準動詞", course: "英文法", order: 50, need: ["bunkei"],
+  sub: "eigo", id: "juntai", name: "準動詞", course: "英文法", order: 50, need: ["bunkei", "jisei", "tai"],
   goal: "to do、doing、done のかたまりを見つけ、文の中での仕事と、その動作をするのがだれかを言えるようになる。",
 
   lesson: [
@@ -87,7 +87,7 @@ MICHI.add({
     { name: "名詞を説明する doing と done",
       body: [
         "The man is sitting by the door. は「男の人がドアのそばに座っている」という文です。is を外した the man sitting by the door は、「ドアのそばに座っている男の人」という名詞のかたまりです。sitting が、直前の man を説明する形容詞の仕事をしています。",
-        "「〜される」側の名詞を説明するときは、過去分詞を使います。This bridge was built in 1920.（この橋は 1920 年に造られた）のように、be 動詞と過去分詞で「〜される」を表す文を**受け身**といいます。was を外した the bridge built in 1920 は「1920 年に造られた橋」です。",
+        "「〜される」側の名詞を説明するときは、過去分詞を使います。前の単元で習った受け身の文 This bridge was built in 1920.（この橋は 1920 年に造られた）から was を外した the bridge built in 1920 は、「1920 年に造られた橋」です。",
         "名詞を説明する ing の形は、**現在分詞**といいます。現在分詞と過去分詞をまとめて**分詞**といいます。名前に「現在」「過去」とありますが、分かれ目は時ではありません。「する」側なら現在分詞、「される」側なら過去分詞です。",
         "選ぶときは、説明される名詞を主語にして短い文を作ります。「女の人がピアノを弾く」なら the woman playing the piano、「手紙が書かれる」なら a letter written in English です。日本語の「〜している」だけで決めると間違えます。「割れている窓」は、窓が割られたので a broken window です。",
         "1 語だけなら名詞の前、語句が続くなら名詞の後ろに置きます。a sleeping baby と a baby sleeping on the sofa、a broken window と a window broken by the storm です。",

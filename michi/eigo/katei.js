@@ -44,7 +44,7 @@ FIGS.kateimazeru = host => {
 FIG_TASKS.kateimazeru = ["if の節の時だけを切りかえ、主節の形がそのまま変わらないことを確かめる", "主節の時だけを切りかえ、would の後ろがどう変わるかを見る"];
 
 MICHI.add({
-  sub: "eigo", id: "katei", name: "仮定法", course: "英文法", order: 80, need: ["bunkei", "jisei"],
+  sub: "eigo", id: "katei", name: "仮定法", course: "英文法", order: 80, need: ["bunkei", "jisei", "jodoushi"],
   goal: "動詞の形を 1 つ昔へずらして現実から離れた話を作り、if がない文でも仮定に気づいて訳せるようになる。",
 
   lesson: [
@@ -71,7 +71,7 @@ MICHI.add({
 
     { name: "would、could、might を選び、ただの if と見分ける",
       body: [
-        "will、can、may のように、動詞のもとの形の前に置いて、話し手の見方を足す語を**助動詞**といいます。1 つ昔へずらした形は、will が would、can が could、may が might です。",
+        "will、can、may のような助動詞にも、1 つ昔へずらした形があります。will は would、can は could、may は might です。",
         "仮定の文の主節では、この 3 つを意味で使い分けます。If I had a car, I would drive to the sea.（車があれば、海まで運転していくのに）は「〜するのに、〜だろう」、I could drive to the sea. は「運転していけるのに」、I might drive to the sea. は「運転していくかもしれない」です。",
         "if の節の中には、ふつう would を置きません。If I would have a car とはせず、If I had a car とします。could は、can をずらした形として if の節にも入ります。If I could swim, I would go with you.（泳げれば、いっしょに行くのに）です。",
         "if があれば、いつも形をずらすわけではありません。If it rains tomorrow, I will stay home.（明日雨が降ったら、家にいる）では、雨は本当に降るかもしれません。現実の中の話なので、時制の単元で習ったとおり、if の節は現在形、主節は will です。",
@@ -217,7 +217,7 @@ MICHI.add({
         "意見をやわらげるときにも使います。That could be true.（それは本当かもしれない）、It might rain.（雨が降るかもしれない）、It would be difficult.（難しいでしょうね）です。どれも、言い切らずに少し離れて述べています。",
         "助動詞の過去形には、本当に昔のことを言う使い方もあります。My grandfather could swim very fast when he was young.（祖父は若いころ、とても速く泳げた）は昔の能力、She said she would come.（来ると言った）は、時制の単元で習った時制の一致です。When I was small, I would often sleep on the sofa.（小さいころ、よくソファで寝たものだ）の would は、昔くり返したことを表します。時を表す語句や said が目印です。",
         "**should have＋過去分詞**は、ふつう「〜すべきだったのに（しなかった）」という意味です。You should have told me earlier.（もっと早く言ってくれればよかったのに）では、相手は早く言いませんでした。**could have＋過去分詞**も、if がなければ「〜できたのに（しなかった）」という意味になることがよくあります。",
-        "have＋過去分詞が付いても、仮定とは限りません。She is late. She might have missed the bus.（遅いね。バスに乗り遅れたのかもしれない）は、本当はどうなのかわからず、推測しています。本当のことがわかっていて、その逆を言っているときが仮定です。" ],
+        "have＋過去分詞が付いても、仮定とは限りません。She is late. She might have missed the bus.（遅いね。バスに乗り遅れたのかもしれない）は、本当はどうなのかわからず、推量しています。本当のことがわかっていて、その逆を言っているときが仮定です。" ],
       ex: { q: "次の could が、昔の能力、丁寧な頼み方、仮定のどれかを答えなさい。 (1) Could you speak more slowly? (2) My sister could read when she was three. (3) We could swim here if the water were warmer.",
         steps: [
           ["(1) 相手に頼んでいる", "Could you 〜? と、相手にしてほしいことを言っています。丁寧な頼み方です。"],
@@ -239,7 +239,7 @@ MICHI.add({
     ["これからのことを仮に置くなら were to。「万一」なら should。", "were to の主節には would など、should の主節には will や命令文をよく使います。この should に「〜すべき」の意味はありません。"],
     ["I wish と as if の後ろも、同じ時のことなら 1 つ、それより前のことなら 2 つずらす。", "「〜ならいいのに」「まるで〜のように」に使います。かなう見込みのある hope や、本当らしいと思って言う as if では、ずらしません。"],
     ["if がなくても、would や could があれば仮定を探す。", "without、with、otherwise、主語、時や場所の語句、Were／Had／Should＋主語の形に隠れています。昔のくり返し、時制の一致、丁寧な言い方の would や could には当てはまりません。"],
-    ["Could you 〜? と Would you 〜? は丁寧な頼み方。should have＋過去分詞は「〜すべきだったのに」。", "答えるときは Yes, I can. と、形をずらしません。might have＋過去分詞は、本当のことがわからないときの推測にも使います。"]
+    ["Could you 〜? と Would you 〜? は丁寧な頼み方。should have＋過去分詞は「〜すべきだったのに」。", "答えるときは Yes, I can. と、形をずらしません。might have＋過去分詞は、本当のことがわからないときの推量にも使います。"]
   ],
 
   basic: [
@@ -376,7 +376,7 @@ MICHI.add({
   ],
 
   niji: {
-    note: "共テの形では、本当に起きたことと、起きなかったことを分けて読み、合う選択肢を選びます。二次では、その区別を自分の言葉で書きます。和訳では、would や could を見たら、主語、without などのかたまり、前の文から「もし〜なら」を探し、訳に出します。文の終わりは、今かこれからのことなら「〜だろう」、過去のことなら「〜ていただろう」が基本です。「〜だろうに」は、そうならなくて惜しいと読み取れるときに使います。和文英訳では、「〜だろうに」「〜のに」「まるで〜ように」「〜すればよかった」が、形をずらす合図になります。下の小問で練習します。その後の 3 題は、下線部の和訳が 2 題と、和文英訳が 1 題です。would が名詞を説明する節の中に入っていたり、if の後ろの語が省かれていたりします。関係詞が難しければ、その単元の後に戻ってきてもかまいません。",
+    note: "共テの形では、本当に起きたことと、起きなかったことを分けて読み、合う選択肢を選びます。二次では、その区別を自分の言葉で書きます。和訳では、would や could を見たら、主語、without などのかたまり、前の文から「もし〜なら」を探し、訳に出します。文の終わりは、今かこれからのことなら「〜だろう」、過去のことなら「〜ていただろう」が基本です。「〜だろうに」は、そうならなくて惜しいと読み取れるときに使います。和文英訳では、「〜だろうに」「〜のに」「まるで〜ように」「〜すればよかった」が、形をずらす合図になります。下の小問で練習します。その後の 3 題は、下線部の和訳が 2 題と、和文英訳が 1 題です。would が名詞を説明する節の中に入っていたり、if の後ろの語が省かれていたりします。関係詞が難しければ、その単元を見直してください。",
     ids: ["snow", "jisho", "k-denwa"],
     bridge: [
       { type: "choice", q: "英文の内容を正しく表した訳はどれですか。 A more careful reader would have noticed that the two letters came from the same person.", to: 6, opts: [

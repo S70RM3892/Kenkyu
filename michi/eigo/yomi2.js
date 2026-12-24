@@ -57,7 +57,7 @@ const MICHI_A = "次の文章を読んで答えよ。（bound to 〜するに違
 const SORA_B = "次の文章を読んで答えよ。（wonder 不思議に思う）\nOf course, most of the questions that a child asks can now be answered in a few seconds. Why is the sky blue? Why do leaves turn red? The answers are on the phone in her father's pocket, and they are usually correct. It would be foolish to complain about this. But a child who asks why the sky is blue is not always asking about the sky. She may be asking whether this is the kind of thing that people are allowed to wonder about, and whether anyone will wonder with her. To such a child, a father who says, “I have no idea. Let's go out and look at it for a while,” has given (1) __the better answer of the two__, though he has taught her nothing about light. (2) __An answer closes a question. What he has offered is a reason to ask another.__\n";
 
 MICHI.add({
-  sub: "eigo", id: "yomi2", name: "論理を追って読む", course: "英文を読む", order: 120, need: ["yomi1"],
+  sub: "eigo", id: "yomi2", name: "論理を追って読む", course: "英文を読む", order: 120, need: ["yomi1", "tango2"],
   goal: "段落と文章の中で、文と文がどうつながっているかを本文の言葉で示し、筆者の主張をつかんで、要約や下線部の説明ができるようになる。",
 
   lesson: [
@@ -88,7 +88,7 @@ MICHI.add({
         "2 つ目からの文には、たいてい、前の文を受ける言葉が入っています。it、they、this、that、such、there などです。これを**指示語**といいます。指示語の中身が決まると、文と文がつながります。",
         "**this と that** は、1 つの名詞だけでなく、前の文の内容全体も受けます。this habit や this difference のように名詞が付けば、その名詞が、中身の種類を教えてくれます。",
         "**such ＋名詞** は「前に言ったような〜」です。such people なら、前に出た特徴を持つ人たち全体を言います。前に出た人だけに限りません。",
-        "**名詞の言いかえ** もあります。The town closed the main street to cars. Shop owners hated the decision at first. A year later, the experiment had doubled their sales. の the decision も the experiment も、「大通りに車を入れないことにした」という 1 つのことです。決めた面から見れば decision、試した面から見れば experiment です。",
+        "**名詞の言いかえ** もあります。「語のつながりと言いかえ」の単元で見た this decline と同じ受け方です。The town closed the main street to cars. Shop owners hated the decision at first. A year later, the experiment had doubled their sales. の the decision も the experiment も、「大通りに車を入れないことにした」という 1 つのことです。決めた面から見れば decision、試した面から見れば experiment です。",
         "英語の文章では、同じ語のくり返しをさけることがよくあります。the の付いた名詞が初めて出てきたように見えたら、前に出たものの言いかえかもしれません。",
         "さがす手順です。**手順 1** 受ける言葉のある文を、終わりまで読む。**手順 2** 近い所から順に、前へさがす。**手順 3** 見つけた中身を入れて、意味が通るかを確かめる。" ],
       ex: { q: "this waste、the same habit、Such mornings が受けているものを、それぞれ答えなさい。（waste むだ）\nBefore he leaves the workshop, my uncle always breaks one thing that he has made that day. He makes it again the next morning. His students were shocked by this waste. Years later, most of them had the same habit. “Such mornings taught me more than my successes,” one of them told me.",
@@ -149,7 +149,7 @@ MICHI.add({
       body: [
         "2 つのものを並べて、違いをはっきりさせる書き方を**対比**といいます。A letter can wait in a drawer for years, while a phone call disappears when it ends. では、手紙と電話を並べています。比べている点は「後に残るか」です。",
         "目印は、while、on the other hand、in contrast、unlike、比較級などです。同じ点について、「手紙は残る、電話は消える」と左右に書き出します。2 つのうち前に出たほうを the former、後に出たほうを the latter と受けることもあります。",
-        "よく似た別の形があります。Of course, a phone call disappears when it ends. But that is why we listen so carefully. の 1 文目は、読み手が言いそうなことを先に認めています。2 文目の But で、筆者の言いたいことへ向きを変えます。この、先に認めて一歩ゆずる言い方を**譲歩**といいます。",
+        "よく似た別の形があります。Of course, a phone call disappears when it ends. But that is why we listen so carefully. の 1 文目は、読み手が言いそうなことを先に認めています。2 文目の But で、筆者の言いたいことへ向きを変えます。although で見た**譲歩**を、2 つの文に分けた形です。先に認めて、一歩ゆずります。",
         "譲歩の目印は、Of course、It is true that …、Certainly、may、although などです。見つけたら、後ろの but、however、yet をさがします。後ろに向きを変える語がなければ、Of course は「もちろん」と言っているだけです。",
         "譲歩した内容は、筆者も本当だと認めています。上の例の筆者は、「電話は消えない」とは言っていません。「消えるけれども、それがよい」と言っています。認めた部分を、筆者が反対していることだと読まないようにします。" ],
       ex: { q: "筆者が認めていることと、いちばん言いたいことを、分けて答えなさい。\nOf course, a handmade chair costs more than one from a factory. It is also true that it takes months to arrive. But a factory chair is finished on the day you buy it, while a handmade one is repaired again and again by the person who made it. When you buy a handmade chair, you are buying the hands as well.",
@@ -431,7 +431,7 @@ MICHI.add({
   ],
 
   niji: {
-    note: "共テの形では、合う選択肢を選びます。二次では、下線部の和訳や、日本語での説明を自分で書きます。このサイトで調べた 20 年分では、日本語で説明する問は 2015〜2019 年度と 2025・2026 年度に出ています。どちらの形でも、下線部だけを見ていては、it や this の中身も、語の意味も決まりません。下の小問は、短い論説を 2 つ読んで、指す言葉、譲歩、下線部の説明を練習します。選ぶ前に、紙に自分の言葉で答えを書き、正解の文とくらべてください。そのあとの「結末から読む人」は、4 段落のエッセーの下線部和訳です。相手の言い分をどこまで認めているかを、段落ごとに追ってから訳します。",
+    note: "共テの形では、合う選択肢を選びます。令和 7・8 年度の第6〜8問は、本文が 660〜810 語ほどで、ここの 2 題より長めです。二次では、下線部の和訳や、日本語での説明を自分で書きます。このサイトで調べた 20 年分では、日本語で説明する問は 2015〜2019 年度と 2025・2026 年度に出ています。どちらの形でも、下線部だけを見ていては、it や this の中身も、語の意味も決まりません。下の小問は、短い論説を 2 つ読んで、指す言葉、譲歩、下線部の説明を練習します。選ぶ前に、紙に自分の言葉で答えを書き、正解の文とくらべてください。そのあとの「結末から読む人」は、4 段落のエッセーの下線部和訳です。相手の言い分をどこまで認めているかを、段落ごとに追ってから訳します。",
     ids: ["ketsumatsu"],
     bridge: [
       { type: "choice", q: MICHI_A + "The mistake の内容として正しいものはどれですか。", to: 1, opts: [

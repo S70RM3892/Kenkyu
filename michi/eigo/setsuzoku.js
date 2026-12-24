@@ -50,7 +50,7 @@ FIGS.setsunot = host => {
 FIG_TASKS.setsunot = ["範囲を切りかえ、「仕事を引き受けたか」の答えが逆になることを確かめる", "後ろに I took it because the pay was good. と続くなら、どちらの範囲で読むかを決める"];
 
 MICHI.add({
-  sub: "eigo", id: "setsuzoku", name: "接続詞と否定", course: "英文法", order: 90, need: ["bunkei", "jisei", "kankei"],
+  sub: "eigo", id: "setsuzoku", name: "接続詞と否定", course: "英文法", order: 90, need: ["bunkei", "jisei", "juntai", "kankei"],
   goal: "文と文がどうつながり、not がどこまで届くかを決めてから、英文を正しい向きで訳せるようになる。",
 
   lesson: [

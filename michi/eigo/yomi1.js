@@ -67,7 +67,7 @@ FIGS.narabekae = host => {
 FIG_TASKS.narabekae = ["「後ろから戻す」をゆっくり動かし、後ろのかたまりから順に前へ出ることを確かめる", "「コンマで切る」でも同じことをして、前へ出た数を比べる"];
 
 MICHI.add({
-  sub: "eigo", id: "yomi1", name: "長い一文を読む", course: "英文を読む", order: 110, need: ["bunkei", "juntai", "kankei"],
+  sub: "eigo", id: "yomi1", name: "長い一文を読む", course: "英文を読む", order: 110, need: ["juntai", "goku"],
   goal: "30 語をこえる英文でも、動詞を数えて骨組みを出し、and や that の働きを決めてから、自然な日本語の順に訳せるようになる。",
 
   lesson: [
@@ -75,7 +75,7 @@ MICHI.add({
       body: [
         "長い英文を前から 1 語ずつ日本語にしていくと、途中で話がつながらなくなります。先に文の動詞を全部見つけ、いくつあるかを数えます。これが、読む手順の 1 つ目です。",
         "The girl who lives above the bakery says that she never needs an alarm clock because the smell of bread wakes her before the sun comes up. を見ます。文の動詞は lives、says、needs、wakes、comes の 5 つです。",
-        "動詞が 2 つ以上あるのは、つなぐ語があるからです。who や what などの関係詞、why や how で始まるまとまりのほかに、that、because、when、if、before なども文と文をつなぎます。because のような語を**接続詞**といいます。この文のつなぐ語は who、that、because、before の 4 つです。",
+        "動詞が 2 つ以上あるのは、つなぐ語があるからです。who や what などの関係詞、why や how で始まるまとまりのほかに、that、because、when、if、before なども文と文をつなぎます。この文のつなぐ語は who、that、because、before の 4 つです。",
         "動詞ははじめに 1 つあり、動詞を連れたつなぐ語が 1 つ増えるたびに、1 つ増えます。そこで、**文の動詞の数＝つなぐ語の数＋1** をめやすにします。",
         "数えないものもあります。to do、doing、done だけの形は、文の動詞ではありません。before dawn（夜明け前に）や while waiting（待つ間に）のように、後ろに文の動詞がなければ、before や while も数えません。and、but、or は、文と文、動詞と動詞を結ぶときだけ数えます。that 〜 and that 〜 のように、同じつなぐ語で始まるまとまりを結ぶ and は、数えません。",
         "動詞のほうが多くて数が合わないときは、たいてい、which や that が省かれているか、過去分詞を文の動詞に数えています。この式は、見落としに気づくための手がかりです。同じ動詞が省かれた文、途中に別の文が割り込んだ文、セミコロン（;）で 2 つの文をつないだ文では、合わないことがあります。そのときは、動詞を 1 つずつ主語と組にして確かめます。",
@@ -136,10 +136,10 @@ MICHI.add({
 
     { name: "割り込みと、名詞の言いかえ",
       body: [
-        "The bridge, local people say, was built in a single night by a man who wanted to marry the ferryman's daughter. では、コンマ 2 つにはさまれた local people say を外すと、The bridge was built … がつながります。このように文の途中に割り込む語句を**挿入**といいます。",
+        "The bridge, local people say, was built in a single night by a man who wanted to marry the ferryman's daughter. では、コンマ 2 つにはさまれた local people say を外すと、The bridge was built … がつながります。「語順が動く文」の単元で見た**挿入**です。",
         "目印は、2 つのコンマ、2 つのダッシュ（—）、かっこです。はさまれた所を外して、前と後ろがつながれば挿入です。骨組みを出すときは外し、訳すときに戻します。「地元の人たちの話では、その橋は、渡し守の娘と結婚したかった男が、一晩で造ったのだそうだ」のように、文の先頭や終わりに置きます。",
         "挿入の主語や動詞を、本文の筋に混ぜないようにします。上の文を「地元の人たちが橋を造った」と読むのは誤りです。動詞を数えるときも、local people say は別にします。",
-        "名詞のすぐ後ろに、コンマを置いて別の名詞が来ることもあります。Mr. Hale, the last keeper of the lighthouse, still climbs the stairs every evening. の the last keeper of the lighthouse は、Mr. Hale の言いかえです。この関係を**同格**といいます。「灯台の最後の番人であるヘイルさんは」と訳します。間に「＝」を入れて意味が通れば、言いかえです。",
+        "コンマの後ろが名詞なら、前の名詞の言いかえ（**同格**）のこともあります。Mr. Hale, the last keeper of the lighthouse, still climbs the stairs every evening. なら、「灯台の最後の番人であるヘイルさんは」と訳します。間に「＝」を入れて意味が通れば、言いかえです。",
         "ダッシュが 1 つだけなら、その後ろは、前に言ったことの言いかえか、付け足しです。コロン（:）の後ろにも、前に言ったことの中身や説明が来ます。" ],
       ex: { q: "骨組みを抜き出してから、日本語にしなさい。 The piano, a wedding present from my grandfather's brother, had not been opened for years when the boy next door — he was six at the time — knocked and asked if he could try it.",
         steps: [
@@ -158,10 +158,8 @@ MICHI.add({
       body: [
         "that を見て、すぐ「〜ということ」と決めないようにします。that の前と後ろの 2 か所を見て決めます。",
         "動詞の後ろにあって「主語＋動詞」が続く that は「〜と」です。名詞の後ろなら、that の後ろに空いた所があるかを見ます。the news that surprised us（私たちを驚かせた知らせ）は、surprised の主語が空いているので関係代名詞です。",
-        "the news that the bridge had closed（橋が閉鎖されたという知らせ）には、空いた所がありません。that から後ろが、news の中身を言っています。前の節の言いかえと同じ関係なので、これも**同格**といい、「〜という」と訳します。fact、idea、rumor（うわさ）、fear、belief のような名詞の後ろによく出ます。",
-        "It surprised us that he had kept every ticket. の It は、前に出た物を指していません。長い主語 that he had … を後ろに回し、先頭を It でうめた形です。この It を**形式主語**といいます。It is hard to do … の It と同じです。「彼が切符を全部とっておいたことに、私たちは驚いた」と、後ろの中身を先に訳します。",
-        "It was a cat that woke me.（私を起こしたのは猫だった）は、別の形です。A cat woke me. の A cat を、It was と that ではさんで目立たせています。これを**強調構文**といいます。",
-        "2 つを見分けるには、It is（was）と that を外します。残りの語だけで、順を直せば文になるなら、強調構文です。It is clear that he lied. は、外すと clear he lied となって文にならないので、形式主語です。It was in this room that we met. は We met in this room. に戻るので、強調構文です。" ],
+        "the news that the bridge had closed（橋が閉鎖されたという知らせ）には、空いた所がありません。that から後ろが、news の中身を言っています。これは同格の that で、「〜という」と訳します。fact、idea、rumor（うわさ）、fear、belief のような名詞の後ろによく出ます。",
+        "It is … that の形は、It is（was）と that を外して見分けます。残りの語が、順を直せば文になるなら**強調構文**です。It was in this room that we met. は We met in this room. に戻ります。It is clear that he lied. は、外すと clear he lied となって文にならないので、that の節を It の場所に入れる**形式主語**です。長い文では、It と that が離れることがあります。間の説明をかっこに入れてから、外して確かめます。" ],
       ex: { q: "3 つの that の働きをそれぞれ答えてから、日本語にしなさい。 It was the silence of the crowd, not the shouting that had come before it, that made the old singer understand that his final concert was over.",
         steps: [
           ["the shouting [that had come before it]", "had come の主語が空いています。1 つ目の that は関係代名詞です。"],
@@ -179,10 +177,8 @@ MICHI.add({
       body: [
         "英語の基本は、主語、動詞、目的語や補語の順です。この順が動くのは、長いものを後ろに置きたいときと、前の文とつながる語や、強めたい語を先頭に出すときです。",
         "**目的語が後ろへ移る** The letter made clear why he had left. の made の後ろは、形容詞 clear です。「何を」に当たる why he had left が長いので、clear の後ろに回っています。「手紙で、彼が去った理由がはっきりした」となります。make や keep の後ろにすぐ形容詞が来たら、その後ろに目的語をさがします。",
-        "**否定の語が先頭に出る** Never had I seen such a small train.（そんなに小さな列車は見たことがなかった）のように、never、not until …、only after …（〜の後にやっと）などが先頭に出ると、主語の前に had、did、can などが来ます。疑問文と同じ並びですが、たずねる文ではありません。",
-        "**場所が先頭に出る** On the shelf stood three small clocks. の主語は、動詞の後ろの three small clocks です。前置詞のかたまり On the shelf の中の名詞は、主語になりません。",
-        "**補語が先頭に出る** Gone are the days when children played in this street. は「子どもがこの通りで遊んだ時代は、過ぎ去った」です。So quiet was the room that we could hear the snow. は、The room was so quiet that … の so quiet が前に出た形です。so 〜 that … は「とても〜なので…」という意味です。",
-        "このように主語が動詞の後ろに来ることを**倒置**といいます。手順は 1 つです。文の先頭が主語になれない語句で、すぐ後ろに動詞や did、had が来たら、その後ろの名詞を主語と考えます。動詞の形が、その主語に合うかも確かめます。" ],
+        "**否定の語、場所、補語が先頭に出る** 「語順が動く文」の単元で見た**倒置**です。Never had I seen such a small train. の主語は I、On the shelf stood three small clocks. の主語は three small clocks です。Gone are the days when children played in this street.（子どもがこの通りで遊んだ時代は、過ぎ去った）では、the days が主語です。",
+        "長い文でも、手順は 1 つです。文の先頭が主語になれない語句で、すぐ後ろに動詞や did、had が来たら、その後ろの名詞を主語と考えます。動詞の形が、その主語に合うかも確かめます。" ],
       ex: { q: "もとの語順を考えて、日本語にしなさい。 Not until the last guest had gone home did she open the letter that had been lying under a cup on the kitchen table since morning.",
         steps: [
           ["Not until … home", "否定の語で始まっています。後ろに did she open とあるので、倒置です。"],
@@ -201,8 +197,7 @@ MICHI.add({
         "英語では、言わなくてもわかる語が消えます。意味の取れない所があったら、知らない構文だと思う前に、語が消えていないかを考えます。",
         "**同じ部分が消える** Some of the letters were addressed to his wife, and others to a woman nobody knew. の others の後ろには、動詞がありません。前の文から were addressed を写すと、others (were addressed) to a woman となります。「妻あての手紙もあれば、だれも知らない女の人にあてたものもあった」です。",
         "写すときは、残っている語が、前の文のどの場所に当たるかを先に決めます。others は Some of the letters と、to a woman は to his wife と並んでいます。間にある were addressed が、消えた語です。",
-        "**接続詞の後ろで、主語と be 動詞が消える** when young、while waiting、if necessary、though tired のような形です。when (he was) young と補います。消えた主語は、ふつう文の本体の主語と同じです。if necessary では it is を補い、if (it is) necessary とします。",
-        "**動詞の後ろが消える** He wanted to stay, but he could not. の could not の後ろは stay です。She laughed, though she did not want to. の to の後ろは laugh です。助動詞や to、be 動詞で急に文が終わっていたら、前の文から写します。" ],
+        "「語順が動く文」の単元で見た when (he was) young や want to (stay) も、同じ手順で戻せます。助動詞や to、be 動詞で急に文が終わっていたら、前の文から写します。" ],
       ex: { q: "消えている語を 2 か所で補ってから、日本語にしなさい。 When asked why he still repaired shoes that nobody came back for, the old man said that a shoe should be ready even if its owner never was.",
         steps: [
           ["When (he was) asked", "asked の前に主語がありません。本体の主語 the old man を he で受けて、he was を補います。たずねられた側です。"],
@@ -217,9 +212,8 @@ MICHI.add({
 
     { name: "名詞を文にほどく",
       body: [
-        "Her refusal to answer を「彼女の答えることの拒否」と訳しても、日本語になりません。refusal は、動詞 refuse（断る）からできた名詞です。動詞に戻すと She refused to answer. となり、「彼女が答えようとしなかったこと」と訳せます。このように、文の内容を名詞にまとめた形を**名詞構文**といいます。",
+        "「語順が動く文」の単元で見た**名詞構文**を、長い文の中でほどきます。Her refusal to answer の refusal は、動詞 refuse（断る）からできた名詞です。She refused to answer. に戻すと、「彼女が答えようとしなかったこと」と訳せます。",
         "ほどく手順です。**手順 1** 名詞を、もとの動詞や形容詞に戻す。arrival は arrive（着く）、discovery は discover（見つける）、loss は lose（失う）、silence は silent（黙っている）です。**手順 2** of や 's の付いた名詞が「だれが」か「何を」かを決める。**手順 3** 短い文にして訳す。",
-        "of は、どちらにもなります。the arrival of the doctor は The doctor arrived. なので「医者が着いたこと」、the discovery of a mistake は discover a mistake なので「間違いを見つけたこと」です。",
         "物やことがらが主語になり、人に何かをさせる文もあります。この主語を**無生物主語**といいます。The arrival of the doctor allowed us to sleep. を「医者の到着が、私たちが眠ることを許した」と訳すと、かたくなります。主語を「〜ので」「〜すると」「〜のおかげで」と訳し、人を主語にします。「医者が着いたので、私たちは眠ることができた」となります。",
         "allow、enable（できるようにする）、force（無理に〜させる）、make、keep、prevent（妨げる）、remind（思い出させる）、tell、show などの動詞が、この形でよく出ます。" ],
       ex: { q: "名詞をほどいて、日本語にしなさい。 A sudden change in the color of the water warned the fishermen of the approach of a storm that no one on the shore had yet noticed.",
@@ -426,7 +420,7 @@ MICHI.add({
   ],
 
   niji: {
-    note: "共テの形では、要る一文を見つけて、合う選択肢を選びます。二次の和訳では、その一文の読み方を、自分の訳で全部見せます。このサイトで数えた 20 年分の下線部和訳 109 問では、代名詞や this の中身を決める問が約半分、挿入のある問が 3 問に 1 問ほどありました。訳す順は、いつも同じです。(1) 動詞を数えて骨組みを決める。(2) and、that、挿入の働きを決める。(3) this や they の中身を言葉にする。(4) 名詞を文にほどき、日本語の順に組みかえる。下の小問で練習してから、3 題に進んでください。「真ん中の青い点」では so が前に出た倒置と 3 つの並列、「予報は外れたのか」では名詞構文と if at all、「ツバメは冬、どこにいるのか」では離れた同格の that が出てきます。まだ習っていない比較も出てくるので、難しければ「骨組み」の段だけを解いてもかまいません。",
+    note: "共テの形では、要る一文を見つけて、合う選択肢を選びます。二次の和訳では、その一文の読み方を、自分の訳で全部見せます。このサイトで数えた 20 年分の下線部和訳 109 問では、代名詞や this の中身を決める問が約半分、挿入のある問が 3 問に 1 問ほどありました。訳す順は、いつも同じです。(1) 動詞を数えて骨組みを決める。(2) and、that、挿入の働きを決める。(3) this や they の中身を言葉にする。(4) 名詞を文にほどき、日本語の順に組みかえる。下の小問で練習してから、3 題に進んでください。「真ん中の青い点」では so が前に出た倒置と 3 つの並列、「予報は外れたのか」では名詞構文と、if any の仲間の if at all、「ツバメは冬、どこにいるのか」では離れた同格の that と、比較の the harder of the two が出てきます。どれも下線部が長いので、はじめは「骨組み」の段だけを解いてもかまいません。",
     ids: ["chizu", "yohou", "tsubame"],
     bridge: [
       { type: "choice", q: "of talking がつながる語はどれですか。 The habit, common among people who live alone, of talking to the objects around them is often taken as a sign of loneliness, but those who have it tend to describe it as a way of keeping their thoughts in order.", to: 3, opts: [

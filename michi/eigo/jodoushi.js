@@ -29,10 +29,10 @@ MICHI.add({
         "**can** は「できる」と見る判断です。She can ride a horse.（馬に乗れる）は能力、You can use my pen.（私のペンを使っていいよ）は許可です。It can be cold here in May.（ここは 5 月でも、寒いことがある）のように、「〜することがある」という意味にもなります。",
         "否定は cannot で、1 語で書きます。縮めると can't です。",
         "助動詞は、ふつう 2 つ続けて置けません。「来年は泳げるようになるだろう」を will can とは言えないので、同じ意味の **be able to** を使って I will be able to swim next year. とします。I have been able to 〜（今まで〜できている）のように、完了形も作れます。",
-        "**could** は、昔そなわっていた能力を表します。My sister could read when she was four.（姉は 4 歳のとき、字が読めた）です。",
+        "**could** は、昔そなわっていた能力を表します。Ken could ride a bicycle when he was four.（ケンは 4 歳のとき、自転車に乗れた）です。",
         "昔のある 1 回に、実際にできたことには、ふつう could を使いません。「昨夜は終電に乗ることができた」は、I was able to catch the last train last night. と言います。苦労してできたのなら managed to（なんとか〜した）も使えます。could は「する力があった」と言うだけなので、本当にしたことまでは伝わりにくいのです。",
         "「できなかった」なら、1 回のことでも could が使えます。I couldn't catch the last train.（終電に乗れなかった）です。see や hear なら、できたことでも could を使い、I could hear music from the next room.（となりの部屋から音楽が聞こえていた）と言えます。",
-        "Could you speak more slowly?（もっとゆっくり話していただけますか）は、昔のことを聞いていません。Can you 〜? よりも丁寧な頼み方です。「〜してもいいですか」と聞くときは、Can I 〜? と Could I 〜? が使えます。" ],
+        "Could you carry this box?（この箱を運んでいただけますか）は、昔のことを聞いていません。Can you 〜? よりも丁寧な頼み方です。「〜してもいいですか」と聞くときは、Can I 〜? と Could I 〜? が使えます。" ],
       ex: { q: "can か be able to を正しい形にして、英語にしなさい。 (1) 来月には、私たちは新しい駅を使えるようになる。 (2) 道は混んでいたが、私たちは時間どおりに着くことができた。",
         steps: [
           ["(1) We will be able to use the new station next month.", "これからのことなので will を使います。will の後ろに can は置けないので、be able to にします。"],
@@ -91,7 +91,7 @@ MICHI.add({
         "Will you help me?（手伝ってくれる？）は、相手の意志を聞いて頼む言い方です。Would you help me? のほうが丁寧です。",
         "昔くり返したことは、**would** で言えます。When I was small, my father would take me fishing on Sundays.（小さいころ、父はよく日曜日に釣りに連れていってくれたものだ）です。昔の話だとわかる語句や文があるときに使います。",
         "時制の単元で習った **used to** も、昔くり返したことに使えます。違いは状態です。There used to be a bookstore here.（昔、ここに本屋があった）や I used to be shy.（昔は内気だった）のような昔の状態には、used to を使い、ふつう would は使いません。used to には、ふつう「今は違う」という意味も入ります。",
-        "used to の否定は I didn't use to like fish.（昔は魚が好きではなかった）です。be used to 〜ing は「〜することに慣れている」で、別の言い方です。I am used to getting up early. は「早起きに慣れている」です。" ],
+        "used to の否定は I didn't use to like fish.（昔は魚が好きではなかった）です。be used to 〜ing は「〜することに慣れている」で、別の言い方です。準動詞の単元で学びます。" ],
       ex: { q: "（　）に、would と used to の両方が入るか、used to だけが入るかを答えなさい。 (1) When we were children, we (　) swim in the river every summer. (2) That building (　) be a hospital.",
         steps: [
           ["(1) 両方", "「泳ぐ」という動作を、毎年くり返していました。昔の動作のくり返しには、どちらも使えます。"],
@@ -325,7 +325,7 @@ MICHI.add({
   ],
 
   niji: {
-    note: "共テの形では、助動詞から、確かめた事実と推量を分けて読みます。二次の和訳では、その判断を日本語の文の終わりに出します。must have been を「〜だった」とだけ訳すと、推量だという情報が消えます。「〜だったに違いない」まで書きます。和文英訳では、日本語の文の終わりから助動詞を選びます。「〜したかもしれない」は may have、「〜したはずがない」は can't have、「〜すればよかった」は should have です。「〜はずだ」は 1 つに決まりません。予定どおりならという見込みなら should がよく合い、確かな理由があって「〜に違いない」と言いかえられるなら must も使えます。下の小問で練習します。その後の 3 題は、下線部の和訳が 2 題と、和文英訳が 1 題です。和訳の 2 題では、ought to have や should have が、「どこに〜か」という節や、語の省かれた割り込みの中に入っています。和文英訳では、最後の「〜のかもしれない」の出し方を考えます。難しければ、関係詞の単元の後に戻ってきてもかまいません。",
+    note: "共テの形では、助動詞から、確かめた事実と推量を分けて読みます。二次の和訳では、その判断を日本語の文の終わりに出します。must have been を「〜だった」とだけ訳すと、推量だという情報が消えます。「〜だったに違いない」まで書きます。和文英訳では、日本語の文の終わりから助動詞を選びます。「〜したかもしれない」は may have、「〜したはずがない」は can't have、「〜すればよかった」は should have です。「〜はずだ」は 1 つに決まりません。予定どおりならという見込みなら should がよく合い、確かな理由があって「〜に違いない」と言いかえられるなら must も使えます。下の小問で練習します。その後の 3 題は、下線部の和訳が 2 題と、和文英訳が 1 題です。和訳の 2 題では、ought to have や should have が、「どこに〜か」という節や、語の省かれた割り込みの中に入っています。和文英訳では、最後の「〜のかもしれない」の出し方を考えます。和訳の 2 題には less A than B や no more A than B も出てくるので、難しければ、比較の単元の後に戻ってきてもかまいません。",
     ids: ["shibafu", "gold", "k-kikite"],
     bridge: [
       { type: "choice", q: "英文の内容を正しく表した訳はどれですか。 These stones must once have been part of a long wall, and the farmer cannot have built it alone.", to: 6, opts: [

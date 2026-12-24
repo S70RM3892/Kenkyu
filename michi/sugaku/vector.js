@@ -61,7 +61,7 @@ FIG_TASKS.vecmen = ["s、t、u を動かして P を平面 ABC の上に乗せ�
 }
 
 MICHI.add({
-sub: "sugaku", id: "vector", name: "ベクトル", course: "数学C", order: 160, need: ["keiryou"],
+sub: "sugaku", id: "vector", name: "ベクトル", course: "数学C", order: 160, need: ["keiryou", "zukeihouteishiki"],
 goal: R`図形の点や辺をベクトルで表し、比、角、交点、平面との交わりを計算で求めて、そうなる理由を答案に書ける。`,
 
 lesson: [
@@ -335,23 +335,26 @@ kyote: [
 ],
 
 niji: {
-  note: R`共テ形式では、基準の点や文字があらかじめ決められていて、空欄に沿って進みます。二次では、基準の点も文字のおき方も自分で選び、係数を比べてよい理由や、点が本当に辺の上にあるかまで書きます。京大の理系では、2014〜2026 年の 13 年のうち 12 年で、空間ベクトルを使える大問が出ています（この教材での分類）。よく使う考えは、始点をそろえる、内積で長さと角を表す、係数の和を 1 にする、の 3 つです。下の小問で、それぞれの使い方を 1 つずつ確かめてから、二次の問題へ進みます。「ねじれた 2 直線と中点」では、最後に楕円の式も使います。`,
-  ids: ["g21", "s12", "s13", "s21", "s2"],
+  note: R`共テ形式では、基準の点や文字があらかじめ決められていて、空欄に沿って進みます。二次では、基準の点も文字のおき方も自分で選び、係数を比べてよい理由や、点が本当に辺の上にあるかまで書きます。京大の理系では、2014〜2026 年の 13 年のうち 12 年で、空間ベクトルを使える大問が出ています（この教材での分類）。よく使う考えは、始点をそろえる、内積で長さと角を表す、係数の和を 1 にする、の 3 つです。下の小問で、それぞれの使い方と、動く点の最小の調べ方、四面体の証明の進め方を確かめてから、二次の問題へ進みます。「立方体の対角線を軸とする円柱」では、最後に「微分の考え」で習った最大の求め方も使います。`,
+  ids: ["g21", "s12", "s13", "s21", "d12", "s14"],
   bridge: [
-    { type: "num", q: R`平面上に 2 点 A, B があり、AB$=6$ である。この平面上で $\overrightarrow{PA}\cdot\overrightarrow{PB}=7$ をみたす点 P の全体は円になる。その半径を求めよ。`, ans: 4, tol: 0, to: 3,
-      traps: [[16, R`半径の 2 乗です。$|\overrightarrow{PM}|^2=16$ から平方根をとります。`], [3, R`それは AB を直径とする円の半径です。内積が 0 のときの円になります。`], [Math.sqrt(43), R`$|\overrightarrow{MA}|$ を 6 としています。M は AB の中点なので、$|\overrightarrow{MA}|=3$ です。`]],
-      after: R`AB の中点を M とし、始点を M にそろえます。$\overrightarrow{MB}=-\overrightarrow{MA}$ なので、$\overrightarrow{PA}\cdot\overrightarrow{PB}=(\overrightarrow{PM}+\overrightarrow{MA})\cdot(\overrightarrow{PM}-\overrightarrow{MA})=|\overrightarrow{PM}|^2-9$ です。$|\overrightarrow{PM}|^2=16$ となり、半径は 4 です。「4 つの内積の積が負になる点」で、同じ変形を使います。` },
+    { type: "expr", q: R`座標空間に 4 点 O$(0,\ 0,\ 0)$、A$(1,\ 1,\ 0)$、B$(0,\ 3,\ 3)$、C$(3,\ 4,\ 2)$ がある。点 P が線分 BC 上を動くとき、三角形 OAP の面積の最小値を求めよ。`, ans: "3/2", to: 3,
+      traps: [["sqrt(3)/2", R`P が直線 BC の上を動くときの最小値です。それを与える点は、線分 BC の外にあります。`], ["3*sqrt(3)/2", R`P が B にあるときの値です。C に近づくと、もっと小さくなります。`], ["3", R`三角形の面積の $\dfrac12$ を落としています。`], ["9/4", R`面積の 2 乗の値です。平方根をとります。`]],
+      after: R`$\overrightarrow{OP}=\overrightarrow{OB}+t\,\overrightarrow{BC}=(3t,\ 3+t,\ 3-t)$ とおくと、P は線分 BC の上にあるので $0\le t\le1$ です。$|\overrightarrow{OA}|^2=2,\ |\overrightarrow{OP}|^2=11t^2+18,\ \overrightarrow{OA}\cdot\overrightarrow{OP}=4t+3$ から、面積 $S$ は $4S^2=2(11t^2+18)-(4t+3)^2=6(t-2)^2+3$ となります。頂点の $t=2$ は範囲に入りません。$0\le t\le1$ では減少するので、$t=1$、つまり P が C にあるとき最小で、$4S^2=9$ より $S=\dfrac32$ です。動く点を 1 つの文字で表したら、文字の範囲を必ず書き、頂点が範囲に入るかを確かめます。` },
     { type: "digits", q: R`3 点 A$(1,\ 1,\ 1)$、B$(0,\ 1,\ 2)$、C$(2,\ 3,\ 1)$ を通る平面を $\alpha$ とする。$\alpha$ に垂直なベクトルの 1 つは $\vec n=(2,\ [アイ],\ [ウ])$ である。点 P$(5,\ 0,\ 1)$ から $\alpha$ に下ろした垂線の足 H の座標は $([エ],\ [オ],\ [カキ])$ である。`, ans: { "アイ": "-1", "ウ": "2", "エ": "3", "オ": "1", "カキ": "-1" }, to: 8,
       after: R`$\overrightarrow{AB}=(-1,\ 0,\ 1),\ \overrightarrow{AC}=(1,\ 2,\ 0)$ の両方に垂直なものは $\vec n=(2,\ -1,\ 2)$ です。$\overrightarrow{PH}=k\vec n$ とおくと H$(5+2k,\ -k,\ 1+2k)$ で、$\overrightarrow{AH}\cdot\vec n=2(4+2k)-(-k-1)+2\cdot2k=9+9k=0$ から $k=-1$、H$(3,\ 1,\ -1)$ です。$\overrightarrow{AH}\cdot\vec n=0$ は、H が $\alpha$ の上にあるという条件です。` },
     { type: "digits", q: R`四面体 OABC で、辺 OA を $1:2$ に内分する点を P、辺 AB を $3:1$ に内分する点を Q、辺 BC を $2:1$ に内分する点を R とし、辺 OC 上に点 S をとる。4 点 P, Q, R, S が同じ平面上にあるとき、OS：SC$=[ア]:[イ]$ である。比は、最も簡単な整数の比で答えよ。`, ans: { "ア": "3", "イ": "1" }, to: 8,
       after: R`$\overrightarrow{OA}=\vec a,\ \overrightarrow{OB}=\vec b,\ \overrightarrow{OC}=\vec c$ とすると $\overrightarrow{OP}=\dfrac13\vec a,\ \overrightarrow{OQ}=\dfrac{\vec a+3\vec b}4,\ \overrightarrow{OR}=\dfrac{\vec b+2\vec c}3,\ \overrightarrow{OS}=s\vec c$ です。S は平面 PQR の上にあるので、$\overrightarrow{OS}=x\,\overrightarrow{OP}+y\,\overrightarrow{OQ}+z\,\overrightarrow{OR}$ とおくと $x+y+z=1$ です。四面体では O, A, B, C が同じ平面上にないので、$\vec a,\ \vec b,\ \vec c$ の係数を比べられて、$\dfrac x3+\dfrac y4=0,\ \dfrac34y+\dfrac z3=0,\ \dfrac23z=s$ となります。$x=-\dfrac34y,\ z=-\dfrac94y$ を $x+y+z=1$ に入れると $y=-\dfrac12$ で、$z=\dfrac98$、$s=\dfrac34$ です。` },
     { type: "digits", q: R`三角形 OAB がある。0 でない実数 $x,\ y$ が $\dfrac1x+\dfrac2y=5$ をみたしながら動くとき、$\overrightarrow{OP}=x\,\overrightarrow{OA},\ \overrightarrow{OQ}=y\,\overrightarrow{OB}$ で決まる点 P, Q を通る直線 PQ は、つねに定点 F を通る。$\overrightarrow{OF}=\dfrac{[ア]}{[イ]}\overrightarrow{OA}+\dfrac{[ウ]}{[エ]}\overrightarrow{OB}$ である。分数は、それ以上約分できない形で答えよ。`, ans: { "ア": "1", "イ": "5", "ウ": "2", "エ": "5" }, to: 5,
       after: R`条件の両辺を 5 で割ると $\dfrac1{5x}+\dfrac2{5y}=1$ で、和が 1 の形になります。これを係数にした $\dfrac1{5x}\overrightarrow{OP}+\dfrac2{5y}\overrightarrow{OQ}$ は、直線 PQ の上の点を表します。計算すると $\dfrac15\overrightarrow{OA}+\dfrac25\overrightarrow{OB}$ となり、$x,\ y$ によりません。二次の答案では、このような点がほかにないことも示します。` },
-    { type: "choice", q: R`空間の異なる 4 点 A, B, C, D について、「直線 AB と直線 CD はねじれの位置にある」（どんな 1 つの平面にも、2 直線が同時に乗ることがない）ことを示したい。これを示せば十分であるといえるのはどれか。`, to: 8, opts: [
-      { t: "4 点 A, B, C, D が同じ平面上にないこと", ok: true, why: R`2 直線が 1 つの平面に乗れば、4 点もその平面の上にあります。だから、4 点が同じ平面上にないなら、ねじれの位置です。計算では、$\overrightarrow{AB}$ と $\overrightarrow{AC}$ が平行でないことを確かめてから、$\overrightarrow{AD}=t\,\overrightarrow{AB}+u\,\overrightarrow{AC}$ となる実数 $t,\ u$ がないことを示します。` },
-      { t: "直線 AB と直線 CD が共有点をもたないこと", why: "平行な 2 直線も共有点をもちませんが、同じ平面の上にあります。平行の場合が残っています。" },
-      { t: R`$\overrightarrow{AB}$ と $\overrightarrow{CD}$ が平行でないこと`, why: "平行でない 2 直線は、1 点で交わることもあります。交わる場合が残っています。" },
-      { t: "線分 AB と線分 CD が共有点をもたないこと", why: "線分が交わらなくても、延ばした直線が交わることがあります。平行な場合もあります。" } ] }
+    { type: "order", q: R`四面体 OABC で、$OA\perp BC,\ OB\perp CA$ とし、O から平面 ABC に下ろした垂線の足を H とする。H が三角形 ABC の垂心（各頂点から、向かい合う辺やその延長に下ろした 3 本の垂線の交点）であることと、$OC\perp AB$ であることの証明になるように並べよ。`, to: 8,
+      items: [
+        R`OH は平面 ABC に垂直だから、$\overrightarrow{OH}$ と、$\overrightarrow{BC},\ \overrightarrow{CA},\ \overrightarrow{AB}$ の内積は、どれも 0 である。`,
+        R`これと仮定より、$\overrightarrow{AH}\cdot\overrightarrow{BC}=(\overrightarrow{OH}-\overrightarrow{OA})\cdot\overrightarrow{BC}=0$ である。同様に $\overrightarrow{BH}\cdot\overrightarrow{CA}=0$ である。`,
+        R`H は平面 ABC の上にあるから、A を通り BC に垂直な直線と、B を通り CA に垂直な直線の交点である。つまり、H は三角形 ABC の垂心である。`,
+        R`したがって、H は C を通り AB に垂直な直線の上にもあり、$\overrightarrow{CH}\cdot\overrightarrow{AB}=0$ である。`,
+        R`よって $\overrightarrow{OC}\cdot\overrightarrow{AB}=(\overrightarrow{OH}-\overrightarrow{CH})\cdot\overrightarrow{AB}=0$ となり、$OC\perp AB$ である。` ],
+      why: R`空間の垂直を内積で書く、平面 ABC の中の垂直に移す、垂心だと分かる、残りの垂線にも使う、空間に戻す、の順です。垂線の足 H を通ると、四面体の話を三角形の話に直せます。H が頂点に重なるときは $\overrightarrow{AH}=\vec 0$ などになりますが、内積は 0 で、証明はそのまま成り立ちます。` }
   ]
 },
 

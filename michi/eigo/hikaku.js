@@ -36,7 +36,7 @@ FIGS.hikakukasane = host => {
 FIG_TASKS.hikakukasane = ["2 つの例をどちらも最後まで進め、でき上がった文の形を比べる", "「同じ語を消した」で止め、残った Bob が、もとの文で主語と目的語のどちらだったかを見る"];
 
 MICHI.add({
-  sub: "eigo", id: "hikaku", name: "比較", course: "英文法", order: 70, need: ["bunkei"],
+  sub: "eigo", id: "hikaku", name: "比較", course: "英文法", order: 70, need: ["bunkei", "kankei"],
   goal: "than や as の後ろで消えた語を戻して、何と何を比べているかをつかみ、否定と重なった比較の文も正しい向きで訳せるようになる。",
 
   lesson: [
@@ -372,7 +372,7 @@ MICHI.add({
   ],
 
   niji: {
-    note: "共テの形では、比べた結果を表と照らして選びます。二次の和訳では、than や as の後ろで消えた語を自分で戻し、何と何を比べているかを訳に出します。否定と比較が重なった文は、肯定の最上級に一度言いかえると、向きを間違えません。和文英訳では、「〜ほど…なものはない」を nothing is more … than、「〜すればするほど」を the ＋比較級の組に直します。下の小問で練習してから、6 題に進んでください。初めの 5 題は下線部の和訳です。「雪の日の静けさ」では as 〜 as、「土の中で待つ種」では nothing more … than、「芝生にできた道」では less A than B、「金色だった肖像画」では no more A than B、「ツバメは冬、どこにいるのか」では the ＋比較級＋ of the two が出てきます。最後の「朝の五分」は和文英訳で、比べる文を自分で書きます。まだ習っていない関係詞なども出てくるので、難しければ「骨組み」の段だけを解いてもかまいません。",
+    note: "共テの形では、比べた結果を表と照らして選びます。二次の和訳では、than や as の後ろで消えた語を自分で戻し、何と何を比べているかを訳に出します。否定と比較が重なった文は、肯定の最上級に一度言いかえると、向きを間違えません。和文英訳では、「〜ほど…なものはない」を nothing is more … than、「〜すればするほど」を the ＋比較級の組に直します。下の小問で練習してから、6 題に進んでください。初めの 5 題は下線部の和訳です。「雪の日の静けさ」では as 〜 as、「土の中で待つ種」では nothing more … than、「芝生にできた道」では less A than B、「金色だった肖像画」では no more A than B、「ツバメは冬、どこにいるのか」では the ＋比較級＋ of the two が出てきます。最後の「朝の五分」は和文英訳で、比べる文を自分で書きます。関係詞のほかに、まだ習っていない同格や割り込みなども出てくるので、難しければ「骨組み」の段だけを解いてもかまいません。",
     ids: ["snow", "seed", "shibafu", "gold", "tsubame", "k-asa"],
     bridge: [
       { type: "choice", q: "than の後ろに消えた語を戻して、正しい訳を選びなさい。 Children notice far more than the adults around them suppose, and forget less of it than those adults would like.", to: 0, opts: [

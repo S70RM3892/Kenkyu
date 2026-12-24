@@ -40,7 +40,7 @@ FIGS.kakuwakeru = host => {
 FIG_TASKS.kakuwakeru = ["①だけを切り、赤い字の主語と、2 文目の it が何を指すかを確かめる", "3 か所の切り方を変えて、意味がいちばん取りやすいと思う形を選び、わけを言う"];
 
 MICHI.add({
-  sub: "eigo", id: "kaku1", name: "1 文を書く", course: "英文を書く", order: 130, need: ["bunkei", "jisei", "juntai", "kankei"],
+  sub: "eigo", id: "kaku1", name: "1 文を書く", course: "英文を書く", order: 130, need: ["juntai", "katei", "setsuzoku", "tango2"],
   goal: "日本語の文を「だれが、どうする」に直してから英文にし、主語、動詞、時、名詞の順に自分で見直せるようになる。",
 
   lesson: [
@@ -133,14 +133,12 @@ MICHI.add({
 
     { name: "いっしょに使う語",
       body: [
-        "「薬を飲む」は take medicine と言います。「飲む」を drink と覚えていても、薬には take を使います。このように、語には決まった相手があります。",
-        "日本語の動詞を 1 つずつ英語に置きかえると、ここで外れます。名詞と動詞を組で覚えます。",
+        "「薬を飲む」は take medicine と言います。「飲む」を drink と覚えていても、薬には take を使います。「語のつながりと言いかえ」の単元で見た組を、書くときに使います。名詞を先に決めて、相手の動詞を選びます。",
         "「する」の組：do my homework（宿題をする）、make a mistake（間違いをする）、play tennis（テニスをする）、have a dream（夢を見る）。",
         "「教える」の組：teach me English（教科ややり方を教える）、tell me your address（住所を教える）、show me the way（いっしょに行ったり、指でさしたりして道を教える）。道を口で説明するなら、tell me the way です。",
         "「書く」と「言う」の組：write a letter（手紙など、文字を書く）、draw a map（線で絵や図をかく）、tell a lie（うそを言う）、say hello（あいさつを言う）。",
         "「強い、激しい」の組：heavy rain（激しい雨）、a strong wind（強い風）、heavy traffic（多い交通量）。",
-        "「電車に傘を忘れた」は I left my umbrella on the train. です。「どこに」を言うときは、書き言葉では forget でなく leave を使うのがふつうです。",
-        "組が分からないときは、辞書で名詞のほうを引きます。例文の中に、いっしょに使う動詞が出てきます。" ],
+        "「電車に傘を忘れた」は I left my umbrella on the train. です。「どこに」を言うときは、書き言葉では forget でなく leave を使うのがふつうです。" ],
       ex: { q: "英文を紙に書いてから、2 行目から開いて比べなさい。「道に迷ったので、駅員に地図をかいてほしいと頼んだ」",
         steps: [
           ["書く前に：組になる語を思い出す", "「道に迷う」「地図をかく」を、1 語ずつ置きかえないようにします。"],
