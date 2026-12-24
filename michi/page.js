@@ -378,8 +378,8 @@ const michiPage = (() => {
     return h("div", { class: "mi-wide", tabindex: "0", role: "region", "aria-label": plain(t.cap) || "表" }, h("table", { class: "mi-table" + (arr(t.head).length > 5 ? " mi-many" : "") }, t.cap && h("caption", {}, bits(t.cap)), h("thead", {}, h("tr", {}, arr(t.head).map((x, j) => c("th", x, j, { scope: "col" })))), h("tbody", {}, rows.map(r => h("tr", {}, arr(r).map((x, j) => c(j ? "td" : "th", x, j, j ? {} : { scope: "row" })))))));
   }
 
-  /* ── 本文 ── 縦書きは右から左へ送る。縦中横は、2 けたまでの数字と !? */
-  const tate = s => s.split(/(\(\d{1,2}\)|\d{1,2}|[!?]{2})(?!\d)/).flatMap((x, i) => !x ? [] : i % 2 ? [h("span", { class: "mi-tcy" }, x)] : [x]);
+  /* ── 本文 ── 縦書きは右から左へ送る。縦中横は、2 けたまでの数字と !?。3 けたからは 1 字ずつ積む。アドレスの中は分けない */
+  const tate = s => s.split(/(https?:[^\s、。）]+|\(\d{1,2}\)|\d+|[!?]{2})/).flatMap((x, i) => !x ? [] : !(i % 2) || /^http/.test(x) ? [x] : [h("span", { class: /^\d{3,}$/.test(x) ? "mi-up" : "mi-tcy" }, x)]);
   function reader(t) {
     let v = t.v === true && read().view !== "h"; const box = h("section", { class: "mi-text", "aria-label": "本文" });
     function draw() {
