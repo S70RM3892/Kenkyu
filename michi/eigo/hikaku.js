@@ -372,8 +372,8 @@ MICHI.add({
   ],
 
   niji: {
-    note: "共テの形では、比べた結果を表と照らして選びます。二次の和訳では、than や as の後ろで消えた語を自分で戻し、何と何を比べているかを訳に出します。否定と比較が重なった文は、肯定の最上級に一度言いかえると、向きを間違えません。和文英訳では、「〜ほど…なものはない」を nothing is more … than、「〜すればするほど」を the ＋比較級の組に直します。下の小問で練習してから、5 題に進んでください。5 題はどれも下線部の和訳です。「雪の日の静けさ」では as 〜 as、「土の中で待つ種」では nothing more … than、「芝生にできた道」では less A than B、「金色だった肖像画」では no more A than B、「ツバメは冬、どこにいるのか」では the ＋比較級＋ of the two が出てきます。まだ習っていない関係詞なども出てくるので、難しければ「骨組み」の段だけを解いてもかまいません。",
-    ids: ["snow", "seed", "shibafu", "gold", "tsubame"],
+    note: "共テの形では、比べた結果を表と照らして選びます。二次の和訳では、than や as の後ろで消えた語を自分で戻し、何と何を比べているかを訳に出します。否定と比較が重なった文は、肯定の最上級に一度言いかえると、向きを間違えません。和文英訳では、「〜ほど…なものはない」を nothing is more … than、「〜すればするほど」を the ＋比較級の組に直します。下の小問で練習してから、6 題に進んでください。初めの 5 題は下線部の和訳です。「雪の日の静けさ」では as 〜 as、「土の中で待つ種」では nothing more … than、「芝生にできた道」では less A than B、「金色だった肖像画」では no more A than B、「ツバメは冬、どこにいるのか」では the ＋比較級＋ of the two が出てきます。最後の「朝の五分」は和文英訳で、比べる文を自分で書きます。まだ習っていない関係詞なども出てくるので、難しければ「骨組み」の段だけを解いてもかまいません。",
+    ids: ["snow", "seed", "shibafu", "gold", "tsubame", "k-asa"],
     bridge: [
       { type: "choice", q: "than の後ろに消えた語を戻して、正しい訳を選びなさい。 Children notice far more than the adults around them suppose, and forget less of it than those adults would like.", to: 0, opts: [
         { t: "子どもは、まわりの大人が思っているよりもはるかに多くのことに気づいていて、しかも、大人が望むほどには忘れてくれない。", ok: true, why: "than the adults suppose (they notice)、than those adults would like (them to forget) と戻します。1 つ目は「気づいていると大人が思う量」、2 つ目は「忘れてほしいと大人が望む量」と比べています。" },

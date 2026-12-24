@@ -176,14 +176,21 @@ const michiPage = (() => {
     const L = TTS ? TTS.getVoices().filter(v => /^en\b/i.test(v.lang)) : [], us = L.filter(v => /US|GB/i.test(v.lang)), A = us.length ? us : L, by = r => A.find(v => r.test(v.name));
     const W = by(/zira|jenny|aria|samantha|female|karen|moira|susan|hazel/i) || A[0], M = by(/david|mark|guy|daniel|\bmale|alex|fred|george/i) || A.find(v => v !== W) || W; return W ? { W, M } : null;
   }
+  /* 鳴るのは、いつも 1 つだけ。話す人が替わるときと、問い（Q）の前には間を置く */
+  let hush = null;
   function voice(o) {
-    let on = 0, heard = 0, slow = false; const who = [...new Set(o.koe.map(l => l[0]))], go = h("button", { type: "button", class: "btn small" }), note = h("span", { class: "mi-heard", role: "status" }), none = h("p", { class: "quiet", hidden: "" }, "この端末には英語の音声が入っていません。「英文を見る」を開き、声に出して読んでから答えてください。");
+    let on = 0, heard = 0, slow = false, gap = 0; const who = [...new Set(o.koe.map(l => l[0]))], go = h("button", { type: "button", class: "btn small" }), note = h("span", { class: "mi-heard", role: "status" }), none = h("p", { class: "quiet", hidden: "" }, "この端末には英語の音声が入っていません。「英文を見る」を開き、声に出して読んでから答えてください。");
     const paint = () => { go.textContent = on ? "止める" : heard ? "もう一度聞く" : "音声を聞く"; note.textContent = [heard ? `聞いた回数 ${heard}` : "", o.n ? `本番は ${o.n} 回` : ""].filter(Boolean).join("　"); };
-    const stop = () => { if (!on) return; on = 0; TTS.cancel(); paint(); };
+    const stop = () => { if (!on) return; on = 0; clearTimeout(gap); if (hush === stop) hush = null; TTS.cancel(); paint(); };
+    const man = w => /^M/.test(w) || (!/^W/.test(w) && who.length > 1 && who.indexOf(w) % 2 === 1);
     const play = () => {
-      const V = voices(); if (!V) { none.hidden = false; return; } none.hidden = true; TTS.cancel(); const run = on = Date.now(); paint();
-      const S = o.koe.flatMap(([w, t]) => sentences(t).map(x => { const y = new SpeechSynthesisUtterance(x.trim()), man = /^M/.test(w) || (!/^W/.test(w) && who.indexOf(w) % 2 === 1); y.voice = man ? V.M : V.W; y.lang = y.voice.lang; y.rate = slow ? .75 : .95; y.pitch = V.M === V.W && man ? .7 : 1; return y; }));
-      S.at(-1).onend = () => { if (on !== run) return; on = 0; heard++; paint(); }; S.forEach(y => { y.onerror = e => { if (on === run && !/interrupted|canceled/.test(e.error)) { on = 0; none.hidden = false; paint(); } }; TTS.speak(y); });
+      const V = voices(); if (!V) { none.hidden = false; return; } none.hidden = true; hush?.(); hush = stop; const run = on = performance.now() || 1; paint();
+      const S = o.koe.flatMap(([w, t]) => sentences(t).map((x, k) => { const y = new SpeechSynthesisUtterance(x.trim()), m = man(w), nth = who.filter(z => man(z) === m).indexOf(w); y.voice = m ? V.M : V.W; y.lang = y.voice.lang; y.rate = slow ? .75 : .95; y.pitch = (V.M === V.W && m ? .7 : 1) + [0, .25, -.2][nth % 3]; return [y, k ? 60 : /^Q/.test(w) ? 1200 : 450]; }));
+      const next = n => {
+        if (on !== run) return; if (n === S.length) { on = 0; heard++; hush = null; paint(); return; }
+        const [y, wait] = S[n]; y.onend = () => next(n + 1); y.onerror = e => { if (on === run && !/interrupted|canceled/.test(e.error)) { stop(); none.hidden = false; } };
+        if (n) gap = setTimeout(() => { if (on === run) TTS.speak(y); }, wait); else TTS.speak(y);
+      }; next(0);
     };
     go.onclick = () => on ? stop() : play(); later(stop); paint(); if (TTS) TTS.getVoices();
     const seg = h("div", { class: "seg", role: "group", "aria-label": "読む速さ" }, [[false, "ふつう"], [true, "ゆっくり"]].map(([k, t]) => h("button", { type: "button", "aria-pressed": String(k === slow), onclick: e => { slow = k; [...seg.children].forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); if (on) play(); } }, t)));
