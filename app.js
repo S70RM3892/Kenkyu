@@ -117,10 +117,12 @@ const KK = typeof KEIKOU !== "undefined" && typeof keikouPage === "function" ? K
 const KT = typeof KEIKOU_KYOTE !== "undefined" ? KEIKOU_KYOTE : {}, ktOf = id => Object.keys(KT).find(k => KT[k].sub === id);
 const subNav = id => [units(id) && ["#m-" + id, "単元の道"], ...({
   sugaku: [["#sugaku", "二次の問題"], ["#basics", "答案の基礎"], ["#exam", "模試"], ["#own", "過去問の添削"]],
-  eigo: [["#eigo", "二次の和訳"], typeof EIGO !== "undefined" && EIGO.kaku && ["#eigo-kaku", "二次の英作文"], typeof EIGO !== "undefined" && EIGO.yomu && ["#eigo-yomu", "二次の長文"], ["#eigo-genin", "崩れる原因"], ["#eigo-keikou", "出題傾向"]]
-}[id] || [["#" + id, "二次の問題"], ["#" + id + "-genin", "崩れる原因"]]), KK[id] ? ["#keikou-" + id, "出題傾向"] : id !== "eigo" && ktOf(id) && ["#keikou-kyote-" + ktOf(id), "共テの傾向"]].filter(Boolean);
+  eigo: [["#eigo", "二次の和訳"], typeof EIGO !== "undefined" && EIGO.kaku && ["#eigo-kaku", "二次の英作文"], typeof EIGO !== "undefined" && EIGO.yomu && ["#eigo-yomu", "二次の長文"], ["#eigo-genin", "崩れる原因"], mock("eigo") && ["#exam-eigo", "模試"], ["#eigo-keikou", "出題傾向"]]
+}[id] || [["#" + id, "二次の問題"], ["#" + id + "-genin", "崩れる原因"], mock(id) && ["#exam-" + id, "模試"]]), KK[id] ? ["#keikou-" + id, "出題傾向"] : id !== "eigo" && ktOf(id) && ["#keikou-kyote-" + ktOf(id), "共テの傾向"]].filter(Boolean);
+/* 数学のほかの模試（exam-kyoka.js）が、その教科で使えるか */
+const mock = id => typeof EXAM2 !== "undefined" && EXAM2.ready(id);
 /* いまの画面にあたる項目に印を付けたメニュー。教科ごとの画面も、これを呼ぶ */
-const subMenu = id => { const here = "#" + view.id; return h("nav", { class: "sub", "aria-label": SUBJECTS.find(x => x.id === id).name + "のメニュー" }, subNav(id).map(([a, t]) => h("a", { href: a, "aria-current": a === here || (/keikou/.test(a) && view.name === "keikou") || (a === "#m-" + id && view.name === "m") || (a === "#basics" && view.name === "c") || (a === "#exam" && view.name === "exam") || (a.endsWith("-genin") && view.id.startsWith(id + "-c-")) ? "page" : null }, t))); };
+const subMenu = id => { const here = "#" + view.id; return h("nav", { class: "sub", "aria-label": SUBJECTS.find(x => x.id === id).name + "のメニュー" }, subNav(id).map(([a, t]) => h("a", { href: a, "aria-current": a === here || (/keikou/.test(a) && view.name === "keikou") || (a === "#m-" + id && view.name === "m") || (a === "#basics" && view.name === "c") || (a.startsWith("#exam") && view.name === "exam") || (a.endsWith("-genin") && view.id.startsWith(id + "-c-")) ? "page" : null }, t))); };
 function band(id, kids, big) {
   const s = SUBJECTS.find(x => x.id === id);
   return h("header", { class: "band full" + (big ? " big" : "") }, big && art(id), h("div", { class: "in" }, kids || h("p", { class: "band-name" }, s.name), view.name !== "p" && subMenu(id)));
@@ -341,7 +343,7 @@ function ownPage() {
 function route() {
   const id = decodeURIComponent(location.hash.slice(1)) || "home"; cleanup.splice(0).forEach(f => f()); history_ = () => {}; main.replaceChildren(); let m, sub = "sugaku", run;
   const go = (name, f, s) => { view = { name, id }; run = f; if (s) sub = s; };
-  if ((m = id.match(/^p-(\w+)$/)) && Object.hasOwn(PB, m[1])) go("p", () => problem(PB[m[1]])); else if ((m = id.match(/^c-(\w+)$/)) && Object.hasOwn(CAUSES, m[1])) go("c", () => cause(m[1])); else if (id === "own") go("own", ownPage); else if (id === "basics") go("basics", basics); else if ((m = id.match(/^exam(?:-(\d+))?$/))) go("exam", () => EXAM.page(m[1])); else if (id === "sugaku") go("sugaku", sugaku);
+  if ((m = id.match(/^p-(\w+)$/)) && Object.hasOwn(PB, m[1])) go("p", () => problem(PB[m[1]])); else if ((m = id.match(/^c-(\w+)$/)) && Object.hasOwn(CAUSES, m[1])) go("c", () => cause(m[1])); else if (id === "own") go("own", ownPage); else if (id === "basics") go("basics", basics); else if ((m = id.match(/^exam(?:-(\d+))?$/))) go("exam", () => EXAM.page(m[1])); else if ((m = id.match(/^exam-([a-z]+)(?:-(\d+))?$/)) && mock(m[1])) go("exam", () => EXAM2.page(m[1], m[2]), m[1]); else if (id === "sugaku") go("sugaku", sugaku);
   else if ((m = id.match(/^m-([a-z]+)(?:-([\w-]+))?$/)) && units(m[1])) go("m", () => michiPage(main, m[1], m[2]), m[1]);
   else if ((m = id.match(/^keikou-kyote-([a-z0-9]+)$/)) && Object.hasOwn(KT, m[1])) go("keikou", () => keikouKyotePage(main, m[1]), KT[m[1]].sub);
   else if ((m = id.match(/^keikou-([a-z]+)$/)) && Object.hasOwn(KK, m[1])) go("keikou", () => keikouPage(main, m[1]), m[1]);

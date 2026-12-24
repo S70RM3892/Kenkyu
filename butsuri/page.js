@@ -70,13 +70,16 @@ const butsuriPage = (() => {
       h("section", { class: "about" }, h("h2", {}, "この問題について"), h("p", {}, "問題、解説、図は AI（Claude）で作ったもので、京都大学とは関係がありません。答えは文字式で入力します。書き方が違っても、同じ式なら正解になります。目安の時間と難しさは、この問題集で決めたものです。")));
   }
 
+  /* 問題文と小問。模試（exam-kyoka.js）でも使う */
+  const ask = t => { const m = t.match(/^(\(\d+\))\s*([\s\S]*)$/); return m ? h("div", { class: "stmt bt-ask" }, h("span", {}, m[1]), rich("p", "", m[2])) : rich("p", "stmt", t); };
+  const paper = p => [rich("p", "stmt", p.st), h("div", { class: "bt-asks" }, p.asks.map(ask))];
+
   /* ── 診断 ── */
   function problem(box, p) {
     document.title = p.title + SITE;
     const figBox = h("section", { class: "figbox", "aria-label": "動く図" }), stages = h("div", { class: "stages" }), steps = h("ol", { class: "steps", "aria-label": "進み具合" }), say = h("p", { class: "vh", role: "status" }), mine = writer(p), opened = new Set();
-    const ask = t => { const m = t.match(/^(\(\d+\))\s*([\s\S]*)$/); return m ? h("div", { class: "stmt bt-ask" }, h("span", {}, m[1]), rich("p", "", m[2])) : rich("p", "stmt", t); };
     top(box, back(h("span", {}, `${p.field}・${meta(p)}`)), h("h1", {}, p.title), steps);
-    box.append(say, h("div", { class: "work" }, h("div", { class: "left" }, h("article", { class: "exam" }, h("h2", { class: "vh" }, "問題"), rich("p", "stmt", p.st), h("div", { class: "bt-asks" }, p.asks.map(ask))), own(FIGS, p.fig) && figBox), stages));
+    box.append(say, h("div", { class: "work" }, h("div", { class: "left" }, h("article", { class: "exam" }, h("h2", { class: "vh" }, "問題"), paper(p)), own(FIGS, p.fig) && figBox), stages));
 
     /* 図。表を終えるか、ボタンを押すと開く */
     const toFig = () => { const t = $("h2", figBox); t.tabIndex = -1; t.focus({ preventScroll: true }); figBox.scrollIntoView({ block: innerWidth > 900 ? "nearest" : "start" }); };
@@ -301,5 +304,6 @@ ${Object.keys(C).map(c => c + "＝" + C[c].name).join("、")}`;
     draw(); return box;
   }
 
-  return (main, arg = "") => { const p = find(arg), c = arg.startsWith("c-") ? arg.slice(2) : ""; p ? problem(main, p) : own(C, c) ? cause(main, c) : arg === "genin" ? causes(main) : home(main); };
+  const page = (main, arg = "") => { const p = find(arg), c = arg.startsWith("c-") ? arg.slice(2) : ""; p ? problem(main, p) : own(C, c) ? cause(main, c) : arg === "genin" ? causes(main) : home(main); };
+  page.ui = { load, paper, show, symsOf }; return page;
 })();

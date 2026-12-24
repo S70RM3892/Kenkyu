@@ -94,8 +94,8 @@ const kyokaPage = (() => {
 
   /* ── 本文 ── 縦書きは右から左へ送る。広い画面では左に置いたまま、狭い画面では下から引き出して、設問と見比べる */
   const narrow = matchMedia("(max-width: 960px)"), calm = matchMedia("(prefers-reduced-motion: reduce)");
-  function reader(bk, t) {
-    const raw = arr(t.body).map(x => String(x).replace(/[\uE000-\uE002]/g, "")), notes = arr(t.notes).filter(Array.isArray), lab = labels(raw), us = [], uid = "ky-u";
+  function reader(bk, t, uid = "ky-u") {
+    const raw = arr(t.body).map(x => String(x).replace(/[\uE000-\uE002]/g, "")), notes = arr(t.notes).filter(Array.isArray), lab = labels(raw), us = [];
     let v = t.v === true && bk.load().view !== "h", lines = [], pitch = 36, EDGE = 6, seen = 1, opener = null;
     const tip = h("p", { class: "ky-tip", role: "status" }); let tipOf = -1;
     const note = i => { tipOf = tipOf === i ? -1 : i; tip.replaceChildren(...(tipOf < 0 ? [] : [h("b", {}, bits(notes[i][0])), " ", ...bits(notes[i][1])])); };
@@ -148,6 +148,7 @@ const kyokaPage = (() => {
     function show(i, by) {
       const u = us[i]; if (!u) return; if (narrow.matches && seen < .6) open(by); us.forEach(x => x.classList.toggle("on", x === u));
       const q = u.getClientRects()[0], B = body.getBoundingClientRect(); if (q) to(v ? B.right - (q.left + q.right) / 2 : (q.top + q.bottom) / 2 - B.top, 3, "smooth"); u.focus({ preventScroll: true });
+      if (q && !narrow.matches) { const d = u.getClientRects()[0].top + 120 - innerHeight; if (d > 0) scrollBy(0, d); } // 本文の下が画面の外にあるとき
     }
     /* 設問の「傍線部（1）」を、本文のその傍線へ飛ぶボタンにする */
     const refs = s => {
@@ -159,6 +160,10 @@ const kyokaPage = (() => {
     const wide = () => { if (!narrow.matches) close(false); }; narrow.addEventListener("change", wide); document.fonts?.ready.then(() => rule()); later(() => { ro.disconnect(); io.disconnect(); narrow.removeEventListener("change", wide); });
     turn(); return { el: pane, refs, ready: rule };
   }
+
+  /* 問題用紙（設問、資料の表、字数）と、模範答案。模試（exam-kyoka.js）でも使う。text は本文（reader） */
+  const paper = (p, text, cls = "exam") => h("article", { class: cls }, h("h2", { class: text ? null : "vh" }, text ? "設問" : "問題"), arr(p.st).map(t => tx("p", "stmt", t, text ? { word: text.refs } : {})), p.table && table(p.table), p.limit > 0 && !arr(p.st).some(t => /[\d０-９一二三四五六七八九十百]\s*字/.test(t)) && h("p", { class: "quiet" }, `${p.limit} 字以内（句読点も 1 字に数えます）`));
+  const answer = p => { const v = p.text?.v === true; return h("div", { class: v ? "ky-ans tate" : "ky-ans", ...(v ? { tabindex: "0", role: "region", "aria-label": "模範答案" } : {}) }, arr(p.model).map(t => tx("p", "", t, v ? TATE : {}))); };
 
   /* 教科の色の帯。app.js が置いた帯があれば、中身をこの画面のものに替える。なければ作る */
   function band(main, big, ...kids) {
@@ -287,7 +292,7 @@ const kyokaPage = (() => {
       document.title = plain(p.title) + SITE; const ks = keys(p), text = p.text ? reader(bk, p.text) : null, ask = text ? { word: text.refs } : {};
       const stages = h("div", { class: "stages" }), say = h("p", { class: "vh", role: "status" }), left = h("div", { class: text ? "ky-side" : "left" }), steps = h("ol", { class: "steps", "aria-label": "進み具合" }), unfold = new Set();
       const listen = []; const area = h("textarea", { id: "ky-ans", rows: p.limit > 150 || !p.limit ? 7 : 5, placeholder: "先に自分で書いておくと、最後の確認表で見比べられます。", oninput: () => { edit(s => { if (area.value) s.text[p.id] = area.value; else delete s.text[p.id]; }); listen.forEach(f => f()); } }); area.value = str(load().text[p.id]);
-      const sheet = h("article", { class: "exam" }, h("h2", { class: text ? null : "vh" }, text ? "設問" : "問題"), arr(p.st).map(t => tx("p", "stmt", t, ask)), p.table && table(p.table), p.limit > 0 && !arr(p.st).some(t => /[\d０-９一二三四五六七八九十百]\s*字/.test(t)) && h("p", { class: "quiet" }, `${p.limit} 字以内（句読点も 1 字に数えます）`));
+      const sheet = paper(p, text);
       const figOk = p.fig && typeof FIGS !== "undefined" && own(FIGS, p.fig) && typeof FIGS[p.fig] === "function", figBox = figOk && h("section", { class: "figbox", "aria-label": "動く図" }); let figOn = false;
       const showFig = () => { if (!figBox || figOn) return; figOn = true; const f = h("div", { class: "fig panel" }), t = typeof FIG_TASKS !== "undefined" && own(FIG_TASKS, p.fig) ? arr(FIG_TASKS[p.fig]) : []; figBox.replaceChildren(h("h2", {}, "動かして確かめる"), f, h("ul", { class: "tasks" }, t.map(x => tx("li", "", x)))); try { const end = FIGS[p.fig](f); if (typeof end === "function") later(end); } catch { figBox.replaceChildren(h("p", { class: "quiet" }, "図を表示できませんでした。")); } };
       if (figBox && !done(load(), p.id, ks[0]) && !opened.has(p.id)) figBox.append(h("h2", {}, "動かして確かめる"), h("div", { class: "cover-note" }, h("p", {}, "1 段目を終えると、動く図が開きます。まず頭の中で動かしてみてください。"), h("button", { class: "btn small", type: "button", onclick: () => { opened.add(p.id); showFig(); } }, "先に図を触る")));
@@ -328,13 +333,13 @@ const kyokaPage = (() => {
       }
       /* 模範答案と、要素ごとの確認表。印は、いま解いている回の分だけを残す */
       function model(s) {
-        const r = run(s, p.id), saved = obj(s.self[p.id]), mine = saved.r === r ? { ...obj(saved.v) } : {}, sum = h("p", { class: "ky-sum", role: "status" }), v = p.text?.v === true, len = count(arr(p.model).join(""));
+        const r = run(s, p.id), saved = obj(s.self[p.id]), mine = saved.r === r ? { ...obj(saved.v) } : {}, sum = h("p", { class: "ky-sum", role: "status" }), len = count(arr(p.model).join(""));
         const paint = () => { const a = p.parts.map((_, i) => mine[i]), n = k => a.filter(x => x === k).length, cs = [...new Set(p.parts.filter((x, i) => mine[i] > 0).map(x => x[2]))].filter(c => own(C, c));
           sum.replaceChildren(a.every(x => x == null) ? "自分の答案と見比べて、要素ごとに印を付けてください。" : `${STATE.map((t, k) => `${t} ${n(k)}`).join("・")}（全 ${a.length} 要素）`, ...(cs.length ? [h("span", { class: "chips" }, "戻る原因：", cs.map(link))] : [])); };
         const set = (i, x) => { mine[i] = x; edit(s => { s.self[p.id] = { r, t: Date.now(), v: { ...mine } }; }); paint(); }; paint();
         const me = h("div", { class: "ky-mine" }), copy = () => { me.hidden = !area.value.trim(); me.replaceChildren(h("h3", {}, "自分の答案"), h("p", {}, area.value)); }; copy(); listen.push(copy);
         return h("section", { class: "model ky-model" }, h("h2", { id: "ky-model", tabindex: "-1" }, "模範答案と確認表"),
-          h("div", { class: v ? "ky-ans tate" : "ky-ans", ...(v ? { tabindex: "0", role: "region", "aria-label": "模範答案" } : {}) }, arr(p.model).map(t => tx("p", "", t, v ? TATE : {}))), p.limit > 0 && h("p", { class: "quiet" }, `模範答案は ${len} 字です（${p.limit} 字以内）。`), me,
+          answer(p), p.limit > 0 && h("p", { class: "quiet" }, `模範答案は ${len} 字です（${p.limit} 字以内）。`), me,
           h("p", { class: "quiet" }, "書き方は 1 つに決まりません。言い方が違っても、次の要素がそろっていれば大丈夫です。"),
           h("ol", { class: "ky-parts" }, p.parts.map(([e, t, c], i) => h("li", {}, h("fieldset", {}, h("legend", {}, bits(e)), h("p", {}, bits(t), " ", own(C, c) && h("small", {}, "原因：", link(c))),
             h("div", { class: "ky-pick" }, STATE.map((n, x) => h("label", {}, h("input", { type: "radio", name: "ky-part-" + i, value: x, checked: mine[i] === x, onchange: () => set(i, x) }), h("span", {}, n)))))))), sum,
@@ -401,9 +406,10 @@ ${Object.keys(C).map(c => c + "＝" + C[c].name).join("、")}
   }
 
   const made = {};
-  return (main, id, arg = "") => {
+  const page = (main, id, arg = "") => {
     const S = typeof KYOKA !== "undefined" && KYOKA.list.find(s => s.id === id), box = h("div", { class: "ex ky", "data-ky": id }); main.append(box);
     if (!S) { document.title = "準備中" + SITE; box.append(h("h1", {}, "準備中です"), h("p", { class: "lead" }, "この教科の問題は、まだ読み込めません。")); return; }
     if (made[id]?.S !== S) made[id] = { S, draw: subject(S) }; made[id].draw(main, box, arg);
   };
+  page.ui = { STATE, book, reader, paper, answer, tx, bits, plain }; return page;
 })();

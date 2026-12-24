@@ -1,27 +1,34 @@
-/* 模試。1 組を選んで時間を計り、終わったら自己採点する。
+/* 数学の模試と、教科に共通の部品（ほかの教科は exam-kyoka.js）。1 組を選んで時間を計り、終わったら自己採点する。
    記録は localStorage の kyodai-exam だけに置く。診断の履歴（Store）は、解いたことがあるかを見るために読むだけで、書き込まない。
    1 回分の形：{ t: 開始, end: 終了時刻, fin: 終えた時刻, kind, ids: [問題 id], ev: [[時刻, 問題 id, 印]], m: { 問題 id: { 観点: 点 } } }
    印は 0 = なし、1 = 手をつけた（戻ったときも）、2 = 書けた。残り時間は end から、題ごとの時間は ev から計算する */
 const EXAM = (() => {
-  const KEY = "kyodai-exam", MIN = 6e4, FULL = 5, SITE = " — 石段", AX = Object.keys(AXES);
+  const MIN = 6e4, FULL = 5, SITE = " — 石段", AX = Object.keys(AXES);
   const KINDS = {
     sci: { name: "理系", n: 6, min: 150, from: "すべての題から選びます。", ok: () => true },
     hum: { name: "文系", n: 5, min: 120, from: "文理共通の題だけから選びます。", ok: p => p.scope === "文理共通" } };
 
   /* ── 記録 ── */
-  let mem = null, stored = true;
   const has = id => Object.hasOwn(PB, id);
+  /* 記録の置き場。ROOT は画面の番地（"exam" など）、own は題がいまの問題集にあるか */
+  function book(KEY, ROOT, KINDS, own) {
+  let mem = null, stored = true;
   const sound = x => !!x && x.t > 0 && x.end > x.t && Object.hasOwn(KINDS, x.kind) && Array.isArray(x.ids) && x.ids.length > 0 && Array.isArray(x.ev) && !!x.m && typeof x.m === "object";
   function load() {
     let o = mem; if (stored) try { o = JSON.parse(localStorage.getItem(KEY) || "null"); } catch { /* 読めない記録は使わない */ }
     const s = { v: 1, cur: sound(o?.cur) ? o.cur : null, past: (Array.isArray(o?.past) ? o.past : []).filter(x => sound(x) && x.fin >= x.t) };
-    if (s.cur) { s.cur.ids = s.cur.ids.filter(has); if (!s.cur.ids.length) s.cur = null; } // 問題集からなくなった題は外す
+    if (s.cur) { s.cur.ids = s.cur.ids.filter(own); if (!s.cur.ids.length) s.cur = null; } // 問題集からなくなった題は外す
     return s;
   }
   function save(s) { mem = s; try { localStorage.setItem(KEY, JSON.stringify(s)); stored = true; } catch { stored = false; } }
   /* 進行中の 1 回を書きかえる。ほかのタブで終わっていたら、いまの状態を表示し直す */
   function edit(x, fn) { const s = load(), c = s.cur; if (!c || c.t !== x.t || !!c.fin !== !!x.fin) { show(); return null; } fn(c, s); save(s); return c; }
-  addEventListener("storage", e => { if (e.key === KEY && view.name === "exam") route(); });
+  addEventListener("storage", e => { if (e.key === KEY && view.name === "exam" && view.id.replace(/-\d+$/, "") === ROOT) route(); });
+  const unsaved = () => !stored && h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、模試の内容は消えます。");
+  const drop = (x, text) => h("button", { class: "btn small", type: "button", onclick: () => { if (edit(x, (_, s) => { s.cur = null; })) show(); } }, text);
+  return { load, save, edit, unsaved, drop };
+  }
+  const bk = book("kyodai-exam", "exam", KINDS, has), { load, save, edit, unsaved, drop } = bk;
 
   /* ── 出題 ── */
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -56,14 +63,12 @@ const EXAM = (() => {
   const put = (e, t) => { if (e.textContent !== t) e.textContent = t; };
   const add = (e, ...kids) => e.append(...kids.flat().filter(Boolean));
   function show() { route(); scrollTo(0, 0); const t = $("h1", main); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } }
-  const unsaved = () => !stored && h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、模試の内容は消えます。");
   /* 取り消せない操作の前に、その場で確かめる */
   function askBox(opener, text, acts) {
     const shut = () => { box.hidden = true; opener.setAttribute("aria-expanded", "false"); opener.focus(); };
     const box = h("div", { class: "ex-ask", hidden: true, role: "group", "aria-label": "確認", onkeydown: e => { if (e.key === "Escape") shut(); } }, h("p", {}, text), h("div", { class: "row" }, acts, h("button", { class: "btn small", type: "button", onclick: shut }, "続ける")));
     opener.setAttribute("aria-expanded", "false"); box.open = () => { box.hidden = false; opener.setAttribute("aria-expanded", "true"); $("button", box).focus(); }; return box;
   }
-  const drop = (x, text) => h("button", { class: "btn small", type: "button", onclick: () => { if (edit(x, (_, s) => { s.cur = null; })) show(); } }, text);
 
   /* ── 始める前 ── */
   function lobby(box, s) {
@@ -88,29 +93,34 @@ const EXAM = (() => {
   }
 
   /* ── 模試中 ── */
-  function sit(box, x) {
-    const K = KINDS[x.kind], n = x.ids.length, time = h("b", { class: "ex-time", role: "timer" }), prog = h("span", { class: "quiet" }), say = h("p", { class: "ex-say", role: "status" }), stop = h("button", { class: "btn", type: "button" }), over = () => Date.now() >= x.end;
+  /* 1 題分の印。push(id, 印) で記録する */
+  function marker(id, i, push, over) {
+    const set = k => push(id, k);
+    const a = h("button", { class: "ex-mark", type: "button", onclick: () => set(now ? 0 : 1) }, "手をつけた"), b = h("button", { class: "ex-mark", type: "button", onclick: () => set(now === 2 ? 1 : 2) }, "書けた"), info = h("span", { class: "clock" }), back = h("button", { class: "link", type: "button", onclick: () => { set(1); b.focus(); } }, "この題に戻る");
+    let now = 0;
+    return { id, paint(r) { now = r.st[id] || 0; const here = r.on === id, ms = r.ms[id] || 0; a.setAttribute("aria-pressed", String(now > 0)); b.setAttribute("aria-pressed", String(now === 2)); back.hidden = now !== 1 || here || over();
+        put(info, !now ? "" : now === 2 && !ms ? "時間の記録なし" : (here ? "取り組み中・" : now === 1 ? "中断・" : "") + mins(ms)); },
+      el: h("div", { class: "watch", role: "group", "aria-label": `${i + 1} 番の印` }, a, b, info, back) };
+  }
+  /* make(印の部品の列) は { el: 題を並べた要素, row: 帯に足す行, paint: 毎秒の描き直し } を返す（row と paint は省ける） */
+  function sit(box, x, { edit, unsaved, drop }, title, make) {
+    const n = x.ids.length, time = h("b", { class: "ex-time", role: "timer" }), prog = h("span", { class: "quiet" }), say = h("p", { class: "ex-say", role: "status" }), stop = h("button", { class: "btn", type: "button" }), over = () => Date.now() >= x.end;
     const finish = () => { if (edit(x, c => { c.fin = Math.max(c.t, Math.min(Date.now(), c.end)); })) show(); };
     const ask = askBox(stop, "終えると、問題へは戻れません。模範答案が開いて採点に進みます。", [h("button", { class: "btn small primary", type: "button", onclick: finish }, "終えて採点へ進む"), drop(x, "記録せずにやめる")]);
     stop.onclick = () => over() ? finish() : ask.open();
-    const cards = x.ids.map((id, i) => {
-      const set = k => { const c = edit(x, c => { c.ev.push([Date.now(), id, k]); }); if (c) { x = c; paint(); } };
-      const a = h("button", { class: "ex-mark", type: "button", onclick: () => set(state() ? 0 : 1) }, "手をつけた"), b = h("button", { class: "ex-mark", type: "button", onclick: () => set(state() === 2 ? 1 : 2) }, "書けた"), info = h("span", { class: "clock" }), back = h("button", { class: "link", type: "button", onclick: () => { set(1); b.focus(); } }, "この題に戻る");
-      let now = 0; const state = () => now;
-      return { id, paint(r) { now = r.st[id] || 0; const here = r.on === id, ms = r.ms[id] || 0; a.setAttribute("aria-pressed", String(now > 0)); b.setAttribute("aria-pressed", String(now === 2)); back.hidden = now !== 1 || here || over();
-          put(info, !now ? "" : now === 2 && !ms ? "時間の記録なし" : (here ? "取り組み中・" : now === 1 ? "中断・" : "") + mins(ms)); },
-        el: h("article", { class: "sheet exam ex-q", "aria-label": `${i + 1} 番` }, h("div", { class: "ex-body" }, h("span", { class: "boxno", "aria-hidden": "true" }, String(i + 1)), h("div", {}, rich("p", "stmt", PB[id].st), srcLine(PB[id]))), h("div", { class: "watch", role: "group", "aria-label": `${i + 1} 番の印` }, a, b, info, back)) };
-    });
+    const push = (id, k) => { const c = edit(x, c => { c.ev.push([Date.now(), id, k]); }); if (c) { x = c; paint(); } };
+    const cards = x.ids.map((id, i) => marker(id, i, push, over)), body = make(cards);
     function paint() {
-      const now = Date.now(), left = x.end - now, r = tally(x, now); cards.forEach(c => c.paint(r)); put(time, clock(left));
+      const now = Date.now(), left = x.end - now, r = tally(x, now); cards.forEach(c => c.paint(r)); body.paint?.(r); put(time, clock(left));
       put(prog, `書けた ${x.ids.filter(id => r.st[id] === 2).length} / ${n} 題`); put(stop, left > 0 ? "終了する" : "採点へ進む"); stop.classList.toggle("primary", left <= 0); if (left <= 0 && !ask.hidden) { ask.hidden = true; stop.focus(); }
       put(say, left <= 0 ? "時間です。鉛筆を置いて、採点へ進んでください。印はいまからでも直せます。" : left <= 10 * MIN ? "残り 10 分を切りました。書きかけの答案をまとめましょう。" : "");
       document.title = (left > 0 ? "模試" : "時間です") + SITE;
     }
-    add(box, h("div", { class: "sheet ex-bar" }, h("div", { class: "ex-row" }, h("span", { class: "ex-left" }, h("span", { class: "quiet" }, "残り "), time), h("span", { class: "quiet ex-until" }, when(x.end, HM) + " まで"), prog, stop), say, ask),
-      h("h1", {}, `${K.name}の模試`), h("p", { class: "quiet" }, "題を始めるときに「手をつけた」、答案ができたら「書けた」を押すと、題ごとの時間を計ります。"), unsaved(), h("div", { class: "ex-qs" }, cards.map(c => c.el)));
+    add(box, h("div", { class: "sheet ex-bar" }, h("div", { class: "ex-row" }, h("span", { class: "ex-left" }, h("span", { class: "quiet" }, "残り "), time), h("span", { class: "quiet ex-until" }, when(x.end, HM) + " まで"), prog, stop), body.row, say, ask),
+      h("h1", {}, title), h("p", { class: "quiet" }, "題を始めるときに「手をつけた」、答案ができたら「書けた」を押すと、題ごとの時間を計ります。"), unsaved(), body.el);
     paint(); const timer = setInterval(paint, 1000); cleanup.push(() => clearInterval(timer));
   }
+  const papers = cards => ({ el: h("div", { class: "ex-qs" }, cards.map((c, i) => h("article", { class: "sheet exam ex-q", "aria-label": `${i + 1} 番` }, h("div", { class: "ex-body" }, h("span", { class: "boxno", "aria-hidden": "true" }, String(i + 1)), h("div", {}, rich("p", "stmt", PB[c.id].st), srcLine(PB[c.id]))), c.el))) });
 
   /* ── 自己採点 ── */
   function grade(box, x) {
@@ -142,6 +152,12 @@ const EXAM = (() => {
   }
 
   /* ── 結果 ── */
+  /* 題ごとの時間の棒。goal(id) は目安の分（なければ 0） */
+  function bars(x, r, goal) {
+    const st = id => r.st[id] || 0, spent = id => st(id) ? r.ms[id] || 0 : 0, wide = Math.max(MIN, ...x.ids.map(id => Math.max(spent(id), goal(id) * MIN)));
+    return h("div", {}, x.ids.map((id, i) => h("div", { class: "axis" }, h("span", { class: "axis-n" }, `${i + 1} 番`), h("span", { class: "bar ex-bar-t" }, h("i", { style: `width:${100 * spent(id) / wide}%` }), goal(id) > 0 && h("span", { style: `left:${100 * goal(id) * MIN / wide}%` })), h("span", { class: "axis-v" }, spent(id) ? mins(spent(id)) : "—"),
+      h("span", { class: "axis-d" }, [goal(id) > 0 && `目安 ${goal(id)} 分`, ["手をつけた印なし", "途中まで", "書けた"][st(id)]].filter(Boolean).join("・")))), h("p", { class: "quiet" }, "縦線が目安です。時間は、模試中に押した印から計算しています。"));
+  }
   function result(box, x, busy) {
     const K = KINDS[x.kind], n = x.ids.length, r = tally(x, x.fin), no = id => `${x.ids.indexOf(id) + 1} 番`, nos = a => a.map(id => x.ids.indexOf(id) + 1).join("、") + " 番", st = id => r.st[id] || 0, spent = id => st(id) ? r.ms[id] || 0 : 0;
     document.title = `${K.name}の模試の結果` + SITE;
@@ -153,7 +169,7 @@ const EXAM = (() => {
       h("h3", {}, "戻るとよい基礎"), h("p", { class: "chips" }, Object.keys(CAUSES).filter(c => CAUSES[c].ax === k).map(causeLink))));
 
     /* 時間配分 */
-    const used = x.ids.some(st), lost = r.idle + x.ids.reduce((s, id) => s + (st(id) ? 0 : r.ms[id] || 0), 0), goal = id => has(id) ? PB[id].min * MIN : 0, wide = Math.max(MIN, ...x.ids.map(id => Math.max(spent(id), goal(id)))), says = [];
+    const used = x.ids.some(st), lost = r.idle + x.ids.reduce((s, id) => s + (st(id) ? 0 : r.ms[id] || 0), 0), goal = id => has(id) ? PB[id].min * MIN : 0, says = [];
     if (used) {
       const over = x.ids.filter(id => goal(id) && spent(id) > goal(id) * 1.3).sort((a, b) => spent(b) - goal(b) - spent(a) + goal(a))[0], none = x.ids.filter(id => !st(id) && !got(x, id)), rest = x.end - x.fin;
       if (over) says.push(got(x, over) < per / 2 ? `${no(over)}に ${mins(spent(over))}かけて、${per} 点中 ${got(x, over)} 点でした。手が止まったら一度ほかの題へ移り、残り時間で戻るほうが点になりやすくなります。` : `${no(over)}は目安より ${mins(spent(over) - goal(over))}長くかかりました。模範答案と比べて、短くできる計算を探してください。`);
@@ -172,15 +188,14 @@ const EXAM = (() => {
           h("tfoot", {}, h("tr", {}, h("th", { scope: "row" }, "合計"), AX.map(k => h("td", { class: !flat && low.includes(k) ? "ex-low" : "" }, String(sums[k]))), h("td", {}, h("b", {}, String(total(x)))))))),
         h("section", { "aria-labelledby": "h-weak" }, h("h2", { id: "h-weak" }, "弱い観点"), weak)),
       h("section", { "aria-labelledby": "h-time" }, h("h2", { id: "h-time" }, "時間配分"), h("div", { class: "ex-two" },
-        used && h("div", {}, x.ids.map((id, i) => h("div", { class: "axis" }, h("span", { class: "axis-n" }, `${i + 1} 番`), h("span", { class: "bar ex-bar-t" }, h("i", { style: `width:${100 * spent(id) / wide}%` }), goal(id) > 0 && h("span", { style: `left:${100 * goal(id) / wide}%` })), h("span", { class: "axis-v" }, spent(id) ? mins(spent(id)) : "—"),
-          h("span", { class: "axis-d" }, [has(id) && `目安 ${PB[id].min} 分`, ["手をつけた印なし", "途中まで", "書けた"][st(id)]].filter(Boolean).join("・")))), h("p", { class: "quiet" }, "縦線が目安です。時間は、模試中に押した印から計算しています。")),
+        used && bars(x, r, id => has(id) ? PB[id].min : 0),
         h("ul", { class: "tasks" }, says.map(t => h("li", {}, t))))));
   }
 
   /* #exam は進み具合に合った画面、#exam-<開始時刻> はその回の結果 */
   function page(t) {
     const s = load(), box = h("div", { class: "ex" }), old = t && s.past.find(x => x.t === +t); main.append(box);
-    if (old) result(box, old, !!s.cur); else if (s.cur) (s.cur.fin ? grade : sit)(box, s.cur); else lobby(box, s);
+    if (old) result(box, old, !!s.cur); else if (s.cur) s.cur.fin ? grade(box, s.cur) : sit(box, s.cur, bk, `${KINDS[s.cur.kind].name}の模試`, papers); else lobby(box, s);
   }
-  return { page };
+  return { page, MIN, HM, DHM, book, shuffle, tally, clock, mins, when, put, add, show, askBox, sit, bars };
 })();

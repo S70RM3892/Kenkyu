@@ -69,6 +69,11 @@ const eigoPage = (() => {
     if (marked) for (const [k, t] of p.marks) { const i = p.u.indexOf(t, at), w = t.split(" ")[0]; u.append(p.u.slice(at, i), h("mark", { class: "eg-m" }, h("span", {}, h("small", { lang: "ja" }, k), w), t.slice(w.length))); at = i + t.length; }
     u.append(p.u.slice(at)); return u;
   }
+  /* 下線部のある英文。模試（exam-kyoka.js）でも使う */
+  function passage(p, marked) {
+    const dan = t => t.split("\n").flatMap((x, i) => i ? [h("span", { class: "eg-dan" }), x] : [x]);
+    return [...dan(p.pre + " "), h("span", { class: "vh", lang: "ja" }, "（ここから下線部）"), under(p, marked), h("span", { class: "vh", lang: "ja" }, "（下線部おわり）"), ...dan(" " + p.post)];
+  }
   function problem(box, p) {
     document.title = p.title + SITE;
     const text = h("p", { class: "eg-text", lang: "en" }), stages = h("div", { class: "stages" }), say = h("p", { class: "vh", role: "status" });
@@ -81,8 +86,7 @@ const eigoPage = (() => {
 
     function draw(focus) {
       const s = load(), all = finished(s, p.id); let open = true; stages.replaceChildren();
-      const dan = t => t.split("\n").flatMap((x, i) => i ? [h("span", { class: "eg-dan" }), x] : [x]);
-      text.replaceChildren(...dan(p.pre + " "), h("span", { class: "vh", lang: "ja" }, "（ここから下線部）"), under(p, done(s, p.id, "bone")), h("span", { class: "vh", lang: "ja" }, "（下線部おわり）"), ...dan(" " + p.post));
+      text.replaceChildren(...passage(p, done(s, p.id, "bone")));
       STEPS.forEach(([k, ax], i) => {
         const d = done(s, p.id, k), cur = open && !d, tried = new Set(evs(s, p.id, k).map(e => e.a)), sec = h("section", { class: "stage " + (d ? "done" : cur ? "cur" : "lock"), id: "eg-" + k },
           h("header", {}, h("span", { class: "sn" }, String(i + 1)), h("h2", {}, name(k)), h("span", { class: "ax" }, ax), d && (clean(s, p.id, k) ? mark(true) : h("span", { class: "fixed" }, "直した"))));
@@ -227,7 +231,7 @@ ${Object.keys(C).filter(c => !C[c].ex.ja).map(c => c + "＝" + C[c].name).join("
   }
 
   /* 「書く」の画面（kaku.js）に貸す部品。kaku.js を読んでいないときは、タブも出さない */
-  EIGO.ui = { SITE, STATE, LV, own, load, edit, add, run, evs, done, clean, en, link, back, fb, choices, said, saved: () => stored };
+  EIGO.ui = { SITE, STATE, LV, own, load, edit, add, run, evs, done, clean, en, link, back, fb, choices, said, passage, saved: () => stored };
 
   return (main, arg = "") => {
     const box = h("div", { class: "ex eg" }), c = arg.startsWith("c-") ? arg.slice(2) : ""; main.append(box);
