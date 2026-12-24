@@ -216,7 +216,7 @@ const PExpr = (() => {
         case "+": case "-": { const s = T(n.a, 0) + n.k + T(n.b, 1); return p ? par(s) : s; } case "neg": { const s = "-" + T(n.a, 1); return p ? par(s) : s; }
         case "*": { const s = T(n.a, 1) + (head(n.b).k === "num" ? "\\cdot " : "") + T(n.b, 1); return p > 1 ? par(s) : s; }
         case "/": { const s = `\\dfrac{${T(n.a, 0)}}{${T(n.b, 0)}}`; return p > 1 ? par(s) : s; }
-        case "^": return n.a.k === "fn" && TRIG[n.a.f] ? `\\${n.a.f}^{${T(n.b, 0)}}${arg(n.a.a)}` : T(n.a, 2) + `^{${T(n.b, 0)}}`;
+        case "^": { const s = n.a.k === "fn" && TRIG[n.a.f] ? `\\${n.a.f}^{${T(n.b, 0)}}${arg(n.a.a)}` : T(n.a, 2) + `^{${T(n.b, 0)}}`; return p > 1 ? par(s) : s; }
       }
       return n.f === "sqrt" ? `\\sqrt{${T(n.a, 0)}}` : n.f === "abs" ? `\\left|${T(n.a, 0)}\\right|` : `\\${n.f}${arg(n.a)}`;
     };

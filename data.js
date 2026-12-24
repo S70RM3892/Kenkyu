@@ -387,10 +387,10 @@ const PROBLEMS = [
     { t: R`$\frac12\le\frac1{1+x^2}\le1$ を使って、直接はさみうちする`, c: "lim", why: R`$\frac12\cdot\frac n{n+1}\le\cdots\le\frac n{n+1}$ となり、両側の極限が $\frac12$ と 1 で一致しません。評価が粗すぎます。` },
     { t: "区分求積法で和の形に直す", c: "lim", why: R`$\frac1n\sum f\left(\frac kn\right)$ の形がどこにもありません。$n$ は指数に入っています。` } ] },
   key: { q: R`部分積分の結果として正しいのは？`, opts: [
-    { t: R`$\displaystyle\frac n{n+1}\left\{\frac12+2\int_0^1\frac{x^{n+2}}{(1+x^2)^2}dx\right\}$`, ok: 1, why: R`$\left(\frac1{1+x^2}\right)'=-\frac{2x}{(1+x^2)^2}$ の負号と、部分積分の負号が打ち消し合います。` },
-    { t: R`$\displaystyle\frac n{n+1}\left\{\frac12-2\int_0^1\frac{x^{n+2}}{(1+x^2)^2}dx\right\}$`, c: "alg", why: "負号が 2 回出てきます。打ち消し合って、足し算になります。" },
-    { t: R`$\displaystyle\frac n{n+1}\left\{1+2\int_0^1\frac{x^{n+2}}{(1+x^2)^2}dx\right\}$`, c: "alg", why: R`$x=1$ のとき $\frac1{1+x^2}=\frac12$ です。` },
-    { t: R`$\displaystyle\frac n{n+1}\left\{\frac12+2\int_0^1\frac{x^{n+1}}{(1+x^2)^2}dx\right\}$`, c: "init", why: R`$x^{n+1}$ に、微分で出る $x$ がかかるので $x^{n+2}$ です。` } ] },
+    { t: R`$\displaystyle\frac n{n+1}\biggl\{\frac12+2\int_0^1\frac{x^{n+2}}{(1+x^2)^2}dx\biggr\}$`, ok: 1, why: R`$\left(\frac1{1+x^2}\right)'=-\frac{2x}{(1+x^2)^2}$ の負号と、部分積分の負号が打ち消し合います。` },
+    { t: R`$\displaystyle\frac n{n+1}\biggl\{\frac12-2\int_0^1\frac{x^{n+2}}{(1+x^2)^2}dx\biggr\}$`, c: "alg", why: "負号が 2 回出てきます。打ち消し合って、足し算になります。" },
+    { t: R`$\displaystyle\frac n{n+1}\biggl\{1+2\int_0^1\frac{x^{n+2}}{(1+x^2)^2}dx\biggr\}$`, c: "alg", why: R`$x=1$ のとき $\frac1{1+x^2}=\frac12$ です。` },
+    { t: R`$\displaystyle\frac n{n+1}\biggl\{\frac12+2\int_0^1\frac{x^{n+1}}{(1+x^2)^2}dx\biggr\}$`, c: "init", why: R`$x^{n+1}$ に、微分で出る $x$ がかかるので $x^{n+2}$ です。` } ] },
   calc: [
     { q: R`残った積分を上から押さえる。$\displaystyle\int_0^1x^{n+2}dx$ を $n$ の式で表せ。`, ans: "1/(n+3)", vars: ["n"], hint: "指数に 1 を足した数で割ります。",
       traps: [["1/(n+2)", R`指数 $n+2$ に 1 を足して割ります。`, "init"], ["1/(n+1)", R`指数は $n$ ではなく $n+2$ です。`, "init"]], after: R`$0\le\int_0^1\frac{x^{n+2}}{(1+x^2)^2}dx\le\frac1{n+3}\to0$ です。` },

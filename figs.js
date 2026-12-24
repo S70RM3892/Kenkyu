@@ -27,7 +27,7 @@ const FIGS = (() => {
         s.textContent = c.label; i.type = "range"; i.min = c.min; i.max = c.max; i.step = c.step; i.id = "fig-" + o.id + "-" + c.id; l.htmlFor = i.id;
         i.oninput = () => { st[c.id] = +i.value; if (c.on) c.on(st); sync(); paint(); };
         l.append(s, i, v); ctl.append(l);
-        outs.push(() => { i.value = st[c.id]; v.textContent = c.fmt ? c.fmt(st[c.id]) : st[c.id]; });
+        outs.push(() => { i.value = st[c.id]; v.textContent = c.fmt ? c.fmt(st[c.id]) : st[c.id]; if (c.when) l.style.display = c.when(st) ? "" : "none"; });
       }
     }
     host.append(cv, read, ctl);

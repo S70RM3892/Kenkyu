@@ -189,7 +189,7 @@ const butsuriPage = (() => {
       if (!same) sec.append(h("p", { class: "quiet" }, "入力した式 ", show(String(good.a), S), " は、これと同じ式です。"));
       sec.append(fb(true, q.after)); const l = limits(p, q); if (l) sec.append(l); return;
     }
-    const names = Object.keys(S), hard = names.filter(x => /[^A-Za-z]/.test(x)), [a, b] = names, eg = `${a}/(2${b})`, msg = h("p", { class: "msg", role: "alert" }), read = h("div", { class: "bt-read" });
+    const names = Object.keys(S), hard = names.filter(x => /[^A-Za-z]/.test(x)), [a, b] = names, eg = b ? `${a}/(2${b})` : `${a}/2`, msg = h("p", { class: "msg", role: "alert" }), read = h("div", { class: "bt-read" });
     const inp = h("input", { id, type: "text", autocomplete: "off", autocapitalize: "off", autocorrect: "off", spellcheck: "false", maxlength: 200, placeholder: `例：${eg}`, "aria-describedby": id + "-how", oninput: () => { edit(s => put1(s.draft, dk, inp.value)); msg.textContent = ""; look(); } }); inp.value = String(load().draft[dk] ?? "");
     /* どう読み取ったかを、打つたびに見せる */
     function look() {
@@ -213,7 +213,7 @@ const butsuriPage = (() => {
       h("div", { class: "bt-keys", role: "group", "aria-label": "記号を入れる" }, hard.map(x => key(show(x, S), x, x)), key(rich("span", "", "$\\sqrt{\\;\\;}$"), "ルート", "√(", ")"), key("( )", "かっこ", "(", ")"), key("/", "分数の線", "/"), key(rich("span", "", "$\\square^2$"), "2 乗", "²"), key("π", "パイ", "π"), key("sin( )", "サイン", "sin(", ")"), key("cos( )", "コサイン", "cos(", ")")),
       read, h("button", { class: "btn primary", type: "submit" }, "答え合わせ")), msg,
       h("div", { class: "quiet bt-how", id: id + "-how" }, h("p", {}, "使える文字：", names.flatMap((x, i) => [i ? "、" : "", show(x, S)]), ...(alt.length ? ["（", ...alt.flatMap(([x, y], i) => [i ? "、" : "", show(x, S), " は ", h("code", {}, y)]), " とも書けます）"] : [])),
-        h("p", {}, "書き方の例：", [[eg], [`√(${a}${b})`], [`${a}^2`]].flatMap(([x], i) => [i ? "、" : "", h("code", {}, x), " は ", show(x, S)]))));
+        h("p", {}, "書き方の例：", [[eg], [b ? `√(${a}${b})` : `√(2${a})`], [`${a}^2`]].flatMap(([x], i) => [i ? "、" : "", h("code", {}, x), " は ", show(x, S)]))));
     if (bad.length) sec.append(h("p", { class: "hint" }, h("b", {}, "手がかり "), rich("span", "", q.hint)));
   }
 

@@ -292,7 +292,7 @@ const kyokaPage = (() => {
       const showFig = () => { if (!figBox || figOn) return; figOn = true; const f = h("div", { class: "fig panel" }), t = typeof FIG_TASKS !== "undefined" && own(FIG_TASKS, p.fig) ? arr(FIG_TASKS[p.fig]) : []; figBox.replaceChildren(h("h2", {}, "動かして確かめる"), f, h("ul", { class: "tasks" }, t.map(x => tx("li", "", x)))); try { const end = FIGS[p.fig](f); if (typeof end === "function") later(end); } catch { figBox.replaceChildren(h("p", { class: "quiet" }, "図を表示できませんでした。")); } };
       if (figBox && !done(load(), p.id, ks[0]) && !opened.has(p.id)) figBox.append(h("h2", {}, "動かして確かめる"), h("div", { class: "cover-note" }, h("p", {}, "1 段目を終えると、動く図が開きます。まず頭の中で動かしてみてください。"), h("button", { class: "btn small", type: "button", onclick: () => { opened.add(p.id); showFig(); } }, "先に図を触る")));
       const write = writer(p, area, listen); left.append(...(text ? [text.el] : [sheet, ...(figBox ? [figBox] : []), write]));
-      band(main, false, crumb(h("a", { href: root }, S.name + "の問題"), h("span", {}, `${no} 題目・${plain(p.topic)}・目安 ${p.min} 分・${LV[p.lv] || ""}`)), h("h1", {}, bits(p.title)), steps).classList.add("ky-band");
+      band(main, false, crumb(h("a", { href: root }, S.name + "の問題"), h("span", {}, `${no} 題目・${plain(p.topic)}・`, h("span", { class: "ky-nw" }, `目安 ${p.min} 分・`), h("span", { class: "ky-nw" }, LV[p.lv] || ""))), h("h1", {}, bits(p.title)), steps).classList.add("ky-band");
       fill(box, say, h("div", { class: "work" + (text ? " ky-work" : "") }, left, text ? h("div", { class: "ky-main" }, sheet, figBox, write, stages) : stages));
       text?.ready(); if (figBox && !figBox.children.length) showFig();
       /* 終えた段の説明はその場で読めるように開いておき、前の段はたたむ。たたんだ分だけ画面がずれないようにする */

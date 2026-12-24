@@ -25,10 +25,11 @@ function tex(e) { if (window.renderMathInElement) renderMathInElement(e, { delim
 function kutou(e) {
   for (const k of e.querySelectorAll(".katex")) {
     const m = k.parentNode !== e && k.parentNode.childNodes.length === 1 ? k.parentNode : k, src = k.querySelector("annotation")?.textContent ?? "";
-    if (src.replace(/\\[a-z]+/gi, "x").replace(/[{}^_\\\s]/g, "").length > 20) continue;
+    const len = src.replace(/\\[a-z]+/gi, "x").replace(/[{}^_\\\s]/g, "").length; if (len > 20) continue;
     const cut = (t, re) => { const c = t?.nodeType === 3 && t.data.match(re)?.[0] || ""; if (c) t.data = t.data.replace(re, ""); return c; };
     const a = cut(m.previousSibling, /[（「『【(]+$/), z = cut(m.nextSibling, /^[、。，．）」』】？！：；)]+/); if (!a && !z) continue;
-    const w = h("span", { style: "white-space:nowrap" }); m.before(w); w.append(a, m, z);
+    /* 長めの式は、1 行に入らないときだけ折り返す */
+    const w = h("span", { style: len > 12 ? "display:inline-block;max-width:100%;text-indent:0" : "white-space:nowrap" }); m.before(w); w.append(a, m, z);
   }
   return e;
 }
