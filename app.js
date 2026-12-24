@@ -200,7 +200,8 @@ function problem(p) {
 
 function log(p, s, ok, c, a) { Store.add({ p: p.id, r: Store.run(p.id), s, ok: ok ? 1 : 0, ...(c ? { c } : {}), ...(a !== undefined ? { a } : {}) }); }
 const feedback = (ok, text, c) => h("div", { class: "fb " + (ok ? "ok" : "ng") }, h("div", {}, rich("p", "", text), !ok && c && h("p", { class: "tag" }, "この間違いの基礎：", causeLink(c))));
-const seeded = (n, seed) => { const a = [...Array(n).keys()]; let x = [...seed].reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 7); for (let i = n - 1; i > 0; i--) { x = (x * 1103515245 + 12345) >>> 0; const j = (x >>> 8) % (i + 1);[a[i], a[j]] = [a[j], a[i]]; } return a; };
+/* 選択肢の並び。同じ種（題と回）なら同じ並びになる。どの選択肢も、どの位置にも同じくらい出る（test/kuse.js で数える） */
+const seeded = (n, seed) => { const a = [...Array(n).keys()]; let x = 2166136261; for (const c of String(seed)) x = Math.imul(x ^ c.charCodeAt(0), 16777619); const next = () => { x = (x + 0x6D2B79F5) | 0; let t = Math.imul(x ^ (x >>> 15), 1 | x); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return (t ^ (t >>> 14)) >>> 0; }; for (let i = n - 1; i > 0; i--) { const j = next() % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const skipBtn = fn => h("button", { class: "link", type: "button", onclick: fn }, "わからないので説明を見る");
 
 function mcBody(box, p, s, done, after) {
