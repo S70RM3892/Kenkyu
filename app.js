@@ -1,7 +1,7 @@
 /* 画面・記録・診断・添削。記録は「解答の履歴 log」だけを持ち、進み具合も診断もそこから計算する */
 const $ = (s, r = document) => r.querySelector(s);
 const main = $("#main");
-const FIELDS = ["整数", "確率", "空間図形", "微分法", "積分法", "平面図形", "数列", "式と論証", "複素数平面"];
+const FIELDS = ["整数", "確率", "空間図形", "微分法", "積分法", "平面図形", "数列", "式と論証", "複素数平面", "極限"];
 PROBLEMS.sort((a, b) => FIELDS.indexOf(a.field) - FIELDS.indexOf(b.field)); // more/*.js の問題も分野ごとに並べる
 const PB = Object.fromEntries(PROBLEMS.map((p, i) => [p.id, Object.assign(p, { no: i + 1 })]));
 const DAY = 864e5;
