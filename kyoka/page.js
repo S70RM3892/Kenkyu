@@ -44,7 +44,7 @@ const kyokaPage = (() => {
     }
     if (at < s.length) out.push(...word(s.slice(at))); return out;
   }
-  const tx = (tag, cls, t, o) => h(tag, { class: cls || null }, bits(t, o));
+  const tx = (tag, cls, t, o) => kutou(h(tag, { class: cls || null }, bits(t, o)));
   /* 縦書きの中の半角：3 けたまでの数字、(1)、!?、1 文字だけの英字は、横に並べて 1 文字分に収める（縦中横） */
   const tate = s => s.split(/(\(\d{1,2}\)|\d{1,2}%|\d+|[!?]{2}|[A-Za-z]+)/).flatMap((x, i) => !x ? [] : !(i % 2) || (/^[A-Za-z]{2,}$/.test(x)) ? [x] : [h("span", { class: /^\d{4,}$/.test(x) ? "ky-up" : "ky-tcy" }, x)]);
   const TATE = { word: tate, ruby: (a, b) => ruby(a, b, tate) };

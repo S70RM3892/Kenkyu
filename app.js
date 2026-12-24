@@ -20,7 +20,18 @@ const ph = (tag, text, attrs) => h(tag, { ...attrs, class: ((attrs?.class || "")
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 /* data.js の文章用。**強調** と $数式$ を表示にする */
 function rich(tag, cls, text) { const e = h(tag, { class: cls }); e.innerHTML = esc(text).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>"); return tex(e); }
-function tex(e) { if (window.renderMathInElement) renderMathInElement(e, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false, strict: "ignore" }); return e; }
+function tex(e) { if (window.renderMathInElement) renderMathInElement(e, { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false, strict: "ignore" }); return kutou(e); }
+/* 短い式は、続く「、」「。」や前の「（」と一緒に包み、句読点だけが次の行へ落ちないようにする */
+function kutou(e) {
+  for (const k of e.querySelectorAll(".katex")) {
+    const m = k.parentNode !== e && k.parentNode.childNodes.length === 1 ? k.parentNode : k, src = k.querySelector("annotation")?.textContent ?? "";
+    if (src.replace(/\\[a-z]+/gi, "x").replace(/[{}^_\\\s]/g, "").length > 20) continue;
+    const cut = (t, re) => { const c = t?.nodeType === 3 && t.data.match(re)?.[0] || ""; if (c) t.data = t.data.replace(re, ""); return c; };
+    const a = cut(m.previousSibling, /[（「『【(]+$/), z = cut(m.nextSibling, /^[、。，．）」』】？！：；)]+/); if (!a && !z) continue;
+    const w = h("span", { style: "white-space:nowrap" }); m.before(w); w.append(a, m, z);
+  }
+  return e;
+}
 /* 過去問の出所。京都大学の利用条件なので、問題文を出す所には必ず付ける */
 const srcLine = p => p.src ? h("p", { class: "src" }, "出所：" + p.src) : null;
 /* 赤ペンの ○ と × */
