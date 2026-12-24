@@ -23,7 +23,7 @@ FIGS.sekibunNobiru = host => {
     },
     read(st) { const [f, S] = F[st.t], v = st.x, d = H[st.i]; return `S(${num(v)})＝${num(S(v))}　赤い帯 ÷ 幅 ＝${num((S(v + d) - S(v)) / d, 3)}　高さ f(${num(v)})＝${num(f(v))}`; } });
 };
-FIG_TASKS.sekibunNobiru = ["帯の幅を小さくしていき、「赤い帯 ÷ 幅」がどんな数に近づくかを見る。それは下のグラフの接線（黒い線）の傾きになる", "2−x に切りかえて x を 2 より右へ動かす。グラフが x 軸の下に入ると、S(x) は増えるか、減るか"];
+FIG_TASKS.sekibunNobiru = ["帯の幅を小さくしていき、「赤い帯 ÷ 幅」がどんな数に近づくかを見る。それは下のグラフの接線の傾きになる", "2−x に切りかえて x を 2 より右へ動かす。グラフが x 軸の下に入ると、S(x) は増えるか、減るか"];
 
 /* 節 5：放物線と直線を動かして、囲む面積を見る */
 FIGS.sekibunKakomu = host => {

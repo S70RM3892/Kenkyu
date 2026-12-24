@@ -96,7 +96,7 @@ const kyokaPage = (() => {
   const narrow = matchMedia("(max-width: 960px)"), calm = matchMedia("(prefers-reduced-motion: reduce)");
   function reader(bk, t, uid = "ky-u") {
     const raw = arr(t.body).map(x => String(x).replace(/[\uE000-\uE002]/g, "")), notes = arr(t.notes).filter(Array.isArray), lab = labels(raw), us = [];
-    let v = t.v === true && bk.load().view !== "h", lines = [], pitch = 36, EDGE = 6, seen = 1, opener = null;
+    let v = t.v === true && bk.load().view !== "h", lines = [], pitch = 36, EDGE = 6, opener = null;
     const tip = h("p", { class: "ky-tip", role: "status" }); let tipOf = -1;
     const note = i => { tipOf = tipOf === i ? -1 : i; tip.replaceChildren(...(tipOf < 0 ? [] : [h("b", {}, bits(notes[i][0])), " ", ...bits(notes[i][1])])); };
     const press = (i, inner) => h("span", { class: "ky-term", role: "button", tabindex: "0", title: "注を見る", onclick: () => note(i), onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); note(i); } } }, inner);
@@ -145,8 +145,10 @@ const kyokaPage = (() => {
     function open(by) { if (inner.classList.contains("open")) return; const n = first(); opener = by; pane.style.minHeight = pane.offsetHeight + "px"; inner.classList.add("open"); pane.classList.add("up"); rule(); to(lines[n] ?? 0, 1); scroll.focus({ preventScroll: true }); }
     function close(back) { if (!inner.classList.contains("open")) return; const n = first(); inner.classList.remove("open"); pane.classList.remove("up"); pane.style.minHeight = ""; rule(); to(lines[n] ?? 0, 1); if (back) (opener?.getClientRects().length ? opener : scroll).focus({ preventScroll: true }); opener = null; }
     pane.onkeydown = e => { if (e.key === "Escape") { if (tipOf >= 0) note(tipOf); else close(true); } };
+    /* 本文がどれだけ見えているか。知らせ（IntersectionObserver）は少し遅れて届くので、押したときにもその場で測る */
+    const vis = () => { const b = pane.getBoundingClientRect(); return b.height ? Math.max(0, Math.min(b.bottom, innerHeight) - Math.max(b.top, 0)) / Math.min(b.height, innerHeight) : 1; };
     function show(i, by) {
-      const u = us[i]; if (!u) return; if (narrow.matches && seen < .6) open(by); us.forEach(x => x.classList.toggle("on", x === u));
+      const u = us[i]; if (!u) return; if (narrow.matches && vis() < .6) open(by); us.forEach(x => x.classList.toggle("on", x === u));
       const q = u.getClientRects()[0], B = body.getBoundingClientRect(); if (q) to(v ? B.right - (q.left + q.right) / 2 : (q.top + q.bottom) / 2 - B.top, 3, "smooth"); u.focus({ preventScroll: true });
       if (q && !narrow.matches) { const d = u.getClientRects()[0].top + 120 - innerHeight; if (d > 0) scrollBy(0, d); } // 本文の下が画面の外にあるとき
     }
@@ -156,7 +158,7 @@ const kyokaPage = (() => {
       out.push(s.slice(at)); return out;
     };
     const ro = new ResizeObserver(() => rule()); ro.observe(view);
-    const io = new IntersectionObserver(es => { const e = es.at(-1), b = e.boundingClientRect; seen = b.height ? e.intersectionRect.height / Math.min(b.height, innerHeight) : 1; pane.classList.toggle("past", seen < .6 && b.top < 0); if (seen >= .6) close(false); }, { threshold: [...Array(21).keys()].map(i => i / 20) }); io.observe(pane);
+    const io = new IntersectionObserver(() => { const s = vis(); pane.classList.toggle("past", s < .6 && pane.getBoundingClientRect().top < 0); if (s >= .6) close(false); }, { threshold: [...Array(21).keys()].map(i => i / 20) }); io.observe(pane);
     const wide = () => { if (!narrow.matches) close(false); }; narrow.addEventListener("change", wide); document.fonts?.ready.then(() => rule()); later(() => { ro.disconnect(); io.disconnect(); narrow.removeEventListener("change", wide); });
     turn(); return { el: pane, refs, ready: rule };
   }

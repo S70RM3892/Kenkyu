@@ -2,7 +2,8 @@
 const Expr = (() => {
   function tokens(src, vars) {
     let s = src.replace(/²/g, "^2").replace(/³/g, "^3").replace(/ⁿ/g, "^n").normalize("NFKC").replace(/[−–—ー]/g, "-").replace(/[×・]/g, "*").replace(/÷/g, "/")
-      .replace(/[{[]/g, "(").replace(/[}\]]/g, ")").replace(/π/g, "pi").replace(/√/g, "sqrt").replace(/\s+/g, "").replace(/\*\*/g, "^");
+      .replace(/[{[]/g, "(").replace(/[}\]]/g, ")").replace(/π/g, "pi").replace(/√/g, "sqrt").replace(/\s+/g, "").replace(/\*\*/g, "^")
+      .replace(/^[a-z](_?\d)?=/i, "").replace(/([\d)])(個|通り|回|本|人|枚|組|倍|つ)$/, "$1"); /* 「a=3」の頭と、「5個」「12通り」の終わりは読み飛ばす */
     const out = [];
     while (s) {
       let m;

@@ -1,7 +1,9 @@
 /* 動く図。FIGS[id](host) が canvas と操作部を作り、片付け用の関数を返す */
 const FIGS = (() => {
   /* 色は図を置いた場所の変数から取る。教科の色の上でも合う */
-  const theme = el => { const cs = getComputedStyle(el), css = n => cs.getPropertyValue(n).trim(); return { ink: css("--ink"), sub: css("--sub"), line: css("--line"), noki: css("--noki"), red: css("--red"), wash: css("--wash"), paper: css("--sheet"), fill: css("--fill"), redfill: css("--redfill") }; };
+  /* 暗い配色では --ink の線が白くなる。図の中の「黒：」という色の名前も、描くときに「白：」に替える */
+  let ura = false;
+  const theme = el => { const cs = getComputedStyle(el), css = n => cs.getPropertyValue(n).trim(); ura = /^#[89a-f]/i.test(css("--ink")); return { ink: css("--ink"), sub: css("--sub"), line: css("--line"), noki: css("--noki"), red: css("--red"), wash: css("--wash"), paper: css("--sheet"), fill: css("--fill"), redfill: css("--redfill") }; };
   const FONT = '"Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif';
   const TAU = Math.PI * 2;
 
@@ -75,7 +77,7 @@ const FIGS = (() => {
   const poly = (x, pts, fill, col, w = 1.5) => { x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.closePath(); if (fill) { x.fillStyle = fill; x.fill(); } if (col) { x.strokeStyle = col; x.lineWidth = w; x.stroke(); } };
   const path = (x, pts, col, w = 2, dash) => { x.strokeStyle = col; x.lineWidth = w; x.setLineDash(dash || []); x.beginPath(); let on = false; for (const p of pts) { if (!p) { on = false; continue; } on ? x.lineTo(...p) : x.moveTo(...p); on = true; } x.stroke(); x.setLineDash([]); };
   const dot = (x, p, r, fill, col) => { x.beginPath(); x.arc(p[0], p[1], r, 0, TAU); x.fillStyle = fill; x.fill(); if (col) { x.strokeStyle = col; x.lineWidth = 1.5; x.stroke(); } };
-  const txt = (x, s, p, col, o = {}) => { x.save(); x.fillStyle = col; x.font = (o.b ? "bold " : "") + (o.s || 13) + "px " + FONT; x.textAlign = o.a || "left"; const z = o.s || 13, small = x.font.replace(z + "px", Math.round(z * .78) + "px"), full = x.font, parts = String(s).split(/\^(.)/).map((t, i) => { x.font = i % 2 ? small : full; return { t, up: i % 2, w: x.measureText(t).width }; });
+  const txt = (x, s, p, col, o = {}) => { x.save(); x.fillStyle = col; x.font = (o.b ? "bold " : "") + (o.s || 13) + "px " + FONT; x.textAlign = o.a || "left"; const z = o.s || 13, small = x.font.replace(z + "px", Math.round(z * .78) + "px"), full = x.font, parts = (ura ? String(s).replace(/黒(?=[：はの])/g, "白") : String(s)).split(/\^(.)/).map((t, i) => { x.font = i % 2 ? small : full; return { t, up: i % 2, w: x.measureText(t).width }; });
     const W = parts.reduce((a, q) => a + q.w, 0); let X = p[0] - (o.a === "center" ? W / 2 : o.a === "right" ? W : 0); x.textAlign = "left";
     for (const q of parts) { x.font = q.up ? small : full; const y = p[1] - (q.up ? z * .42 : 0); if (o.halo) { x.strokeStyle = o.halo; x.lineWidth = 4; x.strokeText(q.t, X, y); } x.fillText(q.t, X, y); X += q.w; } x.restore(); };
   const f = (v, d = 3) => { const s = (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d); return s.replace("-", "−"); };
