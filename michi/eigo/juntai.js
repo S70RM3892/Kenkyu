@@ -332,8 +332,8 @@ MICHI.add({
   ],
 
   niji: {
-    note: "共テの形では、だれが何をしたかを、選択肢の中から選びます。二次の和訳では、to do や分詞のかたまりがどの語につながり、だれの動作なのかを、自分の訳に出します。過去形と同じ形の過去分詞や、本体とは別の主語が付いた分詞も出てきます。下の小問で読み方を練習してから、3 題に進んでください。「町の正午と時刻表」では persuade O to do と stop doing、「冬を越す技」では stop doing と keep O done、「土の中で待つ種」では別の主語が付いた過去分詞と to do が出てきます。まだ習っていない関係詞なども出てくるので、はじめは「骨組み」の段だけを解いてもかまいません。",
-    ids: ["noon", "fuyu", "seed"],
+    note: "共テの形では、だれが何をしたかを、選択肢の中から選びます。二次の和訳では、to do や分詞のかたまりがどの語につながり、だれの動作なのかを、自分の訳に出します。過去形と同じ形の過去分詞や、本体とは別の主語が付いた分詞も出てきます。下の小問で読み方を練習してから、4 題に進んでください。「町の正午と時刻表」では persuade O to do と stop doing、「冬を越す技」では stop doing と keep O done、「指だけが知っている結び方」では find it 〜 to do と文の終わりの分詞、「土の中で待つ種」では別の主語が付いた過去分詞と to do が出てきます。まだ習っていない関係詞なども出てくるので、はじめは「骨組み」の段だけを解いてもかまいません。",
+    ids: ["noon", "fuyu", "kutsuhimo", "seed"],
     bridge: [
       { type: "choice", q: "分詞の前に、文の本体とは別の主語が置かれることがあります。They stood in line, each holding a ticket. は「それぞれが切符を手に、列に並んでいた」です。では、次の文の本体の主語と動詞の組はどれですか。 Thousands of letters, many of them written by children, reach the small island every December.", to: 5, opts: [
         { t: "letters と reach", ok: true, why: "many of them written by children は、コンマではさまれた割り込みです。them は letters で、「その多くは子どもの書いたものだが」と足しています。外すと Thousands of letters reach the small island が残ります。「毎年 12 月になると、その小さな島に何千通もの手紙が届く。多くは、子どもの書いたものだ」という文です。" },
