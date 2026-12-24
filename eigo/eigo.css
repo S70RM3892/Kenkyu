@@ -6,7 +6,7 @@
 .eg-lead { font-size: 15px; } .eg-weak { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px 36px; margin-bottom: 10px; } .eg-weak small { margin-left: 10px; }
 
 /* 英文 */
-.eg-text { font-size: 18.5px; line-height: 1.95; } .eg-u { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+.eg-text { font-size: 18.5px; line-height: 1.95; } .eg-dan { display: block; height: .8em; } .eg-u { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
 .eg-m { color: inherit; background: var(--fill); font-weight: 700; padding: 1px 4px 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; } .eg .eg-m small { display: inline-block; font: 700 12px/1.4 var(--body); color: var(--noki); margin-right: 5px; }
 .eg-m > span { white-space: nowrap; }
 .eg-gloss { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 14px; color: var(--sub); border-top: 1px solid var(--line); padding-top: 12px; }

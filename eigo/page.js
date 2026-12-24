@@ -81,7 +81,8 @@ const eigoPage = (() => {
 
     function draw(focus) {
       const s = load(), all = finished(s, p.id); let open = true; stages.replaceChildren();
-      text.replaceChildren(p.pre + " ", h("span", { class: "vh", lang: "ja" }, "（ここから下線部）"), under(p, done(s, p.id, "bone")), h("span", { class: "vh", lang: "ja" }, "（下線部おわり）"), " " + p.post);
+      const dan = t => t.split("\n").flatMap((x, i) => i ? [h("span", { class: "eg-dan" }), x] : [x]);
+      text.replaceChildren(...dan(p.pre + " "), h("span", { class: "vh", lang: "ja" }, "（ここから下線部）"), under(p, done(s, p.id, "bone")), h("span", { class: "vh", lang: "ja" }, "（下線部おわり）"), ...dan(" " + p.post));
       STEPS.forEach(([k, ax], i) => {
         const d = done(s, p.id, k), cur = open && !d, tried = new Set(evs(s, p.id, k).map(e => e.a)), sec = h("section", { class: "stage " + (d ? "done" : cur ? "cur" : "lock"), id: "eg-" + k },
           h("header", {}, h("span", { class: "sn" }, String(i + 1)), h("h2", {}, name(k)), h("span", { class: "ax" }, ax), d && (clean(s, p.id, k) ? mark(true) : h("span", { class: "fixed" }, "直した"))));
