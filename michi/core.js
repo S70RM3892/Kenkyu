@@ -1,5 +1,8 @@
 /* 単元の道（初学 → 基礎 → 共テ → 二次）の入れ物。各単元のファイルが MICHI.add({...}) を 1 回呼ぶ。形は tools/BRIEF-michi.md */
 const MICHI = { list: [], add(u) { this.list.push(u); } };
+/* 共通テスト形式の通しの入れ物。moshi/ の各ファイルが MOSHI.add({...}) を 1 回呼ぶ。形は tools/BRIEF-moshi.md。
+   問の unit（戻る単元）は、数を入れる問の unit（答えの単位）と名前が重なる。通しのファイルでは単位を tani と書き、ここで modoru（戻る単元）と unit（単位）に分ける */
+const MOSHI = { list: [], add(m) { for (const p of m.parts || []) for (const g of p.qs || []) { g.modoru = g.unit; delete g.unit; if (g.tani !== undefined) g.unit = g.tani; } this.list.push(m); } };
 
 /* 動かない図。{ draw: z => z.svg(…) か z.graph(…), t: 図の説明 } の draw が SVG の文字列を返す。z が下の道具。
    MICHI.zu(draw) はその文字列を読んで { tag, a, k } の木にする。決めた部品と属性のほかは受けつけない（画面にも検査にも同じ物を使う）。
