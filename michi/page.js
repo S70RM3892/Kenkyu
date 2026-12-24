@@ -243,7 +243,7 @@ const michiPage = (() => {
           return [b, on && (x.fin || !o.ok) && fb(!!o.ok, o.why, x, !o.ok && (x.review ? i === [...seen].at(-1) : last.includes(i)))];
         })));
         const send = () => { const r = pick.size > kept.length || !x.tries.length || !left ? x.put([...pick].sort((a, b) => a - b)) : { err: "もう一度選んでから、答え合わせをしてください。" }; if (r?.err) msg.textContent = r.err; };
-        return [!/すべて/.test(g.q) && h("p", { class: "mi-how" }, "当てはまるものをすべて選びます。"), box, !x.fin && x.tries.length > 0 && el("div", "mi-more", left > 0 ? `正しいものが、あと ${left} つあります。` : "正しいものはそろっています。このまま答え合わせをしてください。", left > 0 && !last.some(i => !g.opts[i].ok) && x.back?.()), x.put && !x.fin && go(send), msg, x.fin && rest(g.opts.filter((o, i) => !o.ok && !seen.has(i)))];
+        return [!/すべて|[2-9] つ選|Choose (all|two|three)/.test(g.q) && h("p", { class: "mi-how" }, "当てはまるものをすべて選びます。"), box, !x.fin && x.tries.length > 0 && el("div", "mi-more", left > 0 ? `正しいものが、あと ${left} つあります。` : "正しいものはそろっています。このまま答え合わせをしてください。", left > 0 && !last.some(i => !g.opts[i].ok) && x.back?.()), x.put && !x.fin && go(send), msg, x.fin && rest(g.opts.filter((o, i) => !o.ok && !seen.has(i)))];
       }
     },
 
