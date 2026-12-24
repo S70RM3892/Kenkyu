@@ -55,6 +55,12 @@ const butsuriPage = (() => {
   }));
   const flip = (b, on) => { b.setAttribute("aria-checked", String(on)); return on; };
 
+  /* 次に勧める順：単元の順に、単元が並べた順。どの単元にもない題は最後 */
+  function inOrder() {
+    const ids = (typeof MICHI === "undefined" ? [] : MICHI.list).filter(u => u.sub === "butsuri").sort((a, b) => a.order - b.order).flatMap(u => u.niji?.ids || []), at = p => ids.includes(p.id) ? ids.indexOf(p.id) : ids.length;
+    return [...P].sort((a, b) => at(a) - at(b));
+  }
+
   /* ── 題の一覧 ── */
   function home(box) {
     document.title = "物理" + SITE;
@@ -115,7 +121,7 @@ const butsuriPage = (() => {
       if (focus) { const t = $("#bt-" + focus, stages), b = $("h2", done(s, p.id, focus) ? t.nextElementSibling : t); t.classList.add("fresh"); b.tabIndex = -1; b.focus({ preventScroll: true }); }
     }
     function result(s) {
-      const ks = stagesOf(p), miss = ks.filter(k => !clean(s, p.id, k)), c = uniq(ks.flatMap(k => evs(s, p.id, k).filter(e => !e.ok).flatMap(cs))), nx = P[(P.indexOf(p) + 1) % P.length];
+      const ks = stagesOf(p), miss = ks.filter(k => !clean(s, p.id, k)), c = uniq(ks.flatMap(k => evs(s, p.id, k).filter(e => !e.ok).flatMap(cs))), sq = inOrder(), nx = sq[(sq.indexOf(p) + 1) % sq.length];
       const again = () => { edit(s => { s.runs[p.id] = run(s, p.id) + 1; for (const k of ks) delete s.draft[p.id + "-" + k]; }); peek.delete(p.id); peek.delete("m-" + p.id); opened.clear(); figure(false); draw(); const t = $("#bt-plan h2", stages); t.tabIndex = -1; t.focus(); };
       return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断"), miss.length === 0 && mark(true, true)),
         h("p", {}, miss.length ? `つまずいたのは「${[...new Set(miss.map(k => AX[axisOf(k)][0]))].join("」「")}」です。${c.length ? "次の原因に戻ると、同じ崩れ方を防げます。" : ""}` : "すべての段階を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。下の依頼文で添削を受けてください。"),
@@ -139,7 +145,7 @@ const butsuriPage = (() => {
     if (wrong.length) sec.append(h("div", { class: "fb ng" }, h("p", {}, `赤い枠の ${wrong.length} か所がちがいます。理由を読んで、印を直してください。`), h("ul", { class: "bt-miss" }, wrong.map(k => why(k))), tag(uniq(wrong.map(k => rows[Math.floor(k / n)].c)))));
     sec.append(h("div", { class: "row" }, h("button", { type: "button", class: "btn primary", onclick: () => {
       if (!sel.some(Boolean)) { msg.textContent = "あてはまる欄を押して、印を付けてください。"; return; }
-      const bad = key.flatMap((v, k) => sel[k] === v ? [] : [k]); put({ ok: !bad.length, a: sel.join(""), c: bad.map(k => rows[Math.floor(k / n)].c) }, bad.length ? `${bad.length} か所がちがいます。表の下に理由があります。` : ""); } }, "答え合わせ"), h("span", { class: "quiet" }, "欄を押すと印が付きます。")), msg);
+      const bad = key.flatMap((v, k) => sel[k] === v ? [] : [k]); put({ ok: !bad.length, a: sel.join(""), c: bad.map(k => rows[Math.floor(k / n)].c) }, bad.length ? `${bad.length} か所がちがいます。表の下に理由があります。` : ""); } }, "答え合わせ"), h("span", { class: "quiet" }, "欄を押すと印が付きます。1 つも付かない行もありえます。")), msg);
   }
 
   /* はたらく力をすべて選ぶ */
@@ -150,7 +156,7 @@ const butsuriPage = (() => {
       return [h("button", { type: "button", role: "checkbox", class: "opt bt-check" + (on ? (x.ok ? " ok" : " ng") : ""), "aria-checked": String(d ? !!x.ok : sel.has(i)), disabled: d || bad.has(i), onclick: e => { flip(e.currentTarget, !sel.has(i)) ? sel.add(i) : sel.delete(i); } }, tick(), rich("span", "", x.t), on && mark(!!x.ok)), on && fb(!!x.ok, x.why, x.c)];
     })));
     if (d) return;
-    if (past.length) sec.append(left ? fb(false, `はたらいている力が、あと ${left} つあります。${{ "力学": "物体に触れているものと重力を、もう一度数えてみましょう。加速する物体から見るときは、慣性力も数えます。", "電磁気": "触れているものから受ける力、重力、電場や磁場から受ける力を、もう一度数えてみましょう。" }[p.field] || "物体に触れているものから受ける力と重力を、もう一度数えてみましょう。"}`, "fbd") : h("p", { class: "hint" }, "余分な力を外しました。印が残っているものでよければ、もう一度答え合わせをしてください。"));
+    if (past.length) sec.append(left ? fb(false, `はたらいている力が、あと ${left} つあります。${{ "力学": "物体に触れているものと重力を、もう一度数えてみましょう。加速する物体から見るときは、慣性力も数えます。", "電磁気": "触れているものから受ける力、重力、電場や磁場から受ける力を、もう一度数えてみましょう。", "原子": "触れているものから受ける力と、電気をもつ粒どうしの静電気力を、もう一度数えてみましょう。" }[p.field] || "物体に触れているものから受ける力と重力を、もう一度数えてみましょう。"}`, "fbd") : h("p", { class: "hint" }, "余分な力を外しました。印が残っているものでよければ、もう一度答え合わせをしてください。"));
     sec.append(h("div", { class: "row" }, h("button", { type: "button", class: "btn primary", onclick: () => {
       if (!sel.size) { msg.textContent = "はたらいている力を、すべて選んでください。"; return; }
       const a = [...sel].sort((x, y) => x - y), extra = a.filter(i => !o[i].ok), lack = o.some((x, i) => x.ok && !sel.has(i)); put({ ok: !extra.length && !lack, a, c: [...extra.map(i => o[i].c), ...(lack ? ["fbd"] : [])] }); } }, "答え合わせ"), h("span", { class: "quiet" }, "いくつ選んでもかまいません。")), msg);
@@ -228,7 +234,7 @@ const butsuriPage = (() => {
       try { await navigator.clipboard.writeText(t); ok.textContent = mine ? "コピーしました。Claude などの AI に貼り付けてください。" : "コピーしました。Claude などの AI に貼り付け、紙に書いた答案の写真を一緒に添付してください。"; }
       catch { msg.textContent = "コピーできませんでした。下の文章を選んでコピーしてください。"; const x = h("textarea", { rows: 8, readonly: true, "aria-label": "添削の依頼文" }); x.value = t; out.append(x); out.hidden = false; x.select(); }
     };
-    return h("section", { class: "stage grader" }, h("header", {}, h("h2", {}, "自分の答案を添削してもらう")), h("p", { class: "q" }, "Claude などの AI に渡す依頼文を作ります。力と図、法則の選択、式、計算と次元、答えの吟味の 5 つを見てもらう文章です。"),
+    return h("section", { class: "stage grader" }, h("header", {}, h("h2", {}, "自分の答案を添削してもらう")), h("p", { class: "q" }, `Claude などの AI に渡す依頼文を作ります。${p.force ? "力" : "見方"}と図、法則の選択、式、計算と次元、答えの吟味の 5 つを見てもらう文章です。`),
       h("label", { for: id, class: "vh" }, "自分の答案"), area, h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: copy }, "添削の依頼文をコピー")), ok, msg, out, h("p", { class: "quiet" }, "依頼文には模範答案が入ります。先に自分の答案を書いてから使ってください。AI の添削は、間違うことがあります。"));
   }
   const plain = t => t.replace(/\*\*/g, ""), dollar = (v, S) => [].concat(v).map(x => { try { return `$${PExpr.tex(x, S)}$`; } catch { return x; } }).join(", ");
@@ -242,7 +248,7 @@ const butsuriPage = (() => {
 
 <観点の表>
 観点｜見ること
-力と図｜どの物体の力かを決め、はたらく力をもれなく、余分なく挙げているか。正の向きを決めているか。
+${p.force ? "力と図｜どの物体の力かを決め、はたらく力をもれなく、余分なく挙げているか。正の向きを決めているか。" : "見方と図｜何から見た運動かを決め、図にかいているか。正の向きを決めているか。"}
 法則の選択｜運動を場面に分け、その場面で使える法則を選んでいるか。使える理由を書いているか。
 式｜文字の意味を書き、条件をもれなく式にしているか。何から見た量かを区別しているか。
 計算と次元｜式の変形が正しいか。どの行でも左右の次元がそろっているか。

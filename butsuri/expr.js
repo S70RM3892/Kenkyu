@@ -216,7 +216,7 @@ const PExpr = (() => {
         case "+": case "-": { const s = T(n.a, 0) + n.k + T(n.b, 1); return p ? par(s) : s; } case "neg": { const s = "-" + T(n.a, 1); return p ? par(s) : s; }
         case "*": { const s = T(n.a, 1) + (head(n.b).k === "num" ? "\\cdot " : "") + T(n.b, 1); return p > 1 ? par(s) : s; }
         case "/": { const s = `\\dfrac{${T(n.a, 0)}}{${T(n.b, 0)}}`; return p > 1 ? par(s) : s; }
-        case "^": { const s = n.a.k === "fn" && TRIG[n.a.f] ? `\\${n.a.f}^{${T(n.b, 0)}}${arg(n.a.a)}` : T(n.a, 2) + `^{${T(n.b, 0)}}`; return p > 1 ? par(s) : s; }
+        case "^": { /* 指数の分数は小さくて読めないので、t/T と横に書く */ const ex = m => m.k === "neg" ? "-" + ex(m.a) : m.k === "/" ? `${T(m.a, 1)}/${T(m.b, 2)}` : T(m, 0), s = n.a.k === "fn" && TRIG[n.a.f] ? `\\${n.a.f}^{${T(n.b, 0)}}${arg(n.a.a)}` : T(n.a, 2) + `^{${ex(n.b)}}`; return p > 1 ? par(s) : s; }
       }
       return n.f === "sqrt" ? `\\sqrt{${T(n.a, 0)}}` : n.f === "abs" ? `\\left|${T(n.a, 0)}\\right|` : `\\${n.f}${arg(n.a)}`;
     };
