@@ -55,16 +55,10 @@ const butsuriPage = (() => {
   }));
   const flip = (b, on) => { b.setAttribute("aria-checked", String(on)); return on; };
 
-  /* 次に勧める順：単元の順に、単元が並べた順。どの単元にもない題は最後 */
-  function inOrder() {
-    const ids = (typeof MICHI === "undefined" ? [] : MICHI.list).filter(u => u.sub === "butsuri").sort((a, b) => a.order - b.order).flatMap(u => u.niji?.ids || []), at = p => ids.includes(p.id) ? ids.indexOf(p.id) : ids.length;
-    return [...P].sort((a, b) => at(a) - at(b));
-  }
-
   /* ── 題の一覧 ── */
   function home(box) {
     document.title = "物理" + SITE;
-    const s = load(), w = weak(s), at = p => Math.max(0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p) && !finished(s, p)), fresh = P.find(p => !at(p)), any = P.some(at);
+    const s = load(), w = weak(s), at = p => Math.max(0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p) && !finished(s, p)), fresh = jun("butsuri", P).find(p => !at(p)), any = P.some(at);
     const next = going || fresh || [...P].sort((a, b) => at(a) - at(b))[0], fields = [...new Set(P.map(p => p.field))];
     const dots = p => { const r = run(s, p.id), on = begun(s, p), rr = !on && r > 0 ? r - 1 : r; return (on || r > 0) && h("span", { class: "dots" }, Object.entries(AX).map(([a, [n]]) => { const ks = stagesOf(p).filter(k => axisOf(k) === a), d = ks.every(k => done(s, p.id, k, rr)), ok = d && ks.every(k => clean(s, p.id, k, rr)), t = n + (d ? (ok ? "：一度で正解" : "：つまずきあり") : "：まだ"); return h("i", { class: d ? (ok ? "ok" : "ng") : "", title: t, role: "img", "aria-label": t }); })); };
     top(box, h("h1", { class: "band-name" }, "物理"), h("p", { class: "band-lead" }, "場面に分け、使える法則を選び、文字式で答える ", h("b", {}, P.length + " 題"), "。"),
@@ -121,7 +115,7 @@ const butsuriPage = (() => {
       if (focus) { const t = $("#bt-" + focus, stages), b = $("h2", done(s, p.id, focus) ? t.nextElementSibling : t); t.classList.add("fresh"); b.tabIndex = -1; b.focus({ preventScroll: true }); }
     }
     function result(s) {
-      const ks = stagesOf(p), miss = ks.filter(k => !clean(s, p.id, k)), c = uniq(ks.flatMap(k => evs(s, p.id, k).filter(e => !e.ok).flatMap(cs))), sq = inOrder(), nx = sq[(sq.indexOf(p) + 1) % sq.length];
+      const ks = stagesOf(p), miss = ks.filter(k => !clean(s, p.id, k)), c = uniq(ks.flatMap(k => evs(s, p.id, k).filter(e => !e.ok).flatMap(cs))), nx = tsugi("butsuri", P, p);
       const again = () => { edit(s => { s.runs[p.id] = run(s, p.id) + 1; for (const k of ks) delete s.draft[p.id + "-" + k]; }); peek.delete(p.id); peek.delete("m-" + p.id); opened.clear(); figure(false); draw(); const t = $("#bt-plan h2", stages); t.tabIndex = -1; t.focus(); };
       return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断"), miss.length === 0 && mark(true, true)),
         h("p", {}, miss.length ? `つまずいたのは「${[...new Set(miss.map(k => AX[axisOf(k)][0]))].join("」「")}」です。${c.length ? "次の原因に戻ると、同じ崩れ方を防げます。" : ""}` : "すべての段階を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。下の依頼文で添削を受けてください。"),

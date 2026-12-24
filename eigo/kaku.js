@@ -34,7 +34,7 @@ EIGO.kaku = (() => {
   /* ── 題の一覧 ── */
   function home(box) {
     document.title = "英語を書く" + SITE;
-    const s = load(), at = p => Math.max(0, marks(s, p, last(s, p)) ? s.self[p.id].t : 0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p) && !all(s, p)), fresh = P.find(p => !at(p)), any = P.some(at), next = going || fresh || [...P].sort((a, b) => at(a) - at(b))[0];
+    const s = load(), at = p => Math.max(0, marks(s, p, last(s, p)) ? s.self[p.id].t : 0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p) && !all(s, p)), fresh = jun("eigo", P).find(p => !at(p)), any = P.some(at), next = going || fresh || [...P].sort((a, b) => at(a) - at(b))[0];
     const n = {}; P.forEach(p => Object.entries(reasons(s, p, last(s, p))).forEach(([k, x]) => { n[k] = (n[k] || 0) + x; })); const w = sorted(n);
     box.append(h("h1", {}, "英語を書く"), h("p", { class: "lead" }, "和文英訳と自由英作文です。書く前に決めることを 1 つずつ確かめ、自分の英文を書いてから、例と見比べます。"));
     if (!saved()) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と英文は消えます。"));
@@ -117,7 +117,7 @@ EIGO.kaku = (() => {
       return sec;
     }
     function result(s) {
-      const r = run(s, p.id), miss = G.filter(([k]) => !cleanS(s, p, k)), w = sorted(reasons(s, p, r)), nx = P[p.no % P.length];
+      const r = run(s, p.id), miss = G.filter(([k]) => !cleanS(s, p, k)), w = sorted(reasons(s, p, r)), nx = tsugi("eigo", P, p);
       const cs = [...new Set(s.log.filter(e => e.p === p.id && e.r === r && !e.ok && own(EIGO.causes, e.c ?? "")).map(e => e.c))];
       const again = () => { edit(s => { s.runs[p.id] = r + 1; }); peek.delete(p.id); go.delete(p.id); draw(); const t = $("h2", stages); t.tabIndex = -1; t.focus(); };
       return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断"), miss.length === 0 && mark(true, true)),

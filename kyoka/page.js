@@ -270,7 +270,7 @@ const kyokaPage = (() => {
     /* ── 題の一覧 ── */
     function home(main, box) {
       document.title = S.name + "の診断" + SITE;
-      const s = load(), w = weak(s), at = p => Math.max(0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p) && !finished(s, p)), fresh = P.find(p => !at(p)), any = P.some(at), next = going || fresh || [...P].sort((a, b) => at(a) - at(b))[0];
+      const s = load(), w = weak(s), at = p => Math.max(0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p) && !finished(s, p)), fresh = jun(S.id, P).find(p => !at(p)), any = P.some(at), next = going || fresh || [...P].sort((a, b) => at(a) - at(b))[0];
       const ax = Object.keys(S.axes).map(k => { let n = 0, ok = 0; for (const p of P) p.stages.forEach((g, i) => { if (g.ax === k) for (let r = 0; r <= run(s, p.id); r++) { const e = evs(s, p.id, "s" + i, r)[0]; if (e) { n++; if (e.ok) ok++; } } }); return [S.axes[k], ok, n]; });
       band(main, true, h("h1", { class: "band-name" }, S.name), tx("p", "band-lead", S.lead), next && h("div", { class: "row" }, h("a", { class: "btn primary", href: `${root}-${next.id}` }, (going ? "続きから：" : !any ? "はじめの題：" : fresh ? "次の題：" : "もう一度解く：") + plain(next.title))), tabs(""));
       if (!bk.stored) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と答案は消えます。"));
@@ -324,7 +324,7 @@ const kyokaPage = (() => {
         if (focus) { const t = $("#ky-" + focus, stages), b = $("h2", done(s, p.id, focus) ? t.nextElementSibling : t) || $("h2", t); t.classList.add("fresh"); b.tabIndex = -1; b.focus({ preventScroll: true }); }
       }
       function result(s) {
-        const miss = p.stages.filter((_, i) => !clean(s, p.id, ks[i])), cs = [...new Set(ks.flatMap(k => evs(s, p.id, k).filter(e => !e.ok).flatMap(hit)))], nx = P[no % P.length];
+        const miss = p.stages.filter((_, i) => !clean(s, p.id, ks[i])), cs = [...new Set(ks.flatMap(k => evs(s, p.id, k).filter(e => !e.ok).flatMap(hit)))], nx = tsugi(S.id, P, p);
         const again = () => { edit(s => { s.runs[p.id] = run(s, p.id) + 1; }); shown.delete(p.id); unfold.clear(); draw(); const t = $("#ky-s0 h2", stages); t.tabIndex = -1; t.focus(); };
         return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断"), miss.length === 0 && mark(true, true)),
           h("p", {}, miss.length ? `つまずいたのは${[...new Set(miss.map(g => quote(g.name)))].join("")}です。${cs.length ? "次の原因に戻ると、同じ間違いを防げます。" : ""}` : "すべての段を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。下の確認表で見比べてください。"),

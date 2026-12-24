@@ -47,7 +47,7 @@ const eigoPage = (() => {
   /* ── 題の一覧 ── */
   function home(box) {
     document.title = "英語 下線部和訳の診断" + SITE;
-    const s = load(), w = weak(s), at = p => Math.max(0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p.id) && !finished(s, p.id)), fresh = P.find(p => !at(p)), any = P.some(at);
+    const s = load(), w = weak(s), at = p => Math.max(0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p.id) && !finished(s, p.id)), fresh = jun("eigo", P).find(p => !at(p)), any = P.some(at);
     const next = going || fresh || [...P].sort((a, b) => at(a) - at(b))[0];
     box.append(h("h1", {}, "下線部和訳の診断"), h("p", { class: "lead" }, "京大の英語は、下線部を日本語に訳す問題が中心です。短い英文を骨組みから順に確かめ、訳がどこでずれるかを見つけます。"));
     if (!stored) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と訳は消えます。"));
@@ -107,7 +107,7 @@ const eigoPage = (() => {
         !l.bad && t && fb(false, "この行は合っています。" + l.why, l.c, "ここを疑ったときに戻る所："), !l.bad && !t && d && rich("p", "okwhy", l.why)];
     }));
     function result(s) {
-      const miss = STEPS.filter(([k]) => !clean(s, p.id, k)), cs = [...new Set(STEPS.flatMap(([k]) => evs(s, p.id, k).filter(e => !e.ok && own(C, e.c ?? "")).map(e => e.c)))], nx = P[p.no % P.length];
+      const miss = STEPS.filter(([k]) => !clean(s, p.id, k)), cs = [...new Set(STEPS.flatMap(([k]) => evs(s, p.id, k).filter(e => !e.ok && own(C, e.c ?? "")).map(e => e.c)))], nx = tsugi("eigo", P, p);
       const again = () => { edit(s => { s.runs[p.id] = run(s, p.id) + 1; }); peek.delete(p.id); draw(); const t = $("#eg-bone h2", stages); t.tabIndex = -1; t.focus(); };
       return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断"), miss.length === 0 && mark(true, true)),
         h("p", {}, miss.length ? `つまずいたのは「${miss.map(x => x[1]).join("」「")}」です。${cs.length ? "次の原因に戻ると、同じずれを防げます。" : ""}` : "すべての段階を一度で通過しました。あとは、自分の言葉で訳せるかどうかです。下の確認表で見比べてください。"),

@@ -110,6 +110,8 @@ const SUBJECTS = [
 ].filter(Boolean);
 /* 単元の道（michi/）。まだ単元がないうちは、入口を出さない */
 const MI = typeof MICHI !== "undefined" && typeof michiPage === "function" ? MICHI.list : [], units = id => MI.filter(u => u.sub === id).length;
+/* 題を習う順（単元の順、単元が並べた順）に並べる。どの単元にもない題は最後。tsugi は p の次の題 */
+const jun = (sub, P) => { const ids = MI.filter(u => u.sub === sub).sort((a, b) => a.order - b.order).flatMap(u => u.niji?.ids || []), at = p => ids.includes(p.id) ? ids.indexOf(p.id) : ids.length; return [...P].sort((a, b) => at(a) - at(b)); }, tsugi = (sub, P, p) => { const l = jun(sub, P); return l[(l.indexOf(p) + 1) % l.length]; };
 const art = id => { const e = h("div", { class: "art" }); e.innerHTML = ART[id] || ""; return e; };
 /* 教科の色の帯。big は教科の入口、ふだんは細い帯 */
 /* 教科のメニュー。どの教科も同じ並び：単元の道 → 二次の問題 → 原因 → 傾向 */
@@ -130,7 +132,7 @@ function band(id, kids, big) {
 
 /* ── 次に解く 1 題 ── */
 function nextUp() {
-  const rv = reviews(), due = rv.filter(x => x.due <= Date.now()), started = PROBLEMS.find(p => stagesOf(p).some(s => evs(p.id, s).length) && !finished(p.id)), fresh = PROBLEMS.find(p => !Store.S.log.some(e => e.p === p.id));
+  const rv = reviews(), due = rv.filter(x => x.due <= Date.now()), started = PROBLEMS.find(p => stagesOf(p).some(s => evs(p.id, s).length) && !finished(p.id)), fresh = jun("sugaku", PROBLEMS).find(p => !Store.S.log.some(e => e.p === p.id));
   const p = started || (due[0] && due[0].p) || fresh || (rv[0] && rv[0].p) || PROBLEMS[0];
   return { p, rv, lead: started ? "続きから" : due.length ? "復習する" : "次の問題" };
 }
@@ -242,7 +244,7 @@ function holeBody(box, p, s, done, after) {
 }
 
 function summary(p) {
-  const ss = stagesOf(p), miss = ss.filter(s => !cleanStage(p.id, s)), cs = [...new Set(ss.flatMap(s => evs(p.id, s).filter(e => !e.ok && e.c).map(e => e.c)))], i = PROBLEMS.indexOf(p), nx = PROBLEMS[(i + 1) % PROBLEMS.length];
+  const ss = stagesOf(p), miss = ss.filter(s => !cleanStage(p.id, s)), cs = [...new Set(ss.flatMap(s => evs(p.id, s).filter(e => !e.ok && e.c).map(e => e.c)))], nx = tsugi("sugaku", PROBLEMS, p);
   return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この問題の診断"), miss.length === 0 && mark(true, true)),
     h("p", {}, miss.length === 0 ? "すべての段階を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。下の添削で確かめてください。" : `つまずいたのは「${[...new Set(miss.map(s => AXES[axisOf(s)].name))].join("」「")}」です。${cs.length ? "次の基礎に戻ると、同じ崩れ方を防げます。" : ""}`),
     cs.length > 0 && h("p", { class: "chips" }, cs.map(causeLink)),

@@ -18,7 +18,7 @@ EIGO.yomu = (() => {
   /* ── 題の一覧 ── */
   function home(box) {
     document.title = "英語の長文" + SITE;
-    const s = load(), at = p => Math.max(0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p) && !all(s, p)), fresh = P.find(p => !at(p)), any = P.some(at), next = going || fresh || [...P].sort((a, b) => at(a) - at(b))[0];
+    const s = load(), at = p => Math.max(0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p) && !all(s, p)), fresh = jun("eigo", P).find(p => !at(p)), any = P.some(at), next = going || fresh || [...P].sort((a, b) => at(a) - at(b))[0];
     box.append(h("h1", {}, "長文を読んで説明する"), h("p", { class: "lead" }, "700 語ほどの文章に、空所補充、下線部の説明、下線部の和訳が付きます。自分の答案を書いてから、解答例と要素ごとに見比べます。"));
     if (!saved()) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と答案は消えます。"));
     box.append(h("div", { class: "row" }, h("a", { class: "btn primary", href: "#eigo-" + next.id }, (going ? "続きから：" : !any ? "はじめの題：" : fresh ? "次の題：" : "もう一度解く：") + next.title)),
@@ -96,7 +96,7 @@ EIGO.yomu = (() => {
       } }, "添削の依頼文をコピー"), msg, out);
     }
     function result(s) {
-      const r = run(s, p.id), nx = P[p.no % P.length], left = p.qs.filter(q => !full(s, p, q)), bad = p.qs.filter(q => full(s, p, q) && !good(s, p, q)), miss = [...(blanksClean(s, p) ? [] : ["空所補充"]), ...bad.map(q => `(${q.k}) の${NAME[q.kind]}`)];
+      const r = run(s, p.id), nx = tsugi("eigo", P, p), left = p.qs.filter(q => !full(s, p, q)), bad = p.qs.filter(q => full(s, p, q) && !good(s, p, q)), miss = [...(blanksClean(s, p) ? [] : ["空所補充"]), ...bad.map(q => `(${q.k}) の${NAME[q.kind]}`)];
       const cs = [...new Set([...s.log.filter(e => e.p === p.id && e.r === r && !e.ok).map(e => e.c), ...p.qs.flatMap(q => { const v = marks(s, p, q); return q.parts.filter((x, i) => v[cid(x, i)] > 0).map(x => x[2]); })])].filter(c => own(EIGO.causes, c ?? ""));
       const again = () => { edit(s => { s.runs[p.id] = r + 1; }); draw(); const t = $("h2", stages); t.tabIndex = -1; go(box, t); };
       return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断"), !miss.length && !left.length && mark(true, true)),
