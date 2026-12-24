@@ -186,7 +186,7 @@ const KOUZOU = (() => {
     /* 1 字ずつ真ん中の位置を決めるので、書体が替わっても線とずれない */
     for (const [small, size] of [[undefined, EM], [1, EM * .7], [2, EM * .95]]) { const rows = {}; L.draw.filter(d => d.t === "char" && (d.small || undefined) === small).forEach(d => { (rows[round(d.p[0][1])] ||= []).push(d); }); for (const y in rows) kids.push(["text", { x: rows[y].map(d => X(d.p[0][0])).join(" "), y: Y(+y + (small === 1 ? base * .72 + .6 : base)), "font-size": round(size), "text-anchor": "middle", fill: "currentColor" }, rows[y].map(d => d.c).join("")]); }
     const em = v => round(v / EM) + "em", w = round(W / EM);
-    return { attrs: { xmlns: "http://www.w3.org/2000/svg", class: "kouzou", viewBox: `0 0 ${round(W)} ${round(H)}`, role: "img", "aria-label": "構造式 " + text(src), style: `display:inline-block;width:${w}em;max-width:100%;min-width:${Math.min(w, 8)}em;height:auto;vertical-align:${em(-(H + y0 - base))};letter-spacing:0;font-feature-settings:normal;text-indent:0;overflow:visible` }, kids };
+    return { attrs: { xmlns: "http://www.w3.org/2000/svg", class: "kouzou", viewBox: `0 0 ${round(W)} ${round(H)}`, role: "img", "aria-label": "構造式 " + text(src), style: `display:inline-block;width:${w}em;max-width:100%;min-width:${Math.min(w, 8)}em;height:auto;vertical-align:${em(-(H + y0 - base))};letter-spacing:0;font-feature-settings:normal;text-indent:0;overflow:visible` }, kids, w: round(W), h: round(H), mid: round(-y0) };
   }
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"), tag = ([n, a, t]) => `<${n}${Object.entries(a).map(([k, v]) => ` ${k}="${esc(v)}"`).join("")}>${esc(t || "")}</${n}>`;
   const svg = src => { const p = picture(src); return p ? `<svg${Object.entries(p.attrs).map(([k, v]) => ` ${k}="${esc(v)}"`).join("")}>${p.kids.map(tag).join("")}</svg>` : ""; };
@@ -226,6 +226,6 @@ const KOUZOU = (() => {
     const keys = Object.keys(n).sort((a, b) => a === "C" ? -1 : b === "C" ? 1 : a === "H" ? -1 : b === "H" ? 1 : a < b ? -1 : 1), formula = keys.map(k => k + (n[k] > 1 ? n[k] : "")).join(""); if (want && want !== formula) errors.push(`分子式が ${formula}（${want} のはず）`);
     return { ok: !errors.length, formula, errors: [...new Set(errors)], atoms: g.atoms.map(({ el, h, imp, q, x, y, star }) => ({ el, h, imp, q, x, y, star: !!star })), bonds: g.bonds.map(({ a, b, o, s }) => ({ a, b, o, s })) };
   }
-  return { node, svg, text, plain, find, check };
+  return { node, svg, text, plain, find, check, picture };
 })();
 if (typeof module !== "undefined") module.exports = KOUZOU;

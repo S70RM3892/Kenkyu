@@ -40,7 +40,12 @@ MICHI.zu = (() => {
       short ? text(X(xb) + 11, Y(y0) + 5, nx, "start") : text(w - 2, h - 4, nx, "end"), text(Math.min(w - yw - 2, Math.max(2, X(x0) - yw / 2)), /\^\{/.test(ny) ? 15 : 12, ny, "start"), o.o === false ? "" : text(X(x0) - 4, Y(y0) + 14, "O", "end"),
       xt.map(t => (t[0] === x0 ? "" : line(X(t[0]), Y(y0) - 3, X(t[0]), Y(y0) + 3)) + text(X(t[0]), Y(y0) + 16, t[1])), yt.map(t => (t[0] === y0 ? "" : line(X(x0) - 3, Y(t[0]), X(x0) + 3, Y(t[0]))) + text(X(x0) - 6, Y(t[0]) + 5, t[1], "end")), rest);
   }
-  const z = { svg, graph, line, path, chain, poly, circle, dot, rect, text, arrow, span, wall, spring, group };
+  /* 構造式。書き方は kyoka/kouzou.js。(x, y) は、いちばん長い鎖の線の高さ。at は start・middle・end */
+  const kouzou = (x, y, src, at = "middle", k = .9) => {
+    const p = KOUZOU.picture(src); if (!p) throw Error("構造式が読めない：" + src); const l = x - { start: 0, middle: p.w / 2, end: p.w }[at] * k, t = y - p.mid * k;
+    return rect(l, t, p.w * k, p.h * k, "none") + tag("g", { transform: `translate(${n(l)} ${n(t)}) scale(${k})` }, "", p.kids.map(([name, a, s]) => name === "path" ? tag("path", { d: a.d }, a.stroke ? "" : "solid") : tag("text", { x: a.x, y: a.y, "font-size": a["font-size"], "text-anchor": "middle" }, a["font-size"] < 12 ? "sub" : "", esc(s))).join(""));
+  };
+  const z = { svg, graph, line, path, chain, poly, circle, dot, rect, text, arrow, span, wall, spring, group, kouzou };
 
   function read(draw) {
     const s = draw(z); if (typeof s !== "string") throw Error("draw が SVG の文字列を返していない"); if (/NaN|undefined|Infinity|url\(|null/.test(s)) throw Error("図の中に壊れた値がある");

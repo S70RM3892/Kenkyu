@@ -82,8 +82,9 @@ const michiPage = (() => {
   }
   const passed = (u, s = state(u)) => s.dan.hajime.done && s.dan.kiso.done, needs = u => arr(u.need).map(id => units(u.sub).find(x => x.id === id)).filter(Boolean);
 
-  /* ── 文字の飾り ── $数式$、**太字**、__傍線__、{漢字|かんじ}、[ア]（空欄）、改行。o.blank(名前) は空欄の中身、o.word は飾りのない部分の差しかえ */
-  const TOKEN = /\$([^$]+)\$|\*\*([\s\S]+?)\*\*|__([\s\S]+?)__|\{([^{}|]+)\|([^{}|]+)\}|\[([ア-ン]+)\]|\n/g;
+  /* ── 文字の飾り ── $数式$、**太字**、__傍線__、{漢字|かんじ}、[ア]（空欄）、[[構造式]]（書き方は kyoka/kouzou.js）、改行。o.blank(名前) は空欄の中身、o.word は飾りのない部分の差しかえ */
+  const TOKEN = /\$([^$]+)\$|\*\*([\s\S]+?)\*\*|__([\s\S]+?)__|\{([^{}|]+)\|([^{}|]+)\}|\[([ア-ン]+)\]|\[\[([^\[\]]+)\]\]|\n/g;
+  const KZ = typeof KOUZOU !== "undefined" ? KOUZOU : null, bare_ = t => KZ ? KZ.plain(t) : String(t ?? "");
   const cell = (n, o) => o.blank ? o.blank(n) : { v: [...n], c: "" };
   /* 選ぶ欄に入れた言葉（b.t）を、空欄の中に書けるか。長い文と図は、解答群の番号で出す */
   const NO = [..."⓪①②③④⑤⑥⑦⑧⑨"], brief = t => typeof t === "string" && width(t) <= 12, mono = t => t.match(/^\$([^$]+)\$$/)?.[1], num_ = b => NO[b.i] ?? b.v.join(""), texIn = b => b.t === undefined ? null : brief(b.t) && mono(b.t) || `\\vphantom{\\text{ア}}\\text{${brief(b.t) && !/[\\{}$&#^_%~|*]/.test(b.t) ? b.t : num_(b)}}`;
@@ -97,7 +98,8 @@ const michiPage = (() => {
       if (m.index > i) out.push(...word(s.slice(i, m.index))); i = m.index + m[0].length;
       if (m[1]) out.push(math(m[1], o)); else if (m[2]) out.push(h("b", {}, ...bits(m[2], o))); else if (m[3]) out.push(h("u", { class: "mi-u" }, ...bits(m[3], o)));
       else if (m[4]) out.push(h("ruby", {}, word(m[4]), h("rp", {}, "（"), h("rt", {}, m[5]), h("rp", {}, "）")));
-      else if (m[6]) { const b = cell(m[6], o); out.push(h("span", { class: "mi-bl " + b.c }, ...(b.t === undefined ? [b.v.join("").replace("-", "−")] : brief(b.t) || b.i === undefined ? bits(b.t) : [num_(b)]))); } else out.push(h("br"));
+      else if (m[6]) { const b = cell(m[6], o); out.push(h("span", { class: "mi-bl " + b.c }, ...(b.t === undefined ? [b.v.join("").replace("-", "−")] : brief(b.t) || b.i === undefined ? bits(b.t) : [num_(b)]))); }
+      else if (m[7]) out.push(KZ ? h("span", { class: "mi-nb mi-kz" }, KZ.node(m[7])) : m[7]); else out.push(h("br"));
     }
     if (i < s.length) out.push(...word(s.slice(i))); return glue(out);
   }
@@ -111,16 +113,16 @@ const michiPage = (() => {
     });
     return L;
   }
-  const isEn = t => { const s = String(t ?? "").replace(/\$[^$]*\$|[\s*_]/g, ""); return s.length > 3 && (s.match(/[A-Za-z]/g) || []).length > s.length * .7; };
+  const isEn = t => { const s = String(t ?? "").replace(/\$[^$]*\$|\[\[[^\[\]]*\]\]|[\s*_]/g, ""); return s.length > 3 && (s.match(/[A-Za-z]/g) || []).length > s.length * .7; };
   const tx = (tag, cls, t, o) => h(tag, { class: cls || null, lang: o?.en || isEn(t) ? "en" : null }, bits(t, o));
   /* 問いの中の (1) (2) … と、A: B: の会話は、行を分ける。文の途中に出てくる (1) は分けない */
   const PART = /(?<=[。．.?？!！」”"])\s*(?=(?:\(\d\)|（\d）))/g, TALK = /\s+(?=[A-D]: )/g;
   const wake = q => { let s = String(q ?? ""); if (/(?:^|[。．.?？!！」”"])\s*(?:\(1\)|（1）)/.test(s) && /(?:\(2\)|（2）)/.test(s)) s = s.replace(PART, "\n"); if (/(?:^|\s)A: /.test(s) && /\sB: /.test(s)) s = s.replace(TALK, "\n"); return s.replace(/^\n/, ""); };
   /* 選ぶ言葉がどれも英語なら、短い語も英語の書体にそろえる */
   const enAll = L => ({ en: L.some(isEn) && L.every(t => /^[^\u0080-\uffff$]*[A-Za-z][^\u0080-\uffff$]*$/.test(t)) });
-  const plain = t => String(t ?? "").replace(/\{([^{}|]+)\|([^{}|]+)\}/g, "$1").replace(/\*\*|__/g, "").replace(/\$([^$]*)\$/g, "$1");
+  const plain = t => bare_(t).replace(/\{([^{}|]+)\|([^{}|]+)\}/g, "$1").replace(/\*\*|__/g, "").replace(/\$([^$]*)\$/g, "$1");
   /* 表示したときのおおよその文字数。短い選択肢を 2 列に並べるのに使う */
-  const width = t => [...String(t).replace(/\\(?:d?frac|sqrt|left|right|text|mathrm|,|;)/g, "").replace(/\\[a-z]+/gi, "x").replace(/[{}$^_*]/g, "")].reduce((a, c) => a + (/[\u0000-\u024f]/.test(c) ? .55 : 1), 0);
+  const width = t => [...String(t).replace(/\[\[([^\[\]]+)\]\]/g, (_, s) => "　".repeat(Math.ceil((KZ?.picture(s)?.w ?? 96) / 16))).replace(/\\(?:d?frac|sqrt|left|right|text|mathrm|,|;)/g, "").replace(/\\[a-z]+/gi, "x").replace(/[{}$^_*]/g, "")].reduce((a, c) => a + (/[\u0000-\u024f]/.test(c) ? .55 : 1), 0);
 
   /* ── 入力の読み取り ── */
   /* expr.js の書き方の式を TeX にする。計算の順番の決まりは Expr と同じ。先に Expr.parse で読めたものだけに使う */
