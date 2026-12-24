@@ -49,7 +49,7 @@ const michiPage = (() => {
       try { st = finished(id) || Store.run(id) > 0 ? 2 : stagesOf(p).some(s => evs(id, s).length) ? 1 : 0; } catch { /* 記録が読めなければ、まだとして出す */ }
       return [{ href: "#p-" + id, title: p.title, meta: meta(p.field, p.min && p.min + " 分", LV[p.lv]), st }];
     });
-    const P = u.sub === "eigo" ? (typeof EIGO === "undefined" ? [] : [EIGO.wayaku, EIGO.waei, EIGO.jiyu].flatMap(arr)) : u.sub === "butsuri" ? (typeof PPROBLEMS === "undefined" ? [] : arr(PPROBLEMS)) : arr(typeof KYOKA === "undefined" ? [] : KYOKA.list).filter(k => k.id === u.sub).flatMap(k => arr(k.problems));
+    const P = u.sub === "eigo" ? (typeof EIGO === "undefined" ? [] : [EIGO.wayaku, EIGO.waei, EIGO.jiyu, EIGO.setsumei].flatMap(arr)) : u.sub === "butsuri" ? (typeof PPROBLEMS === "undefined" ? [] : arr(PPROBLEMS)) : arr(typeof KYOKA === "undefined" ? [] : KYOKA.list).filter(k => k.id === u.sub).flatMap(k => arr(k.problems));
     let s = {}; try { s = obj(JSON.parse(localStorage.getItem("kyodai-" + u.sub) || "null")); } catch { /* 記録が読めなければ、まだとして出す */ }
     return ids.flatMap(id => {
       const p = P.find(p => p.id === id); if (!p) return []; const log = arr(s.log).filter(e => e && e.p === id), run = obj(s.runs)[id] > 0 ? obj(s.runs)[id] : 0;
@@ -179,24 +179,25 @@ const michiPage = (() => {
   /* 声の高さ。決まった名前は、どの会話でも同じ高さにする（0 = 基準、1 = 2 番目）。ほかの名前は、出てくる順 */
   const KOE = { W: 0, W1: 0, Wendy: 0, W2: 1, Whitney: 1, M: 0, M1: 0, Mark: 0, M2: 1 };
   /* 鳴るのは、いつも 1 つだけ。話す人が替わるときと、問い（Q）の前には間を置く */
-  let hush = null;
+  let hush = null, yet = false; /* yet：通しを解いている間。採点が済むまで「英文を見る」を出さない */
   function voice(o) {
     let on = 0, heard = 0, slow = false, gap = 0; const who = [...new Set(o.koe.map(l => l[0]))], go = h("button", { type: "button", class: "btn small" }), note = h("span", { class: "mi-heard", role: "status" }), none = h("p", { class: "quiet", hidden: "" }, "この端末には英語の音声が入っていません。「英文を見る」を開き、声に出して読んでから答えてください。");
+    const rest = h("details", { class: "mi-rest" }, h("summary", {}, "英文を見る"), el("div", "mi-script", o.koe.map(([w, t]) => h("p", { lang: "en" }, w && who.length > 1 && h("b", {}, w), h("span", {}, bits(t, { en: true })))))), miss = () => { none.hidden = rest.hidden = false; }; rest.hidden = yet;
     const paint = () => { go.textContent = on ? "止める" : heard ? "もう一度聞く" : "音声を聞く"; note.textContent = [heard ? `聞いた回数 ${heard}` : "", o.n ? `本番は ${o.n} 回` : ""].filter(Boolean).join("　"); };
     const stop = () => { if (!on) return; on = 0; clearTimeout(gap); if (hush === stop) hush = null; TTS.cancel(); paint(); };
     const man = w => /^M/.test(w) || (!/^W/.test(w) && who.length > 1 && who.indexOf(w) % 2 === 1);
     const play = () => {
-      const V = voices(); if (!V) { none.hidden = false; return; } none.hidden = true; hush?.(); hush = stop; const run = on = performance.now() || 1; paint();
+      const V = voices(); if (!V) { miss(); return; } none.hidden = true; hush?.(); hush = stop; const run = on = performance.now() || 1; paint();
       const S = o.koe.flatMap(([w, t]) => sentences(t).map((x, k) => { const y = new SpeechSynthesisUtterance(x.trim()), m = man(w), nth = own(KOE, w) ? KOE[w] : who.filter(z => man(z) === m).indexOf(w); y.voice = m ? V.M : V.W; y.lang = y.voice.lang; y.rate = slow ? .75 : .95; y.pitch = (V.M === V.W && m ? .7 : 1) + [0, .25, -.2][nth % 3]; return [y, k ? 60 : /^Q/.test(w) ? 1200 : 450]; }));
       const next = n => {
         if (on !== run) return; if (n === S.length) { on = 0; heard++; hush = null; paint(); return; }
-        const [y, wait] = S[n]; y.onend = () => next(n + 1); y.onerror = e => { if (on === run && !/interrupted|canceled/.test(e.error)) { stop(); none.hidden = false; } };
+        const [y, wait] = S[n]; y.onend = () => next(n + 1); y.onerror = e => { if (on === run && !/interrupted|canceled/.test(e.error)) { stop(); miss(); } };
         if (n) gap = setTimeout(() => { if (on === run) TTS.speak(y); }, wait); else TTS.speak(y);
       }; next(0);
     };
     go.onclick = () => on ? stop() : play(); later(stop); paint(); if (TTS) TTS.getVoices();
     const seg = h("div", { class: "seg", role: "group", "aria-label": "読む速さ" }, [[false, "ふつう"], [true, "ゆっくり"]].map(([k, t]) => h("button", { type: "button", "aria-pressed": String(k === slow), onclick: e => { slow = k; [...seg.children].forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); if (on) play(); } }, t)));
-    return el("div", "mi-koe", el("div", "mi-kbar", go, seg, note), none, h("details", { class: "mi-rest" }, h("summary", {}, "英文を見る"), el("div", "mi-script", o.koe.map(([w, t]) => h("p", { lang: "en" }, w && who.length > 1 && h("b", {}, w), h("span", {}, bits(t, { en: true })))))));
+    return el("div", "mi-koe", el("div", "mi-kbar", go, seg, note), none, rest);
   }
   const pic = o => typeof o?.draw === "function" || Array.isArray(o?.koe), zu = o => o.koe ? voice(o) : el("figure", "mi-zu", still(o), o.cap && tx("figcaption", "", o.cap)), zus = f => [f].flat().filter(pic).map(zu), sizeOf = os => Math.max(...os.map(o => { try { return MICHI.zu(o.draw).w; } catch { return 130; } }));
 
@@ -251,7 +252,7 @@ const michiPage = (() => {
       valid: (g, a) => Number.isInteger(a) && a >= 0 && a < g.opts.length, judge: (g, a) => ({ ok: !!g.opts[a].ok }),
       view(g, x) {
         const last = x.review ? x.tries.filter(i => !g.opts[i].ok).at(-1) : x.tries.at(-1), box = shelf(g), B = [], E = g.opts.every(o => typeof o.t === "string") ? enAll(g.opts.map(o => o.t)) : {}, C = arr(g.cols), R = g.opts.find(o => o.ok), won = x.tries.some(i => g.opts[i].ok);
-        if (C.length && x.fin) x.q.replaceChildren(...bits(g.q, { blank: n => C.includes(n) ? { v: [...n], t: R.t[C.indexOf(n)], c: won || x.sk ? "ok" : "ng" } : { v: [...n], c: "" } }));
+        if (C.length && x.fin) x.q.replaceChildren(...bits(g.q, { word: x.word, blank: n => C.includes(n) ? { v: [...n], t: R.t[C.indexOf(n)], c: won || x.sk ? "ok" : "ng" } : { v: [...n], c: "" } }));
         order_(g, x.seed).forEach((i, j) => {
           const o = g.opts[i], t = x.tries.includes(i), on = t || (x.fin && o.ok), b = h("button", { type: "button", class: "opt" + (on ? (o.ok ? " ok" : " ng") : "") + (x.fresh && i === last ? " fresh" : ""), disabled: x.fin || t, "data-i": i, ...(x.set ? { "aria-pressed": String(x.value === i) } : {}) }, inner(g, o, E), on && mark(!!o.ok));
           b.onclick = () => { if (!x.set) return x.put(i); const off = b.getAttribute("aria-pressed") === "true"; B.forEach(c => c.setAttribute("aria-pressed", String(c === b && !off))); x.set(off ? undefined : i); };
@@ -334,7 +335,7 @@ const michiPage = (() => {
       view(g, x) {
         const names = KIND.digits.names(g), sel = n => setOf(g, n), N = names.filter(n => !sel(n)), J = a => KIND.digits.judge(g, a), last = x.tries.at(-1), good = x.fin ? !!last && !J(last).err && J(last).ok : false, want = n => String(g.ans[n]), right = n => last && last[n] === want(n), now = Object.fromEntries(names.map(n => [n, [...n].map((_, i) => { const v = x.fin ? want(n) : x.set ? str(obj(x.value)[n]) : right(n) ? want(n) : ""; return v[i] && v[i] !== " " ? v[i] : ""; })])), msg = msgLine(), first = {};
         /* 問の文の空欄。同じ名前が 2 度目に出たら細い枠にする（前の答えをここで使う、という印） */
-        const paint = () => { const seen = new Set(); x.q.replaceChildren(...bits(g.q, { blank: n => { const S = sel(n), i = S && own(now, n) && now[n][0] ? +now[n][0] : -1, c = (S ? "sel " : "") + (seen.has(n) ? "re " : ""); seen.add(n); return own(now, n) ? { v: [...n].map((c, i) => S ? c : now[n][i] || c), c: c + (x.fin ? (x.sk || right(n) ? "ok" : "ng") : now[n].every(Boolean) ? "on" : ""), ...(i >= 0 ? { t: S.opts[i]?.draw ? NO[i] : S.opts[i], i } : {}) } : { v: [...n], c }; } })); }; paint();
+        const paint = () => { const seen = new Set(); x.q.replaceChildren(...bits(g.q, { word: x.word, blank: n => { const S = sel(n), i = S && own(now, n) && now[n][0] ? +now[n][0] : -1, c = (S ? "sel " : "") + (seen.has(n) ? "re " : ""); seen.add(n); return own(now, n) ? { v: [...n].map((c, i) => S ? c : now[n][i] || c), c: c + (x.fin ? (x.sk || right(n) ? "ok" : "ng") : now[n].every(Boolean) ? "on" : ""), ...(i >= 0 ? { t: S.opts[i]?.draw ? NO[i] : S.opts[i], i } : {}) } : { v: [...n], c }; } })); }; paint();
         const put = (n, v) => sel(n) ? v.trim() ? mk(+v) : "空き" : v.replace("-", "−").trim() || "空き", said = (v, m) => names.map(n => el("span", "", h("small", {}, n), " ", put(n, str(v(n))), m?.(n))), hit = names.filter(right), miss = names.filter(n => !right(n)), why = last && !good ? miss.map(n => [n, trap(g, n, last[n])]).filter(w => w[1]).map(([n, t]) => miss.length > 1 || hit.length ? `${n}：${t}` : t) : [];
         const was = last && !x.set && !good && el("div", "miss" + (x.fresh ? " fresh" : ""), el("p", "ansline mi-dig", said(n => last[n], n => mark(right(n)))), !x.fin ? fb(false, [hit.length ? kept(hit, miss) : !why.length && (N.length ? "式を立てる所から確かめましょう。" : "問の文を、はじめから順に確かめましょう。"), ...why], x, true) : x.review && (why.length ? fb(false, why, x, true) : x.back?.()));
         if (x.fin) return [was, el("p", "ansline mi-dig" + (good && x.fresh ? " fresh" : ""), h("span", { class: "mi-k" }, "答え"), said(want), good && mark(true)), arr(g.sets).map(s => bank(s, i => arr(s.for).filter(n => want(n) === String(i)))), h("div", { class: "mi-flat" }, fb(true, g.after))];
@@ -366,7 +367,7 @@ const michiPage = (() => {
 
   /* 問 1 つ：問い、答える所、解説 */
   function ask(g, x) {
-    const q = tx("div", "mi-q", wake(g.q)); if (!own(KIND, g.type)) return [q, h("p", { class: "msg" }, "この問は表示できません。")];
+    const q = tx("div", "mi-q", wake(g.q), { word: x.word }); if (!own(KIND, g.type)) return [q, h("p", { class: "msg" }, "この問は表示できません。")];
     return all(q, zus(g.fig), KIND[g.type].view(g, { ...x, q }));
   }
 
@@ -379,7 +380,7 @@ const michiPage = (() => {
     const box = h("div", { class: "mi-live" });
     const draw = fresh => {
       const z = o.store.get(), done = fin(z);
-      box.replaceChildren(...all(ask(g, { id: o.id, seed: o.seed, told: o.told, tries: z.a, fin: done, sk: z.sk, fresh, back: back(u, g.to, o.from), put: a => {
+      box.replaceChildren(...all(ask(g, { id: o.id, seed: o.seed, told: o.told, word: o.word, tries: z.a, fin: done, sk: z.sk, fresh, back: back(u, g.to, o.from), put: a => {
         const r = KIND[g.type].judge(g, a); if (r.err) return r; o.store.put(a, r.ok); after(r.ok ? "正解です。" : "ちがいます。理由を出しました。もう一度解けます。");
       } }), z.sk && h("p", { class: "quiet" }, "説明を見て進みました。"), !done && h("button", { class: "link", type: "button", onclick: () => { o.store.skip(); after("説明を開きました。"); } }, "わからないので説明を見る")));
     };
@@ -408,18 +409,42 @@ const michiPage = (() => {
 
   /* ── 本文 ── 縦書きは右から左へ送る。縦中横は、2 けたまでの数字と !?。3 けたからは 1 字ずつ積む。アドレスの中は分けない */
   const tate = s => s.split(/(https?:[^\s、。）]+|\(\d{1,2}\)|\d+|[!?]{2})/).flatMap((x, i) => !x ? [] : !(i % 2) || /^http/.test(x) ? [x] : [h("span", { class: /^\d{3,}$/.test(x) ? "mi-up" : "mi-tcy" }, x)]);
+  /* 本文を送る箱。引き出しの中、広い画面の欄の中、なければページ。edge はその上の端（ページなら時計の下） */
+  const port = e => e.closest(".mi-pane.up") ? e.closest(".mi-lead") : narrow.matches ? null : e.closest(".mi-paper"), edge = p => p ? p.getBoundingClientRect().top : Math.max(0, $(".mi-clock")?.getBoundingClientRect().bottom || 0), roll = (p, d, how = "instant") => (p || window).scrollBy({ top: d, behavior: how });
+  /* 広い画面で、欄の下が画面の外にあるとき、欄の全体が見えるまでページを送る */
+  const level = (e, how, max = 1e4) => { const p = !narrow.matches && port(e)?.getBoundingClientRect(), d = p ? Math.min(p.bottom + 24 - innerHeight, p.top - 92, max) : 0; if (d > 1) roll(null, d, how); return d > 1; };
+  /* 記号の付いた傍線。[{ k 記号, els 傍線の要素 }]。記号は、傍線のすぐ前の「Ａ　」「（ア）」「(1)」か、漢文の傍線の名前 */
+  const lines = root => [...root.querySelectorAll(".mi-u, .kt-nm")].map(e => {
+    if (e.matches(".kt-nm")) { const els = [e]; for (let x = e; !x.matches(".kt-l1") && (x = x.nextElementSibling);) els.push(x); return { k: nk($(".kt-a", e).textContent), els }; }
+    let s = ""; for (let p = e.previousSibling; p && s.length < 8; p = p.previousSibling) s = p.textContent + s; const m = s.match(/(?:[（(]([^（()）]{1,2})[）)]|([Ａ-Ｚ]))[\s　]*$/); return { k: m && nk(m[1] || m[2]), els: [e] };
+  }).filter(m => m.k);
   function reader(t) {
-    let v = t.v === true && read().view !== "h"; const box = h("section", { class: "mi-text", "aria-label": "本文" });
+    let v = t.v === true && read().view !== "h", sc, bar, kept = null, due = 0; const box = h("section", { class: "mi-text", "aria-label": "本文" });
+    /* 読んでいる所は、端に見えている字の番号 i と、見えている傍線 u で覚える（kept）。箱の大きさや向きが変わったら、そこを出し直す。near は読み始めの端（縦書きは右、横書きは上） */
+    const near = () => v ? sc.getBoundingClientRect().right : edge(port(box)) + bar.offsetHeight, ahead = r => v ? near() - r.right : r.top - near(), size = () => v ? sc.clientWidth : (port(box)?.getBoundingClientRect().bottom ?? innerHeight) - near();
+    const pos = () => v ? sc.scrollLeft : port(box)?.scrollTop ?? scrollY, move = d => v ? sc.scrollBy({ left: -d, behavior: "instant" }) : roll(port(box), d);
+    const chars = () => { const w = document.createTreeWalker(sc, NodeFilter.SHOW_TEXT), L = []; let n = 0; while (w.nextNode()) { const x = w.currentNode; if (x.length && !x.parentNode.closest("rt, rp")) { L.push([x, n]); n += x.length; } } return { n, rect: i => { const [x, a] = L.findLast(e => e[1] <= i), g = document.createRange(); g.setStart(x, i - a); g.setEnd(x, i - a + 1); return g.getBoundingClientRect(); } }; };
+    const head = () => { const c = chars(); let a = 0, b = c.n - 1; while (a < b) { const m = (a + b) >> 1, q = c.rect(m); if (ahead(q) + (v ? q.width : q.height) / 2 > 0) b = m; else a = m + 1; } return a; };
+    const span = m => { const a = ahead(m.els[0].getClientRects()[0]), z = [...m.els.at(-1).getClientRects()].at(-1); return [a, v ? near() - z.left : z.bottom - near()]; }, seen = m => { const [a, z] = span(m); return a > -2 && z < size() + 2; };
+    const aim = m => { const [a, z] = span(m), w = size(); move(a - Math.max(9, Math.min(w / 4, w - (z - a) - 9))); }, note = () => Object.assign(kept, { x: pos(), w: sc.clientWidth, h: sc.clientHeight });
+    const mark = () => { if (!sc.clientWidth || kept && Math.abs(pos() - kept.x) < 1) return kept; const L = lines(sc), mid = m => Math.abs(span(m)[0] - size() / 2), S = L.filter(seen), i = head(); kept = { i, u: L.indexOf(S.find(m => m.els[0].matches(".mi-ima")) || i && S.sort((a, b) => mid(a) - mid(b))[0]) }; return note(); };
+    const back = () => { if (kept.i || v) move(ahead(chars().rect(kept.i)) - 9); const m = lines(sc)[kept.u]; if (m && !seen(m)) aim(m); note(); };
+    const fit = () => { if (!v || !kept) return; if (!sc.clientWidth) kept.w = 0; else if (kept.w !== sc.clientWidth || kept.h !== sc.clientHeight) back(); };
+    const align = how => { const p = port(box), d = box.getBoundingClientRect().top - edge(p) - 4; if (Math.abs(d) > 1) roll(p, d, how); level(box, how); };
     function draw() {
       const o = v ? { word: tate } : {}, body = el("div", "mi-body", arr(t.body).map(p => tx("p", /^[　「『（]/.test(p) || isEn(p) ? "" : "in", p, o)), arr(t.notes).length > 0 && el("div", "mi-notes", arr(t.notes).map(([w, n]) => h("p", {}, h("b", {}, ...bits(w, o)), "　", ...bits(n, o)))), t.src && el("p", "mi-src", bits(t.src, o)));
-      const sc = h("div", { class: "mi-roll" + (v ? " tate" : ""), tabindex: "0", role: "region", "aria-label": v ? "本文。縦書き。左右の矢印キーで送れます" : "本文" }, body);
+      sc = h("div", { class: "mi-roll" + (v ? " tate" : ""), tabindex: "0", role: "region", "aria-label": v ? "本文。縦書き。左右の矢印キーで送れます" : "本文" }, body);
       const page = d => sc.scrollBy({ left: -d * (sc.clientWidth - 60), behavior: calm.matches ? "auto" : "smooth" }), next = h("button", { type: "button", class: "btn small", onclick: () => page(1) }, "← 続き"), prev = h("button", { type: "button", class: "btn small", onclick: () => page(-1) }, "前へ →");
       const nav = el("div", "mi-turn", next, prev), where = () => { const m = sc.scrollWidth - sc.clientWidth; nav.hidden = !v || m < 4; prev.setAttribute("aria-disabled", String(sc.scrollLeft > -4)); next.setAttribute("aria-disabled", String(-sc.scrollLeft > m - 4)); };
-      sc.onscroll = where; sc.addEventListener("wheel", e => { if (!v || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return; const a = sc.scrollLeft; sc.scrollLeft -= e.deltaY; if (sc.scrollLeft !== a) e.preventDefault(); }, { passive: false });
-      const seg = t.v === true && h("div", { class: "seg", role: "group", "aria-label": "本文の向き" }, [[true, "縦書き"], [false, "横書き"]].map(([k, n]) => h("button", { type: "button", "aria-pressed": String(k === v), onclick: () => { if (k === v) return; v = k; const s = read(); s.view = v ? "v" : "h"; write(s); draw(); $(`.seg button[aria-pressed="true"]`, box).focus(); } }, n)));
-      box.replaceChildren(...all(el("div", "mi-tbar", seg, nav), sc)); ro.disconnect(); ro.observe(sc); box.where = where; where();
+      /* 読み始めたら、前書きを上に送って、箱を欄いっぱいに見せる */
+      sc.onscroll = () => { where(); if (!v || Math.abs(pos() - (kept?.x ?? 0)) < 1) return; if (port(box)) align(calm.matches ? "instant" : "smooth"); clearTimeout(due); due = setTimeout(mark, 150); };
+      sc.addEventListener("wheel", e => { if (!v || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return; const p = port(box); if (p && e.deltaY > 0) { const d = Math.min(sc.getBoundingClientRect().bottom - p.getBoundingClientRect().bottom, p.scrollHeight - p.clientHeight - p.scrollTop, e.deltaY); if (d > 1) roll(p, d); if (d > 1 || level(box, "instant", e.deltaY)) return e.preventDefault(); } const a = sc.scrollLeft; sc.scrollLeft -= e.deltaY; if (sc.scrollLeft !== a) e.preventDefault(); }, { passive: false });
+      const turn = k => { if (k === v) return; mark(); const ima = lines(sc).findIndex(m => m.els[0].matches(".mi-ima")); v = k; const s = read(); s.view = v ? "v" : "h"; write(s); draw(); lines(sc)[ima]?.els.forEach(e => e.classList.add("mi-ima")); $(`.seg button[aria-pressed="true"]`, box).focus({ preventScroll: true }); box.onturn?.(); if (kept.i) { if (v) align(); back(); } else kept = null; };
+      const seg = t.v === true && h("div", { class: "seg", role: "group", "aria-label": "本文の向き" }, [[true, "縦書き"], [false, "横書き"]].map(([k, n]) => h("button", { type: "button", "aria-pressed": String(k === v), onclick: () => turn(k) }, n)));
+      bar = el("div", "mi-tbar", seg, nav); box.replaceChildren(...all(bar, sc)); ro.disconnect(); ro.observe(sc); box.where = () => { where(); fit(); box.style.setProperty("--tokei", ($(".mi-clock")?.offsetHeight || 0) + "px"); }; where();
     }
-    const ro = new ResizeObserver(() => box.where?.()); later(() => ro.disconnect()); document.fonts?.ready.then(() => box.where?.()); draw(); return box;
+    const ro = new ResizeObserver(() => box.where?.()); later(() => { ro.disconnect(); clearTimeout(due); }); document.fonts?.ready.then(() => box.where?.()); draw();
+    return Object.assign(box, { mark, fit, align, show: m => { if (v) align(); else level(box); if (!seen(m)) aim(m); kept = null; mark(); } });
   }
   /* 問題文の段落。「太郎：」のような発言が 2 つ以上あれば、話す人をそろえて並べる */
   function lead(ps) {
@@ -576,21 +601,30 @@ const michiPage = (() => {
   const qhead = (i, end) => h("h3", { class: "mi-qh", id: "mi-q" + (i + 1), tabindex: "-1" }, `問 ${i + 1}`, end);
   const verdict = z => z.none ? h("small", {}, "答えていません") : mark(z.ok);
   /* 採点のあとの、設問ごとの正誤と解説。back(g) は戻る節へのリンクを作る関数を返す */
-  const marked = (Q, res, run, back_, end = i => verdict(res[i])) => h("ol", { class: "mi-qs" }, Q.map((g, i) => h("li", {}, qhead(i, end(i)), h("div", { class: "mi-live" }, ...ask(g, { id: "k" + i, seed: run + i, tries: res[i].a, fin: true, review: true, sk: res[i].z?.sk, back: back_(g) }), res[i].none && back_(g)()))));
+  const marked = (P, Q, res, run, back_, end = i => verdict(res[i])) => h("ol", { class: "mi-qs" }, Q.map((g, i) => h("li", {}, qhead(i, end(i)), h("div", { class: "mi-live" }, ...ask(g, { id: "k" + i, seed: run + i, tries: res[i].a, fin: true, review: true, word: P.word(g), sk: res[i].z?.sk, back: back_(g) }), res[i].none && back_(g)()))));
   /* 問題文の欄。k は大問、ends は片づけの列。広い画面では左に残り、狭い画面では下から引き出せる。shut_ なら、狭い画面でははじめから閉じておく（採点のあと） */
   function pane(k, ends, shut_) {
-    const shut = h("button", { type: "button", class: "btn small", onclick: () => close(true) }, "閉じる"), fig = k.fig && figBox(k.fig), inner = el("div", "mi-paper", el("div", "mi-pbar", h("b", {}, "問題文"), shut), el("div", "mi-lead", lead(arr(k.lead)), k.text && reader(k.text), k.table && table(k.table), fig));
+    const shut = h("button", { type: "button", class: "btn small", onclick: () => close(true) }, "閉じる"), fig = k.fig && figBox(k.fig), book = k.text && reader(k.text), inner = el("div", "mi-paper", el("div", "mi-pbar", h("b", {}, "問題文"), shut), el("div", "mi-lead", lead(arr(k.lead)), book, k.table && table(k.table), fig));
     const peek = h("button", { type: "button", class: "btn primary mi-peek", onclick: () => open() }, "問題文を見る"), wrap = h("section", { class: "mi-pane" + (shut_ ? " mi-shut" : ""), "aria-label": "問題文" }, inner, peek); inner.tabIndex = -1;
-    const open = () => { wrap.style.minHeight = wrap.offsetHeight + "px"; wrap.classList.add("up"); inner.focus({ preventScroll: true }); }, close = f => { if (!wrap.classList.contains("up")) return; wrap.classList.remove("up"); wrap.style.minHeight = ""; if (f) peek.focus({ preventScroll: true }); };
+    /* 引き出し。前に見ていた所（top）か、本文の頭から開く。本文を読み進めていたら、その所を出す。閉じたら、開いたボタンに戻る */
+    let from = peek, top = null, last, trip = null; const text = $(".mi-lead", inner), open = (by = peek) => { from = by; if (wrap.classList.contains("up")) return; const now = book?.mark(); wrap.style.minHeight = wrap.offsetHeight + "px"; wrap.classList.add("up"); book?.fit(); if (book && (top === null || now !== last)) book.align(); else text.scrollTop = top; inner.focus({ preventScroll: true }); };
+    const close = f => { if (!wrap.classList.contains("up")) return; last = book?.mark(); top = text.scrollTop; wrap.classList.remove("up"); wrap.style.minHeight = ""; book?.fit(); if (trip && Math.abs(scrollY - trip[1]) < 2) roll(null, trip[0] - scrollY); trip = null; if (f) { (from.isConnected ? from : peek).focus({ preventScroll: true }); if (document.activeElement === document.body) inner.focus({ preventScroll: true }); } };
+    /* 押した設問が引き出しに隠れるときは、引き出しの上に出す。閉じたら元の所（trip）に戻す */
+    const lift = by => { const e = edge(null), room = innerHeight - inner.offsetHeight - e, b = by.getBoundingClientRect(), q = by.closest(".mi-q").getBoundingClientRect(); if (b.top > e && b.bottom < e + room) return; const y = scrollY; roll(null, (b.bottom - q.top < room - 24 ? q.top : b.top) - e - 12); trip = [trip ? trip[0] : y, scrollY]; };
+    /* 設問の文の中の「傍線部Ａ」を、本文のその傍線を見せるボタンにする。本文に同じ記号の傍線があるときだけ */
+    const show = (k, by) => { const m = lines(text).find(m => m.k === k); if (!m) return; text.querySelectorAll(".mi-ima").forEach(e => e.classList.remove("mi-ima")); m.els.forEach(e => e.classList.add("mi-ima")); if (narrow.matches) { open(by); lift(by); } if (book?.contains(m.els[0])) return book.show(m); level(text); const p = port(text), b = p.getBoundingClientRect(), r = m.els[0].getBoundingClientRect(); if (r.top < b.top || r.bottom > b.bottom) roll(p, r.top - b.top - p.clientHeight / 4); };
+    const names = new Set(lines(text).map(m => m.k)), JA = /(?:二重)?[傍波下]線部?\s*(?:[（(]([^（()）]{1,2})[）)]|([Ａ-Ｚ]))|(?<=[、〜～・と])(?:[（(]([^（()）]{1,2})[）)]|([Ａ-Ｚ])(?=[「『、〜～・と]))|^[（(]([^（()）]{1,2})[）)](?=「)/g, EN = /(?<!comment )\((\d)\)/g;
+    wrap.word = g => { const en = isEn(g.q); if (!names.size || !en && !/[傍波下]線|^[（(][^（()）]{1,2}[）)]「/.test(g.q)) return; return s => { const out = []; let i = 0; for (const m of s.matchAll(en ? EN : JA)) { const k = nk(m[1] || m[2] || m[3] || m[4] || m[5]); if (!names.has(k)) continue; const b = h("button", { type: "button", class: "mi-sen", "aria-label": m[0] + "を本文で見る", onclick: () => show(k, b) }, m[0]); out.push(s.slice(i, m.index), b); i = m.index + m[0].length; } return [...out, s.slice(i)].filter(x => x !== ""); }; };
     wrap.onkeydown = e => { if (e.key === "Escape") close(true); }; const io = new IntersectionObserver(es => { const e = es.at(-1), b = e.boundingClientRect; wrap.classList.toggle("past", !e.isIntersecting && b.bottom < 90); if (e.isIntersecting && b.bottom > 200) close(false); }, { rootMargin: "-80px 0px 0px 0px", threshold: [0, .02] }); io.observe(wrap);
     /* 広い画面で少しだけはみ出すときは、字と行をつめて、中を送らずに読めるようにする。つめても収まらない長い文は、そのままの大きさで送る */
-    const text = $(".mi-lead", inner), over = () => inner.scrollHeight > inner.clientHeight + 1, fit = () => {
-      /* 欄からはみ出すときは、まず字を詰める。まだ出るなら縦書きの箱を残りの高さにする。残りが 320px より低いときは、どちらもせずに欄の中を送る */
-      inner.classList.remove("mi-tight"); inner.style.removeProperty("--nokori"); if (narrow.matches || !over()) return; inner.classList.add("mi-tight"); if (!over()) return;
-      const roll = $(".mi-roll.tate", inner), rest = roll ? Math.floor(inner.clientHeight - inner.scrollHeight + roll.offsetHeight) : 0; if (rest >= 320) inner.style.setProperty("--nokori", rest + "px"); else inner.classList.remove("mi-tight");
+    const over = () => inner.scrollHeight > inner.clientHeight + 1, fit = () => {
+      /* 箱の 3 つぶんより長い縦書きの本文は、箱を欄いっぱいに高くして、前書きは上に送る。ほかで欄からはみ出すときは、まず字を詰める。まだ出るなら縦書きの箱を残りの高さにする。残りが 320px より低いときは、どちらもせずに欄の中を送る */
+      const y = inner.scrollTop, tall = n => n >= 320 && !inner.style.setProperty("--nokori", n + "px"); inner.classList.remove("mi-tight"); inner.style.removeProperty("--nokori"); if (narrow.matches) return;
+      const roll = $(".mi-roll.tate", inner); if (roll && roll.scrollWidth > roll.clientWidth * 3 && tall(Math.min(800, inner.clientHeight - 4 - book.offsetHeight + roll.offsetHeight))) { inner.scrollTop = y; return; }
+      if (!over()) return; inner.classList.add("mi-tight"); if (!over()) return; if (!roll || !tall(Math.floor(inner.clientHeight - inner.scrollHeight + roll.offsetHeight))) inner.classList.remove("mi-tight"); inner.scrollTop = y;
     };
     let due = 0; const soon = () => { cancelAnimationFrame(due); due = requestAnimationFrame(fit); }, ro = new ResizeObserver(soon); ro.observe(text); addEventListener("resize", soon); ends.push(() => { cancelAnimationFrame(due); ro.disconnect(); removeEventListener("resize", soon); });
-    const wide = () => { if (!narrow.matches) close(false); }; narrow.addEventListener("change", wide); ends.push(() => { io.disconnect(); narrow.removeEventListener("change", wide); }); return wrap;
+    if (book) book.onturn = fit; const wide = () => { if (!narrow.matches) close(false); }; narrow.addEventListener("change", wide); ends.push(() => { io.disconnect(); narrow.removeEventListener("change", wide); }); return wrap;
   }
 
   /* ── 共テ形式 ── 大問ごと */
@@ -619,19 +653,19 @@ const michiPage = (() => {
       const Z = i => one(look(u), key(i), Q[i]), tally = () => { const d = Q.filter((_, i) => each ? fin(Z(i)) : !empty(i)).length; count.textContent = `${d} / ${Q.length} 問`; return d; };
       const finish = () => { flush(); save((z, r) => { z.ms = spent(z); z.at = 0; z.st = "fin"; const ok = Q.filter((g, i) => each ? clean(one(r, key(i), g)) : z.a[i] !== undefined && KIND[g.type].judge(g, z.a[i]).ok).length; z.log = [...z.log, { t: Date.now(), ms: Math.round(z.ms), ok, n: Q.length, m: z.m }].slice(-10); }); draw(true); say.textContent = "採点しました。"; };
       const end = h("button", { type: "button", class: "btn primary", onclick: () => { if (each) return finish(); const e = Q.flatMap((_, i) => empty(i) ? [i] : []), w = e.join(); if (e.length && warned !== w) { warned = w; msg.replaceChildren(...e.flatMap((i, j) => [j > 0 && "、", h("a", { href: "#mi-q" + (i + 1), onclick: ev => { ev.preventDefault(); const t = $("#mi-q" + (i + 1), body); t.scrollIntoView({ block: "center" }); t.focus({ preventScroll: true }); } }, `問 ${i + 1}`)]).filter(Boolean), "がまだ答えられていません。もう一度押すと、このまま採点します。"); return; } finish(); } }, each ? "結果を見る" : "採点する");
-      const foot = h("div", { class: "mi-foot" }, end, msg), upd = () => { const d = tally(); foot.hidden = each && d < Q.length; if (!each) msg.textContent = ""; }; upd();
-      const qs = h("ol", { class: "mi-qs" }, Q.map((g, i) => h("li", {}, qhead(i), each ? live(u, g, { id: "k" + i, seed: run + i, told, store: store(u, key(i), g), from: `共テ形式 第 ${idx + 1} 問の問 ${i + 1}`, say: t => { say.textContent = t; }, changed: upd, next: () => fin(Z(i)) && $(`#mi-q${i + 2}`, body) || end })
-        : item(i, { seed: run + i, told }, upd))));
-      return [el("div", "mi-clock", time, toggle, count), el("div", "mi-desk", pane(k, ends), el("div", "", qs, foot))];
+      const P = pane(k, ends), foot = h("div", { class: "mi-foot" }, end, msg), upd = () => { const d = tally(); foot.hidden = each && d < Q.length; if (!each) msg.textContent = ""; }; upd();
+      const qs = h("ol", { class: "mi-qs" }, Q.map((g, i) => h("li", {}, qhead(i), each ? live(u, g, { id: "k" + i, seed: run + i, told, word: P.word(g), store: store(u, key(i), g), from: `共テ形式 第 ${idx + 1} 問の問 ${i + 1}`, say: t => { say.textContent = t; }, changed: upd, next: () => fin(Z(i)) && $(`#mi-q${i + 2}`, body) || end })
+        : item(i, { seed: run + i, told, word: P.word(g) }, upd))));
+      return [el("div", "mi-clock", time, toggle, count), el("div", "mi-desk", P, el("div", "", qs, foot))];
     }
 
     /* 採点のあと。設問ごとの正誤と解説 */
     function review(x) {
       const r = look(u), run = u.id + k.id + x.run, res = x.m === "each" ? Q.map((g, i) => { const z = one(r, key(i), g); return { ok: clean(z), a: z.a, z }; }) : judged(Q, x.a);
-      const ok = res.filter(z => z.ok).length, w = weak(u, Q.filter((_, i) => !res[i].ok)), nx = idx + 1 < L.length, prev = x.log.at(-2);
+      const ok = res.filter(z => z.ok).length, P = pane(k, ends, true), w = weak(u, Q.filter((_, i) => !res[i].ok)), nx = idx + 1 < L.length, prev = x.log.at(-2);
       return [part("mi-end", [h("h2", {}, "採点の結果")], el("div", "mi-sums", score(ok, Q.length, "問 正解"), x.ms > 0 && h("p", { class: "mi-score" }, h("b", {}, clock(x.ms)), h("span", {}, `めやす ${k.min} 分`))), prev && h("p", { class: "quiet" }, `前の回は ${prev.ok} 問正解${prev.ms ? `、${clock(prev.ms)}` : ""}`),
         w.length > 0 && el("div", "", h("h3", {}, "弱い節"), weakList(u, w)), el("div", "row", nx ? pill(at(u, "kyote", idx + 2), `第 ${idx + 2} 問へ進む`, true) : u.niji ? pill(at(u, "niji"), "二次へ進む", true) : pill(at(u), "この単元のまとめを見る", true), h("button", { type: "button", class: "btn", onclick: () => { save(y => { y.st = ""; }); draw(true); } }, "もう一度解く"))),
-        el("div", "mi-desk", pane(k, ends, true), marked(Q, res, run, g => back(u, g.to, `共テ形式 第 ${idx + 1} 問`)))];
+        el("div", "mi-desk", P, marked(P, Q, res, run, g => back(u, g.to, `共テ形式 第 ${idx + 1} 問`)))];
     }
     draw(false);
   }
@@ -660,7 +694,7 @@ const michiPage = (() => {
   function moshi(main, box, m, n) {
     const P = m.parts, now = () => mRec(m), save = fn => mEdit(m, fn), name = plain(m.name), many = m.pick?.n, ends = [], stop = () => ends.splice(0).forEach(f => f()); later(stop);
     const url = (...x) => { try { history.replaceState(history.state, "", at(m, ...x)); } catch { /* いまの URL のまま続ける */ } }, note = p => `${p.pt} 点　めやす ${p.min} 分`, head = p => title(`${p.no}　${p.title}`, 0);
-    const draw = focus => { stop(); box.replaceChildren(); const x = now(), j = Math.min(n || x.i + 1, P.length) - 1; if (!mStored) box.append(noStore()); if (x.st === "on") solve(x, j); else if (x.st !== "fin") cover(x); else if (n) explain(x, j); else result(x); if (focus) { $("h1", main).focus({ preventScroll: true }); scrollTo(0, 0); } };
+    const draw = focus => { stop(); box.replaceChildren(); const x = now(), j = Math.min(n || x.i + 1, P.length) - 1; if (!mStored) box.append(noStore()); yet = x.st === "on"; if (yet) solve(x, j); else if (x.st !== "fin") cover(x); else if (n) explain(x, j); else result(x); if (focus) { $("h1", main).focus({ preventScroll: true }); scrollTo(0, 0); } };
     /* 大問を選ぶ印。決まった数より多くは選べない */
     const picker = (msg, done) => j => { const b = h("input", { type: "checkbox", checked: now().pk.includes(j), onchange: () => { const pk = now().pk.filter(i => i !== j); msg.textContent = ""; if (b.checked && pk.length >= many) { b.checked = false; msg.textContent = `選べるのは ${many} つまでです。先に 1 つ外してください。`; return; } save(x => { x.pk = b.checked ? [...pk, j].sort((a, b) => a - b) : pk; }); done?.(); } }); return b; };
     /* 大問の切りかえ。say(j) は下に添える文字 */
@@ -694,7 +728,7 @@ const michiPage = (() => {
         msg.replaceChildren(...all(lack > 0 && `選ぶ大問が、あと ${lack} つ足りません。`, E.length > 0 && [E.map((i, k) => [k > 0 && "、", h("a", { href: at(m, i + 1) }, P[i].no)]), "に、答えていない問があります。"], "もう一度押すと、このまま採点します。"));
       } }, "採点する");
       const pick = mFrom(m).includes(j) && (() => { const e = msgLine(), b = picker(e, upd); return el("div", "", h("fieldset", { class: "mi-pick" }, h("legend", {}, `選ぶ大問（${many} つ）`), mFrom(m).map(i => h("label", {}, b(i), P[i].no))), e); })();
-      box.append(h("div", { class: "mi-kyote" }, say, el("div", "mi-clock mi-long2", C.time, C.toggle, T.nav, over), el("div", "mi-desk", pane(p, ends), el("div", "", pick, h("ol", { class: "mi-qs" }, Q.map((g, i) => h("li", {}, qhead(i, h("span", { class: "mi-pt" }, `${g.pt} 点`)), A.item(i, { seed: run + i, told }, upd)))),
+      const D = pane(p, ends); box.append(h("div", { class: "mi-kyote" }, say, el("div", "mi-clock mi-long2", C.time, C.toggle, T.nav, over), el("div", "mi-desk", D, el("div", "", pick, h("ol", { class: "mi-qs" }, Q.map((g, i) => h("li", {}, qhead(i, h("span", { class: "mi-pt" }, `${g.pt} 点`)), A.item(i, { seed: run + i, told, word: D.word(g) }, upd)))),
         el("div", "mi-foot", el("div", "row", next >= 0 && pill(at(m, next + 1), `${P[next].no}へ進む`, true), prev >= 0 && pill(at(m, prev + 1), `${P[prev].no}に戻る`), end), msg))))); T.show();
     }
 
@@ -714,7 +748,7 @@ const michiPage = (() => {
       const p = P[j], S = mScore(m, x), res = S.P[j].res, late = i => { const k = mKey(p, i); return x.lim && !res[i].none && JSON.stringify(x.a[k]) !== JSON.stringify(x.lim[k]); }, T = tabs(j, i => mIn(m, x, i) ? `${S.P[i].pt} / ${P[i].pt} 点` : "選んでいない"), nx = j + 1 < P.length;
       document.title = `${p.no}の解説（${name}）` + SITE; band(main, "mi-in", crumb(list(m), h("a", { href: at(m) }, name + "の結果")), head(p), h("p", {}, note(p)));
       const back_ = g => () => { const u = unitOf(g); return u && back(u, g.to, p.no + "の解説", true)(); };
-      box.append(h("div", { class: "mi-kyote" }, T.nav, el("div", "mi-desk", pane(p, ends, true), el("div", "", marked(p.qs, res, m.id + p.id + x.run, back_, i => all(verdict(res[i]), h("span", { class: "mi-pt" }, `${res[i].ok ? p.qs[i].pt : 0} / ${p.qs[i].pt} 点`), late(i) && h("span", { class: "mi-pt" }, "時間のあと"))),
+      const D = pane(p, ends, true); box.append(h("div", { class: "mi-kyote" }, T.nav, el("div", "mi-desk", D, el("div", "", marked(D, p.qs, res, m.id + p.id + x.run, back_, i => all(verdict(res[i]), h("span", { class: "mi-pt" }, `${res[i].ok ? p.qs[i].pt : 0} / ${p.qs[i].pt} 点`), late(i) && h("span", { class: "mi-pt" }, "時間のあと"))),
         el("div", "row", nx && pill(at(m, j + 2), `${P[j + 1].no}の解説へ`, true), pill(at(m), "結果に戻る", !nx)))))); T.show();
     }
     draw(false);
@@ -724,7 +758,7 @@ const michiPage = (() => {
   let seen = false;
   const page = (main, sub, arg = "") => {
     const [id, dan, no] = String(arg || "").split("-"), box = h("div", { class: "mi" }); main.append(box);
-    if (dan !== "hajime") ret = null; const u = id && units(sub).find(u => u.id === id), m = id && !u && moshis(sub).find(m => m.id === id), n = /^[1-9]\d*$/.test(no || "") ? +no : 0;
+    yet = false; if (dan !== "hajime") ret = null; const u = id && units(sub).find(u => u.id === id), m = id && !u && moshis(sub).find(m => m.id === id), n = /^[1-9]\d*$/.test(no || "") ? +no : 0;
     if (m) moshi(main, box, m, /^[1-9]\d*$/.test(dan || "") ? +dan : 0);
     else if (id && !u) { document.title = "準備中" + SITE; band(main, "mi-in", crumb(h("a", { href: "#m-" + sub }, (NAMES[sub] || "") + "の単元")), h("h1", { tabindex: "-1" }, "この単元は準備中です")); box.append(h("p", { class: "lead" }, "単元の地図から、いま学べる単元を選んでください。"), el("div", "row", pill("#m-" + sub, "単元の地図へ", true))); }
     else if (!u) map(main, box, sub); else ({ hajime: lesson, kiso, kyote, niji: u.niji && niji }[dan] || entry)(main, box, u, n);

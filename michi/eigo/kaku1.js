@@ -114,6 +114,7 @@ MICHI.add({
         "**問 1　数えられる名詞か。**water、money、advice（助言）、information（情報）、homework、news、furniture（家具）は数えません。a も、複数の s も付けません。数を言いたいときは a piece of advice のようにします。",
         "**問 2　1 つか、2 つ以上か。**数えられる名詞が 1 つなら a か an を付け、2 つ以上なら s を付けます。bag のような語を、何も付けずに 1 語で置くことは、ふつうできません。",
         "**問 3　読む人に、どれのことか分かるか。**分かるなら the を付けます。前に出てきた物、1 つしかない物（the sun）、その場で決まる物（駅の話での the station）がそうです。",
+        "**残りを言う語**も、問 2 と問 3 で決まります。I have two cats. One is white, and the other is black. では、残りが 1 匹に決まるので the other です。3 匹以上いて、どれと決まっていない次の 1 匹なら another、残りの 2 匹以上をまとめて言うなら the others とします。Some people walk, and others take the bus.（歩く人もいれば、バスに乗る人もいる）は、残りの全部とは限らないので、the を付けません。",
         "my、his、this は a や the の代わりをします。a my friend とは言わず、my friend か a friend of mine とします。",
         "「犬というもの」のように、仲間の全体を言うときは、複数形にして the を付けません。I like dogs. です。数えられない名詞なら、そのまま I like music. とします。",
         "by bus（バスで）、go to school（通学する）のように、何も付けないで覚える決まった形もあります。" ],
@@ -309,7 +310,11 @@ MICHI.add({
       { t: "③ belongs to students", ok: true, why: "主語は Most of the bicycles で、複数です。belong to とします。すぐ前の the station に合わせないように、主語を指でさして確かめます。" },
       { t: "① Most of the bicycles", why: "正しい行です。「自転車のほとんど」は most of the の後ろを複数形にします。" },
       { t: "② parked in front of the station", why: "正しい行です。「とめられている」という過去分詞が、bicycles を後ろから説明しています。" },
-      { t: "④ who go to a school near here.", why: "正しい行です。who は students を受けるので、go に s は付きません。" } ] }
+      { t: "④ who go to a school near here.", why: "正しい行です。who は students を受けるので、go に s は付きません。" } ] },
+    { type: "digits", q: "次の 3 つの内容を英語で書く。空欄に入るものを、それぞれ選べ。\n「私には兄が 2 人いる。1 人は医者で、もう 1 人は料理人だ。」\nI have two brothers. One is a doctor, and [ア] is a cook.\n（店で）「このかばんは重すぎます。別のを 1 つ見せてください。」\nThis bag is too heavy. Please show me [イ].\n「クラスには、電車で来る人もいれば、自転車で来る人もいる。歩いて来る人も少しいる。」\nIn my class, some students come to school by train, and [ウ] come by bicycle. A few walk.", ans: { "ア": 1, "イ": 0, "ウ": 2 }, to: 3,
+      sets: [ { for: ["ア", "イ", "ウ"], opts: ["another", "the other", "others", "the others"] } ],
+      traps: [["ア", 0, "another は、どれと決まっていない別の 1 つです。兄は 2 人なので、残りの 1 人はだれのことか決まります。"], ["ア", 2, "others は 2 人以上です。後ろの動詞も is です。"], ["ア", 3, "the others は、残りが 2 人以上のときに使います。後ろの動詞も is です。"], ["イ", 1, "the other は、残りが 1 つに決まるときに使います。店には、かばんがいくつもあります。"], ["イ", 2, "others は 2 つ以上です。「別のを 1 つ」なので合いません。"], ["イ", 3, "the others だと、残りのかばんを全部見せてもらうことになります。"], ["ウ", 0, "another は 1 人です。後ろの come は、複数の主語に合う形です。"], ["ウ", 1, "the other は 1 人です。後ろの come は、複数の主語に合う形です。"], ["ウ", 3, "the others だと、残りの全員が自転車で来ることになります。歩いて来る人もいるので合いません。"]],
+      after: "残りが 1 人に決まるので the other、どれと決まっていない別の 1 つなので another、残りの一部なので others です。残りの数と、決まっているかどうかを、日本語の「もう 1 人」「別の」だけで決めずに確かめます。" }
   ],
 
   kyote: [

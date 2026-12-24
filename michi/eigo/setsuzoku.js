@@ -75,15 +75,15 @@ MICHI.add({
         { t: "the snow", why: "and のすぐ前にあるだけです。the snow は名詞で、to make とは形も仕事も違います。" },
         { t: "the house", why: "名詞なので、to make とは並びません。形をそろえて相手をさがします。" } ] } },
 
-    { name: "that と whether の節",
+    { name: "that、whether、where などの節",
       body: [
         "I know that he is busy. の that he is busy は「何を」に当たる場所に入っています。名詞と同じ仕事をする節を、**名詞節**といいます。",
-        "that は「〜ということ」と、節をまとめる語です。and とは違い、節を別の文の一部にします。このような接続詞を**従属接続詞**といいます。when、because、if、although も、この仲間です。",
-        "The problem is that we have no time. は「問題は、時間がないことだ」です。主語にするときは、ふつう It is strange that the lights are still on.（まだ明かりがついているのは変だ）と、先頭を It でうめて、that の節を後ろに回します。",
-        "「〜かどうか」は **whether** です。I don't know whether she will come.（彼女が来るかどうか、わからない）となります。**that は決まった中身、whether はまだ決まっていない中身**をまとめます。",
-        "know や ask の後ろの「〜かどうか」には if も使えます。しかし、文の先頭の主語、前置詞の後ろ、to do の前では whether を使います。We talked about whether we should wait.（待つべきかどうかを話し合った）や I can't decide whether to buy it.（買うかどうか決められない）です。",
-        "名詞のすぐ後ろに that の節を置いて、その中身を言うこともあります。the news that the bridge was closed は「橋が通れなくなったという知らせ」です。この関係を**同格**といいます。fact、idea、news などに付きます。",
-        "関係代名詞の that とは、後ろに空いた所があるかで見分けます。the news that I heard yesterday（昨日聞いた知らせ）は、heard の「何を」が空いているので関係代名詞です。" ],
+        "that は「〜ということ」と節をまとめ、別の文の一部にする語です。このような接続詞を**従属接続詞**といいます。when、because、if、although も、この仲間です。",
+        "主語にするときは、ふつう It is strange that the lights are still on.（まだ明かりがついているのは変だ）と、先頭を It でうめて、that の節を後ろに回します。",
+        "「〜かどうか」は **whether** です。I don't know whether she will come.（彼女が来るかどうか、わからない）です。**that は決まった中身、whether はまだ決まっていない中身**をまとめます。",
+        "know や ask の後ろの「〜かどうか」には if も使えます。しかし、文の先頭の主語、前置詞の後ろ、to do の前では whether を使います。I can't decide whether to buy it. は「買うかどうか決められない」です。",
+        "who、what、where などの**疑問詞**も、名詞節を作ります。Where is he? を know の後ろに入れると、I don't know where he is.（彼がどこにいるのか、わからない）です。**節の中は、主語＋動詞の順に戻します。**Where did he go? なら、did が消えて where he went です。who came（だれが来たか）は、疑問詞が主語なので、順は同じです。",
+        "名詞のすぐ後ろの that の節が、その中身を言うこともあります。the news that the bridge was closed は「橋が通れなくなったという知らせ」です。この関係を**同格**といいます。the news that I heard yesterday（昨日聞いた知らせ）の that は、heard の「何を」が空いているので関係代名詞です。" ],
       ex: { q: "日本語にしなさい。 (1) The question is whether the ice is thick enough. (2) We were surprised at the news that the old theater would open again.",
         steps: [
           ["(1) The question ＝ whether …", "is の後ろに whether の節が入り、「問題は、〜かどうかだ」となります。thick enough は「十分に厚い」です。"],
@@ -157,10 +157,10 @@ MICHI.add({
     { name: "so that と so … that",
       body: [
         "She spoke slowly so that everyone could understand. は「みんながわかるように、ゆっくり話した」です。**so that** の節に can や will が入ると、ふつう「〜できるように、〜するように」と目的を表します。主節が過去なら could や would にします。",
-        "同じ so that が、結果を表すこともあります。The road was covered with deep snow, so that no cars could pass. は「道が深い雪におおわれ、そのため車は通れなかった」です。so that の前にコンマを置くことが多い形ですが、最後は内容で決めます。",
-        "so と that が離れると、別の形になります。The box was **so heavy that** I couldn't lift it. は「とても重かったので、持ち上げられなかった」です。so が「それほど」と程度を示し、that の節が、どれほどかを説明しています。「持ち上げられないほど重かった」と、that の節から訳すこともできます。",
+        "同じ so that が、結果を表すこともあります。The road was covered with deep snow, so that no cars could pass. は「道が深い雪におおわれ、そのため車は通れなかった」です。so that の前に、よくコンマを置きます。",
+        "so と that が離れると、別の形になります。The box was **so heavy that** I couldn't lift it. は「とても重かったので、持ち上げられなかった」です。「持ち上げられないほど重かった」と、that の節から訳すこともできます。",
         "名詞が付くときは **such** です。It was such a heavy box that I couldn't lift it. と、such a ＋形容詞＋名詞の順にします。数えられない名詞や 2 つ以上のときは a を付けず、such cold weather、such big shoes とします。many と much には so を使い、so many people とします。",
-        "決まった形も 2 つ、読めるようにしておきます。He had no sooner opened the window than a bird flew in.（窓を開けるとすぐに、鳥が飛びこんできた）と、She had hardly closed her eyes when the bell rang.（目を閉じるとすぐに、ベルが鳴った）です。had の付いたほうが、ほんの少し前に起きています。" ],
+        "決まった形もあります。He had no sooner opened the window than a bird flew in.（窓を開けるとすぐに、鳥が飛びこんできた）と、She had hardly closed her eyes when the bell rang.（目を閉じるとすぐに、ベルが鳴った）です。had の付いたほうが、ほんの少し前に起きています。同じことは **the moment**（〜したとたんに）でも言えます。後ろに節を続けて、The moment he opened the window, a bird flew in. とします。" ],
       ex: { q: "2 つの文を、so … that の文と such … that の文にしなさい。 The film was very good. I watched it three times.",
         steps: [
           ["so good that …", "so の後ろは形容詞 good だけです。The film was so good とします。"],
@@ -239,7 +239,7 @@ MICHI.add({
 
   points: [
     ["and、but、or の相手は、すぐ後ろの形を見て、前の同じ形からさがす。", "to do と to do、過去形と過去形のように、同じ仕事をするものが並びます。すぐ前の語が相手とは限りません。"],
-    ["that は決まった中身、whether は決まっていない中身をまとめる名詞節を作る。", "主語、前置詞の後ろ、to do の前の「〜かどうか」には、if でなく whether を使います。名詞の後ろの that は、後ろに空いた所がなければ同格で「〜という」です。"],
+    ["that は決まった中身、whether は決まっていない中身をまとめる名詞節を作る。", "主語、前置詞の後ろ、to do の前の「〜かどうか」には、if でなく whether を使います。where や who の節の中は、主語＋動詞の順です。名詞の後ろの that は、後ろに空いた所がなければ同格で「〜という」です。"],
     ["since、as、while は、2 つの節の内容を比べて訳を決める。", "時（以来、つれて、間に）と、理由（なので）や比べる言い方（一方）があります。until は続くことの終わり、by は期限です。"],
     ["後ろが節なら because、while、although。名詞なら because of、during、despite。", "名詞に長い関係詞節が付いているときは、それを外してから見ます。before、after、until、since はどちらにも使えます。"],
     ["unless は否定を含む。even though は本当のこと、even if は仮のこと。", "unless は「〜でない限り」です。譲歩の節があるとき、言いたいことはふつう主節にあります。"],
@@ -274,11 +274,11 @@ MICHI.add({
       { t: ["until", "by"], ok: true, why: "席にいることは 6 時まで続くので until、送るのは 6 時が期限なので by です。" },
       { t: ["until", "until"] }, { t: ["by", "by"] }, { t: ["by", "until"] } ],
       traps: [["ア", "by", "「席にいる」は続くことです。by は期限を言う語なので、続くことの終わりには until を使います。"], ["イ", "until", "ファイルを送るのは 1 度だけです。「6 時までずっと送り続ける」という意味になってしまいます。"]] },
-    { type: "choice", q: "（　）に入る語はどれですか。 (　) his long speech, several people fell asleep.", to: 3, opts: [
-      { t: "During", ok: true, why: "his long speech は名詞で、動詞がありません。「〜の間に」を表す前置詞の During が合います。" },
-      { t: "While", why: "意味は近いですが、While は接続詞です。While he was speaking のように、節が続きます。" },
-      { t: "Because", why: "名詞だけを続けることはできません。理由なら Because of his long speech です。" },
-      { t: "Although", why: "接続詞なので、後ろに節が要ります。「〜だけれども」という意味も、話の流れに合いません。" } ] },
+    { type: "choice", q: "「私は、彼女が先週の日曜日にどこへ行ったのか知らない」を表す正しい英文はどれですか。", to: 1, opts: [
+      { t: "I don't know where she went last Sunday.", ok: true, why: "where の節が、know の目的語になっています。節の中は she went と、主語＋動詞の順です。過去のことは went で表します。" },
+      { t: "I don't know where did she go last Sunday.", why: "Where did she go? という疑問文の順のままです。know の後ろに入れて文の一部にするときは、did を外して she went とします。" },
+      { t: "I don't know where she go last Sunday.", why: "主語＋動詞の順は合っています。did を外したので、過去のことだと示すために、動詞を went にします。" },
+      { t: "I don't know that where she went last Sunday.", why: "where が節をまとめているので、that は要りません。つなぐ語を 2 つ重ねています。" } ] },
     { type: "choice", q: "（　）に入る語句はどれですか。 (　) the cold wind that came from the sea, the children kept playing on the beach.", to: 3, opts: [
       { t: "Despite", ok: true, why: "that came from the sea は the cold wind の説明です。外すと名詞だけが残るので、前置詞の Despite を使います。" },
       { t: "Although", why: "came を見て、節だと考えています。came は関係詞節の中の動詞で、the cold wind を主語とする動詞がありません。" },
@@ -420,7 +420,7 @@ MICHI.add({
 
   miss: [
     ["and の相手を、すぐ前の語だと決める", "and の後ろの形を見て、前から同じ形をさがします。両方を同じ場所に入れて読み、意味が通るかを確かめます。", 0],
-    ["I can't decide if to go. と書く", "to do の前の「〜かどうか」は whether です。前置詞の後ろと、文の先頭の主語でも whether を使います。", 1],
+    ["I don't know where is he. と書く", "大きな文の一部になった節の中は、主語＋動詞の順です。I don't know where he is. とします。", 1],
     ["「5 時までに帰る」を I will come home until five. と書く", "期限は by です。until は、「いる」「待つ」のような続くことに使います。", 2],
     ["because the rain、although the rain と書く", "名詞だけを連れるのは because of と despite です。後ろに主語と動詞があるかを見ます。", 3],
     ["「雨が降らない限り」を unless it doesn't rain と書く", "unless は、もう否定を含みます。unless it rains とします。", 4],

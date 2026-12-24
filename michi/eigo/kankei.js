@@ -296,104 +296,87 @@ MICHI.add({
   ],
 
   kyote: [
-    { id: "kasa", title: "船着き場の忘れ物", min: 12,
+    { id: "kasa", title: "船着き場の忘れ物", min: 10,
       lead: [
-        "次のお知らせ、表、メールを読み、問いに答えなさい。設問も英語で書いてある。",
-        "Aya, a high school student, is writing to the lost and found office of a ferry company.",
-        "**Notice: Bay Ferry Lost and Found**",
-        "(1) This office keeps the things that passengers leave on our ferries and at North Pier.",
-        "(2) We keep each item for 30 days. Items that nobody asks for during that time go to a charity shop.",
-        "(3) The list on our website does not show everything we know about an item. To get your item back, tell us something about it that is not on the list.",
-        "(4) If you cannot come to the office, you can send someone else. The person who comes for you must bring a letter that you have signed.",
+        "You are a volunteer at the lost and found office of a ferry company. The office keeps things that people leave on the ferries and at North Pier. You are reading the rules on the office's website, an email from Aya, a high school student, and a list of umbrellas.",
+        "**Rules for Passengers**",
+        "(1) The list on our website does not show everything we know about an item. To get your item back, tell us something about it that is not on the list.",
+        "(2) If you cannot come to the office, you can send someone else. The person you send must bring a letter that you have signed.",
+        "(3) We keep each item for 30 days. After that, we sell the items that nobody has asked for.",
         "**Email from Aya**",
         "Hello,",
-        "I am looking for an umbrella that I lost on May 10. It is a black umbrella whose handle is made of wood. My grandfather, who used to repair umbrellas for a living, made the handle for me. On the bottom of it there is a small star that he cut with a knife.",
-        "That afternoon I took the 4:30 ferry with a friend. I had my umbrella in the café where we had tea, and I still had it when we sat down in the waiting room. When we got on the ferry, I was holding a black umbrella, but then I saw that its handle was plastic. What I had picked up in the waiting room was someone else's umbrella!",
-        "I live two hours from the pier, so my cousin Ken, who works near it, will come to your office this Saturday. He will also bring the umbrella I took by mistake. I hope you can find the person it belongs to.",
+        "I am looking for an umbrella that I lost on May 10. It is a black umbrella whose handle is made of wood. My grandfather, who used to repair umbrellas for a living, made the handle for me. On the bottom of it, there is a small star that he cut into the wood with a knife.",
+        "That afternoon, I took the 4:30 ferry from North Pier with a friend. I had my umbrella in the café where we had tea, and I still had it when we sat down in the waiting room. When we got on the ferry, I was holding a black umbrella, but then I saw that its handle was plastic. What I had picked up in the waiting room was someone else's umbrella!",
+        "I live two hours from the pier, so my cousin Ken, who works near it, will visit your office this Saturday. He will also bring the umbrella I took by mistake. I hope you can find the person it belongs to.",
         "Thank you for your help,",
-        "Aya",
-        "（注）lost and found office 忘れ物を預かる所　ferry 船、フェリー　pier 船着き場、桟橋　item 品物　charity shop 寄付された品物を売る店　sign 署名する　handle 持ち手　for a living 仕事として" ],
+        "Aya" ],
       table: { cap: "Umbrellas found on May 10（この問題のために作った表）", head: ["No.", "Color", "Handle", "Place where it was found"],
         rows: [["1", "black", "wood", "the café at North Pier"], ["2", "black", "wood", "the waiting room at North Pier"], ["3", "black", "wood", "the 2:00 ferry"], ["4", "black", "plastic", "the 4:30 ferry"]] },
       qs: [
-        { type: "choice", q: "What happens to an item if nobody asks for it within 30 days?", to: 1, opts: [
-          { t: "It goes to a charity shop.", ok: true, why: "規則 (2) は Items [that nobody asks for during that time] go to a charity shop. と区切ります。for の後ろが空いていて、「その間にだれも問い合わせてこない品物」です。" },
-          { t: "It goes on the list on the website.", why: "規則 (3) の list は、預かっている品物の一覧です。30 日たった後の話ではありません。" },
-          { t: "It is sent to the passenger who left it.", why: "規則 (1) の that passengers leave は things の説明です。持ち主に送り返すとは書かれていません。" },
-          { t: "It stays in the office for another 30 days.", why: "We keep each item for 30 days とあるだけで、期間を延ばすとは書かれていません。" } ] },
         { type: "choice", q: "What do we learn about Aya's grandfather?", to: 6, opts: [
-          { t: "Repairing umbrellas was once his job.", ok: true, why: "コンマではさまれた who used to repair umbrellas for a living が、祖父の情報を足しています。used to は「以前は〜していた」です。" },
-          { t: "He repairs umbrellas at North Pier now.", why: "used to repair は昔のことです。働いている場所も書かれていません。" },
+          { t: "Repairing umbrellas was once his job.", ok: true, why: "コンマではさまれた who used to repair umbrellas for a living が、祖父の情報を足しています。for a living は「仕事として」、used to は「以前は〜していた」です。" },
+          { t: "He repairs umbrellas at North Pier now.", why: "used to repair は昔のことです。働いていた場所も書かれていません。" },
           { t: "He bought the umbrella for Aya in a shop.", why: "骨組みは My grandfather made the handle for me. です。持ち手を作ってくれた人で、買ったとは書かれていません。" },
           { t: "He lost the umbrella that he had made.", why: "傘をなくしたのは Aya です。an umbrella that I lost とあります。" } ] },
-        { type: "choice", q: "When did Aya learn that she had the wrong umbrella?", to: 4, opts: [
-          { t: "after she got on the ferry", ok: true, why: "When we got on the ferry の後ろに、then I saw that its handle was plastic とあります。船に乗ってから、持ち手が違うことに気づきました。" },
-          { t: "while she was having tea in the café", why: "I had my umbrella in the café [where we had tea] とあります。喫茶店では、自分の傘を持っていました。" },
-          { t: "when she sat down in the waiting room", why: "I still had it when we sat down とあります。このときも、まだ自分の傘を持っていました。" },
-          { t: "after she returned home", why: "家に帰ってからのことは書かれていません。気づいたのは船の上です。" } ] },
-        { type: "num", q: "Which umbrella on the list is most likely Aya's? Write the number.", ans: 2, tol: 0, to: 2,
-          traps: [[1, "喫茶店を出た後、待合室で座ったときにも、自分の傘を持っていました。喫茶店に忘れたのではありません。"], [3, "色と持ち手は合いますが、Aya が乗ったのは 4:30 の船です。"], [4, "乗った船は合いますが、持ち手がプラスチックです。Aya の傘は an umbrella whose handle is made of wood です。"]],
-          after: "手がかりは 2 つです。whose handle is made of wood から、持ち手は木です。What I had picked up in the waiting room was someone else's umbrella から、待合室で他人の傘と取りちがえ、自分の傘を置いてきたとわかります。両方に合うのは 2 番です。" },
-        { type: "choice", q: "What should Ken tell the staff to get the umbrella back?", to: 0, opts: [
-          { t: "It has a star on the bottom of its handle.", ok: true, why: "規則 (3) は something about it [that is not on the list] で、「一覧にのっていないこと」です。4 つのうち、星の印だけが表にありません。" },
-          { t: "It is a black umbrella.", why: "本当のことですが、色は表にのっています。that is not on the list の not を読み落としています。" },
-          { t: "Its handle is made of wood.", why: "本当のことですが、持ち手の材料は表にのっています。" },
-          { t: "It was left in the waiting room.", why: "本当のことですが、見つかった場所は表にのっています。" } ] },
-        { type: "multi", q: "What will Ken have with him when he comes to the office? Choose all the correct answers.", to: 1, opts: [
-          { t: "a letter that Aya has signed", ok: true, why: "規則 (4) に The person [who comes for you] must bring a letter [that you have signed]. とあります。you は傘をなくした人、つまり Aya です。" },
-          { t: "the umbrella Aya picked up by mistake", ok: true, why: "He will also bring the umbrella [I took by mistake]. とあります。took の「何を」が空いていて、「私がまちがえて持ってきた傘」です。" },
-          { t: "the umbrella Aya's grandfather repaired", why: "祖父が持ち手を作った傘は、これから受け取るものです。その傘を修理したとも書かれていません。" },
-          { t: "a letter that the staff have signed", why: "署名をするのは、来られない本人です。that you have signed の you を取り違えています。" } ] },
-        { type: "choice", q: "In the email, who is “the person it belongs to”?", to: 3, opts: [
-          { t: "the owner of the umbrella with the plastic handle", ok: true, why: "it はすぐ前の文の the umbrella I took by mistake です。It belongs to the person. に戻すと、「その傘の持ち主」だとわかります。" },
-          { t: "the owner of the umbrella with the star on it", why: "星の印がある傘は Aya のものです。Aya が、自分を見つけてほしいと頼むはずがありません。" },
-          { t: "the person who found Aya's umbrella", why: "belong to は「〜のものである」です。見つけた人のことは書かれていません。" },
-          { t: "the person who will visit the office on Saturday", why: "土曜日に行くのは Ken です。The person who comes for you と混同しています。" } ] }
+        { type: "choice", q: "What did Aya find out on the ferry?", to: 5, opts: [
+          { t: "The umbrella she was holding was not hers.", ok: true, why: "持ち手がプラスチックなのを見て気づきました。What I had picked up … was someone else's umbrella は「私が手に取ったのは、ほかの人の傘だった」です。" },
+          { t: "The umbrella she had left in the café was broken.", why: "I had my umbrella in the café [where we had tea] とあります。喫茶店では自分の傘を持っていて、こわれた話もありません。" },
+          { t: "The friend who was with her had taken her umbrella.", why: "傘を取りちがえたのは Aya です。What I had picked up の主語は I です。" },
+          { t: "The handle that her grandfather made had changed color.", why: "持ち手は、色が変わったのではありません。木とプラスチックなので、別の傘です。" } ] },
+        { type: "choice", q: "Which umbrella on the list is most likely Aya's?", to: 2, opts: [
+          { t: "Umbrella 2", ok: true, why: "whose handle is made of wood から、持ち手は木です。What I had picked up in the waiting room から、待合室で取りちがえ、自分の傘をそこに置いてきたとわかります。両方に合うのは 2 番です。" },
+          { t: "Umbrella 1", why: "喫茶店を出た後、待合室で座ったときにも、自分の傘を持っていました。喫茶店に忘れたのではありません。" },
+          { t: "Umbrella 3", why: "色と持ち手は合いますが、Aya が乗ったのは 4:30 の船です。" },
+          { t: "Umbrella 4", why: "乗った船は合いますが、持ち手がプラスチックです。" } ] },
+        { type: "choice", q: "Which information in the email will help you most to make sure that the umbrella is Aya's?", to: 0, opts: [
+          { t: "the star that is cut into its handle", ok: true, why: "規則 (1) は something about it [that is not on the list] で、「一覧にのっていないこと」です。表にないのは、星の印だけです。" },
+          { t: "the material that its handle is made of", why: "表の Handle の列にのっています。一覧を見た人なら、だれでも言えます。" },
+          { t: "the color that Aya remembers", why: "表の Color の列にのっています。しかも、4 本とも黒です。" },
+          { t: "the place where Aya sat before she took the ferry", why: "待合室は、表の見つかった場所の列にのっています。that is not on the list の not を読み落としています。" } ] },
+        { type: "choice", q: "What should Ken bring to the office on Saturday?", to: 1, opts: [
+          { t: "a letter Aya has signed and the umbrella she took by mistake", ok: true, why: "規則 (2) の a letter [that you have signed] の you は、傘をなくした本人、つまり Aya です。もう 1 つは the umbrella [I took by mistake] で、took の「何を」が空いています。" },
+          { t: "a letter Aya has signed and the umbrella her grandfather worked on", why: "手紙は合っています。祖父が持ち手を作った傘は、Ken がこれから受け取るものです。" },
+          { t: "a letter he has signed and the umbrella Aya took by mistake", why: "傘は合っています。that you have signed の you は、来られない本人です。代わりに来る Ken は、The person [you send] に当たります。" },
+          { t: "a letter he has signed and the umbrella her grandfather worked on", why: "2 つとも違います。署名をするのは Aya で、祖父が持ち手を作った傘は、事務所で受け取るものです。" } ] }
       ] },
 
-    { id: "kabe", title: "古い壁に残る文字", min: 13,
+    { id: "kabe", title: "古い壁に残る文字", min: 11,
       lead: [
-        "次の説明文を読み、問いに答えなさい。設問も英語で書いてある。",
-        "**What the Old Wall Says**",
-        "[1] In many old towns, there are brick walls with faint words that few people stop to read. They are advertisements that painters made by hand, often about a hundred years ago. Many are for products and shops that no longer exist. People call them “ghost signs.”",
-        "[2] One reason we can still see them is the paint. Painters often used oil paint that contained lead, which helped it stick to the brick. On walls that stood in busy places, a new advertisement was often painted over the old one. The layers are now fading at different speeds, so on some walls you can see words from two or more signs at once.",
-        "[3] Other signs were hidden for many years. When a new building went up right next to a wall, nobody could see the sign on it any more. Decades later, workers pulled that building down, and there was the old sign. Such a sign can be in better condition than signs that have always been outside, because the building kept the sun and the rain away from it.",
-        "[4] What should a town do with a sign whose words have almost disappeared? Some people want to paint it again in bright colors. Others say that a ghost sign which has been repainted is just a new sign. A designer in the United States found a third way. He studies old photographs and newspapers to learn what a sign looked like when it was new. Then he shows those words and colors on the wall with light. When the light goes off, the wall is just as it was before.",
-        "（注）brick れんが　faint かすかな　advertisement 広告　lead 鉛　layer 層、重なり　fade 色が薄れる　decade 10 年　pull down 取り壊す　condition 状態" ],
+        "Your class is going to talk about what to do with an old sign in your town. To get ready, you are reading an article and three comments on a website.",
+        "**Words on Old Walls**",
+        "In many old towns, there are brick walls with words that have almost disappeared. They are advertisements, or ads, that painters made by hand, often about a hundred years ago. Many are for shops and products that no longer exist. People call them “ghost signs.”",
+        "On walls that stood in busy places, a new ad was often painted over the old one. The two layers of paint are now disappearing at different speeds, so you can sometimes read words from both. Other signs were hidden for years by buildings that went up right next to them. When such a building is pulled down, the sign that it was hiding can be surprisingly clear. For years, the building kept the sunlight away from it.",
+        "What should a town do with a sign whose words are hard to read? Some towns paint it again. A designer in the United States found another way. He studies old photographs to learn what the sign looked like when it was new. Then he shows those words and colors on the wall with light. When the light goes off, the wall is just as it was before.",
+        "**Comments**",
+        "**Olga**: I teach history. A ghost sign that has been painted again is just a new sign. What I love is the marks that years of sun and rain have left on it. Every town should take photographs of its signs now. If the words disappear one day, that is part of their story, too.",
+        "**Ben**: I am a painter. The people who made these ads wanted them to be read, so a sign that nobody can read is not doing its job. First, take a photograph that shows every mark on it. Then paint it again in the colors it had when it was new.",
+        "**Kumi**: The town where my grandmother lives painted an old soap ad again last year. Children who used to walk past it now stop and ask her about it. It is the most beautiful wall in the town." ],
       qs: [
-        { type: "choice", q: "What is a “ghost sign”?", to: 1, opts: [
-          { t: "an old advertisement painted on a wall by hand", ok: true, why: "advertisements [that painters made by hand] とあります。made の「何を」が空いていて、「ペンキ職人が手で書いた広告」です。" },
-          { t: "a sign that tells visitors where ghosts live", why: "ghost は、消えかけた文字が残る様子をたとえた呼び名です。幽霊の話は出てきません。" },
-          { t: "a new advertisement for a shop in an old town", why: "products and shops [that no longer exist] とあります。今はもうない商品や店の広告です。" },
-          { t: "a brick wall that nobody is allowed to paint", why: "few people stop to read は「立ち止まって読む人がほとんどいない」です。書いてはいけないという話ではありません。" } ] },
-        { type: "choice", q: "According to paragraph [2], what did lead do?", to: 6, opts: [
-          { t: "It helped the paint stay on the brick.", ok: true, why: "コンマの後ろの which helped it stick to the brick です。鉛が入っていたことが、it（ペンキ）がれんがに付くのを助けました。" },
-          { t: "It made the colors of the paint brighter.", why: "本文にあるのは、れんがに付きやすくなったことだけです。色の明るさのことは書かれていません。" },
-          { t: "It helped painters find a good wall.", why: "ここでの lead は「鉛」です。「導く」と読むと、文の意味が通らなくなります。" },
-          { t: "It made the brick walls stronger.", why: "helped it stick の it は oil paint です。強くなったのが壁だとは書かれていません。" } ] },
-        { type: "choice", q: "Why can we see words from two or more signs on some walls?", to: 8, opts: [
-          { t: "Older signs are showing through newer ones that are fading.", ok: true, why: "a new advertisement was often painted over the old one（古い広告の上に新しい広告が書かれた）と、The layers are now fading at different speeds を合わせます。上の層が薄れると、下の字が見えてきます。" },
-          { t: "Two shops that shared a wall painted their signs side by side.", why: "over the old one は「古い広告の上に重ねて」です。横に並べたとは書かれていません。" },
-          { t: "Painters wrote the same words twice so that they would last.", why: "重ねて書いたのは、新しい広告です。同じ言葉を 2 度書いたとは書かれていません。" },
-          { t: "Someone has painted over the words that were hard to read.", why: "読みにくい字の上を塗り直すと、古い字は見えなくなります。2 つ以上の広告が同時に見える理由になりません。" } ] },
-        { type: "order", q: "Put these events in the order in which they happened to the signs in paragraph [3].", to: 8,
-          items: ["A painter made a sign on a wall.", "A new building went up next to the wall.", "The sign was hidden for many years.", "Workers pulled the building down.", "People saw the sign again."],
-          why: "[3] の順に、広告のある壁の隣に建物ができる、広告が隠れる、その建物が取り壊される、広告がまた見える、と進みます。pulled that building down の that は「その」という意味で、関係代名詞ではありません。" },
-        { type: "choice", q: "Why can a hidden sign be in better condition than other signs?", to: 8, opts: [
-          { t: "The building next to it protected it from the weather.", ok: true, why: "because the building kept the sun and the rain away from it とあります。keep A away from B は「A を B に近づけない」です。" },
-          { t: "It was painted later than the signs that were not hidden.", why: "いつ書かれたかの違いは、本文に書かれていません。signs [that have always been outside] は「ずっと外に出ていた広告」です。" },
-          { t: "The workers who found it painted it again.", why: "workers がしたのは、建物を取り壊すことです。塗り直す話は [4] に出てきます。" },
-          { t: "The paint used for it contained more lead.", why: "鉛の話は [2] にありますが、隠れていた広告のほうが多かったとは書かれていません。" } ] },
-        { type: "choice", q: "What do the people called “Others” in paragraph [4] think?", to: 0, opts: [
-          { t: "A sign that has new paint on it is no longer the old sign.", ok: true, why: "a ghost sign [which has been repainted] is just a new sign と区切ります。主語は「塗り直された ghost sign」で、それは新しい看板にすぎないという意見です。" },
-          { t: "A town should make a new sign when an old one disappears.", why: "is just a new sign は、塗り直した看板への低い評価です。新しい看板を作ろうという提案ではありません。" },
-          { t: "A sign whose words have disappeared should be painted again.", why: "これは、その前の文の Some people の意見です。Others は、それとは別の考えの人たちです。" },
-          { t: "A wall that has a ghost sign on it should be pulled down.", why: "壁を取り壊そうという意見は、本文にありません。" } ] },
-        { type: "multi", q: "Which sentences are true about the designer's way? Choose all the correct answers.", to: 5, opts: [
-          { t: "He finds out what the sign was like in the past.", ok: true, why: "to learn what a sign looked like when it was new とあります。古い写真や新聞で、もとの姿を調べます。" },
-          { t: "He does not put any new paint on the wall.", ok: true, why: "shows those words and colors on the wall with light とあり、使うのは光です。その点で、塗り直す案とは違います。" },
-          { t: "What he shows on the wall stays there for years.", why: "What he shows on the wall は「壁に映すもの」です。When the light goes off, the wall is just as it was before とあり、明かりを消すと元に戻ります。" },
-          { t: "He works only on signs whose words are easy to read.", why: "[4] は、a sign [whose words have almost disappeared] をどうするかという話です。" } ] }
+        { type: "choice", q: "Why can you read words from two ads on some walls?", to: 8, opts: [
+          { t: "The older ad can be seen through the newer one that was painted over it.", ok: true, why: "a new ad was often painted over the old one と、The two layers of paint are now disappearing at different speeds を合わせます。上の新しい広告が薄くなると、下の古い字が見えてきます。" },
+          { t: "Two shops that shared a wall painted their ads next to each other.", why: "over the old one は「古い広告の上に重ねて」です。横に並べたとは書かれていません。" },
+          { t: "Painters wrote the same words twice so that they would last longer.", why: "重ねて書かれたのは、別の新しい広告です。同じ言葉を 2 度書いたとは書かれていません。" },
+          { t: "A building that hid one of the ads was pulled down.", why: "建物に隠れていたのは Other signs、つまり別の看板の話です。2 つの広告が重なって見える理由ではありません。" } ] },
+        { type: "choice", q: "According to the article, which sign may be clear even today?", to: 0, opts: [
+          { t: "one that another building hid for many years", ok: true, why: "the sign [that it was hiding] can be surprisingly clear とあります。it は取り壊された建物で、hiding の「何を」が空いています。日光が当たらなかったので、文字がよく残ります。" },
+          { t: "one that has always been in the sun", why: "向きが逆です。the building kept the sunlight away from it が、よく残った理由です。" },
+          { t: "one that had a new ad painted over it", why: "重ねて書かれた看板は、2 つの広告の字がいっしょに見えると書かれています。はっきり残るという話ではありません。" },
+          { t: "one that was made for a shop that no longer exists", why: "Many are for shops and products that no longer exist は、多くの看板に当てはまることです。はっきり残る理由になりません。" } ] },
+        { type: "choice", q: "One opinion in Kumi's comment is that the wall ＿＿.", to: 1, opts: [
+          { t: "is the most beautiful one in the town", ok: true, why: "beautiful は、見る人によって変わる評価です。ほかの人は、別の壁を選ぶかもしれません。opinion（意見）に当たります。" },
+          { t: "is in the town where her grandmother lives", why: "本文と合っていますが、確かめられる事実です。聞かれているのは、意見のほうです。" },
+          { t: "has a soap ad that was painted again last year", why: "本文と合っていますが、いつ何をしたかという事実です。意見ではありません。" },
+          { t: "is one that children used to stop and look at", why: "向きが逆です。Children [who used to walk past it] now stop なので、以前は通り過ぎていました。事実としても合いません。" } ] },
+        { type: "choice", q: "Both Olga and Ben think that ＿＿.", to: 5, opts: [
+          { t: "photographs of old signs should be taken", ok: true, why: "Olga は Every town should take photographs of its signs now、Ben は First, take a photograph と言っています。塗り直すかどうかでは反対ですが、写真を残すことは同じです。" },
+          { t: "a sign that nobody can read is not doing its job", why: "Ben だけの考えです。Olga は、文字が消えることも that is part of their story と受け入れています。" },
+          { t: "what makes a sign good is the marks left by sun and rain", why: "What I love is the marks … と言うのは Olga だけです。Ben は、新しかったときの色に塗り直そうと言っています。" },
+          { t: "a sign that has been painted again is just a new sign", why: "Olga だけの考えです。Ben は、塗り直すことをすすめています。" } ] },
+        { type: "choice", q: "Which is the best reason why Olga might like the designer's way?", to: 5, opts: [
+          { t: "It does not change what is on the wall.", ok: true, why: "Olga が大切にするのは、日光と雨が残した跡です。the wall is just as it was before とあり、光なら跡が残ります。what is on the wall は「壁にあるもの」です。" },
+          { t: "It gives the wall new paint that looks old.", why: "デザイナーが使うのは光で、ペンキは塗りません。新しいペンキは、Olga がいやがるものです。" },
+          { t: "It keeps the words from disappearing.", why: "光が消えれば、壁は元のままです。文字が消えていくのは止まりません。Olga は、消えることも話の一部だと言っています。" },
+          { t: "It lets people see signs that photographs cannot show.", why: "He studies old photographs とあり、もとになるのは写真です。写真に写らないものを見せるのではありません。" } ] }
       ] }
   ],
 

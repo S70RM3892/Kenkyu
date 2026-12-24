@@ -233,18 +233,19 @@ MICHI.add({
 
     { name: "伝える動詞が過去のとき",
       body: [
-        "昨日、ケンが I am tired. と言いました。これを別の人に伝えると、Ken said that he was tired. となります。ケンの言葉は am でしたが、was に変わっています。said の後ろの that は「〜と」に当たる語で、省くこともあります。",
-        "said は過去です。ケンが疲れていたのもその時のことなので、was にして過去に置きます。このように、主節の動詞が過去のとき、後ろの節の動詞も過去のほうへずらすことを**時制の一致**といいます。",
-        "日本語は、この変化をしません。「ケンは疲れていると言った」の「疲れている」をそのまま is にしないことが、英文を書くときの大事な点です。",
+        "昨日、ケンが I am tired. と言いました。これを別の人に伝えると、Ken said that he was tired. となります。said の後ろの that は「〜と」に当たる語で、省くこともあります。",
+        "am が was に変わるのは、said が過去で、ケンが疲れていたのもその時のことだからです。このように、主節の動詞が過去のとき、後ろの節の動詞も過去のほうへずらすことを**時制の一致**といいます。日本語の「疲れていると言った」につられて、is のままにしないようにします。thought（思った）、knew（知っていた）、told me（私に話した）などの後ろでも同じです。",
         "ずらし方をまとめます。現在形は過去形に、will は would に、can は could にします。He said that he would call me.（電話すると言った）となります。現在完了と過去形は、ふつう、どちらも「had＋過去分詞」にします。She said that she had finished her work.（仕事を終えたと言った）となります。",
-        "said だけの話ではありません。thought（思った）、knew（知っていた）、told me（私に話した）、heard（聞いた）、noticed（気づいた）の後ろでも同じです。I thought it would rain. は「雨が降るだろうと思った」です。",
         "人や時を表す語も、伝える側から見た言い方に直します。I は he や she に、tomorrow は the next day（次の日）に、yesterday は the day before（前の日）に変わります。その日のうちに伝えるなら、tomorrow のままで合います。",
-        "今も変わらない事実は、現在形のままにできます。Our teacher told us that light travels faster than sound.（光は音より速く進むと、先生が教えてくれた）です。" ],
-      ex: { q: "おばの言葉を、that を使って伝える文にしなさい。 My aunt said, “I have never been abroad.”",
+        "今も変わらない事実は、現在形のままにできます。Our teacher told us that light travels faster than sound.（光は音より速く進むと、先生が教えてくれた）です。",
+        "人の質問を伝えるときは、asked（たずねた）を使います。ケンの Where do you live? を伝えると、Ken asked me where I lived.（ケンは私に、どこに住んでいるのかとたずねた）です。asked に合わせて過去の lived にするほかに、**語順も変わります**。where の後ろは I lived と、主語、動詞の順です。文の一部になった質問では、do、does、did を前に出さず、？も付けません。",
+        "Are you busy? のように、はい・いいえで答える質問には、where のような語がありません。代わりに、「〜かどうか」の if を置きます。She asked me if I was busy.（彼女は私に、忙しいかとたずねた）です。whether も使えます。これからのことなら、She asked me if I would come.（来るかとたずねた）と、will を would にします。" ],
+      ex: { q: "人の言葉を伝える文にしなさい。 (1) My aunt said, “I have never been abroad.” (2) Tom asked me, “Where did you buy the bag?”",
         steps: [
-          ["My aunt said that she", "おばの言う I は、伝える側から見ると she です。"],
-          ["had never been abroad.", "said が過去なので、have never been を過去のほうへずらして had never been にします。見る時が、おばが話した時になります。"] ],
-        a: "My aunt said that she had never been abroad.「おばは、外国に行ったことが一度もないと言った」" },
+          ["(1) My aunt said that she had never been abroad.", "おばの言う I は、伝える側から見ると she です。said が過去なので、have never been を had never been にずらします。"],
+          ["(2) Tom asked me where I", "トムの言う you は、伝える側の私です。where の後ろに主語の I を置き、did は使いません。"],
+          ["had bought the bag.", "買ったのは、トムがたずねた時より前です。過去形の did … buy を、had bought にずらします。"] ],
+        a: "(1) My aunt said that she had never been abroad.「おばは、外国に行ったことが一度もないと言った」　(2) Tom asked me where I had bought the bag.「トムは私に、どこでそのかばんを買ったのかとたずねた」" },
       check: { type: "word", q: "「昨夜、彼女は疲れていると言った」 （　）に be 動詞を正しい形で、1 語で入れなさい。 Last night she said that she (　) tired.", ans: ["was"], to: 8,
         traps: [["is", "日本語の「疲れている」をそのまま訳した形です。疲れていたのは、昨夜のその時のことです。said に合わせて過去にずらします。"], ["be", "be 動詞は、主語と時に合わせて形を変えます。主語は she で、昨夜のことです。"], ["were", "主語は she で 1 人なので、were にはなりません。"], ["has been", "has been は、今に立って見る形です。昨夜の話なので、過去の形にします。"]],
         after: "彼女の言葉は I am tired. です。said が過去なので、am を was にずらします。" } }
@@ -258,16 +259,16 @@ MICHI.add({
     ["時や条件を表す節では、これからのことも現在形。", "when、until、as soon as、if などの後ろで使います。「いつ〜するか」「〜かどうか」という意味で目的語になるときは、will を使います。"],
     ["現在完了（have＋過去分詞）は、過去から今まで引いた線。完了・結果、経験、継続。", "since は始まった時、for は長さです。過去のいつかを表す語句があるときは使えません。"],
     ["見る時が過去なら had＋過去分詞、これからなら will have＋過去分詞。", "「その時までに」と言えるときに使います。起きた順に並べるだけなら、過去形で足ります。"],
-    ["said や thought の後ろの節は、動詞を過去のほうへずらす。will は would。", "人の言葉や考えを伝えるときに使います。今も変わらない事実は、現在形のままでもかまいません。"]
+    ["said や asked の後ろの節は、動詞を過去のほうへずらす。will は would。", "人の言葉や考えを伝えるときに使います。今も変わらない事実は、現在形のままでもかまいません。質問を伝えるなら、if か where などの後ろを、主語、動詞の順にします。"]
   ],
 
   basic: [
     { type: "word", q: "「月は地球の周りを回っている」 （　）に go を正しい形にして、1 語で入れなさい。 The moon (　) around the earth.", ans: ["goes"], to: 0,
       traps: [["is going", "「回っている」につられて進行形にした形です。いつも変わらない事実なので、現在形にします。"], ["go", "主語の The moon は 1 つの物なので、s の付いた形にします。"], ["went", "過去形にすると、昔の話になります。今も変わらない事実です。"], ["gos", "go に s を付けるときは、goes とつづります。"]],
       after: "昔も今もこれからも変わらない事実なので、現在形です。日本語が「ている」でも、進行形にはしません。" },
-    { type: "order", q: "「昔、この公園には大きな池があった（今はない）」という英文になるように並べなさい。大文字で始まる語が先頭、ピリオドの付いた語句が最後です。", to: 0,
-      items: ["There", "used to", "be", "a large pond", "in this park."],
-      why: "There used to be a large pond in this park. There is の文の is の所に、used to be が入った形です。used to の後ろは動詞のもとの形なので、be にします。「今はない」ことまで伝わります。" },
+    { type: "order", q: "「父は、昔はバスで仕事に行っていた（今は違う）」という英文になるように並べなさい。大文字で始まる語句が先頭、ピリオドの付いた語句が最後です。", to: 0,
+      items: ["My father", "used to", "go", "to work", "by bus."],
+      why: "My father used to go to work by bus. 昔の習慣を言う used to の後ろは、動詞のもとの形の go です。「今は違う」ことまで伝わります。" },
     { type: "word", q: "「電話が鳴ったとき、私は風呂に入っている途中だった」 （　）に take を正しい形にして、2 語で入れなさい。 I (　) a bath when the phone rang.", ans: ["was taking"], to: 1,
       traps: [["took", "took にすると、「電話が鳴って、それから風呂に入った」と読まれます。途中だったことを表す形にします。"], ["am taking", "am taking は今の途中です。rang は過去なので、be 動詞も過去にします。"], ["were taking", "主語が I なので、過去の be 動詞は was です。"], ["was takeing", "take は e を取ってから ing を付けます。"]],
       after: "rang が点、風呂に入っているのが帯です。点が帯の中にあるので、過去進行形の was taking にします。" },
@@ -313,105 +314,79 @@ MICHI.add({
       { t: "will run", why: "見る時までの長さが出ません。「来月から 50 年間続ける」という、これから始まる話に読めます。" },
       { t: "has run", why: "現在完了は、今までの長さを表します。50 年になるのは来月なので、Next month と合いません。" },
       { t: "had run", why: "過去のある時までのことを表す形です。来月は、これからの時です。" } ] },
-    { type: "choice", q: "「彼は、次の日に電話すると言ったが、電話してこなかった」 （　）に入る語句はどれですか。 He said that he (　) me the next day, but he didn't.", to: 8, opts: [
-      { t: "would call", ok: true, why: "彼の言葉は I will call you tomorrow. です。said が過去なので、will を would にずらします。" },
-      { t: "will call", why: "日本語の「電話すると」をそのまま訳した形です。約束をしたのは過去で、次の日ももう過ぎています。" },
-      { t: "had called", why: "had called だと、「もう電話した」と言ったことになります。約束の話にも、後ろの but he didn't にも合いません。" },
-      { t: "calls", why: "現在形は習慣を表します。過去に交わした約束の中身なので、would を使います。" } ] }
+    { type: "choice", q: "「先週、彼は私に、次の日に電話してくれるかとたずねた」 （　）に入る語句はどれですか。 Last week, he asked me (　) him the next day.", to: 8, opts: [
+      { t: "if I would call", ok: true, why: "彼の言葉は Will you call me tomorrow? です。「〜かどうか」の if を置き、I would call と、主語、助動詞、動詞の順にします。asked が過去なので、will は would にずらします。" },
+      { t: "if would I call", why: "would にずらした所は合っています。質問の語順が残っているので、if の後ろを主語の I から始めます。" },
+      { t: "if I will call", why: "語順は合っています。たずねたのは先週で、次の日ももう過ぎているので、will を would にずらします。" },
+      { t: "that I would call", why: "that は「〜と（いうこと）」で、人が言い切った中身を伝えるときに使います。はい・いいえで答える質問なので、「〜かどうか」の if が要ります。" } ] }
   ],
 
   kyote: [
-    { id: "eigakai", title: "上映会の準備", min: 12,
+    { id: "eigakai", title: "花屋の引きつぎノート", min: 9,
       lead: [
-        "次のお知らせ、表、メッセージを読み、問いに答えなさい。設問も英語で書いてある。",
-        "Haru is in the film club at Kita High School. The club is going to hold a film night. At 6:00 p.m. on Thursday, Haru is reading a notice, a table, and some messages from the other members.",
-        "**Notice from Ms. Hall (Monday)**",
-        "Our film night is this Saturday. We will show our own 40-minute film. The gate opens at 6:00 p.m., and the film starts at 6:30 p.m.",
-        "We want to use the school yard, but if it rains, we will use the gym. I will check the weather on Saturday morning and decide at noon.",
-        "Please finish your jobs before our practice on Friday. It starts at 5:00 p.m.",
-        "**Messages on Thursday**",
-        "Aya, 4:10 p.m.: I have put up 12 posters. I'm walking to the library now to put up two more. I'm going to put up the rest tomorrow morning.",
-        "Ben, 4:25 p.m.: I have written the subtitles for the first 25 minutes. I'm doing the rest at home tonight, so I will have finished everything by tomorrow morning.",
-        "Chika, 4:40 p.m.: I finished the tickets yesterday. By the way, don't wait for Daiki today. He has gone to the community center to borrow the big screen. I have been there once, and it took me almost an hour by bus.",
-        "Daiki, 5:50 p.m.: Bad news. When I got to the community center, another school had already borrowed the big screen. I'm on the bus home now. My aunt has a large white sheet. We used it for our film night last year, and it worked well. I'll ask her about it as soon as I get home.",
-        "（注）put up 〜を貼る　the rest 残り　subtitles 字幕　community center 公民館　sheet 布、シーツ" ],
-      table: { cap: "Jobs for the film night（この問題のために作った表）", head: ["Member", "Job", "Amount"],
-        rows: [["Aya", "Posters", "20 posters"], ["Ben", "English subtitles", "the whole 40-minute film"], ["Chika", "Tickets", "120 tickets"], ["Daiki", "Big screen", "one screen"]] },
+        "You work at a flower shop after school. It is four o'clock on Friday afternoon, and you have just arrived. Nobody else is in the shop, so you are reading today's notebook and the list of orders.",
+        "**Friday's notebook**",
+        "**Tess (9:30)**: The roses have arrived, but the lilies haven't. The driver called and said that the mountain road was closed because of snow. He will bring them late this afternoon.",
+        "**Tess (12:20)**: I have finished Orders 1 and 2. Mr. Hill has already picked his up. The other one is in the blue bucket by the door. I'm going home now. Leo will be here this afternoon.",
+        "**Leo (2:15)**: Ms. Oda called. She asked if we were open until seven. I said yes, so she is going to come after work.",
+        "**Leo (3:10)**: We have no white ribbon. I ran to the gift shop at the station, but when I got there, it had already closed. It closes at three on Fridays. I'll buy some tomorrow morning and then make Order 3.",
+        "**Leo (3:45)**: I'm leaving for the hotel with Order 4. I'll be back by five. If the lilies arrive before I get back, please count the boxes and put them in the cold room. Don't open them. There should be six boxes." ],
+      table: { cap: "Orders（店と注文は、この問題のために作ったもの）", head: ["Order", "Customer", "Flowers", "When and how"],
+        rows: [["1", "Mr. Hill", "red roses", "Friday, he picks them up at noon"], ["2", "Ms. Oda", "pink roses", "Friday, she picks them up in the evening"], ["3", "Kita School", "lilies with a white ribbon", "Saturday, a teacher picks them up at 11:00"], ["4", "Lake Hotel", "yellow roses", "Friday, we take them to the hotel by 4:30"]] },
       qs: [
-        { type: "choice", q: "What was Aya doing when she sent her message?", to: 1, opts: [
-          { t: "She was on her way to the library.", ok: true, why: "I'm walking to the library now は、歩いている途中を表す現在進行形です。まだ図書館に着いていません。" },
-          { t: "She was putting up two posters at the library.", why: "to put up two more は、図書館へ行く目的です。今している動作は I'm walking のほうです。" },
-          { t: "She was putting up the first 12 posters.", why: "I have put up 12 posters は現在完了です。12 枚は、もう貼り終えています。" },
-          { t: "She was going home after her work.", why: "I'm going to put up the rest は「残りを貼るつもりだ」です。going to を「〜へ行く」と読まないようにします。" } ] },
-        { type: "num", q: "How many posters is Aya going to put up on Friday morning? Write the number.", ans: 6, tol: 0, unit: "posters", to: 3,
-          traps: [[8, "20 枚から 12 枚だけを引いています。図書館に貼る 2 枚は、木曜日のうちに貼ります。"], [2, "2 枚は、木曜日に図書館に貼る分です。"], [14, "14 枚は、図書館に貼った後の合計です。聞かれているのは、残りの数です。"], [12, "12 枚は、もう貼り終えた分です。"], [20, "20 枚は全体の数です。現在完了の have put up が、もう貼った分を表しています。"]],
-          after: "20 枚のうち、12 枚は貼り終えました（have put up）。2 枚は、これから図書館に貼ります。20 − 12 − 2 = 6 で、残りの 6 枚を金曜日の朝に貼るつもりです（am going to put up）。" },
-        { type: "choice", q: "What does Chika's message tell us about Daiki?", to: 5, opts: [
-          { t: "He was not at school when she wrote it.", ok: true, why: "He has gone to the community center は「公民館へ行ってしまって、今ここにいない」です。" },
-          { t: "He had come back from the community center.", why: "「行ってきた」なら has been to です。has gone to は、まだ戻っていないことを表します。" },
-          { t: "He was going to leave school in an hour.", why: "has gone は、もう出かけたことを表します。an hour は、バスでかかる時間です。" },
-          { t: "He visited the community center once last year.", why: "I have been there once の I は Chika です。行ったことがあるのは Chika で、Daiki のことは書かれていません。" } ] },
-        { type: "choice", q: "Why couldn't Daiki borrow the big screen?", to: 7, opts: [
-          { t: "Another school borrowed it before he got there.", ok: true, why: "When I got to … , another school had already borrowed は、着いた時に立って、それまでのことを見ています。借りたのは、Daiki が着く前です。" },
-          { t: "Another school borrowed it soon after he got there.", why: "順番が逆です。着いた後のことなら、過去形の borrowed になります。had already borrowed は、着く前に終わっていたことを表します。" },
-          { t: "Another school was going to use it on Saturday.", why: "使う日のことは書かれていません。書かれているのは、もう借りられていたということです。" },
-          { t: "The community center was closed when he got there.", why: "閉まっていたとは書かれていません。had already borrowed の主語は another school です。" } ] },
-        { type: "choice", q: "At 6:00 p.m. on Thursday, whose job was already finished?", to: 5, opts: [
-          { t: "Only Chika's", ok: true, why: "I finished the tickets yesterday とあり、水曜日に終わっています。ほかの 3 人には、まだすることが残っています。" },
-          { t: "Aya's and Chika's", why: "Aya が貼り終えたのは一部です。I'm going to put up the rest とあるので、残りはこれからです。" },
-          { t: "Ben's and Chika's", why: "Ben の will have finished は「明日の朝までに終えているだろう」という予想です。木曜日の時点では、まだ終わっていません。" },
-          { t: "Aya's, Ben's, and Chika's", why: "have put up や have written で終わったと言っているのは、12 枚と、はじめの 25 分だけです。表の量と比べると、2 人とも残りがあります。" } ] },
-        { type: "choice", q: "Where will the club show the film on Saturday?", to: 4, opts: [
-          { t: "They will not know until Saturday.", ok: true, why: "if it rains は「もし降ったら」という条件です。場所は、Ms. Hall が土曜日の正午に決めます。" },
-          { t: "In the gym, because it is raining.", why: "rains は、条件を表す節の中の現在形です。今、雨が降っているという意味ではありません。" },
-          { t: "In the school yard, in any weather.", why: "We want to use the school yard の後ろに、but if it rains, we will use the gym と続きます。雨なら体育館です。" },
-          { t: "At the community center.", why: "公民館は、Daiki がスクリーンを借りに行った所です。上映する場所の話には出てきません。" } ] },
-        { type: "order", q: "Suppose that all the plans in the notice and the messages go well. Put these events in the order in which they happen.", to: 7,
-          items: ["Another school borrows the big screen.", "Daiki gets to the community center.", "Daiki asks his aunt about the sheet.", "Aya puts up the last posters.", "Ms. Hall decides where to show the film."],
-          why: "had already borrowed から、スクリーンが借りられたのは Daiki が着く前です。おばに聞くのは木曜日に家に着いてすぐ（as soon as I get home）、Aya が残りを貼るのは金曜日の朝、Ms. Hall が決めるのは土曜日の正午です。" }
+        { type: "choice", q: "Which order is finished and still in the shop at four o'clock?", to: 5, opts: [
+          { t: "Order 1", why: "Mr. Hill has already picked his up は「もう自分のを受け取った」です。現在完了なので、受け取った結果が今も続いていて、店にはありません。" },
+          { t: "Order 2", ok: true, why: "I have finished Orders 1 and 2 とあり、2 つともできています。1 は渡したので、青いバケツの The other one は 2 です。Ms. Oda は仕事の後に来る予定で、まだ来ていません。" },
+          { t: "Order 3", why: "ゆりはまだ届かず、白いリボンもありません。Leo が作るのは明日の朝です。" },
+          { t: "Order 4", why: "できあがっていますが、3 時 45 分に Leo がホテルへ持って出ました。4 時には店にありません。" } ] },
+        { type: "choice", q: "Why couldn't Leo get any white ribbon today?", to: 7, opts: [
+          { t: "The gift shop closed before he got there.", ok: true, why: "when I got there, it had already closed は過去完了です。着いた時に立って見ると、店はもう閉まった後でした。" },
+          { t: "The gift shop closed while he was looking for some.", why: "「さがしている途中に閉まった」なら、when it closed, I was looking for some と言います。had already closed なので、着く前に閉まっています。" },
+          { t: "The gift shop had sold all of its white ribbon.", why: "売り切れたとは書かれていません。had already の後ろは closed です。" },
+          { t: "He was too busy to go to the gift shop.", why: "I ran to the gift shop と過去形で書いてあり、実際に行っています。" } ] },
+        { type: "choice", q: "What did Ms. Oda want to know when she called?", to: 8, opts: [
+          { t: "Whether she could come to the shop in the evening", ok: true, why: "She asked if we were open until seven の if は「〜かどうか」です。電話での言葉は Are you open until seven? で、仕事の後でも間に合うかを知りたかったのです。" },
+          { t: "Whether her roses had already arrived", why: "ばらが届いたことは Tess が朝に書いていますが、Ms. Oda がたずねたのは、店が開いている時間です。" },
+          { t: "Where she could buy flowers after seven", why: "asked の後ろは where でなく if です。場所をたずねてはいません。" },
+          { t: "What time Leo was going to finish work", why: "after work は、Ms. Oda の仕事の後です。Leo の仕事の終わりの話ではありません。" } ] },
+        { type: "choice", q: "The lilies arrive at 4:30. What should you do?", to: 4, opts: [
+          { t: "Check the number of boxes and keep them in the cold room.", ok: true, why: "If the lilies arrive before I get back の arrive と get は、これからのことを言う現在形です。Leo が戻るのは 5 時ごろなので、4 時 30 分に届いたら、あなたが数えて冷たい部屋に入れます。" },
+          { t: "Leave the boxes by the door, because Leo will count them.", why: "I'll be back by five とあり、4 時 30 分には、まだ戻っていないかもしれません。数えるのは、店にいるあなたです。" },
+          { t: "Open the boxes and make the order for Kita School.", why: "Don't open them とあります。学校の花は、Leo が明日の朝、リボンを買ってから作ります。" },
+          { t: "Tell the driver that the mountain road is closed.", why: "the mountain road was closed は、朝に運転手が伝えたことです。4 時 30 分には、もう運転手が着いています。" } ] }
       ] },
 
-    { id: "tokei", title: "時計の中の手紙", min: 13,
+    { id: "tokei", title: "3 番まであった校歌", min: 10,
       lead: [
-        "次の物語を読み、問いに答えなさい。設問も英語で書いてある。",
-        "**A Letter inside the Clock**",
-        "[1] The old clock at Minato Station stopped one cold morning last January. When a repairer named Ms. Arai opened it, she found that someone had put an envelope behind the pendulum. There was a letter in it.",
-        "[2] “May 3, 1978. To the next repairer: My name is Kenji Mori. I came to this station in the spring of 1956, and I have looked after this clock since then. Today I cleaned it for the last time. I have never understood one thing. The clock loses about four minutes a month in summer, but it keeps good time in winter. If you find the reason, please write it on the back of this letter. By the time you read this, I will probably have forgotten the problem, but the clock will still have it.”",
-        "[3] Ms. Arai turned the letter over. Someone had already written an answer there. “August 2, 1996. I am Sho Mori, Kenji's son, and I repair clocks, too. My father often talks about this problem, but he has never told me about this letter. The pendulum had a metal rod. Heat makes metal a little longer, and a longer pendulum swings more slowly. I have just put in a wooden rod, because heat changes wood much less. I am going to call my father tonight and tell him the answer.”",
-        "[4] Ms. Arai added a line to the letter: “The wooden rod is still working well. If you open this clock after me, please add your name.” The clock is running again now, and she has put the envelope back behind the pendulum.",
-        "（注）repairer 修理をする人　envelope 封筒　pendulum 振り子　lose（時計が、ある時間だけ）遅れる　keep good time（時計が）正確に動く　rod 棒　swing 揺れる" ],
+        "You are looking for a story for your English speech. You found this post on a student's blog.",
+        "**The Third Verse**　by Kana",
+        "Our school will be seventy years old next month. We sing the school song every Monday morning. It has two parts, or verses, and I have sung them so many times that I never think about the words.",
+        "In May, our music club was cleaning the old piano room when Riku found a sheet of paper behind the piano. It was our school song, but it had three verses. Someone had put a line through the last one. We asked Ms. Hara, our music teacher, if she had ever heard the third verse. She hadn't. Nobody else at school had, either.",
+        "My grandmother was one of the first students at our school. That night, I asked her if she remembered the third verse. She put down her cup and sang it for me. She had not sung it for more than sixty years, but she remembered every word. It was about the big chestnut tree by the school gate.",
+        "I asked her why the students had stopped singing it. “The tree fell in a storm in my last year,” she said. “The next Monday, the piano played the third verse, but nobody sang. No teacher had told us to stop. We just couldn't sing it.”",
+        "Last week, we planted a young chestnut tree by the gate. On the school's birthday, we are going to sing all three verses. I asked Grandma if she would sing with us. “I'll sing the first two,” she said. “When you get to the third, I want to listen.”" ],
       qs: [
-        { type: "choice", q: "What had happened before Ms. Arai opened the clock?", to: 7, opts: [
-          { t: "Two people had left messages inside it.", ok: true, why: "someone had put an envelope と Someone had already written an answer は、どちらも過去完了です。Ms. Arai が時計を開けた時より前に、Kenji と Sho が書いていました。" },
-          { t: "Only one person had left a message inside it.", why: "手紙の表は Kenji、裏は Sho が書いています。[3] の had already written を見落とすと、1 人だけだと思ってしまいます。" },
-          { t: "The clock had not worked for many years.", why: "[1] に stopped one cold morning last January とあります。止まったのは、この前の 1 月です。何年も止まっていたのではありません。" },
-          { t: "Ms. Arai had written a line for the next repairer.", why: "[4] の added a line は、手紙を読んだ後のことです。時計を開ける前ではありません。" } ] },
-        { type: "num", q: "For how many years did Kenji look after the clock? Write the number.", ans: 22, tol: 0, unit: "years", to: 6,
-          traps: [[40, "1996 − 1956 で計算しています。1996 年は、Sho が答えを書いた年です。"], [18, "1996 − 1978 で計算しています。2 つの手紙の間の年数です。"], [1956, "1956 年は、始めた年です。聞かれているのは、何年間かという長さです。"]],
-          after: "I came … in the spring of 1956 が始まりの点です。I have looked after this clock since then と書いた 1978 年 5 月まで続いて、1978 − 1956 = 22 年間です。手紙の中では、書いている今までのことなので have looked after です。いま読む私たちから見れば、終わった話なので、設問は過去形の did … look after です。" },
-        { type: "choice", q: "What did Kenji know about the problem on May 3, 1978?", to: 5, opts: [
-          { t: "When it happened, but not why", ok: true, why: "夏に遅れることは知っていました。I have never understood one thing とあるので、理由はその時までわからないままです。" },
-          { t: "Why it happened, but not when", why: "in summer と、いつ起こるかを書いています。わからなかったのは理由のほうです。" },
-          { t: "Both when and why it happened", why: "I have never understood は「今まで一度もわからなかった」です。理由を知っていれば、If you find the reason とは頼みません。" },
-          { t: "Neither when nor why it happened", why: "neither A nor B は「A も B も〜ない」です。The clock loses … in summer と、いつ起こるかは知っていました。" } ] },
-        { type: "choice", q: "Which is true about Kenji when Sho wrote his message?", to: 7, opts: [
-          { t: "He still remembered the problem.", ok: true, why: "1978 年の I will probably have forgotten the problem は、これからについての予想でした。1996 年に息子の Sho が My father often talks about this problem と現在形で書いているので、まだ覚えていました。" },
-          { t: "He had already forgotten the problem.", why: "will probably have forgotten は「たぶん忘れているだろう」という 1978 年の予想です。本当に忘れたという意味ではありません。[3] に、今もよく話すとあります。" },
-          { t: "He had already learned the reason.", why: "Sho は I am going to call my father tonight and tell him the answer と書いています。答えを伝えるのは、これからです。" },
-          { t: "He was still looking after the clock.", why: "1978 年に Today I cleaned it for the last time と書いています。Kenji が時計の世話をしたのは、その日が最後です。" } ] },
-        { type: "choice", q: "When Sho wrote his message, what had he not done yet?", to: 3, opts: [
-          { t: "He had not told his father the answer.", ok: true, why: "I am going to call my father tonight は、これからするつもりのことです。書いた時には、まだ伝えていません。" },
-          { t: "He had not found the reason.", why: "Heat makes metal a little longer … と、理由を書いています。もうわかっています。" },
-          { t: "He had not changed the rod.", why: "I have just put in a wooden rod は「ちょうど木の棒を入れたところだ」です。もう取りかえています。" },
-          { t: "He had not read his father's letter.", why: "Sho は、その手紙の裏に答えを書いています。has never told の主語は父で、手紙のことを話していなかったのは父のほうです。" } ] },
-        { type: "order", q: "Put these events in the order in which they happened.", to: 7,
-          items: ["Kenji cleaned the clock for the last time.", "Sho put a wooden rod in the clock.", "The clock stopped one cold morning.", "Ms. Arai found the envelope.", "Ms. Arai added a line to the letter."],
-          why: "物語は時計が止まった所から始まりますが、手紙に書かれているのは、それより前のことです。1978 年に Kenji が最後の掃除をし、1996 年に Sho が棒を取りかえました。その後、この前の 1 月に時計が止まり、Ms. Arai が封筒を見つけて 1 行を書き足しました。" },
-        { type: "choice", q: "Which is true about the clock now?", to: 5, opts: [
-          { t: "It is running, and the envelope is inside it.", ok: true, why: "The clock is running again now と、she has put the envelope back から分かります。has put は、戻した結果が今も続いていることを表します。" },
-          { t: "It is running, but Ms. Arai still has the envelope.", why: "she has put the envelope back behind the pendulum とあります。封筒は、時計の中に戻っています。" },
-          { t: "It is running with a metal rod again.", why: "The wooden rod is still working well とあります。Sho の入れた木の棒を、今も使っています。" },
-          { t: "It has stopped, and no one knows why.", why: "[1] の stopped は過去形で、1 月の出来事です。今は [4] の is running again です。" } ] }
+        { type: "choice", q: "What did the music club learn about Ms. Hara?", to: 8, opts: [
+          { t: "She did not know the third verse.", ok: true, why: "We asked Ms. Hara … if she had ever heard the third verse は「3 番を聞いたことがあるかどうか、たずねた」です。答えの She hadn't は She hadn't heard it で、聞いたことがありませんでした。" },
+          { t: "She wanted to hear the third verse.", why: "if she had ever heard は、クラブの人がたずねた中身です。先生が聞きたがったとは書かれていません。" },
+          { t: "She had put the line through the third verse.", why: "Someone had put a line とあるだけで、だれが引いたかは書かれていません。" },
+          { t: "She had sung the third verse as a student.", why: "この学校の初めのころの生徒で、3 番を歌っていたのは Kana の祖母です。" } ] },
+        { type: "choice", q: "Why did the students stop singing the third verse?", to: 7, opts: [
+          { t: "They felt sad because the tree was gone.", ok: true, why: "3 番は、門のそばの大きな栗の木の歌でした。木が嵐で倒れた次の月曜日に、We just couldn't sing it（どうしても歌えなかった）と言っています。" },
+          { t: "Their teachers told them not to sing it.", why: "No teacher had told us to stop とあります。過去完了で、「その時までに、やめるように言った先生はいなかった」と打ち消しています。" },
+          { t: "They had forgotten the words of the verse.", why: "祖母は 60 年以上たっても she remembered every word でした。言葉を忘れたから歌わなかったのではありません。" },
+          { t: "The piano was broken in the storm.", why: "嵐で倒れたのは木です。次の月曜日に、the piano played the third verse とあります。" } ] },
+        { type: "choice", q: "Choose four of the five events and put them in the order they happened.\n① The music club found the old paper.\n② The students stopped singing the third verse.\n③ All three verses were sung on the school's birthday.\n④ A young tree was planted by the gate.\n⑤ The big tree by the gate fell.", to: 7, opts: [
+          { t: "⑤ → ② → ① → ④", ok: true, why: "祖母が生徒だったころに木が倒れ、次の月曜日から 3 番が歌われなくなりました。今年の 5 月に紙が見つかり、先週、若い木を植えました。had stopped や had told の had が、昔のことだと教えてくれます。" },
+          { t: "① → ⑤ → ② → ④", why: "ブログに出てくる順です。紙を見つけたのは今年の 5 月で、木が倒れたのは祖母が生徒だったころです。" },
+          { t: "② → ⑤ → ① → ④", why: "3 番を歌えなくなったのは、木が倒れた次の月曜日です。⑤ が先になります。" },
+          { t: "⑤ → ② → ① → ③", why: "③ は、まだ起きていません。we are going to sing all three verses は、来月の予定です。" },
+          { t: "⑤ → ① → ④ → ③", why: "③ は、まだ起きていません。来月の誕生日に歌うつもりだと書いてあります。" } ] },
+        { type: "choice", q: "What will Kana's grandmother probably do on the school's birthday?", to: 4, opts: [
+          { t: "She will sing two verses and then listen to the students.", ok: true, why: "When you get to the third の get は、時を表す節の中の現在形で、これからのことです。1 番と 2 番はいっしょに歌い、3 番になったら聞くつもりです。" },
+          { t: "She will sing the third verse alone for the students.", why: "3 番は I want to listen と言っています。歌うのは生徒たちです。" },
+          { t: "She will listen to all three verses without singing.", why: "I'll sing the first two とあるので、初めの 2 つは歌います。" },
+          { t: "She will teach the third verse to the music teacher.", why: "先生に教えるという話はありません。祖母が答えたのは、いっしょに歌うかどうかという問いです。" } ] }
       ] }
   ],
 
@@ -455,7 +430,7 @@ MICHI.add({
     ["「10 年住んでいる」を I live here for ten years. と書く", "過去から今までの長さを言うので、I have lived here for ten years. とします。", 5],
     ["He has gone to Hawaii twice. を「2 回行ったことがある」のつもりで書く", "has gone は「行ってしまって、今いない」です。経験は He has been to Hawaii twice. と言います。", 5],
     ["過去の話の動詞を、全部 had＋過去分詞にする", "起きた順に並べるだけなら過去形で足ります。had を使うのは、過去のある時に立って、それより前のことを言うときです。", 7],
-    ["「疲れていると言った」を She said that she is tired. と書く", "said が過去なら、ふつう、後ろの動詞も過去のほうへずらします。She said that she was tired. です。", 8]
+    ["「疲れていると言った」を She said that she is tired. と書く", "said が過去なら、ふつう、後ろの動詞も過去のほうへずらします。She said that she was tired. です。質問を伝える文では、語順も直します。He asked me where did I live. でなく、He asked me where I lived. です。", 8]
   ]
 });
 }

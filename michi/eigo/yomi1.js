@@ -136,10 +136,10 @@ MICHI.add({
 
     { name: "割り込みと、名詞の言いかえ",
       body: [
-        "The bridge, local people say, was built in a single night by a man who wanted to marry the ferryman's daughter. では、コンマ 2 つにはさまれた local people say を外すと、The bridge was built … がつながります。「語順が動く文」の単元で見た**挿入**です。",
-        "目印は、2 つのコンマ、2 つのダッシュ（—）、かっこです。はさまれた所を外して、前と後ろがつながれば挿入です。骨組みを出すときは外し、訳すときに戻します。「地元の人たちの話では、その橋は、渡し守の娘と結婚したかった男が、一晩で造ったのだそうだ」のように、文の先頭や終わりに置きます。",
-        "挿入の主語や動詞を、本文の筋に混ぜないようにします。上の文を「地元の人たちが橋を造った」と読むのは誤りです。動詞を数えるときも、local people say は別にします。",
-        "コンマの後ろが名詞なら、前の名詞の言いかえ（**同格**）のこともあります。Mr. Hale, the last keeper of the lighthouse, still climbs the stairs every evening. なら、「灯台の最後の番人であるヘイルさんは」と訳します。間に「＝」を入れて意味が通れば、言いかえです。",
+        "The bridge, local people say, was built in a single night by a man who wanted to marry the ferryman's daughter. の local people say は、「語順が動く文」の単元で見た**挿入**です。長い文では、割り込みが主語と動詞を引き離します。主語のすぐ後ろにコンマかダッシュ（—）があったら、対になるもう 1 つをさがし、その先の動詞へつなぎます。ここでは The bridge was built が骨組みです。",
+        "割り込みの中の主語や動詞を、骨組みに混ぜないようにします。上の文を「地元の人たちが橋を造った」と読むのは誤りです。動詞を数えるときも、say は別にします。",
+        "コンマは、いつも対になるとは限りません。A, B, and C の並びにも、前置きの終わりにも付きます。はさまれた所を外して、前と後ろがつながるかで決めます。はさまれた所が名詞で、前の名詞と「＝」でつながれば、言いかえ（**同格**）です。1 つの文に、割り込みが 2 つ入ることもあります。",
+        "訳すときの置き場所は、長さで決めます。短い割り込みは、「地元の人たちの話では、その橋は、渡し守の娘と結婚したかった男が、一晩で造ったのだそうだ」と、文の先頭や終わりに置きます。Mr. Hale, the last keeper of the lighthouse, のような短い言いかえは、「灯台の最後の番人であるヘイルさんは」と名詞の前に入れます。名詞の前に入りきらない長さなら、「ヘイルさんは…で、」と切ります。",
         "ダッシュが 1 つだけなら、その後ろは、前に言ったことの言いかえか、付け足しです。コロン（:）の後ろにも、前に言ったことの中身や説明が来ます。" ],
       ex: { q: "骨組みを抜き出してから、日本語にしなさい。 The piano, a wedding present from my grandfather's brother, had not been opened for years when the boy next door — he was six at the time — knocked and asked if he could try it.",
         steps: [
@@ -156,10 +156,11 @@ MICHI.add({
 
     { name: "it と that の働きを決める",
       body: [
-        "that を見て、すぐ「〜ということ」と決めないようにします。that の前と後ろの 2 か所を見て決めます。",
+        "長い文には、that がいくつも出てきます。どれも「〜ということ」と決めずに、1 つずつ、that の前と後ろの 2 か所を見て決めます。",
         "動詞の後ろにあって「主語＋動詞」が続く that は「〜と」です。名詞の後ろなら、that の後ろに空いた所があるかを見ます。the news that surprised us（私たちを驚かせた知らせ）は、surprised の主語が空いているので関係代名詞です。",
-        "the news that the bridge had closed（橋が閉鎖されたという知らせ）には、空いた所がありません。that から後ろが、news の中身を言っています。これは同格の that で、「〜という」と訳します。fact、idea、rumor（うわさ）、fear、belief のような名詞の後ろによく出ます。",
-        "It is … that の形は、It is（was）と that を外して見分けます。残りの語が、順を直せば文になるなら**強調構文**です。It was in this room that we met. は We met in this room. に戻ります。It is clear that he lied. は、外すと clear he lied となって文にならないので、that の節を It の場所に入れる**形式主語**です。長い文では、It と that が離れることがあります。間の説明をかっこに入れてから、外して確かめます。" ],
+        "the news that the bridge had closed（橋が閉鎖されたという知らせ）には、空いた所がないので、「語順が動く文」の単元で見た同格の that です。長い文では、that の節の終わりまで見てから決めます。訳すときは、節の全部を「〜という」で名詞の前に置きます。fact、idea、rumor（うわさ）、fear、belief のような名詞の後ろによく出ます。",
+        "It is（was）が前にあれば、その It と組になる that かどうかも確かめます。外して文が残れば**強調構文**（It was in this room that we met.）、残らなければ**形式主語**（It is clear that he lied.）でした。長い文では、It と that の間に説明や割り込みが入ります。それを先にかっこに入れてから、外します。",
+        "強調構文を訳すとき、that の後ろが長ければ、「…したのは、〜だ」と後ろから訳すと、「〜だ」が遠くなります。「〜こそが、…した」と、前から訳してもかまいません。" ],
       ex: { q: "3 つの that の働きをそれぞれ答えてから、日本語にしなさい。 It was the silence of the crowd, not the shouting that had come before it, that made the old singer understand that his final concert was over.",
         steps: [
           ["the shouting [that had come before it]", "had come の主語が空いています。1 つ目の that は関係代名詞です。"],
@@ -175,10 +176,11 @@ MICHI.add({
 
     { name: "語順が動いた文",
       body: [
-        "英語の基本は、主語、動詞、目的語や補語の順です。この順が動くのは、長いものを後ろに置きたいときと、前の文とつながる語や、強めたい語を先頭に出すときです。",
-        "**目的語が後ろへ移る** The letter made clear why he had left. の made の後ろは、形容詞 clear です。「何を」に当たる why he had left が長いので、clear の後ろに回っています。「手紙で、彼が去った理由がはっきりした」となります。make や keep の後ろにすぐ形容詞が来たら、その後ろに目的語をさがします。",
-        "**否定の語、場所、補語が先頭に出る** 「語順が動く文」の単元で見た**倒置**です。Never had I seen such a small train. の主語は I、On the shelf stood three small clocks. の主語は three small clocks です。Gone are the days when children played in this street.（子どもがこの通りで遊んだ時代は、過ぎ去った）では、the days が主語です。",
-        "長い文でも、手順は 1 つです。文の先頭が主語になれない語句で、すぐ後ろに動詞や did、had が来たら、その後ろの名詞を主語と考えます。動詞の形が、その主語に合うかも確かめます。" ],
+        "英語の語順が動くのは、長いものを後ろに置きたいときと、前の文とつながる語や、強めたい語を先頭に出すときです。長い文では、動いた主語や目的語が、動詞から遠く離れます。",
+        "**目的語が後ろへ移る** The letter made clear why he had left. の made の後ろは、形容詞 clear です。「何を」に当たる why he had left が長いので、clear の後ろに回っています。「手紙で、彼が去った理由がはっきりした」となります。make の後ろにすぐ形容詞が来たら、その後ろに目的語をさがします。",
+        "**否定の語、場所、補語が先頭に出る** 「語順が動く文」の単元で見た**倒置**です。長い文では、**手順 1** 先頭のまとまりが、どこで終わるかを決める。その中に別の主語と動詞があれば、かっこに入れる。**手順 2** すぐ後ろが動詞や did、had なら、その後ろの名詞を主語と考える。**手順 3** 動詞の形が、その主語に合うかを確かめる。",
+        "On the shelf stood three small clocks. の主語は three small clocks です。Gone are the days when children played in this street.（子どもがこの通りで遊んだ時代は、過ぎ去った）では、the days が主語で、when から後ろはその説明です。",
+        "訳すときは、もとの順に戻して意味を取ってから、先に出た語句を先に訳せないかを考えます。not until や only なら「〜してはじめて」、場所なら「〜には、…がある」と、英語の順のまま訳せます。" ],
       ex: { q: "もとの語順を考えて、日本語にしなさい。 Not until the last guest had gone home did she open the letter that had been lying under a cup on the kitchen table since morning.",
         steps: [
           ["Not until … home", "否定の語で始まっています。後ろに did she open とあるので、倒置です。"],
@@ -194,10 +196,10 @@ MICHI.add({
 
     { name: "消えた語を戻す",
       body: [
-        "英語では、言わなくてもわかる語が消えます。意味の取れない所があったら、知らない構文だと思う前に、語が消えていないかを考えます。",
-        "**同じ部分が消える** Some of the letters were addressed to his wife, and others to a woman nobody knew. の others の後ろには、動詞がありません。前の文から were addressed を写すと、others (were addressed) to a woman となります。「妻あての手紙もあれば、だれも知らない女の人にあてたものもあった」です。",
-        "写すときは、残っている語が、前の文のどの場所に当たるかを先に決めます。others は Some of the letters と、to a woman は to his wife と並んでいます。間にある were addressed が、消えた語です。",
-        "「語順が動く文」の単元で見た when (he was) young や want to (stay) も、同じ手順で戻せます。助動詞や to、be 動詞で急に文が終わっていたら、前の文から写します。" ],
+        "意味の取れない所があったら、知らない構文だと思う前に、語が消えていないかを考えます。「語順が動く文」の単元で見た、省かれた語を戻す読み方を、長い文で使います。",
+        "消えた所は、3 つの目印で見つけます。**(1)** 語句が並ぶだけで、間に動詞がない。**(2)** when、though、if などのすぐ後ろに、主語がない。**(3)** 助動詞や to、be 動詞で、急に文が終わる。(1) と (3) は前の文の動詞や補語を写し、(2) は「主語＋be 動詞」を補います。",
+        "Some of the letters were addressed to his wife, and others to a woman nobody knew. の others の後ろには、動詞がありません。写すときは、残っている語が、前の文のどの場所に当たるかを先に決めます。others は Some of the letters と、to a woman は to his wife と並んでいます。間にある were addressed が、消えた語です。",
+        "「妻あての手紙もあれば、だれも知らない女の人にあてたものもあった」と訳します。Some …, and others … は、「〜もあれば、…もあった」とまとめると、同じ動詞を 2 度訳さずにすみます。" ],
       ex: { q: "消えている語を 2 か所で補ってから、日本語にしなさい。 When asked why he still repaired shoes that nobody came back for, the old man said that a shoe should be ready even if its owner never was.",
         steps: [
           ["When (he was) asked", "asked の前に主語がありません。本体の主語 the old man を he で受けて、he was を補います。たずねられた側です。"],
@@ -212,8 +214,8 @@ MICHI.add({
 
     { name: "名詞を文にほどく",
       body: [
-        "「語順が動く文」の単元で見た**名詞構文**を、長い文の中でほどきます。Her refusal to answer の refusal は、動詞 refuse（断る）からできた名詞です。She refused to answer. に戻すと、「彼女が答えようとしなかったこと」と訳せます。",
-        "ほどく手順です。**手順 1** 名詞を、もとの動詞や形容詞に戻す。arrival は arrive（着く）、discovery は discover（見つける）、loss は lose（失う）、silence は silent（黙っている）です。**手順 2** of や 's の付いた名詞が「だれが」か「何を」かを決める。**手順 3** 短い文にして訳す。",
+        "「語順が動く文」の単元で見た**名詞構文**を、長い文の中でほどきます。Her refusal to answer は、She refused to answer. に戻し、「彼女が答えようとしなかったこと」と訳します。長い文では、このような名詞に of や that の説明が重なって、主語や目的語が長くなります。",
+        "**手順 1** 骨組みを出し、動詞や形容詞からできた名詞に印を付ける。arrival（arrive）、discovery（discover）、loss（lose）、silence（silent）などです。**手順 2** of や 's の付いた名詞が「だれが」か「何を」かを決める。**手順 3** 短い文にして、骨組みの訳の中へ入れる。名詞のまま訳して通じる所は、ほどかなくてもかまいません。",
         "物やことがらが主語になり、人に何かをさせる文もあります。この主語を**無生物主語**といいます。The arrival of the doctor allowed us to sleep. を「医者の到着が、私たちが眠ることを許した」と訳すと、かたくなります。主語を「〜ので」「〜すると」「〜のおかげで」と訳し、人を主語にします。「医者が着いたので、私たちは眠ることができた」となります。",
         "allow、enable（できるようにする）、force（無理に〜させる）、make、keep、prevent（妨げる）、remind（思い出させる）、tell、show などの動詞が、この形でよく出ます。" ],
       ex: { q: "名詞をほどいて、日本語にしなさい。 A sudden change in the color of the water warned the fishermen of the approach of a storm that no one on the shore had yet noticed.",
@@ -335,7 +337,7 @@ MICHI.add({
         "[1] On a hot day, after weeks without rain, a few dark spots appear on the road, and a smell rises from the ground that almost everyone knows but few can describe. Some say it is like earth, others like stone or old leaves. We call it the smell of rain, but rain is only water, and clean water has no smell. What we notice is something that was already on the ground, waiting for the water to arrive.",
         "[2] The people who gave this smell a name were two scientists in Australia, Isabel Joy Bear and Richard Thomas. They heated dry rocks and collected from them a small amount of oil that had the smell. Some of this oil, they explained, had first come from plants. In dry weather it is taken in by rocks and soil, where it stays until the air becomes wet. In 1964 they named the smell “petrichor.” The word comes from two Greek words, one meaning “stone” and the other the blood of the gods in old stories.",
         "[3] Oil is only part of the story. Another part is made by living things in the soil that are too small to see. They produce geosmin, the substance that gives wet earth, and also some vegetables such as beets, its special smell. The human nose is surprisingly good at finding it. Even when only a few parts in a trillion are geosmin, some people can smell it.",
-        "[4] For a long time, nobody had seen how the smell might leave the ground. Then, in 2015, two researchers in the United States used high-speed cameras to film drops of water falling on many kinds of soil. When a drop hits the ground, it catches air under it. The air forms tiny bubbles, which rise through the drop and break at the top, throwing into the air a great number of much smaller drops that can carry with them whatever was on the ground. It is not a heavy storm but light or medium rain, the researchers found, that throws up the most of these drops. A drop that falls too fast has no time to make bubbles.",
+        "[4] For a long time, nobody had seen how the smell might leave the ground. Then, in 2015, two researchers in the United States used high-speed cameras to film drops of water falling on many kinds of soil. When a drop hits the ground, it catches air under it. The air forms tiny bubbles, which rise through the drop and break at the top, throwing into the air a great number of much smaller drops that can carry with them whatever was on the ground. It is not a heavy storm but light or moderate rain, the researchers found, that throws up the largest number of these drops. A drop that falls too fast has no time to make bubbles.",
         "[5] But why should anything in the soil make a smell at all? In 2020, a team of scientists from several countries reported one answer. So attractive is geosmin to springtails, tiny animals with six legs, that they come to it and eat the living things that make it. This sounds like bad news for the makers. However, the smell is given off when they are ready to send out spores, which are something like seeds, and the springtails carry the spores to new places on their bodies. The smell that we enjoy after the rain, in other words, was never meant for us.",
         "[6] In Kannauj, a city in northern India, people have learned to put this smell into bottles. They heat pieces of baked clay with water and collect what rises from them. What they sell as the smell of the first rain is made without a single drop of rain.",
         "**Your slides**",
@@ -362,7 +364,7 @@ MICHI.add({
           { t: "② → ③ → ⑤ → ④", why: "しずくが空中で乾くとは書かれていません。泡が割れる段も抜けています。" },
           { t: "③ → ⑤ → ④ → ①", why: "小さいしずくが飛び出すのは、泡が割れたときです。順番が逆です。" } ] },
         { type: "choice", q: "Choose the best words for (D).", to: 4, opts: [
-          { t: "when light rain begins after many dry days", ok: true, why: "2 か所を合わせます。[2] から、油は乾いた天気の間に岩や土にたまります。[4] の It is not a heavy storm but light or medium rain, … , that … は強調構文で、小さいしずくをいちばん多く飛ばすのは弱めの雨です。" },
+          { t: "when light rain begins after many dry days", ok: true, why: "2 か所を合わせます。[2] から、油は乾いた天気の間に岩や土にたまります。[4] の It is not a heavy storm but light or moderate rain, … , that … は強調構文で、小さいしずくをいちばん多く飛ばすのは弱めの雨です。" },
           { t: "when a heavy storm comes after many dry days", why: "not A but B の A と B を取り違えています。強い雨では、しずくが速すぎて泡ができません。" },
           { t: "when light rain begins after many wet days", why: "雨の強さは合っていますが、油がとどまるのは空気が湿るまでです。乾いた日が続いた後のほうが、においのもとがたまっています。" },
           { t: "when the ground has been dry for many days", why: "乾いているだけでは、においを飛ばすしずくがありません。においが上がるのは、水が落ちてからです。" } ] },
@@ -420,7 +422,7 @@ MICHI.add({
   ],
 
   niji: {
-    note: "共テの形では、要る一文を見つけて、合う選択肢を選びます。二次の和訳では、その一文の読み方を、自分の訳で全部見せます。このサイトで数えた 20 年分の下線部和訳 109 問では、代名詞や this の中身を決める問が約半分、挿入のある問が 3 問に 1 問ほどありました。訳す順は、いつも同じです。(1) 動詞を数えて骨組みを決める。(2) and、that、挿入の働きを決める。(3) this や they の中身を言葉にする。(4) 名詞を文にほどき、日本語の順に組みかえる。下の小問で練習してから、3 題に進んでください。「真ん中の青い点」では so が前に出た倒置と 3 つの並列、「予報は外れたのか」では名詞構文と、if any の仲間の if at all、「ツバメは冬、どこにいるのか」では離れた同格の that と、比較の the harder of the two が出てきます。どれも下線部が長いので、はじめは「骨組み」の段だけを解いてもかまいません。",
+    note: "共テの形では、要る一文を見つけて、合う選択肢を選びます。二次の和訳では、その一文の読み方を、自分の訳で全部見せます。このサイトで数えた 20 年分の下線部和訳 109 問では、代名詞や this の中身を決める問が約半分、挿入のある問が 3 問に 1 問ほどありました。訳す順は、いつも同じです。(1) 動詞を数えて骨組みを決める。(2) and、that、挿入の働きを決める。(3) this や they の中身を言葉にする。(4) 名詞を文にほどき、日本語の順に組みかえる。下の小問で練習してから、3 題に進んでください。「真ん中の青い点」では so が前に出た倒置と 3 つの並列、「予報は外れたのか」では名詞構文と、if any の仲間の if at all、「ツバメは冬、どこにいるのか」では離れた同格の that と、比較の the harder of the two が出てきます。どれも下線部が長いので、はじめは「骨組み」の段だけを解いてもかまいません。小問の終わりの 1 問では、二次と同じように、短い文章の中の下線部を読みます。",
     ids: ["chizu", "yohou", "tsubame"],
     bridge: [
       { type: "choice", q: "of talking がつながる語はどれですか。 The habit, common among people who live alone, of talking to the objects around them is often taken as a sign of loneliness, but those who have it tend to describe it as a way of keeping their thoughts in order.", to: 3, opts: [
@@ -443,11 +445,11 @@ MICHI.add({
         { t: "which wood から which month まで", why: "of の後ろに並ぶのは、which wood to cut と in which month の 2 つです。1 つ目の and が、それを結んでいます。" },
         { t: "had never から written down まで", why: "いちばん近いまとまりですが、and の後ろは that で始まっています。形がそろう相手をさがします。" },
         { t: "Only when the last から carpenters had died まで", why: "いつ気づいたのかを言うまとまりです。that で始まっていないので、形がそろいません。" } ] },
-      { type: "choice", q: "構造を決めてから、日本語の順に組みかえた訳として正しいものはどれですか。 My mother kept the receipt for the coat she had bought for my first winter in the city, a purchase my father thought foolish, in an envelope on which she had written the date and the words “warm enough.”", to: 8, opts: [
-        { t: "母は、都会で迎える私の初めての冬のために買ったコートの領収書を、封筒に入れて取っておいた。父は、その買い物をばかげていると思っていた。封筒には、母の字で、日付と「これで暖かい」という言葉があった。", ok: true, why: "骨組みは My mother kept the receipt in an envelope です。a purchase my father thought foolish は、買ったコートの言いかえなので、別の文に切っています。on which の which は an envelope です。" },
-        { t: "母は、都会で迎える私の初めての冬のために買ったコートを、領収書といっしょに封筒に入れて取っておいた。父は、その封筒をばかげていると思っていた。封筒には、母の字で、日付と「これで暖かい」という言葉があった。", why: "kept の目的語は the receipt で、for the coat はその説明です。a purchase は「買い物」なので、封筒の言いかえではありません。" },
-        { t: "母は、父がばかげていると思っていたコートを、都会で迎える私の初めての冬のために買い、領収書を封筒に入れた。父は、その封筒に、日付と「これで暖かい」という言葉を書いた。", why: "she had written なので、書いたのは母です。骨組みの動詞 kept（取っておいた）も訳に出ていません。" },
-        { t: "母は、都会で迎える自分の初めての冬のために買ったコートの領収書を、封筒に入れて取っておいた。父は、その買い物をばかげていると思っていた。封筒には、母の字で、日付と「これで暖かい」という言葉があった。", why: "my first winter は「私の初めての冬」です。だれの冬なのかを取り違えると、買った理由が変わります。" } ] }
+      { type: "choice", q: "下線部の訳として正しいものはどれですか。 The morning after my grandfather died, my grandmother walked to the end of the garden to tell his bees. She knocked on each of the wooden boxes where they lived and gave them the news in a low voice. In her village, people had always done so, for they believed that bees would leave a family that kept secrets from them. __This announcement, a strange sight to a city child like me, was, I now think, of more use to her than to the bees. Only after she had said the words to them was she able to say them to us.__", to: 8, opts: [
+        { t: "祖母がハチに祖父の死を知らせたことは、都会育ちの子どもだった私には不思議な光景だったが、今思えば、ハチよりも祖母自身の役に立っていた。祖母は、ハチに向かってその言葉を口にしてはじめて、私たちにもそれを言えるようになったのだ。", ok: true, why: "2 つの割り込みを外すと、This announcement was of more use to her than to the bees. が残ります。of use は「役に立つ」です。a strange sight … は This announcement の言いかえです。2 文目は倒置で、She was able to say them to us only after she had said the words to them. に戻ります。say の後ろの them は the words、文の途中の to them は「ハチに」です。" },
+        { t: "祖母がハチに祖父の死を知らせたことは、都会育ちの子どもだった私には不思議な光景だったが、今思えば、祖母よりもハチの役に立っていた。祖母は、ハチに向かってその言葉を口にしてはじめて、私たちにもそれを言えるようになったのだ。", why: "more … to her than to the bees は「ハチよりも祖母に」です。than の前と後ろが入れかわっています。" },
+        { t: "祖母がハチに祖父の死を知らせたことは、都会育ちの子どもだった私には不思議な光景だったが、今思えば、ハチよりも祖母自身の役に立っていた。祖母は、私たちに向かってその言葉を口にしてはじめて、ハチにもそれを言えるようになったのだ。", why: "Only after が連れているのは she had said the words to them だけです。先に言った相手は、ハチのほうです。" },
+        { t: "隠しごとをする家からはハチが出ていくという言い伝えは、都会育ちの子どもだった私には不思議なものだったが、今思えば、ハチよりも祖母自身の役に立っていた。祖母は、ハチに向かってその言葉を口にしてはじめて、私たちにもそれを言えるようになったのだ。", why: "This announcement の中身を取り違えています。announcement は「知らせること」で、gave them the news を受けています。a strange sight（不思議な光景）なので、私が見たことです。" } ] }
     ]
   },
 

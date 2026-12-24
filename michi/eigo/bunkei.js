@@ -235,105 +235,74 @@ MICHI.add({
   ],
 
   kyote: [
-    { id: "dougu", title: "道具を貸す図書館", min: 12,
+    { id: "dougu", title: "練習台になる散髪", min: 8,
       lead: [
-        "次のお知らせ、表、メールを読み、問いに答えなさい。設問も英語で書いてある。",
-        "Sophie is reading an email from Ren, a 17-year-old student, and a notice from the Green Street Tool Library.",
-        "**Notice: Green Street Tool Library (in the Town Library)**",
-        "Why buy a ladder for one afternoon? Borrow one from us!",
-        "(1) Anyone aged 16 or over with a town library card can borrow tools.",
-        "(2) The loan period for tools with a motor is three days. The loan period for all other tools is two weeks.",
-        "(3) First-time users of tools with a motor must take a free ten-minute safety lesson. The lessons start at 10:00 and 2:00 every Saturday.",
-        "(4) Please return all tools to a staff member at the desk. The box by the door is for books only.",
-        "**Email from Ren**",
-        "Hi Sophie,",
-        "Can you help me this Saturday? The leaves from the big tree behind my grandmother's house cover her garden every fall. There is only one rake in her shed, so I'm going to borrow two more from the tool library. I also want to borrow a leaf blower. My brother in Boston uses one at work, but I have never used a tool with a motor.",
-        "Today I went to the library with my card. A woman at the desk found me a place in the morning lesson this Saturday. I'll borrow everything after the lesson, so meet me in front of the library at 10:15.",
-        "The work will make us hungry, but you don't need to bring lunch. Grandma will make us her famous pumpkin soup.",
-        "Ren",
-        "（注）tool 道具　ladder はしご　loan period 貸し出しの期間　rake 落ち葉などを集める、熊手　shed 物置　leaf blower 風で落ち葉を集める機械　drill 穴を開ける機械" ],
-      table: { cap: "Tools and fees for one loan（この問題のために作った表）", head: ["Tool", "Motor", "Fee for one tool", "Number of tools"],
-        rows: [["Rake", "no", "free", "8"], ["Ladder", "no", "2 dollars", "2"], ["Drill", "yes", "3 dollars", "2"], ["Leaf blower", "yes", "5 dollars", "1"]] },
+        "You need a haircut before the school photos next Friday. Your friend Nina has sent you a notice from a hair school, with a message.",
+        "**Free Haircuts at Mill Street Hair School**",
+        "Our evening classes need models! A model sits in the chair, and a student cuts the model's hair for free.",
+        "(1) The haircut takes about two hours. Please keep your head still.",
+        "(2) The head teacher checks every haircut at the end. If she finds one side longer than the other, she finishes the haircut herself.",
+        "(3) There are no sinks in the classroom. Please wash your hair at home before you come.",
+        "(4) The students in each class practice only one style. Choose your day from the table, and call us by noon on that day.",
+        "**Message from Nina**",
+        "Hi! I was a model at this school last month. The boy with the scissors was more nervous than I was. His teacher showed him the same step three times! My mother found my new hair a little short, but I love it.",
+        "I know you want to keep your hair long, so choose your day carefully. And don't forget our band practice on Tuesday. It never ends before eight." ],
+      table: { cap: "Classes next week, 6:00–8:00 p.m.（この問題のために作った表）", head: ["Day", "Style", "Chairs left"],
+        rows: [["Monday", "short cuts, above the ears", "5"], ["Tuesday", "long hair, only the ends", "4"], ["Wednesday", "long hair, only the ends", "2"], ["Thursday", "short cuts, above the ears", "6"]] },
       qs: [
-        { type: "choice", q: "Who can borrow a ladder from the tool library?", to: 3, opts: [
-          { t: "a 16-year-old student with a town library card", ok: true, why: "規則 (1) の主語は Anyone aged 16 or over with a town library card です。Anyone に 2 つの説明が付いていて、「16 歳以上」と「町の図書館カードを持っている」の両方が要ります。" },
-          { t: "a 40-year-old visitor without a town library card", why: "年齢の条件だけを見ています。with a town library card も Anyone を説明しているので、カードも要ります。" },
-          { t: "a 15-year-old student with a town library card", why: "カードの条件だけを見ています。aged 16 or over は 16 歳以上なので、15 歳は入りません。" },
-          { t: "only a student who has taken the safety lesson", why: "規則 (3) の主語は First-time users of tools with a motor です。講習が要るのは、モーターの付いた道具を初めて使う人です。はしごにはモーターがありません。" } ] },
-        { type: "choice", q: "What does Ren say about his grandmother's garden?", to: 3, opts: [
-          { t: "Leaves lie all over it every fall.", ok: true, why: "The leaves (from the big tree) (behind my grandmother's house) cover her garden と区切ります。主語は The leaves、動詞は cover、目的語は her garden です。" },
-          { t: "It is in the shade of a tall house.", why: "cover のすぐ前にある house を主語にすると、こう読んでしまいます。house は behind のかたまりの中の名詞です。それに主語が house なら、covers になります。" },
-          { t: "A big tree fell on it last fall.", why: "tree は from のかたまりの中の名詞で、文の主語ではありません。fall はここでは「秋」という名詞です。" },
-          { t: "There are three rakes in it.", why: "There is only one rake in her shed とあります。熊手は物置に 1 本だけです。2 本は、これから借りるものです。" } ] },
-        { type: "choice", q: "Why does Ren have to take the safety lesson?", to: 2, opts: [
-          { t: "It will be his first time using a tool with a motor.", ok: true, why: "メールに I have never used a tool with a motor とあり、表では Leaf blower の Motor が yes です。規則 (3) の、初めて使う人に当たります。" },
-          { t: "His brother has never used a leaf blower.", why: "My brother (in Boston) uses one の one は a leaf blower です。兄（弟）は、仕事で使っています。使ったことがないのは Ren です。" },
-          { t: "He wants to borrow two rakes for his grandmother.", why: "表では、Rake の Motor は no です。熊手を借りるのに講習は要りません。" },
-          { t: "He is too young to borrow a leaf blower.", why: "Ren は 17 歳で、規則 (1) の条件に合っています。講習が要る理由は、年齢と関係がありません。" } ] },
-        { type: "choice", q: "What did the woman at the desk do for Ren?", to: 6, opts: [
-          { t: "She put him in the 10:00 lesson.", ok: true, why: "found me a place は S V O O で、「私に空きを見つけてくれた」です。me と a place はイコールになりません。morning lesson は、規則 (3) から 10:00 の回です。" },
-          { t: "She found him in front of the library.", why: "found me だけで切ると「私を見つけた」になります。その後ろに、前置詞なしで a place が続いていることに目を付けます。" },
-          { t: "She gave him a lesson on the same day.", why: "Ren が図書館に行ったのは today で、講習は this Saturday です。found me のすぐ後ろの目的語は a place で、a lesson ではありません。" },
-          { t: "She told him a good place to use the tools.", why: "a place (in the morning lesson) と続くので、この place は講習の「空き、席」です。道具を使う場所の話ではありません。" } ] },
-        { type: "num", q: "How much will Ren pay to borrow all the tools in his plan? Write the number.", ans: 5, tol: 0, unit: "dollars", to: 4,
-          traps: [[0, "熊手だけを数えています。I also want to borrow a leaf blower ともあります。"], [2, "2 ドルは、はしごの料金です。Ren がメールで借りると言っているのは、熊手と leaf blower です。"], [10, "leaf blower は 1 台だけです。two more は、直前の文の rake を受けています。"], [7, "はしごの 2 ドルを足しています。はしごは、お知らせの例に出ているだけです。"]],
-          after: "borrow の目的語を集めます。two more（熊手 2 本）は無料、a leaf blower は 1 台だけで 5 ドルです。合わせて 5 ドルになります。" },
-        { type: "choice", q: "Which is true about Ren's tools after this Saturday?", to: 3, opts: [
-          { t: "He can keep the rakes longer than the leaf blower.", ok: true, why: "規則 (2) の 2 つの文は、どちらも The loan period が主語です。(for tools with a motor) なら 3 日、(for all other tools) なら 2 週間です。熊手にはモーターがないので、2 週間借りられます。" },
-          { t: "He can keep all the tools for two weeks.", why: "all other tools の other を読み落としています。モーターの付いた道具を除いた、残り全部という意味です。" },
-          { t: "He must return the rakes within three days.", why: "3 日なのは tools with a motor です。with a motor が tools を説明していることを見落とすと、すべての道具が 3 日だと読んでしまいます。" },
-          { t: "He must put the leaf blower in the box by the door.", why: "The box (by the door) is for books only とあります。道具は、受付の職員に返します。" } ] },
-        { type: "choice", q: "What does Ren tell Sophie about lunch?", to: 6, opts: [
-          { t: "His grandmother will cook for them.", ok: true, why: "Grandma will make us her famous pumpkin soup は、us と soup がイコールにならない S V O O です。「私たちに自慢のかぼちゃスープを作ってくれる」です。" },
-          { t: "His grandmother will be very hungry.", why: "make us hungry の us は、Ren と Sophie です。us＝hungry の関係で、おなかがすくのは働く 2 人です。" },
-          { t: "Sophie should make some soup for them.", why: "you don't need to bring lunch とあります。Sophie は何も持って行かなくてよいのです。make の主語は Grandma です。" },
-          { t: "They will buy lunch near the library.", why: "図書館の前は、10:15 に待ち合わせる場所です。昼食は、おばあさんがスープを作ってくれます。" } ] }
+        { type: "choice", q: "What does the head teacher do?", to: 6, opts: [
+          { t: "She fixes a haircut when the two sides are different.", ok: true, why: "finds one side longer than the other は、one side＝longer の関係の S V O C です。「片側がもう片側より長いとわかったら」、先生が自分で仕上げます。" },
+          { t: "She looks for models with one long side and one short side.", why: "find を「さがす」と読んでいます。longer は one side の様子を表す補語なので、この find は「〜だとわかる」です。" },
+          { t: "She cuts the model's hair first, and then a student finishes it.", why: "順番が逆です。A student cuts the model's hair とあり、先生が見るのは at the end（最後）です。" },
+          { t: "She teaches the models how to cut their own hair.", why: "models は、いすに座って切ってもらう人です。習っているのは students です。" } ] },
+        { type: "choice", q: "What should models do?", to: 7, opts: [
+          { t: "Come to the school with clean hair.", ok: true, why: "There are no sinks in the classroom は「教室には流しが 1 つもない」です。髪を洗えないので、家で洗ってから来るように頼んでいます。" },
+          { t: "Wash their hair in the classroom.", why: "There are no sinks の no を見落としています。主語の sinks が「1 つもない」と言っている文です。" },
+          { t: "Keep looking at the student's hands.", why: "keep your head still は、your head＝still（動かない）の関係で、「頭を動かさないで」です。どこを見るかは書かれていません。" },
+          { t: "Call the school two days before the class.", why: "by noon on that day とあります。電話をするのは、選んだ日の正午までです。two は、散髪にかかる時間の数です。" } ] },
+        { type: "choice", q: "What does Nina say about her visit to the school?", to: 3, opts: [
+          { t: "The student was not calm when he cut her hair.", ok: true, why: "The boy (with the scissors) was more nervous と区切ります。主語は The boy で、はさみを持った男の子が、Nina よりも緊張していました。" },
+          { t: "The scissors made her very nervous.", why: "was のすぐ前の scissors を主語にした読みです。scissors は with のかたまりの中の名詞です。複数なので、主語なら were になります。" },
+          { t: "The teacher showed her the same step three times.", why: "showed him の him は、The boy です。S V O O の「だれに」は、Nina でなく男の子です。" },
+          { t: "Her mother liked her new hair better than she did.", why: "My mother found my new hair a little short は、my new hair＝a little short の関係です。母は「少し短い」と思い、Nina は気に入っています。" } ] },
+        { type: "choice", q: "Which is the best day for you?", to: 6, opts: [
+          { t: "Monday", why: "表では、耳より上まで切る短い髪の日です。you want to keep your hair long とあり、あなたは髪を長いままにしておきたいのです。" },
+          { t: "Tuesday", why: "切り方は合いますが、バンドの練習があります。It never ends before eight なので、6 時からの授業には出られません。" },
+          { t: "Wednesday", ok: true, why: "keep your hair long は your hair＝long の関係で、「髪を長いままにしておく」です。毛先だけを切る火曜日と水曜日のうち、火曜日はバンドの練習と重なるので、水曜日が残ります。" },
+          { t: "Thursday", why: "金曜日の写真には間に合いますが、短く切る日です。髪を長いままにしておくことができません。" } ] }
       ] },
 
-    { id: "retsu", title: "まっすぐに並ぶ木", min: 13,
+    { id: "retsu", title: "くぎを 1 本だけ売る店", min: 9,
       lead: [
-        "次の説明文を読み、問いに答えなさい。設問も英語で書いてある。",
-        "**Trees in a Straight Line**",
-        "[1] In some old, wet forests on the west coast of North America, visitors sometimes find several tall trees in an almost straight line. Nobody planted them there. The reason for the line is a dead tree.",
-        "[2] The ground in these forests is dark, and thick moss covers it. The tall trees drop a great number of tiny seeds. The tiny young trees in the moss get little light, and most of them soon die. The trunk of a fallen tree, however, gives young trees a better place. It is higher than the moss around it. Its soft old wood stays wet and slowly gives them water and food. For this reason, people call a fallen tree like this a \"nurse log.\"",
-        "[3] The roots of the strongest young trees on the log grow down its sides and, after many years, reach the ground. The log under them slowly becomes softer and smaller, and at last it disappears. The trees stay in their line, and the empty space under their roots shows us the position of the old log.",
-        "[4] You may find a fallen tree ugly. In these forests, however, it is a home for new life. The death of one tree gives many others a start.",
-        "（注）moss コケ　seed 種　trunk 木の幹　nurse 世話をする人、看護師　log 丸太　root 根　position 位置" ],
+        "Your group is going to give a short presentation about small stores. You are reading an article from a town magazine.",
+        "**One Nail, Please**",
+        "The big home center outside Easton sells nails in boxes of one hundred. On Station Street, there is a small store with a different idea. Mr. Bell sells his nails one by one, for two cents each. A woman with a loose chair leg needs only one screw, and Mr. Bell finds her the right one in a minute.",
+        "The drawers along the back wall of the store hold about four thousand kinds of nails, screws, and other small parts. There are no labels on them. “My father left me the store,” Mr. Bell says, “but he didn't leave me a list.” The location of every part is in Mr. Bell's head.",
+        "Customers often bring him broken things from home. He never calls a question silly. Last week, a girl with a small metal ring in her hand walked in and asked, “What is this?” It was a part of her grandmother's lamp. Mr. Bell drew her a picture of the lamp and showed her the place for the ring. She went home and fixed the lamp herself. The store made no money from her visit.",
+        "Why do people still come to this store? I asked sixty customers for their main reason. Their answers are in the table. The low prices of the big store do not worry Mr. Bell. “A box of nails never asks you about your chair,” he says. Good advice is the best thing in his store, and you will not find it on any shelf." ],
+      table: { cap: "Main reasons of the sixty customers（店と数は、この問題のために作ったもの）", head: ["Reason", "Customers"],
+        rows: [["I can get good advice.", "33"], ["I can buy just one.", "16"], ["It is near my home.", "8"], ["The prices are low.", "3"]] },
       qs: [
-        { type: "choice", q: "Why do the tall trees in paragraph [1] stand in a line?", to: 2, opts: [
-          { t: "They started their lives on the same fallen tree.", ok: true, why: "The reason (for the line) is a dead tree とあり、[2] と [3] がその中身です。倒れた 1 本の木の上で育ったので、その木があった所に沿って並んでいます。" },
-          { t: "People planted them in a line many years ago.", why: "Nobody planted them there とあります。主語が Nobody なので、「植えた人はだれもいない」という意味です。" },
-          { t: "A falling tree pushed them into a line.", why: "a dead tree が並んだ理由ですが、押したとは書かれていません。[2] の gives young trees a better place が、倒れた木のしたことです。" },
-          { t: "The moss grew only along a straight line.", why: "[2] に thick moss covers it とあります。it は The ground で、コケは地面をおおっています。" } ] },
-        { type: "choice", q: "Why do most of the young trees on the ground soon die?", to: 3, opts: [
-          { t: "They do not get enough light.", ok: true, why: "The tiny young trees (in the moss) get little light と区切ります。光をほとんど得られないのは、若い木です。a の付かない little は「ほとんどない」という意味です。" },
-          { t: "The moss around them does not get enough light.", why: "get のすぐ前の moss を主語にした読みです。moss は in のかたまりの中の名詞なので、主語になりません。" },
-          { t: "The old trees around them take all their water.", why: "本文に、水を取り合うという話はありません。water が出てくるのは、倒れた木が若い木に水と養分を与えるという文です。" },
-          { t: "Seeds from the tall trees fall on them.", why: "the tall trees drop a great number of tiny seeds とありますが、これは若い木がどこから来るのかを述べた文です。枯れる理由ではありません。" } ] },
-        { type: "multi", q: "According to paragraph [2], what does the trunk of a fallen tree give young trees? Choose all the correct answers.", to: 6, opts: [
-          { t: "water", ok: true, why: "Its soft old wood … slowly gives them water and food とあります。them は young trees で、water and food が「何を」に当たります。" },
-          { t: "food", ok: true, why: "Its soft old wood … slowly gives them water and food とあります。gives them water and food は S V O O で、them は young trees です。" },
-          { t: "a place above the moss", ok: true, why: "It is higher than the moss around it とあります。It は The trunk です。コケより高いので、光が届きやすくなります。" },
-          { t: "a lot of new seeds", why: "種を落とすのは the tall trees です。The tall trees drop a great number of tiny seeds の動詞は drop で、その前が主語です。" },
-          { t: "shade from the sun", why: "この森の地面はもともと暗く、光が足りません。日かげがほしいという話は、本文にありません。" } ] },
-        { type: "order", q: "Put these events in the order in which they happen.", to: 3,
-          items: ["An old tree falls.", "Young trees start to grow on the fallen tree.", "The roots of the young trees reach the ground.", "The fallen tree disappears."],
-          why: "[2] で木が倒れて若い木の育つ場所になり、[3] で根が地面に届き、その後に丸太がなくなります。The roots … grow down … and … reach the ground では、主語 The roots に動詞が 2 つ付いています。at last it disappears の it は The log です。reach は、前置詞なしで the ground を目的語に取っています。" },
-        { type: "choice", q: "What can we learn from the empty space under the roots?", to: 6, opts: [
-          { t: "where the old log was", ok: true, why: "shows us the position (of the old log) は S V O O です。us が「だれに」、the position が「何を」に当たります。" },
-          { t: "how tall the old tree was", why: "shows us の後ろの目的語は the position（位置）です。木の高さのことは書かれていません。" },
-          { t: "where new seeds will fall", why: "the position (of the old log) とあるので、昔あった丸太の位置です。これから種が落ちる場所の話ではありません。" },
-          { t: "why the roots are so strong", why: "strongest は、根が地面まで届く木を説明する語です。すき間が、根の強さの理由を示すわけではありません。" } ] },
-        { type: "choice", q: "What does the first sentence of paragraph [4] mean?", to: 6, opts: [
-          { t: "You may think that a fallen tree does not look nice.", ok: true, why: "a fallen tree＝ugly の関係で、S V O C です。find は「〜だと思う」という意味になります。" },
-          { t: "You may discover an ugly tree on the ground.", why: "find を「見つける」と読んでいます。「醜い倒木を見つける」なら、an ugly fallen tree と、ugly が名詞の前に来ます。" },
-          { t: "You may make the forest ugly if a tree falls.", why: "文の動詞は find で、make ではありません。木が倒れて森が醜くなるとは書かれていません。" },
-          { t: "You may not be able to find any fallen trees.", why: "may は「〜かもしれない」で、この文に not はありません。" } ] },
-        { type: "choice", q: "Which sentence best gives the main point of the passage?", to: 3, opts: [
-          { t: "In some forests, dead trees help new trees grow.", ok: true, why: "[1] の The reason is a dead tree、[2] の gives young trees a better place、[4] の The death (of one tree) gives many others a start が、同じことを言っています。" },
-          { t: "In some forests, moss gives young trees a good home.", why: "a home for new life の主語は it、つまり a fallen tree です。コケの中の若い木は、ほとんどが枯れます。" },
-          { t: "Workers should plant young trees in straight lines.", why: "まっすぐな列は、だれも植えていないのにできたものです。植え方をすすめる文ではありません。" },
-          { t: "Fallen trees are ugly, so we should take them away.", why: "[4] の 1 文目だけを取った読みです。次の文の however の後ろで、新しい命の家だと述べています。" } ] }
+        { type: "choice", q: "How does Mr. Bell find the right part for a customer?", to: 2, opts: [
+          { t: "He remembers where each part is.", ok: true, why: "The location（場所）が主語の中心で、The location (of every part) is (in Mr. Bell's head) と区切ります。「どの部品の場所も、Mr. Bell の頭の中にある」、つまり全部覚えています。" },
+          { t: "He reads the labels on the drawers.", why: "There are no labels on them とあります。them は The drawers で、札は 1 枚も付いていません。" },
+          { t: "He looks at a list from his father.", why: "he didn't leave me a list とあります。父が残したのは店で、一覧は残していません。" },
+          { t: "He asks the big store about it.", why: "大きな店は、くぎを箱で売る店として比べられているだけです。たずねる話はありません。" } ] },
+        { type: "choice", q: "What did Mr. Bell do for the girl with the ring?", to: 6, opts: [
+          { t: "He helped her understand where the ring should go.", ok: true, why: "drew her a picture of the lamp も showed her the place for the ring も S V O O です。ランプの絵をかいて、輪の入る場所を教えました。" },
+          { t: "He drew a picture of the girl with her lamp.", why: "drew her だけで切ると「彼女をかいた」になります。後ろに a picture of the lamp が続くので、「彼女に、ランプの絵をかいてあげた」です。" },
+          { t: "He fixed the lamp for her grandmother.", why: "fixed the lamp の主語は She、つまり女の子です。herself は「自分で」です。" },
+          { t: "He sold her a new part for the lamp.", why: "輪は、女の子が手に持ってきた物です。The store made no money とあるので、何も売っていません。" } ] },
+        { type: "choice", q: "Which is the writer's opinion, not a fact?", to: 5, opts: [
+          { t: "Good advice is the best thing in Mr. Bell's store.", ok: true, why: "the best は、よいか悪いかの判断を表す語です。Good advice＝the best thing だというのは、書き手の考えです。" },
+          { t: "Mr. Bell sells his nails for two cents each.", why: "いくらで売っているかは、店に行けば確かめられる事実です。" },
+          { t: "The big store sells nails in boxes of one hundred.", why: "売り方を述べた事実です。よいか悪いかは言っていません。" },
+          { t: "More than half of the sixty customers come for advice.", why: "表では 60 人のうち 33 人です。数えた結果なので、事実です。" } ] },
+        { type: "choice", q: "Your group made four notes for the presentation. Which one is wrong and should be removed?", to: 3, opts: [
+          { t: "Mr. Bell worries about the big store's low prices.", ok: true, why: "The low prices (of the big store) do not worry Mr. Bell の動詞は worry で、ここでは「〜を心配させる」という他動詞です。安い値段は、Mr. Bell を心配させていません。このメモは本文と逆です。" },
+          { t: "Mr. Bell never tells customers that their questions are silly.", why: "本文と合います。He never calls a question silly は a question＝silly の関係で、「質問をばかげていると言うことは、決してない」です。" },
+          { t: "Only a few customers come mainly for low prices.", why: "本文の表と合います。The prices are low. と答えたのは、60 人のうち 3 人です。" },
+          { t: "Mr. Bell got the store from his father.", why: "本文と合います。My father left me the store は S V O O で、「父は私に店を残した」です。" } ] }
       ] }
   ],
 

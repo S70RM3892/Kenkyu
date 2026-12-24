@@ -90,7 +90,7 @@ MICHI.add({
         "Cats will sleep in the warmest place in the house.（猫は、家でいちばん暖かい所で寝るものだ）のように、will は、いつもそうする**習性**も表します。",
         "Will you help me?（手伝ってくれる？）は、相手の意志を聞いて頼む言い方です。Would you help me? のほうが丁寧です。",
         "昔くり返したことは、**would** で言えます。When I was small, my father would take me fishing on Sundays.（小さいころ、父はよく日曜日に釣りに連れていってくれたものだ）です。昔の話だとわかる語句や文があるときに使います。",
-        "時制の単元で習った **used to** も、昔くり返したことに使えます。違いは状態です。There used to be a bookstore here.（昔、ここに本屋があった）や I used to be shy.（昔は内気だった）のような昔の状態には、used to を使い、ふつう would は使いません。used to には、ふつう「今は違う」という意味も入ります。",
+        "時制の単元で習った **used to** も、昔くり返したことに使えます。違いは状態です。I used to be shy.（昔は内気だった）や We used to live near the sea.（昔は海の近くに住んでいた）のような昔の状態には、used to を使い、ふつう would は使いません。used to には、ふつう「今は違う」という意味も入ります。",
         "used to の否定は I didn't use to like fish.（昔は魚が好きではなかった）です。be used to 〜ing は「〜することに慣れている」で、別の言い方です。準動詞の単元で学びます。" ],
       ex: { q: "（　）に、would と used to の両方が入るか、used to だけが入るかを答えなさい。 (1) When we were children, we (　) swim in the river every summer. (2) That building (　) be a hospital.",
         steps: [
@@ -362,7 +362,7 @@ MICHI.add({
     ["「〜したほうがいいですよ」と先生にすすめるつもりで You had better 〜 と言う", "had better には「しないと困ったことになる」という警告の気持ちが入ります。すすめるなら You should 〜 とします。", 3],
     ["should have＋過去分詞を「〜するべきだ」と訳す", "過去のことです。「〜するべきだったのに、しなかった」「〜すればよかった」と訳します。", 7],
     ["「昨日、終電に乗ることができた」を I could catch the last train yesterday. と書く", "昔のある 1 回に実際にできたことには、was able to や managed to を使います。", 1],
-    ["「昔、ここに池があった」を There would be a pond here. と書く", "昔の状態に would は使いません。There used to be a pond here. とします。", 4],
+    ["「父は、昔は髪が長かった」を My father would have long hair. と書く", "昔の状態に would は使いません。My father used to have long hair. とします。", 4],
     ["must have been を「〜だった」、may be を「〜だ」と訳す", "話し手の判断が消えています。「〜だったに違いない」「〜かもしれない」と、文の終わりに出します。", 6],
     ["He suggested me to go. と書く", "suggest の後ろに「人＋to 〜」は置けません。「人が〜するように」は that の節で言い、He suggested that I go. か He suggested that I should go. です。", 8]
   ]

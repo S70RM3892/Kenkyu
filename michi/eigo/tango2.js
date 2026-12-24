@@ -69,8 +69,8 @@ FIGS.kotobairekko = host => make(host, { id: "kotobairekko", label: "食べ物�
 FIG_TASKS.kotobairekko = ["「買った」のまま、本文を vegetables にして、選択肢を food と carrots に替える。言えるのはどちらかを予想する", "「買わなかった」に替えて、同じ 2 つを試す。言える向きが、なぜ逆になるかを説明する"];
 
 /* 共テ 2 の資料 B */
-const NINZUU = { cap: "Source B　People counted on six streets, 11 p.m.–4 a.m., one Thursday night", t: "通りを歩いていた人の数の棒グラフ。午後11時から12時 410人、12時から1時 96人、1時から2時 38人、2時から3時 17人、3時から4時 14人",
-  draw: z => z.svg(320, 196, z.line(20, 160, 310, 160, "bold"), ...[["11–12", 410], ["12–1", 96], ["1–2", 38], ["2–3", 17], ["3–4", 14]].flatMap(([t, n], i) => { const X = 28 + i * 56, H = n * .31; return [z.rect(X, 160 - H, 40, H, "area"), z.rect(X, 160 - H, 40, H), z.text(X + 20, 160 - H - 12, String(n), "middle"), z.text(X + 20, 178, t, "middle")]; })) };
+const SHOKKI = { cap: "Source B　Dishes (plates, bowls, and glasses) on each student's tray at lunch, one Tuesday, 400 students", t: "昼食のお盆に食器をいくつのせていたかの棒グラフ。1 つが48人、2 つが187人、3 つが121人、4 つが32人、5 つ以上が12人",
+  draw: z => z.svg(320, 196, z.line(20, 160, 310, 160, "bold"), ...[["1", 48], ["2", 187], ["3", 121], ["4", 32], ["5+", 12]].flatMap(([t, n], i) => { const X = 28 + i * 56, H = n * .68; return [z.rect(X, 160 - H, 40, H, "area"), z.rect(X, 160 - H, 40, H), z.text(X + 20, 160 - H - 12, String(n), "middle"), z.text(X + 20, 178, t, "middle")]; })) };
 
 const kumi = (i, use) => [`${KUMI2[i].n}\n${KUMI2[i].w.map(([a, b]) => `**${a}** ${b}`).join("\n")}`, use];
 
@@ -389,51 +389,51 @@ MICHI.add({
           { t: "She is sorry that she did not buy a new pair of socks.", why: "いつも気分よく帰る、と言っています。後悔は書かれていません。" } ] }
       ] },
 
-    { id: "gaitou", title: "夜中の街灯", min: 13,
+    { id: "gaitou", title: "食堂のお盆", min: 13,
       lead: [
-        "In your English class, you are going to write an essay on this question: **“Should our town turn off half of its streetlights after midnight?”** You will follow three steps.",
+        "In your English class, you are going to write an essay on this question: **“Should our school cafeteria stop using trays?”** At your cafeteria, students pay one price and can take as much food as they like. You will follow three steps.",
         "**Step 1: Read five opinions about the question.**",
-        "**Ms. Okada, nurse:** My work ends at two in the morning, and I walk home along the river. Another nurse gave up the same job because she did not like that walk. For the town, the lamps may be just a line on an electricity bill. For those of us who work while others sleep, they make the job possible. Do not save money at our cost.",
-        "**Mr. Reed, taxi driver:** People believe that more light always means fewer accidents. After twenty years of driving at night, I doubt it. What troubles my eyes is a sudden change from a bright corner to a dark one. When half the lamps on Hill Road were broken last spring, I drove more slowly, and so did everyone else. With the money we save, the town could finally repaint the lines on its roads.",
-        "**Ms. Hale, biology teacher:** On summer nights, hundreds of insects fly around the lamp outside my window until they can fly no more. They should be out in the fields, visiting flowers and feeding the birds. Fewer lamps would help them. The lower electricity bill would help us, too: the town could plant the trees that it promised for the station square.",
-        "**Mr. Sato, shop owner:** Thieves broke into my shop twice last year, both times under a bright lamp, so I do not expect lamps to stop them. Customers are a different matter. The noodle shop and the hotel are open until late, and their guests walk along my street. A dark street tells them, “We are closed. Go home.”",
-        "**Lily, high school student:** Last fall our club rode a bus for an hour to look at the stars. My grandmother says that she used to see the same stars from our roof. I would love that. But my brother comes home late from his part-time job, and I would worry about him. I cannot decide.",
-        "**Step 2: Take a position.**　You have decided to write that the town **should** turn off half of its streetlights after midnight.",
+        "**Mr. Grant, cook:** A tray is like an open invitation. Students put soup, a salad, and two desserts on it because there is room, not because they are hungry. Every afternoon I throw away cake that nobody has touched. With only a plate in their hands, they would stop and ask themselves, “Do I really need this?” We would not have to wash the trays, either, and that would save a lot of hot water.",
+        "**Ms. Ruiz, art teacher:** Since my illness, my hands have not been steady. A tray catches the soup that I spill, and it lets me carry my whole lunch at once. Without one, I would have to go back and forth three times or ask for help every single day. People here are kind, and nobody would refuse. But having to ask is a burden, and people with steady hands rarely think about it.",
+        "**Mr. Bell, cleaner:** Some people say that students will be more careful if they have no trays. I doubt it. Hungry people do not walk slowly. What falls on a tray does not fall on the floor. Now imagine four hundred students walking across the room with bowls of soup in their hands. A machine washes the trays in ten minutes. There is no machine for the floor. There is only me, and I am sixty-three.",
+        "**Kota, student:** One day in June, all the trays were borrowed for the school festival. I carried one plate to my seat, ate everything on it, and went back only for some fruit. On other days I take four dishes at once, and something always goes to waste. The line was shorter, too, because nobody was waiting for a clean tray. I was against the idea before that day. Now I am for it.",
+        "**Sara, student:** Our tables are just big enough for four trays. Without trays, six of us could eat together, and I would love that. But on Wednesdays first-year students have only twenty minutes for lunch, and going back for a second dish takes time. Some of them might simply eat less. I can see good points on both sides, so I have not made up my mind.",
+        "**Step 2: Take a position.**　You have decided to write that the cafeteria **should** stop using trays.",
         "**Step 3: Make an outline, using Sources A and B.**",
-        "Reason 1: (Your main argument from Step 2)\nReason 2: Street lighting can harm wildlife. (Source A)\nReason 3: Late at night, very few people walk on the streets. (Source B)",
-        "**Source A**　In the south of England, researchers counted caterpillars, the young of moths, on roadside plants. They compared places under streetlights with similar places that had no lamps. In rows of bushes, the lit places had 47% fewer caterpillars than the dark ones. In the grass beside the road, they had 33% fewer. The difference was greater under new white lamps than under old yellow ones. One likely reason, the researchers say, is that moths lay fewer eggs where it is bright. Because many birds feed caterpillars to their young, the loss may not stop with moths. All the lamps in the study stayed on until morning, so it does not tell us what happens when lamps are turned off for part of the night.",
-        NINZUU,
-        "(Source A is based on D. H. Boyes and others, Science Advances, 2021. The town, the people, and Source B were made up for this exercise.)" ],
+        "Reason 1: (Your main argument from Step 2)\nReason 2: The kitchen will have fewer dishes to wash. (Source A)\nReason 3: Most students can carry their lunch without a tray. (Source B)",
+        "**Source A**　In 2009, researchers studied a university dining hall in the United States where people could eat as much as they wanted. Over six days, trays were taken away at some meals but not at others. The researchers counted the dirty dishes and weighed the food that people had left. With trays, people left about 111 grams of food each. Without trays, they left about 76 grams. They also used 27% fewer dishes. One possible reason is that, without a tray, people must make a second trip if they want more, and many decide that they do not. The study covered only six days, however, so it does not tell us whether people would slowly return to their old habits.",
+        SHOKKI,
+        "(Source A is based on K. Kim and S. Morawski, Journal of Hunger & Environmental Nutrition, 2012. The school, the people, and Source B were made up for this exercise.)" ],
       qs: [
-        { type: "choice", q: "Both Ms. Okada and Mr. Sato mention that ＿＿.", to: 6, opts: [
-          { t: "some people are on the streets late at night, and lamps matter to them", ok: true, why: "夜中に帰る看護師と、遅くまで開いている店の客です。具体的な人は違いますが、「夜遅くに明かりの要る人がいる」という点が同じです。" },
-          { t: "thieves are more likely to break into shops when the streets are dark", why: "どろぼうの話をするのは Mr. Sato だけです。しかも、明るい所でも入られたと言っています。" },
-          { t: "the town pays too much attention to its electricity bill", why: "電気代に触れているのは Ms. Okada だけです。" },
-          { t: "shops and hotels should not stay open until late", why: "店とホテルの話は Mr. Sato だけです。閉めるべきだとは言っていません。" } ] },
-        { type: "choice", q: "Mr. Reed says, “I doubt it.” What does he doubt?", to: 4, opts: [
-          { t: "Brighter streets are always safer.", ok: true, why: "it は、前の文の more light always means fewer accidents を受けます。それを「そうではないだろう」と言っています。" },
-          { t: "Sudden changes in light trouble drivers' eyes.", why: "Mr. Reed が自分で感じていることです。疑ってはいません。" },
-          { t: "Drivers went slowly when the lamps on Hill Road were broken.", why: "実際に見たこととして話しています。" },
-          { t: "The lines on the town's roads need to be painted again.", why: "Mr. Reed がしてほしいことです。疑っているなら、逆になります。" } ] },
-        { type: "choice", q: "For Reason 1, you want to use an argument that two people share. [ア] both support your position, and they share argument [イ].\n① The town could use the saved money for something useful.\n② Drivers would be more careful on dark roads.\n③ Insects would be able to live in a better way.\n④ People could see the stars from their own homes.\nChoose the best combination for [ア] and [イ].", cols: ["ア", "イ"], to: 6,
+        { type: "choice", q: "Both Ms. Ruiz and Mr. Bell mention that ＿＿.", to: 6, opts: [
+          { t: "trays are useful when food or drink is spilled", ok: true, why: "Ms. Ruiz は A tray catches the soup that I spill、Mr. Bell は What falls on a tray does not fall on the floor と言っています。言葉は違いますが、「こぼれた物をお盆が受け止める」という点が同じです。" },
+          { t: "carrying lunch without a tray would take several trips", why: "何度も往復する話をするのは、Ms. Ruiz だけです。" },
+          { t: "the machine in the kitchen washes trays quickly", why: "お盆を洗う機械の話をするのは、Mr. Bell だけです。" },
+          { t: "people at the school do not like to help others", why: "Ms. Ruiz は People here are kind, and nobody would refuse. と言っています。逆の内容です。" } ] },
+        { type: "choice", q: "Mr. Bell says, “I doubt it.” What does he doubt?", to: 4, opts: [
+          { t: "Without trays, students would carry their food more carefully.", ok: true, why: "it は、前の文の students will be more careful if they have no trays を受けます。それを「そうではないだろう」と言っています。" },
+          { t: "Without trays, students would drop more food on the floor.", why: "Mr. Bell 自身の考えに近い内容です。doubt は「そうではないと思う」なので、向きが逆です。" },
+          { t: "The trays can be washed by a machine in ten minutes.", why: "事実として話していることです。疑ってはいません。" },
+          { t: "Students would carry bowls of soup across the room.", why: "お盆がなくなれば起きることとして、思いうかべるように言っています。" } ] },
+        { type: "choice", q: "For Reason 1, you want to use an argument that two people share. [ア] both support your position, and they share argument [イ].\n① Students would take only as much food as they can eat.\n② Students would not have to wait so long in line.\n③ The kitchen would need less hot water.\n④ More friends could eat together at one table.\nChoose the best combination for [ア] and [イ].", cols: ["ア", "イ"], to: 6,
           opts: [
-            { t: ["Mr. Reed and Ms. Hale", "①"], ok: true, why: "2 人とも賛成です。道の線を引き直す、駅前に木を植える、という別々の例は、どちらも「うかせたお金を役に立つことに使う」とまとめられます。" },
-            { t: ["Mr. Reed and Ms. Hale", "②"] },
-            { t: ["Mr. Reed and Ms. Hale", "③"] },
-            { t: ["Ms. Hale and Lily", "①"] },
-            { t: ["Ms. Hale and Lily", "③"] },
-            { t: ["Ms. Hale and Lily", "④"] } ],
-          traps: [["ア", "Ms. Hale and Lily", "Lily は I cannot decide と言っています。星は見たいけれど、兄を心配していて、賛成とは決めていません。"], ["イ", "②", "運転手がゆっくり走る話をするのは、Mr. Reed だけです。"], ["イ", "③", "虫の話をするのは、Ms. Hale だけです。"], ["イ", "④", "星の話をするのは、Lily だけです。"]] },
+            { t: ["Mr. Grant and Kota", "①"], ok: true, why: "2 人とも賛成です。Mr. Grant は「本当に要るかを考えるようになる」、Kota は「1 皿を全部食べ、果物だけを取りに戻った」と言っています。どちらも「食べられる分だけを取る」とまとめられます。" },
+            { t: ["Mr. Grant and Kota", "②"] },
+            { t: ["Mr. Grant and Kota", "③"] },
+            { t: ["Kota and Sara", "①"] },
+            { t: ["Kota and Sara", "②"] },
+            { t: ["Kota and Sara", "④"] } ],
+          traps: [["ア", "Kota and Sara", "Sara は I have not made up my mind と言っています。大勢で座りたいけれど、昼休みの短い生徒を心配していて、賛成とは決めていません。"], ["イ", "②", "列が短かったと言うのは、Kota だけです。"], ["イ", "③", "お湯の話をするのは、Mr. Grant だけです。"], ["イ", "④", "1 つの机に大勢で座る話をするのは、Sara だけです。"]] },
         { type: "choice", q: "Based on Source A, which is the best sentence for Reason 2?", to: 8, opts: [
-          { t: "In one study, bushes under streetlights had only about half as many caterpillars as dark ones, and this may affect birds, too.", ok: true, why: "47% fewer を about half as many と言いかえ、the loss may not stop with moths を may affect birds と言いかえています。may の強さも同じです。" },
-          { t: "In one study, the number of caterpillars rose by about half when the streetlights near the bushes were turned off after midnight.", why: "調べたのは、朝までついている街灯だけです。途中で消したらどうなるかは分からない、と書いてあります。" },
-          { t: "In one study, new white lamps were better for caterpillars than old yellow ones, so towns should change their lamps at once.", why: "向きのずれです。白い新しい街灯のほうが、差が大きくなりました。" },
-          { t: "In one study, moths laid most of their eggs near bright lamps, and as a result, birds could not find enough caterpillars.", why: "向きのずれです。明るい所では、産む卵が少ないと考えられています。" } ] },
+          { t: "In one study, people without trays used only about three-quarters as many dishes as people with trays.", ok: true, why: "27% fewer を about three-quarters as many と言いかえています。100 から 27 を引くと 73 で、4 分の 3 に近い数です。洗う食器が減る、という理由を直に支えます。" },
+          { t: "In one study, people without trays left about one-third less food on their plates than people with trays.", why: "111 g から 76 g なので、数の読みは合っています。しかし、残した食べ物の話で、洗う食器の数を言っていません。" },
+          { t: "In one study, people without trays made more trips to get food, so they used more dishes than people with trays.", why: "向きのずれです。食器は 27% 減りました。もう 1 度取りに行くのをやめる人が多いことが、考えられる理由として書いてあります。" },
+          { t: "One study shows that people keep using fewer dishes for many years after a dining hall stops using trays.", why: "足しすぎです。調べたのは 6 日間だけで、その後どうなるかは分からない、と書いてあります。" } ] },
         { type: "choice", q: "Based on Source B, which is the best sentence for Reason 3?", to: 8, opts: [
-          { t: "From one to two o'clock, there were less than one-tenth as many people as in the hour before midnight.", ok: true, why: "38 人は、410 人の 10 分の 1（41 人）より少ない数です。夜中に歩く人がとても少ないことを、数で支えています。" },
-          { t: "In the hour before midnight, more than four hundred people were walking on the six streets.", why: "数の読みは合っていますが、人が多い時間の話です。「夜遅くは人が少ない」という理由を支えません。" },
-          { t: "From midnight to one o'clock, there were about half as many people as in the hour before.", why: "96 人は、410 人の 4 分の 1 より少ない数です。半分ではありません。" },
-          { t: "From three to four o'clock, there were slightly more people on the six streets than there had been in the hour before.", why: "14 人と 17 人で、少し減っています。" } ] }
+          { t: "More than half of the students had only one or two dishes, so two hands would have been enough.", ok: true, why: "1 つと 2 つを合わせると 48＋187＝235 人で、400 人の半分の 200 人を超えます。両手で持てる数なので、「お盆がなくても運べる」という理由を支えます。" },
+          { t: "About half of the students had only one dish, so one hand would have been enough.", why: "1 つだけの人は 48 人で、400 人の 8 分の 1 より少ない数です。" },
+          { t: "About forty percent of the students had three dishes or more, which is too many for two hands.", why: "121＋32＋12＝165 人なので、数の読みは合っています。しかし、お盆が要る人の話で、理由 3 とは反対の向きです。" },
+          { t: "Most of the students had three dishes or more, but few of them had more than four.", why: "3 つ以上の人は 165 人で、400 人の半分に届きません。強さのずれです。" } ] }
       ] }
   ],
 

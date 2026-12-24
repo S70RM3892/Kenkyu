@@ -103,7 +103,7 @@ const causeLink = c => h("a", { class: "cause", href: "#c-" + c }, CAUSES[c].nam
 const KY = typeof KYOKA === "undefined" ? [] : KYOKA.list;
 const SUBJECTS = [
   { id: "sugaku", name: "数学", n: PROBLEMS.length, say: "証明と計算" },
-  typeof EIGO !== "undefined" && { id: "eigo", name: "英語", n: EIGO.wayaku.length + (EIGO.waei?.length || 0) + (EIGO.jiyu?.length || 0), say: EIGO.waei ? "和訳と英作文" : "下線部和訳" },
+  typeof EIGO !== "undefined" && { id: "eigo", name: "英語", n: EIGO.wayaku.length + (EIGO.waei?.length || 0) + (EIGO.jiyu?.length || 0) + (EIGO.setsumei?.length || 0), say: EIGO.waei ? "読解と英作文" : "下線部和訳" },
   typeof PPROBLEMS !== "undefined" && { id: "butsuri", name: "物理", n: PPROBLEMS.length, say: "場面と法則" },
   ...KY.map(k => ({ id: k.id, name: k.name, n: k.problems.length, say: { kagaku: "理論と計算", kokugo: "読解と記述" }[k.id] || "" }))
 ].filter(Boolean);
@@ -116,7 +116,7 @@ const KK = typeof KEIKOU !== "undefined" && typeof keikouPage === "function" ? K
 const KT = typeof KEIKOU_KYOTE !== "undefined" ? KEIKOU_KYOTE : {}, ktOf = id => Object.keys(KT).find(k => KT[k].sub === id);
 const subNav = id => [units(id) && ["#m-" + id, "単元の道"], ...({
   sugaku: [["#sugaku", "二次の問題"], ["#basics", "答案の基礎"], ["#exam", "模試"], ["#own", "過去問の添削"]],
-  eigo: [["#eigo", "二次の和訳"], typeof EIGO !== "undefined" && EIGO.kaku && ["#eigo-kaku", "二次の英作文"], ["#eigo-genin", "崩れる原因"], ["#eigo-keikou", "出題傾向"]]
+  eigo: [["#eigo", "二次の和訳"], typeof EIGO !== "undefined" && EIGO.kaku && ["#eigo-kaku", "二次の英作文"], typeof EIGO !== "undefined" && EIGO.yomu && ["#eigo-yomu", "二次の長文"], ["#eigo-genin", "崩れる原因"], ["#eigo-keikou", "出題傾向"]]
 }[id] || [["#" + id, "二次の問題"], ["#" + id + "-genin", "崩れる原因"]]), KK[id] ? ["#keikou-" + id, "出題傾向"] : id !== "eigo" && ktOf(id) && ["#keikou-kyote-" + ktOf(id), "共テの傾向"]].filter(Boolean);
 /* いまの画面にあたる項目に印を付けたメニュー。教科ごとの画面も、これを呼ぶ */
 const subMenu = id => { const here = "#" + view.id; return h("nav", { class: "sub", "aria-label": SUBJECTS.find(x => x.id === id).name + "のメニュー" }, subNav(id).map(([a, t]) => h("a", { href: a, "aria-current": a === here || (/keikou/.test(a) && view.name === "keikou") || (a === "#m-" + id && view.name === "m") || (a === "#basics" && view.name === "c") || (a === "#exam" && view.name === "exam") || (a.endsWith("-genin") && view.id.startsWith(id + "-c-")) ? "page" : null }, t))); };

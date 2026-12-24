@@ -254,108 +254,80 @@ MICHI.add({
   ],
 
   kyote: [
-    { id: "ishigama", title: "石窯の日", min: 15,
+    { id: "ishigama", title: "靴の形のパン", min: 11,
       lead: [
-        "次のお知らせ、予定表、ブログを読み、問いに答えなさい。設問も英語で書いてある。",
-        "Mina, a high school student from Japan, is staying with a family in Hill End, a small village in England. You are reading a notice from the village and Mina's blog.",
-        "**Notice: Stone Oven Day in Hill End**",
-        "For nearly two hundred years, the people of Hill End had their bread baked in the stone oven behind the church. The last fire went out in 1960, but last year we began to use the oven again. On the first Sunday of every month, everyone is welcome to bring some dough and have it baked.",
-        "(1) Make your dough at home. We have no kitchen for visitors to use.",
-        "(2) Carry your dough in a bowl covered with a wet cloth. Keep it warm on the way.",
-        "(3) Cut your own mark on the top of your dough before giving it to a baker. The loaves all look alike when they come out.",
-        "(4) Only our bakers can put bread into the oven and take it out. Please do not try to do this yourself.",
-        "(5) After taking out the fire, we let the oven cool for an hour. Until then, it is too hot to bake bread in.",
-        "**Mina's blog: A loaf like a shoe**",
-        "Last Sunday I went to Stone Oven Day with my host mother, Joan. We had made our dough the night before. Not wanting mine to get cold, I held the bowl in both arms all the way.",
-        "We got there at 11:00. The fire was already out, so I asked Tom, one of the bakers, to put my dough in right away. \"Do you want to eat a black stone?\" he said, laughing. \"The oven is still hot enough to burn it.\" Instead, he let me look inside. Standing two meters away, I could feel my face getting hot.",
-        "When it was time to give our dough to Tom, Joan cut a star on hers. I was busy taking photos and forgot to cut a mark on mine.",
-        "Later, thirty brown loaves were taken out and put on a long table. I was standing there, not knowing what to do, when I heard Joan laughing. She was pointing at a loaf shaped like a shoe. \"Nobody else could make one like that,\" she said, and I couldn't help laughing, too.",
-        "At lunch, the old man sitting next to me told me a story. As a boy, he used to carry his mother's dough to the oven every week. One day he took the wrong loaf home. \"It was better than my mother's,\" he said. \"I remember eating every bit of it. I never told her.\"",
-        "（注）stone oven 石窯　dough パンの生地　bowl ボウル　baker パンを焼く人　loaf（複数形 loaves）パンのひとかたまり　look alike よく似ている" ],
-      table: { cap: "Timetable for the day（この問題のために作った予定表）", head: ["Time", "What happens"],
-        rows: [["8:00", "The bakers light the fire."], ["10:30", "The bakers take out the fire."], ["11:30", "The bread goes into the oven."], ["12:15", "The bread comes out of the oven."], ["12:45", "Lunch with hot soup"]] },
+        "You are going to give a short talk in your English class about staying abroad. You are reading a story on the blog of Mina, a high school student from Japan who is staying with a family in a small village in England.",
+        "**A Loaf like a Shoe**",
+        "Behind the church in Hill End, there is a stone oven. For nearly two hundred years, people in the village had their bread baked there. Then nobody used it for a long time, but last year some villagers began to light the fire again. Now, on the first Sunday of every month, everyone is welcome to bring some dough, the soft mix of flour and water that becomes bread.",
+        "Last Sunday was my first Stone Oven Day. I walked there with my host mother, Joan. Not wanting my dough to get cold, I held the bowl in both arms all the way. When we got there, Tom, the baker, had already taken the fire out of the oven, so I asked him to put my dough in right away. “Do you want to eat a black stone?” he said, laughing. “The oven is still hot enough to burn it.” Instead, he let me look inside. Standing two meters away, I could feel my face getting hot.",
+        "While we were waiting, Joan cut a star in the top of her dough. “All the loaves of bread look alike when they come out,” she said. “Remember to cut your own mark.” I said yes and went on taking pictures of the oven.",
+        "Later, thirty brown loaves were put on a long table. Joan soon found her star. I looked for my mark, but there was none to find. I had been too busy with my camera to cut one.",
+        "An old man saw me standing there, not knowing what to do. “I lost my mother's bread once,” he told me. “I was ten, and she sent me here to get it. On the way, I stopped to play football, and when I arrived, only one loaf was left. It had another family's mark on it, but I took it home. I still remember eating it that night. It was better than my mother's! I never told her.”",
+        "Just then, I heard Joan laughing. She was holding a loaf shaped like a shoe. “Nobody else could make one like this,” she said, and I couldn't help laughing, too. We cut it and asked the old man to join us. “So, is it better than your mother's?” I asked. He closed his eyes and thought for a long time. “Give me another piece,” he said, “and I'll tell you.”" ],
       qs: [
-        { type: "choice", q: "What does the notice say about the people of Hill End before 1960?", to: 7, opts: [
-          { t: "Their bread was baked in the stone oven.", ok: true, why: "had their bread baked は have O done の形です。「パンが焼かれる」という関係なので、「石窯でパンを焼いてもらっていた」となります。" },
-          { t: "They had finished baking their bread before going to the church.", why: "had … baked を「すでに焼いていた」と読んでいます。その意味なら had baked their bread と、過去分詞が目的語の前に来ます。" },
-          { t: "They had to bake bread for the church.", why: "had to do（〜しなければならなかった）ではありません。had のすぐ後ろにあるのは、目的語の their bread です。" },
-          { t: "They built the stone oven when the last fire went out.", why: "The last fire went out in 1960 は、石窯を使わなくなった時です。造った時の話ではありません。" } ] },
-        { type: "multi", q: "Which of these must visitors do themselves? Choose all the correct answers.", to: 6, opts: [
-          { t: "make the dough", ok: true, why: "規則 (1) に Make your dough at home とあります。for visitors to use は「来る人が使うための」で、台所はないと言っています。" },
-          { t: "put a wet cloth over the dough", ok: true, why: "規則 (2) の covered with a wet cloth は、a bowl を説明する過去分詞です。布をかけたボウルに入れて、自分で運びます。" },
-          { t: "cut a mark on the dough", ok: true, why: "規則 (3) に、パンを焼く人に渡す前に自分の印を付ける、とあります。before giving の隠れた主語は、来る人です。" },
-          { t: "put the dough into the oven", why: "規則 (4) に Only our bakers can put bread into the oven とあります。来る人がするのは、焼いてもらうことです。" },
-          { t: "take the fire out of the oven", why: "規則 (5) の After taking out the fire の隠れた主語は、本体の主語の we、つまり石窯の係の人です。" } ] },
         { type: "choice", q: "Why did Tom not put Mina's dough into the oven right away?", to: 1, opts: [
-          { t: "The oven was still too hot.", ok: true, why: "still hot enough to burn it は「まだ、それを焦がすほど熱い」です。規則 (5) の too hot to bake bread in（熱すぎてパンを焼けない）と同じことを言っています。" },
+          { t: "The oven was still too hot for it.", ok: true, why: "still hot enough to burn it は「まだ、それを焦がすほど熱い」です。すぐに入れると、黒い石のようになってしまいます。" },
           { t: "The oven was not hot enough to bake it.", why: "enough to だけを見て、向きを逆に取っています。石窯は熱すぎました。" },
-          { t: "The bakers were still taking out the fire.", why: "The fire was already out とあります。予定表でも、火を出すのは 10:30 です。" },
-          { t: "Mina wanted to look inside the oven first.", why: "he let me look inside は、その代わりに見せてくれたという話です。待った理由ではありません。" } ] },
-        { type: "num", q: "How many minutes did Mina have to wait before her dough went into the oven? Write the number.", ans: 30, tol: 0, unit: "minutes", to: 1,
-          traps: [[60, "1 時間は、火を出してから石窯を冷ます時間の全部です。Mina が着いたのは、その途中の 11:00 です。"], [45, "45 分は、パンが石窯に入っている時間です。"], [75, "75 分は、着いてからパンが出てくるまでの時間です。聞かれているのは、生地が石窯に入るまでの時間です。"]],
-          after: "着いたのは 11:00、予定表でパンが石窯に入るのは 11:30 なので、30 分です。火を出した 10:30 から 1 時間冷ます、という規則 (5) とも合います。" },
-        { type: "choice", q: "What mistake did Mina make?", to: 3, opts: [
-          { t: "She gave her dough to Tom without cutting a mark on it.", ok: true, why: "forgot to cut a mark は「印を付けるのを忘れた」で、印は付いていません。印のないまま、生地を渡しました。" },
-          { t: "She did not remember that she had cut a mark on her dough.", why: "forgot cutting a mark（付けたことを忘れた）と取り違えています。本文は forgot to cut です。" },
-          { t: "She was so busy that she did not have time to take any photos.", why: "busy taking photos は「写真を撮るのに忙しい」です。写真は撮っていました。" },
-          { t: "She cut a star on Joan's dough and left her own as it was.", why: "Joan cut a star on hers とあります。hers は Joan の生地で、印を付けたのも Joan です。" } ] },
-        { type: "choice", q: "How did Mina find her loaf?", to: 7, opts: [
-          { t: "Joan noticed its shape and pointed at it.", ok: true, why: "heard Joan laughing の後ろに、She was pointing at a loaf shaped like a shoe とあります。She は Joan、shaped 以下は a loaf の説明です。" },
-          { t: "Joan heard Mina laughing at a strange loaf.", why: "主語と O が逆です。I heard Joan laughing なので、先に笑っていたのは Joan です。" },
-          { t: "Tom remembered putting it in the oven.", why: "本文に、Tom がパンを見分けた話はありません。remember が出てくるのは、昼食のときの話です。" },
-          { t: "It was the only loaf without a mark.", why: "ほかの全部に印があったかどうかは、書かれていません。手がかりになったのは形です。" } ] },
-        { type: "choice", q: "What do we learn about the old man?", to: 3, opts: [
-          { t: "He once ate another family's bread.", ok: true, why: "took the wrong loaf home と remember eating every bit of it から、よその家のパンを食べたことがわかります。remember doing は「〜したのを覚えている」です。" },
-          { t: "He is used to carrying dough to the oven.", why: "used to carry は「昔は運んでいた」です。be 動詞がないので、「慣れている」という意味になりません。" },
-          { t: "He told his mother about his mistake.", why: "I never told her とあります。母には話していません。" },
-          { t: "He remembered to take his mother's loaf home.", why: "remember to do は「忘れずに〜する」です。持ち帰ったのは、よその家のパンでした。" } ] }
+          { t: "He had to take the fire out of the oven first.", why: "had already taken the fire out of the oven とあります。火は、2 人が着く前にもう出してありました。" },
+          { t: "He wanted Mina to take pictures of the oven first.", why: "Tom がしてくれたのは、中を見せることです。写真は、Mina が自分から撮っていました。" } ] },
+        { type: "choice", q: "What was Mina's problem when the bread was put on the table?", to: 1, opts: [
+          { t: "She had not cut a mark in her dough.", ok: true, why: "too busy with my camera to cut one は「写真に忙しすぎて、印を付けられなかった」です。one は a mark を指します。not がなくても「しなかった」という意味になります。" },
+          { t: "She had forgotten which mark she had cut in her dough.", why: "印を付けたのに忘れた、と読んでいます。there was none to find（見つけるはずの印が 1 つもなかった）なので、付けていません。" },
+          { t: "Her dough had the same mark as Joan's.", why: "star を付けたのは Joan だけです。Joan はすぐに自分の星を見つけています。" },
+          { t: "Her bread was burned because the oven was too hot.", why: "burn が出てくるのは、すぐに入れたらどうなるかという Tom の話です。パンは、石窯が冷めるのを待ってから焼きました。" } ] },
+        { type: "choice", q: "What did the old man do when he was ten?", to: 3, opts: [
+          { t: "He ate bread that was made by another family.", ok: true, why: "another family's mark の付いたパンを持ち帰り、remember eating it（食べたのを覚えている）と言っています。remember doing は、もうしたことを覚えているという意味です。" },
+          { t: "He stopped playing football to get the bread on time.", why: "stopped to play は「サッカーをするために寄り道した」です。やめたのなら stopped playing となります。着いたときには、1 つしか残っていませんでした。" },
+          { t: "He remembered to take home the bread his mother made.", why: "remember to do は「忘れずに〜する」です。本文は remember eating で、持ち帰ったのも、よその家のパンでした。" },
+          { t: "He told his mother that her bread was not the best.", why: "I never told her とあります。母には話していません。" } ] },
+        { type: "choice", q: "Choose four of the five events and put them in the order they happened.\n① Joan cut a star in her dough.\n② Joan found Mina's bread.\n③ Mina cut a mark in her dough.\n④ Mina looked inside the oven.\n⑤ The old man took home the last loaf.", to: 5, opts: [
+          { t: "⑤ → ④ → ① → ②", ok: true, why: "⑤ は、老人が 10 歳のときの出来事なので、いちばん前です。その後は、石窯の中を見る、Joan が印を付ける、靴の形のパンが見つかる、と進みます。③ は起きていません。" },
+          { t: "④ → ① → ⑤ → ②", why: "話に書かれた順に並べています。老人の話は後のほうに出てきますが、I was ten とあり、何十年も前の出来事です。" },
+          { t: "⑤ → ① → ④ → ②", why: "① と ④ が逆です。Joan が印を付けたのは While we were waiting、つまり Tom に中を見せてもらった後です。" },
+          { t: "④ → ① → ③ → ②", why: "③ は起きていません。印を付けるように言われましたが、too busy … to cut one とあります。" } ] },
+        { type: "choice", q: "Which sentence is the best ending for your talk?", to: 6, opts: [
+          { t: "A small mistake can start a conversation that we never forget.", ok: true, why: "印を付け忘れて立っていたので、老人が昔の失敗を話してくれました。最後は asked the old man to join us と、パンをいっしょに食べています。話の全体に合います。" },
+          { t: "We should not laugh at the mistakes that other people make.", why: "Joan の笑いは、Mina をせめるものではありません。Mina も couldn't help laughing と、いっしょに笑っています。" },
+          { t: "Bread is always best when it is made by our own mothers.", why: "老人の話と逆です。よその家のパンのほうが、母のパンよりおいしかったと言っています。" },
+          { t: "Taking pictures is the best way to remember a trip.", why: "写真に夢中になったことは、印を付け忘れた原因です。写真をすすめる話ではありません。" } ] }
       ] },
 
-    { id: "mado", title: "窓をたたく人", min: 13,
+    { id: "mado", title: "手伝いをたのむ鳥", min: 11,
       lead: [
-        "次の説明文を読み、問いに答えなさい。設問も英語で書いてある。",
-        "**Before the Alarm Clock**",
-        "[1] Imagine that you are sleeping in a factory town in the north of England in 1880. Before dawn, you wake up to hear something tapping on your bedroom window. Your room is upstairs. Who could be outside?",
-        "[2] The person standing in the street below is a \"knocker-up.\" In those days, alarm clocks were expensive, and they often went wrong. Workers arriving late at the factory could lose part of their pay. For this reason, many of them paid a knocker-up a few pence a week to wake them. Walking from house to house in the dark, the knocker-up tapped on the upstairs windows with a long, light stick.",
-        "[3] Knocker-ups had their own ways of working. In the 1930s, Mary Smith, a knocker-up in East London, shot dried peas at the windows through a tube. In one mining town, workers wrote their working hours on boards outside their houses to have themselves woken at the right time. Some knocker-ups tapped a few times and left. Others refused to leave until they were sure that the customer was awake. One of them said that this made her better than a clock. A sleepy person can turn off an alarm clock and go back to sleep.",
-        "[4] As alarm clocks became cheaper and better, the job slowly disappeared, but a few knocker-ups seem to have kept working until the early 1970s. Today we use our phones to wake us up. A phone is easy to use and never oversleeps, but it does not care whether we get up or not. It has never waited in the rain to see us open the curtains.",
-        "（注）alarm clock 目覚まし時計　tap 軽くたたく　pence イギリスのお金の単位、ペンス　dried peas 乾燥させたエンドウ豆　tube 管　mining town 鉱山の町　oversleep 寝過ごす" ],
+        "You are going to give a talk in your science class about animals that work with people. You are reading an article in a magazine and making slides for your talk.",
+        "**A Bird That Asks for Help**",
+        "[1] In the woods of northern Mozambique, a country in Africa, some people look for wild honey with a partner. It is a small brown bird called the honeyguide. The bird likes to eat wax, the soft material that bees use to build their nests, and it is very good at finding nests. However, many of them are hidden inside tall trees and guarded by angry bees. To get the wax from such a nest, the bird needs someone to open it.",
+        "[2] Wanting to be noticed, the bird comes close to people and makes a special sound. Then it flies from tree to tree toward a nest, with the people following it. When they find the nest, the people use smoke to keep the bees quiet, and then they open it. They carry the honey home, leaving the wax for the bird.",
+        "[3] The people can call the bird, too. The honey hunters there use a special call, “brrr-hm,” learned from their fathers. Does the bird understand it? To find out, scientists walked through the woods with hunters many times, playing one of three sounds: the hunters' call, other words spoken by people, or the song of a different bird. With the other two sounds, a honeyguide came and led them about 33 percent of the time. With the hunters' call, the number was about 66 percent. The bird seems to know that people making this call are ready to look for honey.",
+        "[4] Honeyguides are wild birds, and nobody trains them to do this. People wrote about them as early as the 1500s, but the partnership seems to have begun long before that. It is not the same everywhere, however. Some hunters in Tanzania burn or hide the wax. They want the bird to stay hungry and look for another nest with them. In other parts of Africa, many people have stopped looking for wild honey because sugar is easier to get. If nobody follows the birds, they may stop coming to lead people." ],
+      table: { cap: "Your slides（作りかけのスライド）", head: ["Slide", "Notes"],
+        rows: [["1 Why the bird needs people", "The bird [1]."], ["2 Who does what", "The bird's job: [2]"], ["3 The experiment", "[3]"], ["4 Different places", "Some hunters in Tanzania hide the wax [4]."], ["5 What I learned", "(four sentences)"]] },
       qs: [
-        { type: "choice", q: "What was a knocker-up's job?", to: 6, opts: [
-          { t: "waking people up for money", ok: true, why: "paid a knocker-up … to wake them は「お金を払って、起こしてもらった」です。to wake の意味上の主語は a knocker-up で、them は workers です。" },
-          { t: "paying workers to get up early", why: "お金を払う人と受け取る人が逆です。paid の主語は many of them、つまり働く人たちです。" },
-          { t: "opening the factory before dawn", why: "工場は、働く人が向かう先として出てくるだけです。knocker-up が歩いていたのは、家から家への道です。" },
-          { t: "repairing clocks for workers", why: "時計がよくくるったとはありますが、直す話はありません。" } ] },
-        { type: "choice", q: "Why did many workers need a knocker-up?", to: 4, opts: [
-          { t: "Being late for work could cost them money.", ok: true, why: "Workers (arriving late at the factory) could lose part of their pay とかっこに入れて読みます。遅刻した人は、給料の一部を失うことがありました。" },
-          { t: "Knocker-ups were paid by the factory, so they were free.", why: "many of them paid a knocker-up a few pence a week とあります。払ったのは働く人たちです。" },
-          { t: "They had to arrive at the factory late at night.", why: "arriving late は「遅刻する」です。「夜遅くに着く」という意味ではありません。" },
-          { t: "They were not allowed to have clocks in their houses.", why: "時計は高く、よくくるったとあります。禁じられていたとは書かれていません。" } ] },
-        { type: "choice", q: "Why did the knocker-up in paragraph [2] use a long stick?", to: 5, opts: [
-          { t: "to reach windows high above the street", ok: true, why: "Walking … の隠れた主語は the knocker-up で、通りを歩いています。たたくのは the upstairs windows なので、下から届く長さが要ります。" },
-          { t: "to walk safely in the dark", why: "Walking … in the dark は、いつ、どのようにたたいたかの説明です。with a long, light stick がかかるのは tapped です。" },
-          { t: "to break the windows of people who did not get up", why: "tap は「軽くたたく」です。割ったとは書かれていません。" },
-          { t: "to keep other people away from the houses", why: "ほかの人を遠ざけるという話はありません。棒は、窓をたたくのに使っています。" } ] },
-        { type: "choice", q: "Why did the workers in the mining town write on boards?", to: 7, opts: [
-          { t: "They wanted to be woken at a certain time.", ok: true, why: "to have themselves woken は have O done の形で、目的を表しています。「自分たちが起こされる」という関係なので、「決まった時刻に起こしてもらうために」です。" },
-          { t: "They wanted to wake the knocker-up at the right time.", why: "起こす側と起こされる側が逆です。woken は過去分詞なので、themselves は起こされる側です。" },
-          { t: "They wanted to show that they were already awake.", why: "had woken themselves（自分で起きた）と読んでいます。themselves と woken の順番に目を付けます。" },
-          { t: "They were asked to write down the time when they woke up.", why: "書いたのは their working hours、つまり働く時間です。起きた時刻ではありません。" } ] },
-        { type: "choice", q: "What did some knocker-ups refuse to do?", to: 3, opts: [
-          { t: "go away before the customer woke up", ok: true, why: "refused to leave until … は「客が起きたと確かめるまで、立ち去ろうとしなかった」です。refuse to do は「〜することを断る」です。" },
-          { t: "wait outside until the customer woke up", why: "until 以下を、断った中身だと取り違えています。断ったのは leave（立ち去る）で、待つことはしていました。" },
-          { t: "tap on the same window more than a few times", why: "数回たたいて立ち去ったのは、Some knocker-ups のほうです。refused の主語は Others です。" },
-          { t: "wake up customers who had their own clocks", why: "時計を持っている客を断ったという話はありません。時計は、比べる相手として出てきます。" } ] },
-        { type: "choice", q: "What does the writer say about the end of this job?", to: 8, opts: [
-          { t: "Some people were probably still doing it around 1970.", ok: true, why: "seem to have kept working until the early 1970s は「1970 年代の初めまで働き続けていたらしい」です。seem は今の判断、to have kept はそれより前のことです。" },
-          { t: "It ended as soon as the first alarm clocks were made.", why: "slowly disappeared とあり、消えていったのは時計が安く、よくなるにつれてです。[1] と [2] から、1880 年ごろにも、時計はもうあったとわかります。" },
-          { t: "The last knocker-up stopped working in the 1930s.", why: "1930 年代は、Mary Smith が働いていたころです。終わった時期は [4] にあります。" },
-          { t: "A few people seem to be starting it again these days.", why: "seem to have kept は、前のことを表します。今のことなら seem to be working などの形になります。" } ] },
-        { type: "choice", q: "What does the writer want to say in the last two sentences?", to: 7, opts: [
-          { t: "A phone wakes us, but it does not worry about us.", ok: true, why: "does not care whether we get up or not がその中身です。waited in the rain to see us open the curtains は「私たちがカーテンを開けるのを見るために雨の中で待った」で、knocker-up がしていたことを指しています。" },
-          { t: "We should open the curtains before looking at our phones.", why: "see us open は「私たちが開けるのを見る」です。カーテンを開けなさいとすすめる文ではありません。" },
-          { t: "A phone is not a good clock because rain can break it.", why: "the rain は、外で待つ人のつらさを表しています。電話がこわれる話ではありません。" },
-          { t: "Phones do the job of a knocker-up better in every way.", why: "使いやすくて寝過ごさないとほめた後に、but が来ています。足りない所を言うのが、最後の 2 文です。" } ] }
+        { type: "choice", q: "Choose the best words for [1].", to: 1, opts: [
+          { t: "can find nests but cannot easily get the wax in them", ok: true, why: "good at finding nests と、needs someone to open it を合わせます。to open の動作をするのは、鳥でなく someone（人）です。" },
+          { t: "can open nests but is not good at finding them", why: "できることと、できないことが逆です。見つけるのは鳥、開けるのは人です。" },
+          { t: "wants to eat honey but does not like the wax", why: "鳥が食べるのは wax（ハチが巣を作る材料）です。はちみつは、人が家に持ち帰ります。" },
+          { t: "wants to build its nest inside a tall tree guarded by bees", why: "木の中に隠れ、ハチに守られているのは、ハチの巣です。鳥が自分の巣を作る話ではありません。" } ] },
+        { type: "choice", q: "Choose the best words for [2].", to: 5, opts: [
+          { t: "making a sound to be noticed", ok: true, why: "Wanting to be noticed の隠れた主語は、本体の主語の the bird です。「気づいてもらいたくて」、特別な声を出します。" },
+          { t: "following its partner from tree to tree", why: "with the people following it は「人々がその後を追って」です。追うのは人で、鳥は先を飛びます。" },
+          { t: "using smoke to keep the bees quiet", why: "use smoke の主語は the people です。keep the bees quiet は「ハチをおとなしくさせておく」です。" },
+          { t: "leaving the wax for its partner", why: "leaving の隠れた主語は They、つまり人々です。鳥は、残してもらう側です。" } ] },
+        { type: "choice", q: "Choose the best sentence for [3].", to: 8, opts: [
+          { t: "With the hunters' call, people were about twice as likely to be led by a bird.", ok: true, why: "約 33 % が約 66 % になったので、およそ 2 倍です。to be led は「案内される」という受け身で、案内するのは鳥です。" },
+          { t: "The birds led people only when they heard the hunters' call.", why: "ほかの 2 つの音でも、約 33 % は案内しています。only は言いすぎです。" },
+          { t: "Birds trained by the hunters led people twice as often as wild birds.", why: "比べたのは 3 つの音です。[4] に nobody trains them とあり、訓練された鳥は出てきません。" },
+          { t: "The song of a different bird worked as well as the hunters' call.", why: "別の鳥の声は、other two sounds の 1 つで、約 33 % です。約 66 % の呼び声には及びません。" } ] },
+        { type: "choice", q: "Choose the best words for [4].", to: 6, opts: [
+          { t: "to make the bird want to lead them again", ok: true, why: "They want the bird to stay hungry and look for another nest with them. の言いかえです。おなかをすかせたままにして、また案内させようとしています。" },
+          { t: "to stop the bird from leading them to other nests", why: "向きが逆です。look for another nest with them とあり、次の巣にも案内してほしいのです。" },
+          { t: "to thank the bird for finding the nest for them", why: "隠したり燃やしたりすると、鳥は食べられません。お礼に当たるのは、[2] の leaving the wax for the bird です。" },
+          { t: "to teach the bird that eating wax is bad for it", why: "鳥の体を心配しているとは書かれていません。stay hungry が、そのねらいです。" } ] },
+        { type: "choice", q: "You wrote four sentences for Slide 5. Which one is wrong and should be removed?", to: 8, opts: [
+          { t: "People caught the birds and taught them how to find honey.", ok: true, why: "[4] に Honeyguides are wild birds, and nobody trains them to do this. とあります。人が教えたのではないので、この文を外します。" },
+          { t: "The partnership probably began before the 1500s.", why: "seems to have begun long before that は「1500 年代よりずっと前に始まったらしい」です。to have begun が seems より前のことを表します。正しい文です。" },
+          { t: "Some hunters learned how to call the bird from their fathers.", why: "[3] の learned from their fathers が、直前の a special call を説明しています。「父親から習った呼び声」なので、正しい文です。" },
+          { t: "In some places, many people do not look for wild honey any more.", why: "[4] の have stopped looking for wild honey は「天然のはちみつを探すのをやめた」です。stop doing の形なので、正しい文です。" } ] }
       ] }
   ],
 

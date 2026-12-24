@@ -232,7 +232,7 @@ ${Object.keys(C).filter(c => !C[c].ex.ja).map(c => c + "＝" + C[c].name).join("
     const box = h("div", { class: "ex eg" }), c = arg.startsWith("c-") ? arg.slice(2) : ""; main.append(box);
     if (own(BY, arg)) return problem(box, BY[arg]);
     if (own(C, c)) return cause(box, c);
-    if (EIGO.kaku?.(box, arg)) return;
+    if (EIGO.kaku?.(box, arg) || EIGO.yomu?.(box, arg)) return;
     const page = { genin: causes, keikou }[arg]; (page || home)(box);
   };
 })();

@@ -147,9 +147,10 @@ MICHI.add({
       body: [
         "The date is important, but more important is the place.（日付は大切だが、もっと大切なのは場所だ）の後半は、The place is more important. がもとの順です。前の文の important とつながる補語を先に言い、新しい話の the place を最後に置いています。",
         "**このように補語が先頭に出ると、ふつう、be 動詞が主語の前に来ます。**So strong was the wind that we could not stand. は、The wind was so strong that we could not stand.（風がとても強く、立っていられなかった）の so strong が前に出た形です。どれも、書き言葉で使います。",
-        "過去分詞が前に出ることもあります。Hidden behind the clock was a small key.（時計の裏に隠してあったのは、小さなかぎだった）は、A small key was hidden behind the clock. に戻ります。",
+        "過去分詞でも同じです。Hidden behind the clock was a small key. は「時計の裏に隠してあったのは、小さなかぎだった」となります。",
+        "先頭の形容詞の次が as なら、別の形です。Young as he was, he ran the shop alone.（若かったが、1 人で店を切り回した）の前半は、Though he was young と同じ意味です。he was の「どんなだ」が空いているので、先頭の Young をそこへ戻します。**この as は、ふつう「〜だけれども」です。**Hard as she tried, …（懸命にやってみたが）のように、副詞が前に出ることもあります。",
         "目的語が先頭に出ただけなら、主語と動詞の順は変わりません。That story I know well.（その話なら、よく知っている）は、I know that story well. がもとの順です。know の「何を」が空いていることが目印です。ただし、目的語に否定の語が付いていれば、否定の語のときと同じ順になり、Not a word did he say.（彼はひと言も言わなかった）とします。",
-        "**見つける** 先頭が形容詞か過去分詞で、すぐ be 動詞。または、名詞の後ろに別の「主語＋動詞」。**戻す** 補語は be 動詞の後ろへ、目的語は動詞の後ろへ。**訳す** 前の文とのつながりが残るように、先頭の語句から訳せないかを考える。" ],
+        "**見つける** 先頭が形容詞か過去分詞で、次が be 動詞。形容詞か副詞で、次が as。または、名詞の後ろに別の「主語＋動詞」。**戻す** 補語は be 動詞の後ろへ、目的語は動詞の後ろへ。**訳す** 前の文とのつながりが残るように、先頭の語句から訳せないかを考える。" ],
       fig: "gokumae",
       ex: { q: "ふつうの語順に戻してから、日本語にしなさい。 Why she left the town nobody knows, but her house still stands by the river.",
         steps: [
@@ -168,7 +169,8 @@ MICHI.add({
         "“I like tea.” “So do I.” の So do I. は「私も」です。I like tea, too. と同じことを、so（同じように）を先頭に出して言っています。like tea のくり返しは do で代え、その do が主語の前に来ます。",
         "代わりの語は、前の文に合わせます。be 動詞なら So am I.、助動詞なら So can I. です。My sister works at a hospital, and so does her husband.（夫もそうだ）では、works の代わりが does です。",
         "**前の文が否定なら、so でなく neither か nor を使います。**“I can't swim.” “Neither can I.”（私も泳げない）です。neither に否定が入っているので、not は足しません。どれも、ふだんの会話でよく使います。語順を変えない I do, too. や I can't, either. も、同じ意味です。",
-        "than や as の後ろでも、主語が後ろに回ることがあります。City people walk faster than do people in small towns. の than の後ろは、than people in small towns do に戻ります。He became a doctor, as did both of his sisters. は、as both of his sisters did に戻り、「2 人の姉（妹）と同じように、彼も医者になった」です。主語が長いときなどに使う書き言葉で、戻したほうの順で書いても正しい文です。",
+        "than や as の後ろでも、主語が後ろに回ることがあります。City people walk faster than do people in small towns. の than の後ろは、than people in small towns do に戻ります。He became a doctor, as did both of his sisters. は、as both of his sisters did に戻り、「2 人の姉（妹）と同じように、彼も医者になった」です。主語が長いときなどに使う書き言葉です。",
+        "so は、文の初めの just as と組になることもあります。**Just as A, so B は「A であるのと同じように、B も…」です。**Just as a plant needs light, so a child needs time to play. は「植物に光が要るのと同じように、子どもには遊ぶ時間が要る」となります。この so は「だから」ではありません。あらたまった書き言葉です。so の後ろは、ふつうの語順のまま書けますが、so too does … のように、do や be 動詞が主語の前に出ることもあります。",
         "**見つける** so、neither、than、as の後ろの「do や be ＋名詞」。**戻す** 主語を前に置き、do が代わりをしている動詞を前の文から写す。**訳す**「〜も」「〜と同じように」。",
         "than の後ろでは、主語と be 動詞が消えることもあります。The repair cost more than expected. は「直すのに、思ったよりお金がかかった」です。" ],
       ex: { q: "ふつうの語順に戻してから、日本語にしなさい。 My grandfather got up before sunrise every day, as did most of the fishermen on the island.",
@@ -246,8 +248,8 @@ MICHI.add({
     ["It is … that は、外して文になれば強調構文。節を It の場所に入れて通れば形式主語。", "先に、It が前の物を指していないかを確かめます。It is と that の間が形容詞なら、ふつう形式主語です。"],
     ["否定の語句や、「〜だけ」の only が先頭に出ると、助動詞、be 動詞、do のどれかが主語の前に来る。", "書き言葉の形です。戻すときは、do を動詞の中に入れます。No one や Only Ken のように主語に付くときは、順は変わりません。"],
     ["場所が先頭に出ると、「ある、いる、来る」の動詞が、do なしで主語の前に来ることがある。", "そのときの主語は、動詞の後ろの名詞です。主語が代名詞なら、ふつう入れかわりません。"],
-    ["先頭が形容詞か過去分詞で、次が be 動詞なら、主語は後ろ。目的語が前に出ただけなら、主語と動詞の順は変わらない。", "動詞の「何を」が空いていれば、先頭の名詞を目的語として戻します。"],
-    ["「私も」は、前の文が肯定なら So do I.、否定なら Neither do I. と言える。", "do、be、助動詞は、前の文に合わせます。than と as の後ろでも、書き言葉では do や did が主語の前に来ることがあります。"],
+    ["先頭が形容詞か過去分詞で、次が be 動詞なら、主語は後ろ。形容詞か副詞の次が as なら、ふつう「〜だけれども」。目的語が前に出ただけなら、主語と動詞の順は変わらない。", "動詞の「何を」が空いていれば、先頭の名詞を目的語として戻します。"],
+    ["「私も」は、前の文が肯定なら So do I.、否定なら Neither do I. と言える。", "do、be、助動詞は、前の文に合わせます。than と as の後ろでも、書き言葉では do や did が主語の前に来ることがあります。文の初めに just as があれば、後ろの so は「同じように」です。"],
     ["省かれた語は、残った語が並ぶ相手を前の文から見つけて戻す。", "when や though の後ろで主語がなければ、「主語＋be 動詞」を補います。to や助動詞で切れていれば、動詞を補います。"],
     ["「＝」でつなげば同格。名詞は動詞に戻し、「だれが何をした」と訳す。", "同格には、名詞とコンマ、that の節、of の 3 つの形があります。's と of は、戻した文の「だれが」か「何を」です。"]
   ],
@@ -292,16 +294,16 @@ MICHI.add({
       { t: "話のその部分は、祖父のことを一度も私たちに教えてくれなかった。", why: "先頭の名詞を主語にしています。動詞 told の前に、主語 my grandfather があります。" },
       { t: "祖父が話してくれた話の、その部分だけは聞きのがしていた。", why: "「聞きのがす」に当たる語はなく、never は told に付いています。祖父は、その部分を話していません。" },
       { t: "祖父が一度も話してくれなかったのは、話のほかの部分だった。", why: "That part は「その部分」です。ほかの部分のことは、書かれていません。" } ] },
-    { type: "choice", q: "（　）に入る語句はどれですか。 My brother has never been abroad, and (　).", to: 5, opts: [
-      { t: "neither have I", ok: true, why: "never があるので、前の文は否定です。neither を使い、has been の代わりの have を主語の前に置きます。" },
-      { t: "so have I", why: "so は肯定の文に続けます。never が付いた文は、not がなくても否定です。" },
-      { t: "neither do I", why: "前の文は現在完了の has been です。代わりをする語も have にします。" },
-      { t: "neither I have", why: "neither が前に出たら、have は主語の前に来ます。" } ] },
-    { type: "choice", q: "She hated loud music, as did most of the people in the building. の意味はどれですか。", to: 5, opts: [
-      { t: "彼女は大きな音の音楽が嫌いで、建物の人のほとんども同じだった。", ok: true, why: "as most of the people in the building did に戻ります。did は hated loud music の代わりです。" },
-      { t: "彼女は大きな音の音楽が嫌いだったが、建物の人のほとんどは好きだった。", why: "as は「〜と同じように」です。but のように、違いを言う語ではありません。" },
-      { t: "彼女は、建物の人のほとんどが大きな音で音楽を流すので、嫌っていた。", why: "did を「（音楽を）流した」と読んでいます。did が代わりをするのは、前の文の動詞 hated です。" },
-      { t: "彼女は、大きな音の音楽だけでなく、建物の人のほとんどを嫌っていた。", why: "most of the people を hated の目的語にしています。did の後ろにあるので、did の主語です。" } ] },
+    { type: "choice", q: "Cold as the water was, the children did not want to come out. の意味はどれですか。", to: 4, opts: [
+      { t: "水は冷たかったが、子どもたちは上がりたがらなかった。", ok: true, why: "was の「どんなだ」が空いているので、先頭の Cold をそこへ戻します。Though the water was cold と同じ意味です。" },
+      { t: "水が冷たかったので、子どもたちは上がりたがらなかった。", why: "as を「〜なので」と読んでいます。形容詞が as の前に出たら、ふつう「〜だけれども」です。冷たければ、上がりたくなるはずです。" },
+      { t: "冷たい水がきらいな子どもたちは、上がりたがらなかった。", why: "「きらいな」に当たる語はありません。Cold は the water の様子を言う補語です。" },
+      { t: "水と同じくらい体が冷えても、子どもたちは上がりたがらなかった。", why: "as cold as と読んでいます。as は 1 つだけで、体の話は出てきません。" } ] },
+    { type: "choice", q: "Just as our legs grow weak when we do not walk, so a language grows weak when nobody speaks it. の意味はどれですか。", to: 5, opts: [
+      { t: "歩かないと足が弱るのと同じように、ことばも、話す人がいないと弱っていく。", ok: true, why: "Just as と so が組になり、似た 2 つのことを並べています。2 つの when の節も、同じ形で並んでいます。" },
+      { t: "歩かないと足が弱るので、ことばも、話す人がいないと弱っていく。", why: "so を「だから」と読んでいます。足が弱ることは、ことばが弱る原因ではありません。前の just as と組にします。" },
+      { t: "歩かないで足が弱ったちょうどそのときに、ことばも、話す人がいなくなって弱った。", why: "just as を「ちょうど〜したときに」と読んでいます。同じ時に起きた 2 つの出来事でなく、いつも成り立つことを比べています。" },
+      { t: "歩かないと足はとても弱るが、ことばは、話す人がいなくても弱らない。", why: "so は「同じように」で、違いを言う語ではありません。so weak（とても弱い）の so とも違います。" } ] },
     { type: "choice", q: "Though の後ろに省かれている語句はどれですか。 Though born in Canada, Emi speaks Japanese better than her parents.", to: 6, opts: [
       { t: "she was", ok: true, why: "主節の主語 Emi を she で受け、be 動詞を補います。Though she was born in Canada です。" },
       { t: "her parents were", why: "消える主語は、ふつう、主節の主語と同じです。her parents は than の後ろの語です。" },
