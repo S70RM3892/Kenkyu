@@ -190,7 +190,7 @@ MICHI.add({
 
     { name: "解と係数の関係",
       body: [
-        R`2 次方程式 $ax^2+bx+c=0$ の解は $\dfrac{-b+\sqrt D}{2a}$ と $\dfrac{-b-\sqrt D}{2a}$ です。足すと根号が消えて $-\dfrac ba$、掛けると $\dfrac{b^2-D}{4a^2}=\dfrac{4ac}{4a^2}=\dfrac ca$ になります。2 つの解を $\alpha$（アルファ）、$\beta$（ベータ）とすると、**$\alpha+\beta=-\dfrac ba,\ \alpha\beta=\dfrac ca$** です。これを**解と係数の関係**といいます。重解でも虚数解でも成り立ちます。`,
+        R`2 次方程式 $ax^2+bx+c=0$ の解は $\dfrac{-b+\sqrt D}{2a}$ と $\dfrac{-b-\sqrt D}{2a}$ です。足すと根号が消えて $-\dfrac ba$、掛けると $\dfrac{b^2-D}{4a^2}=\dfrac{4ac}{4a^2}=\dfrac ca$ になります。2 つの解を $\alpha,\ \beta$ とすると、**$\alpha+\beta=-\dfrac ba,\ \alpha\beta=\dfrac ca$** です。これを**解と係数の関係**といいます。重解でも虚数解でも成り立ちます。`,
         R`和にはマイナスが付き、積には付きません。$2x^2-6x+3=0$ なら、和は $3$、積は $\dfrac32$ です。`,
         R`したがって $a(x-\alpha)(x-\beta)$ を展開すると、$ax^2+bx+c$ に戻ります。**$ax^2+bx+c=a(x-\alpha)(x-\beta)$ は、$x$ の恒等式**です。解の $\alpha,\ \beta$ を入れると両辺が 0 になるだけでなく、どんな $x$ でも等しくなります。`,
         R`この式を使うと、2 次式は複素数の範囲でいつでも因数分解できます。$x^2-2x+5=(x-1-2i)(x-1+2i)$ です。`,
