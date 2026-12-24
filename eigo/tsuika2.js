@@ -29,7 +29,7 @@ EIGO.wayaku.push(
       { t: "科学者たちにとって、答えられないというよりも、問うことを許されないものだった。", c: "comp", why: "not so much A as B を「A というよりも B」と訳した、正しい訳です。「答えられず、問うことも許されない」と並べると、どちらに重みがあるのかが消えます。" },
       { t: "というのも、重さが減っていると疑うだけの理由が十分にある、ただ 1 つの物が、", c: "attach", why: "was losing weight の主語を the one object と読んだ、正しい訳です。they had good reason to suspect は、その間に入った説明です。" },
       { t: "重さが減るとはどういうことかを決めている、当の物だったからである。", c: "natural", why: "by which losing weight was defined を「〜とはどういうことかを決めている」と開いた、正しい訳です。「それによって重さを失うことが定義された物」のままでも、意味は合っています。" },
-      { t: "ほかのあらゆる物の寸法に合わせて作られた円柱が、", bad: 1, c: "word", fix: "make A B は「A を B にする」です。受け身にすると A is made B で、「A は B にされる」となります。the measure は「（ものをはかる）基準」です。ずれた訳では、円柱のほうがほかの物に合わせたことになり、向きが逆です。", right: "ほかのあらゆる物をはかる基準とされた円柱が、" },
+      { t: "ほかのあらゆる物の寸法に合わせて作られた円柱が、", bad: 1, c: "voc", fix: "make A B は「A を B にする」です。受け身にすると A is made B で、「A は B にされる」となります。the measure は「（ものをはかる）基準」です。ずれた訳では、円柱のほうがほかの物に合わせたことになり、向きが逆です。", right: "ほかのあらゆる物をはかる基準とされた円柱が、" },
       { t: "少しでも何かを失ったと言えば、どうしても矛盾してしまうのである。", c: "order", why: "割り込みの without contradiction を「言えば矛盾する」と開いた、正しい訳です。could not … be said（言えない）と向きが同じになっています。" } ] },
     model: "円柱と写しのうち、変わったのはどちらなのかという問いは、科学者たちにとって、答えられないというよりも、問うことを許されないものだった。というのも、重さが減っていると疑うだけの理由が十分にある、ただ 1 つの物が、重さが減るとはどういうことかを決めている当の物だったからである。ほかのあらゆる物をはかる基準とされた円柱が、少しでも何かを失ったなどとは、矛盾なしには言えなかったのである。",
     parts: [
@@ -38,7 +38,7 @@ EIGO.wayaku.push(
       ["not so much unable to answer as forbidden to ask", "「答えられないというよりも、（むしろ）問うことを許されない（禁じられた）」", "comp"],
       ["the one object they had good reason to suspect was losing weight", "「重さが減っている（軽くなっている）と疑うだけの理由が十分にある、ただ 1 つの物」。was losing の主語は the one object", "attach"],
       ["for … was the object by which losing weight was defined", "「〜は、重さが減るということを定義している、その物だったからだ」。for は理由", "natural"],
-      ["A cylinder that had been made the measure of all other things", "「ほかのすべての物をはかる基準（尺度）にされた円柱」。「作られた」ではない", "word"],
+      ["A cylinder that had been made the measure of all other things", "「ほかのすべての物をはかる基準（尺度）にされた円柱」。「作られた」ではない", "voc", "word"],
       ["could not, without contradiction, be said", "「矛盾なしには、〜と言えない」「〜と言えば矛盾する」", "order"],
       ["to have lost anything at all", "「少しでも何かを失ったと（言う）」。to have lost は、言う時より前のこと。「失っている」でもよい", "mood"] ] }
 );

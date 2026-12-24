@@ -29,6 +29,10 @@ const kyokaPage = (() => {
   const done = (s, p, k, r) => evs(s, p, k, r).some(e => e.ok || e.a === "skip"), clean = (s, p, k, r) => !!evs(s, p, k, r)[0]?.ok;
   const keys = p => p.stages.map((_, i) => "s" + i), finished = (s, p, r) => keys(p).every(k => done(s, p.id, k, r)), begun = (s, p, r) => keys(p).some(k => evs(s, p.id, k, r).length > 0);
 
+  /* 確認表の行（p.parts）の原因を付けかえたときは、4 つ目に前の id を置く。付けかえる前に付けた印は、前の原因で数える
+     （前の原因の確認問題を終えていた人の印が、新しい原因の弱点として戻らないようにするため） */
+  const MOVED = Date.UTC(2026, 11, 24, 23), causeAt = (q, t) => q[3] && t < MOVED ? q[3] : q[2];
+
   /* ── 文字の飾り ── $数式$、**太字**、__傍線__、{漢字|かんじ}、[[構造式]]（書き方は kouzou.js）、改行。
      o.word(文字) は飾りのない部分を、o.u(要素) は傍線を、o.ruby(漢字, かな) はふりがなを、o.term(注の番号, 中身, もとの文字) は注のある言葉を、差しかえるときに使う */
   const TOKEN = /\uE000(\d+)\uE001([^\uE002]+)\uE002|\$([^$]+)\$|\*\*([\s\S]+?)\*\*|__([\s\S]+?)__|\{([^{}|]+)\|([^{}|]+)\}|\[\[([^\[\]]+)\]\]|\n/g;
@@ -119,7 +123,7 @@ const kyokaPage = (() => {
     const from = () => { const S = scroll.getBoundingClientRect(), B = body.getBoundingClientRect(); return v ? B.right - S.right : S.top - B.top; }, span = () => v ? scroll.clientWidth : scroll.clientHeight;
     function rule() {
       /* 縦書きの見える幅を行の幅の倍数にして、両端の行が切れないようにする（34 は左右の余白。EDGE は 1 行目のふりがなの場所で、kyoka.css の .tate .ky-p:first-child の右の余白と同じ） */
-      pitch = parseFloat(getComputedStyle(body).lineHeight) || 36; scroll.style.width = v && view.clientWidth ? Math.floor((view.clientWidth - 34) / pitch) * pitch + EDGE + "px" : "";
+      pitch = parseFloat(getComputedStyle(body).lineHeight) || 36; scroll.style.width = v && view.clientWidth ? Math.floor((view.clientWidth - 34) / pitch) * pitch + EDGE + "px" : ""; view.style.setProperty("--haba", scroll.style.width || "0px");
       body.querySelectorAll(":scope > .ky-num").forEach(x => x.remove()); const B = body.getBoundingClientRect(); if (!B.width) return;
       const mid = [], w = document.createTreeWalker(body, NodeFilter.SHOW_TEXT), r = document.createRange();
       for (let n; (n = w.nextNode());) { if (n.parentElement.closest("rt, rp, small, .ky-math, .ky-notes, .ky-src")) continue; r.selectNodeContents(n); for (const q of r.getClientRects()) if (q.width > 1 && q.height > 1) mid.push(v ? B.right - (q.left + q.right) / 2 : (q.top + q.bottom) / 2 - B.top); }
@@ -128,7 +132,7 @@ const kyokaPage = (() => {
     }
     const inside = () => { const a = from(), b = a + span(); return lines.map((x, i) => x - pitch * .3 > a && x + pitch * .3 < b ? i : -1).filter(i => i >= 0); }, first = () => inside()[0] ?? 0;
     function where() {
-      const on = inside(), a = from(), all = v ? body.offsetWidth : body.offsetHeight, fits = all <= span() + 2; nav.hidden = fits;
+      const on = inside(), a = from(), all = v ? body.offsetWidth : body.offsetHeight, fits = all <= span() + 2; nav.hidden = fits; view.classList.toggle("nozoki", v && a + span() < (lines.at(-1) ?? 0));
       pos.textContent = on.length ? `${on[0] + 1}〜${on.at(-1) + 1} 行目／全 ${lines.length} 行` : "注と出典"; prev.setAttribute("aria-disabled", String(a <= 2)); next.setAttribute("aria-disabled", String(a + span() >= all - 2));
     }
     const to = (x, back = 2, how = "auto") => { const d = x - pitch * (back - .5) - from() - (v ? EDGE : 0); scroll.scrollBy({ left: v ? -d : 0, top: v ? 0 : d, behavior: calm.matches ? "auto" : how }); };
@@ -137,7 +141,7 @@ const kyokaPage = (() => {
       scroll.classList.toggle("tate", v); scroll.setAttribute("aria-label", v ? "本文。縦書き。左右の矢印キーで送れます" : "本文"); next.textContent = v ? "← 続き" : "続き ↓"; prev.textContent = v ? "前へ →" : "前へ ↑"; nav.replaceChildren(...(v ? [next, pos, prev] : [prev, pos, next])); scroll.scrollTo(0, 0); rule();
     }
     scroll.onscroll = () => where();
-    scroll.onkeydown = e => { if (e.target !== scroll || e.ctrlKey || e.altKey || e.metaKey) return; const d = { PageDown: 1, PageUp: -1, " ": e.shiftKey ? -1 : 1 }[e.key]; if (d) { e.preventDefault(); page(d); } else if (e.key === "Home" || e.key === "End") { e.preventDefault(); const n = e.key === "Home" ? 0 : body.scrollWidth + body.scrollHeight; scroll.scrollTo({ left: v ? -n : 0, top: v ? 0 : n }); } };
+    scroll.onkeydown = e => { if (e.target !== scroll || e.ctrlKey || e.altKey || e.metaKey) return; const d = { PageDown: 1, PageUp: -1, " ": e.shiftKey ? -1 : 1 }[e.key]; const y = v && { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (d) { e.preventDefault(); page(d); } else if (y) { e.preventDefault(); scroll.scrollTo({ left: -(Math.round(from() / pitch) + y) * pitch }); } else if (e.key === "Home" || e.key === "End") { e.preventDefault(); const n = e.key === "Home" ? 0 : body.scrollWidth + body.scrollHeight; scroll.scrollTo({ left: v ? -n : 0, top: v ? 0 : n }); } };
     /* 広い画面では、縦書きの上でホイールを回すと左右に送る。端まで来たらページが動く */
     scroll.addEventListener("wheel", e => { if (!v || narrow.matches || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return; const a = scroll.scrollLeft; scroll.scrollLeft -= e.deltaY * (e.deltaMode === 1 ? 30 : 1); if (scroll.scrollLeft !== a) e.preventDefault(); }, { passive: false });
 
@@ -182,7 +186,7 @@ const kyokaPage = (() => {
       const out = [];
       for (const c of Object.keys(C)) {
         const got = new Set(); let t0 = 0; for (const e of s.log) if (e.p === "drill" && e.c === c && e.ok) { got.add(e.s); if (got.size === C[c].drills.length) { t0 = e.t; got.clear(); } }
-        const n = s.log.filter(e => !e.ok && e.t > t0 && hit(e).includes(c)).length + P.reduce((a, p) => { const x = obj(s.self[p.id]); return a + (x.t > t0 ? p.parts.filter((q, i) => q[2] === c && obj(x.v)[i] > 0).length : 0); }, 0); if (n) out.push([c, n]);
+        const n = s.log.filter(e => !e.ok && e.t > t0 && hit(e).includes(c)).length + P.reduce((a, p) => { const x = obj(s.self[p.id]); return a + (x.t > t0 ? p.parts.filter((q, i) => causeAt(q, x.t) === c && obj(x.v)[i] > 0).length : 0); }, 0); if (n) out.push([c, n]);
       }
       return out.sort((a, b) => b[1] - a[1]);
     }

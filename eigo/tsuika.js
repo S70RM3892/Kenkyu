@@ -36,7 +36,7 @@ EIGO.wayaku.push(
       ["those of us … can hardly call", "主節は「〜する私たちのような者は、まず…と呼べない」", "subj"],
       ["who go back every few years to a favorite novel", "「気に入った小説を数年ごとに読み返す」。「小説に立ち戻る」でも意味は合う", "idiom"],
       ["knowing perfectly well who will be dead by the last page", "「最後のページまでにだれが死んでいるのかをよく知りながら（知ったうえで）」", "attach"],
-      ["call it the loss of the story itself", "it は The loss。「それを、物語そのものを失うことだと言う（呼ぶ）」", "word"],
+      ["call it the loss of the story itself", "it は The loss。「それを、物語そのものを失うことだと言う（呼ぶ）」", "voc", "word"],
       ["can hardly … without admitting", "「認めずには、まず…と言えない」「…と言えば、認めることになる」。「まず〜ない」は「とても〜ない」でもよい", "neg"],
       ["we have no idea what we go back for", "「自分が何を求めて（何のために）読み返すのか、まったくわからない」。for を落とさない", "natural"] ] },
 

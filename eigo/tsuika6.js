@@ -59,17 +59,17 @@ EIGO.setsumei.push(
       { k: "ア", line: "When the scale was changed, the number was [ア] a decimal point, and with it an air of exactness", ok: "given",
         yes: "give A B の A（数）が主語になった受け身で、B の a decimal point が後ろに残っています。「小数点を与えられ、それとともに、正確そうな様子も与えられた」となります。",
         no: {
-          made: "make A B の受け身なら「A が B にされる」なので、「数が小数点にされた」となります。数に小数点が付いたのであって、数が小数点に変わったのではありません。",
+          made: ["make A B の受け身なら「A が B にされる」なので、「数が小数点にされた」となります。数に小数点が付いたのであって、数が小数点に変わったのではありません。", "voc"],
           told: "「数が小数点を告げられた」となります。告げられる相手になるのは人で、a decimal point も、告げる中身になりません。",
-          left: "leave A B の受け身なら「A が B を残される」です。残すのは、前からあったものです。37 には、小数点はありませんでした。",
+          left: ["leave A B の受け身なら「A が B を残される」です。残すのは、前からあったものです。37 には、小数点はありませんでした。", "voc"],
           taken: "「A から B を取る」は take B from A で、take A B とは言いません。意味も、小数点を取られてなくすことになり、98.6 に小数点が付いたのと逆です。",
-          found: "find A B の受け身なら「A が B を見つけてもらう」です。だれかが数のために小数点を探した、という話ではありません。" } },
+          found: ["find A B の受け身なら「A が B を見つけてもらう」です。だれかが数のために小数点を探した、という話ではありません。", "voc"] } },
       { k: "イ", line: "Yet in homes and schools this average was [イ] the border between the sick and the well", ok: "made",
         yes: "make A B（A を B にする）の受け身で、「この平均が、境目にされた」となります。後ろの a river may be chosen（川が選ばれる）と同じで、人が決めた境目だ、という話です。",
         no: {
           told: "「この平均が、境目を告げられた」となります。tell の受け身の主語になって話を聞くのは、人です。",
           left: "「この平均が、境目を残された」となります。前から境目があったことになり、Nor is there any line（そんな線はない）と合いません。",
-          taken: "「境目だと見なされた」と言うなら、take A as B や take A for B の受け身で、the border の前に as や for が要ります。このままでは、the border がつながりません。",
+          taken: ["「境目だと見なされた」と言うなら、take A as B や take A for B の受け身で、the border の前に as や for が要ります。このままでは、the border がつながりません。", "voc"],
           found: ["「境目だとわかった」と取ると、体の中に、もとから境目があったことになります。前の文の Nor is there any line（そんな線はない）と、後ろの chosen（選ばれる）に合いません。", "refer"] } },
       { k: "ウ", line: "a good many children who said that they felt ill must have been [ウ] by a red arrow that they were well enough to put on their coats and go to school", ok: "told",
         yes: "tell A that 〜（A に〜だと言う）の受け身です。矢印より低いので「コートを着て学校へ行けるくらい元気だ」と、体温計に言われたことになります。",
@@ -80,7 +80,7 @@ EIGO.setsumei.push(
       { k: "エ", line: "For the present, the question has to be [エ] open.", ok: "left",
         yes: "leave A open（A を開いたままにしておく）の受け身です。まだ推測で、疑う人もいるので、「この問いには、今のところ答えを出さずにおくしかない」となります。問いはもともと答えが出ていないので、make（開いた状態に変える）は合いません。",
         no: {
-          taken: "take A open という形は使いません。問いを「取りあげる」と言うなら take up で、open が余ってしまいます。",
+          taken: ["take A open という形は使いません。問いを「取りあげる」と言うなら take up で、open が余ってしまいます。", "voc"],
           found: "「問いが開いていると気づかれなければならない」となります。答えが出ていないことは、すでに前の文でわかっています。今すべきことは、開いたままにしておくことです。" } }],
     qs: [
       { k: "A", kind: "setsumei", q: "下線部 (A) はどういうことか。温度としては「同じ」だと言えるわけと、受け取られ方がどう変わったのかがわかるように、日本語で説明しなさい。", len: [90, 150],

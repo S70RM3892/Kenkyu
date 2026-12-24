@@ -1,0 +1,21 @@
+/* 覚えるカードだけにある部品。色、書体、ボタン、面、行は app.css と michi.css のものを使う */
+.ob-door .in { padding-bottom: 34px; } .ob-door .row { min-height: 54px; margin-top: 10px; } .ob-door .btn { min-width: 14em; min-height: 54px; font-size: 18px; }
+.ob-err { display: grid; gap: 14px; justify-items: start; }
+
+/* 進み。言えた = 高い帯、まだ = 低い帯、まだ見ていない = 地 */
+.ob-now { display: grid; gap: 2px; align-self: center; } .ob-bar { display: flex; align-items: flex-end; margin: 0; } .ob-bar .yet { height: 3px; } .ob-now .me { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 14px; color: var(--sub); font-variant-numeric: tabular-nums; }
+
+/* 答え */
+.ob .mi-q { font-size: 26px; line-height: 1.7; overflow-wrap: anywhere; } .ob .vh { white-space: nowrap; } .ob-back { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 15.5px; }
+.ob .ob-back h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; font-size: 21px; line-height: 1.6; } .ob-back small { font-size: 14px; font-weight: 500; color: var(--sub); } .ob-back h3 .ob-m { color: var(--noki); }
+.ob [lang="en"] { font-family: var(--en); } .ob-r { display: inline-block; margin-left: 14px; } .ob-foot .btn { min-width: 10em; }
+
+/* 語と意味の一覧 */
+.ob-all { display: grid; gap: 18px; justify-items: start; } .ob-all > div:last-child { width: 100%; }
+.ob-list { list-style: none; padding: 0; } .ob-list li { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) auto; gap: 0 20px; align-items: center; min-height: 54px; padding: 4px 0; border-top: 1px solid var(--line); } .ob-list li:last-child { border-bottom: 1px solid var(--line); } .ob-list .ob-m[tabindex] { display: grid; align-items: center; justify-items: start; min-height: 44px; } .ob-list b { font-size: 18px; overflow-wrap: anywhere; } .ob-list .me { color: var(--sub); font-size: 14px; }
+
+/* 表紙。大きな名前（app.css の .omote h1）の右に、番が来た組を縦に並べる。横に並べると、組がふえたときに段へ重なる */
+.ob-omote { position: absolute; left: calc(max(4vw, 20px) + max(2 * clamp(56px, 7.6vw, 112px), 10.2 * clamp(16px, 1.5vw, 21px)) + 28px); top: clamp(28px, 5.4vh, 60px); display: grid; justify-items: start; line-height: 24px; font-size: 14px; white-space: nowrap; } .ob-omote a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 700; color: inherit; }
+@media (min-width: 761px) and (max-width: 900px) and (max-height: 700px) { .ob-omote { top: 6px; } }
+@media (max-width: 760px) { main > .omote:has(.ob-omote) { grid-template-rows: auto auto minmax(0, 1fr); } .ob-omote { position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; font-size: inherit; padding: 0 20px 14px; margin-top: -18px; } .ob-omote a { min-height: 44px; } }
+@media (max-width: 680px) { .ob .mi-q { font-size: 21px; } .ob-door .btn { flex: 1 1 100%; } .ob-foot .btn { flex: 1 1 0; min-width: 0; } .ob-list li { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 0; } .ob-list .ob-m { grid-area: 2 / 1; } .ob-list .me { grid-area: 1 / 2 / 3; } }

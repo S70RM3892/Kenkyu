@@ -419,10 +419,10 @@ const michiPage = (() => {
     let s = ""; for (let p = e.previousSibling; p && s.length < 8; p = p.previousSibling) s = p.textContent + s; const m = s.match(/(?:[（(]([^（()）]{1,2})[）)]|([Ａ-Ｚ]))[\s　]*$/); return { k: m && nk(m[1] || m[2]), els: [e] };
   }).filter(m => m.k);
   function reader(t) {
-    let v = t.v === true && read().view !== "h", sc, bar, kept = null, due = 0; const box = h("section", { class: "mi-text", "aria-label": "本文" });
+    let v = t.v === true && read().view !== "h", sc, bar, kept = null, due = 0, P = 36; /* P は縦書きの 1 行の幅。箱の幅も送る量も、この倍数にして、両端の行が字の途中で切れないようにする */ const box = h("section", { class: "mi-text", "aria-label": "本文" });
     /* 読んでいる所は、端に見えている字の番号 i と、見えている傍線 u で覚える（kept）。箱の大きさや向きが変わったら、そこを出し直す。near は読み始めの端（縦書きは右、横書きは上） */
     const near = () => v ? sc.getBoundingClientRect().right : edge(port(box)) + bar.offsetHeight, ahead = r => v ? near() - r.right : r.top - near(), size = () => v ? sc.clientWidth : (port(box)?.getBoundingClientRect().bottom ?? innerHeight) - near();
-    const pos = () => v ? sc.scrollLeft : port(box)?.scrollTop ?? scrollY, move = d => v ? sc.scrollBy({ left: -d, behavior: "instant" }) : roll(port(box), d);
+    const pos = () => v ? sc.scrollLeft : port(box)?.scrollTop ?? scrollY, snap = (x, how = "instant") => sc.scrollTo({ left: -Math.round(x / P) * P, behavior: how }), move = d => v ? snap(d - sc.scrollLeft) : roll(port(box), d);
     const chars = () => { const w = document.createTreeWalker(sc, NodeFilter.SHOW_TEXT), L = []; let n = 0; while (w.nextNode()) { const x = w.currentNode; if (x.length && !x.parentNode.closest("rt, rp")) { L.push([x, n]); n += x.length; } } return { n, rect: i => { const [x, a] = L.findLast(e => e[1] <= i), g = document.createRange(); g.setStart(x, i - a); g.setEnd(x, i - a + 1); return g.getBoundingClientRect(); } }; };
     const head = () => { const c = chars(); let a = 0, b = c.n - 1; while (a < b) { const m = (a + b) >> 1, q = c.rect(m); if (ahead(q) + (v ? q.width : q.height) / 2 > 0) b = m; else a = m + 1; } return a; };
     const span = m => { const a = ahead(m.els[0].getClientRects()[0]), z = [...m.els.at(-1).getClientRects()].at(-1); return [a, v ? near() - z.left : z.bottom - near()]; }, seen = m => { const [a, z] = span(m); return a > -2 && z < size() + 2; };
@@ -434,14 +434,17 @@ const michiPage = (() => {
     function draw() {
       const o = v ? { word: tate } : {}, body = el("div", "mi-body", arr(t.body).map(p => tx("p", /^[　「『（]/.test(p) || isEn(p) ? "" : "in", p, o)), arr(t.notes).length > 0 && el("div", "mi-notes", arr(t.notes).map(([w, n]) => h("p", {}, h("b", {}, ...bits(w, o)), "　", ...bits(n, o)))), t.src && el("p", "mi-src", bits(t.src, o)));
       sc = h("div", { class: "mi-roll" + (v ? " tate" : ""), tabindex: "0", role: "region", "aria-label": v ? "本文。縦書き。左右の矢印キーで送れます" : "本文" }, body);
-      const page = d => sc.scrollBy({ left: -d * (sc.clientWidth - 60), behavior: calm.matches ? "auto" : "smooth" }), next = h("button", { type: "button", class: "btn small", onclick: () => page(1) }, "← 続き"), prev = h("button", { type: "button", class: "btn small", onclick: () => page(-1) }, "前へ →");
-      const nav = el("div", "mi-turn", next, prev), where = () => { const m = sc.scrollWidth - sc.clientWidth; nav.hidden = !v || m < 4; prev.setAttribute("aria-disabled", String(sc.scrollLeft > -4)); next.setAttribute("aria-disabled", String(-sc.scrollLeft > m - 4)); };
+      const page = d => snap((Math.round(-sc.scrollLeft / P) + d * Math.max(1, Math.floor(sc.clientWidth / P) - 1)) * P, calm.matches ? "auto" : "smooth"), next = h("button", { type: "button", class: "btn small", onclick: () => page(1) }, "← 続き"), prev = h("button", { type: "button", class: "btn small", onclick: () => page(-1) }, "前へ →");
+      const haji = v && h("i", { class: "mi-nozoki", "aria-hidden": "true" }), last = [...body.children].filter(e => e.matches("p:not(.mi-src)")).at(-1);
+      const haba = () => { if (!v || !box.clientWidth) return; P = parseFloat(getComputedStyle(body).lineHeight) || 36; const w = Math.floor((box.clientWidth - 2) / P) * P + 2; if (w > P && sc.clientWidth !== w) { sc.style.width = w + "px"; box.style.setProperty("--haba", w + "px"); } };
+      const nav = el("div", "mi-turn", next, prev), where = () => { if (haji) haji.hidden = !last || last.getBoundingClientRect().left > sc.getBoundingClientRect().left - 1; const m = sc.scrollWidth - sc.clientWidth; nav.hidden = !v || m < 4; prev.setAttribute("aria-disabled", String(sc.scrollLeft > -4)); next.setAttribute("aria-disabled", String(-sc.scrollLeft > m - 4)); };
       /* 読み始めたら、前書きを上に送って、箱を欄いっぱいに見せる */
       sc.onscroll = () => { where(); if (!v || Math.abs(pos() - (kept?.x ?? 0)) < 1) return; if (port(box)) align(calm.matches ? "instant" : "smooth"); clearTimeout(due); due = setTimeout(mark, 150); };
+      sc.onkeydown = e => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!v || !d || e.target !== sc || e.ctrlKey || e.altKey || e.metaKey) return; e.preventDefault(); snap((Math.round(-sc.scrollLeft / P) + d) * P); };
       sc.addEventListener("wheel", e => { if (!v || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return; const p = port(box); if (p && e.deltaY > 0) { const d = Math.min(sc.getBoundingClientRect().bottom - p.getBoundingClientRect().bottom, p.scrollHeight - p.clientHeight - p.scrollTop, e.deltaY); if (d > 1) roll(p, d); if (d > 1 || level(box, "instant", e.deltaY)) return e.preventDefault(); } const a = sc.scrollLeft; sc.scrollLeft -= e.deltaY; if (sc.scrollLeft !== a) e.preventDefault(); }, { passive: false });
       const turn = k => { if (k === v) return; mark(); const ima = lines(sc).findIndex(m => m.els[0].matches(".mi-ima")); v = k; const s = read(); s.view = v ? "v" : "h"; write(s); draw(); lines(sc)[ima]?.els.forEach(e => e.classList.add("mi-ima")); $(`.seg button[aria-pressed="true"]`, box).focus({ preventScroll: true }); box.onturn?.(); if (kept.i) { if (v) align(); back(); } else kept = null; };
       const seg = t.v === true && h("div", { class: "seg", role: "group", "aria-label": "本文の向き" }, [[true, "縦書き"], [false, "横書き"]].map(([k, n]) => h("button", { type: "button", "aria-pressed": String(k === v), onclick: () => turn(k) }, n)));
-      bar = el("div", "mi-tbar", seg, nav); box.replaceChildren(...all(bar, sc)); ro.disconnect(); ro.observe(sc); box.where = () => { where(); fit(); box.style.setProperty("--tokei", ($(".mi-clock")?.offsetHeight || 0) + "px"); }; where();
+      bar = el("div", "mi-tbar", seg, nav); box.replaceChildren(...all(bar, sc, haji)); ro.disconnect(); ro.observe(sc); ro.observe(box); box.where = () => { haba(); where(); fit(); box.style.setProperty("--tokei", ($(".mi-clock")?.offsetHeight || 0) + "px"); }; haba(); where();
     }
     const ro = new ResizeObserver(() => box.where?.()); later(() => { ro.disconnect(); clearTimeout(due); }); document.fonts?.ready.then(() => box.where?.()); draw();
     return Object.assign(box, { mark, fit, align, show: m => { if (v) align(); else level(box); if (!seen(m)) aim(m); kept = null; mark(); } });
@@ -487,7 +490,7 @@ const michiPage = (() => {
       const s = S.get(u), n = N.get(u), lack = needs(u).filter(x => !passed(x, S.get(x)));
       const note = !n ? (s.miss.length ? `落とした問 ${s.miss.length}` : "通過") : s.any ? [n.dan === "hajime" ? `第 ${s.sec.findIndex(z => !fin(z)) + 1} 節から` : DAN[n.dan] + (s.dan[n.dan].on ? "の続きから" : "へ"), s.miss.length > 0 && `落とした問 ${s.miss.length}`].filter(Boolean).join("・") : lack.length ? `先に ${lack.map(x => plain(x.name)).join("、")}` : u === next ? "ここから" : "";
       return h("a", { class: "mi-unit" + (u === next ? " mi-now" : ""), href: at(u) }, h("span", { class: "mi-name" }, h("b", {}, bits(u.name)), note && h("small", {}, note)), h("span", { class: "mi-low" }, dans(u).map((d, i) => h("i", { style: `--i:${i};--p:${s.dan[d].p}`, class: s.dan[d].p ? "on" : null })), h("span", { class: "vh" }, dans(u).map(d => `${DAN[d]}：${s.dan[d].done ? "済み" : s.dan[d].d ? `${s.dan[d].n} のうち ${s.dan[d].d}` : "まだ"}`).join("、"))));
-    }))); }), ...all(mRows(sub)));
+    }), typeof oboeruPage === "function" && oboeruPage.row(us))); }), ...all(mRows(sub)));
   }
   const noStore = () => h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、進み具合は消えます。");
 
@@ -498,6 +501,7 @@ const michiPage = (() => {
     if (!stored) box.append(noStore());
     box.append(...all(part("mi-toc", h("h2", {}, `${u.lesson.length} つの節`), h("ol", {}, u.lesson.map((x, i) => h("li", {}, h("a", { href: at(u, "hajime", i + 1) }, h("span", { class: "no" }, String(i + 1)), tx("span", "ti", x.name), fin(s.sec[i]) && h("span", { class: "me" }, "済み")))))),
       s.miss.length > 0 && part("mi-toc", h("h2", {}, "落とした問"), h("p", {}, `基礎で、一度で正解できなかった問が ${s.miss.length} 問あります。`), el("div", "row", pill(at(u, "kiso"), "基礎の結果を見る"))),
+      typeof oboeruPage === "function" && oboeruPage.unit(u),
       el("article", "mi-sheet", h("p", { class: "mi-only" }, `${NAMES[u.sub]}　${plain(u.course)}　${plain(u.name)}`),
         part("mi-points", [h("h2", {}, "まとめ"), h("button", { type: "button", class: "link", onclick: () => print() }, "印刷する")], h("dl", {}, arr(u.points).map(([a, b]) => h("div", {}, tx("dt", "", a), tx("dd", "", b))))),
         part("mi-miss", h("h2", {}, "よくある間違い"), h("ul", {}, arr(u.miss).map(([a, b, to]) => h("li", {}, mark(false), el("div", "", tx("p", "mi-bad", a), tx("p", "", b), u.lesson[to] && h("a", { href: at(u, "hajime", to + 1) }, `第 ${to + 1} 節 `, ...bits(u.lesson[to].name))))))))));

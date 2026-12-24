@@ -132,7 +132,7 @@ EIGO.setsumei.push(
           ["it knew no more about one family than about another", "it はアルファベット。「どの家についても、ほかの家と同じく知らない」。ある家をほかより多く知っていることはない、でもよい", "comp"],
           ["the very emptiness that had made it unfit", "主語は emptiness。unfit は「不向きな」。「アルファベットを不向きにしていた、まさにその中身のなさ（空っぽさ）が」", "subj"],
           ["a world in which everything had its place", "「すべての物に、決まった（それぞれの）位置がある世界」", "attach"],
-          ["made it the one order", "前の made と別の、文全体の動詞。「それを、ただ一つの順番（並べ方）にした」。「〜のおかげで、…になった」と開いてもよい", "natural"],
+          ["made it the one order", "前の made と別の、文全体の動詞。「それを、ただ一つの順番（並べ方）にした」。「〜のおかげで、…になった」と開いてもよい", "voc", "natural"],
           ["that could be accepted by people who no longer agreed", "「もう意見が合わなくなった人々に（も）受け入れられる」", "mood"],
           ["what those places were", "those places は、物事がそれぞれ占める位置。「その位置がどこ（どんなもの）なのか」", "refer"]],
         bad: [

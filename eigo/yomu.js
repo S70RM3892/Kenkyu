@@ -4,11 +4,11 @@
      log の p は題の id、s は "s0" から（空所、問いの順）。空所の a は選択肢の番号。問いは、解答例を開いた時に 1 行（書いて開いた ok: 1、書かずに開いた a: "skip"）。
      text と self は "題の id-記号" ごと。self は確認表の印（0 合っている・1 ずれている・2 書かれていない）。原因の付いた印は、page.js が弱点に数える */
 EIGO.yomu = (() => {
-  const { SITE, STATE, LV, own, load, edit, add, run, evs, done, clean, en, link, back, choices, said, saved } = EIGO.ui;
+  const { SITE, STATE, LV, own, load, edit, add, run, evs, done, clean, en, link, back, choices, said, kept, saved } = EIGO.ui;
   const P = EIGO.setsumei || [], BY = Object.fromEntries(P.map((p, i) => [p.id, Object.assign(p, { no: i + 1 })])), NAME = { setsumei: "説明", wayaku: "和訳" };
   const nb = p => p.blanks.length, keyQ = (p, i) => "s" + (nb(p) + i), id = (p, q) => p.id + "-" + q.k, cid = (x, i) => x[2] || "e" + i;
   const blanksDone = (s, p, r) => p.blanks.every((_, i) => done(s, p.id, "s" + i, r)), blanksClean = (s, p, r) => p.blanks.every((_, i) => clean(s, p.id, "s" + i, r));
-  const marks = (s, p, q, r = run(s, p.id)) => { const x = s.self[id(p, q)]; return x && x.r === r && x.v && typeof x.v === "object" ? x.v : {}; };
+  const marks = (s, p, q, r = run(s, p.id)) => { const x = s.self[id(p, q)]; return x && x.r === r && x.v && typeof x.v === "object" ? kept(q.parts, x.v) : {}; };
   const full = (s, p, q, r) => { const v = marks(s, p, q, r); return q.parts.every((x, i) => v[cid(x, i)] != null); }, good = (s, p, q, r) => { const v = marks(s, p, q, r); return q.parts.every((x, i) => v[cid(x, i)] === 0); };
   const all = (s, p, r) => blanksDone(s, p, r) && p.qs.every((_, i) => done(s, p.id, keyQ(p, i), r)), begun = (s, p, r = run(s, p.id)) => s.log.some(e => e.p === p.id && e.r === r);
   /* その空所の選択肢。前の空所で使った語は除く */

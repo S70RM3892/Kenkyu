@@ -21,12 +21,14 @@ const eigoPage = (() => {
   const run = (s, p) => s.runs[p] || 0, evs = (s, p, k, r = run(s, p)) => s.log.filter(e => e.p === p && e.s === k && e.r === r);
   const done = (s, p, k, r) => evs(s, p, k, r).some(e => e.ok || e.a === "skip"), clean = (s, p, k, r) => !!evs(s, p, k, r)[0]?.ok;
   const finished = (s, p, r) => STEPS.every(([k]) => done(s, p, k, r)), begun = (s, p, r) => STEPS.some(([k]) => evs(s, p, k, r).length > 0);
+  /* 確認表の印。原因の id を付けかえた行は、parts の 4 つ目に前の id があり、前の id で付けた印もその行の印として読む */
+  const kept = (parts, v) => { const o = { ...obj(v) }; for (const [, , c, old] of parts) if (old && old in o) { o[c] ??= o[old]; delete o[old]; } return o; };
   /* 原因ごとに、間違えた回数と、確認表で「合っている」以外にした数を足す。確認問題をすべて正解した時より前のものは数えない */
   function weak(s) {
     const out = [];
     for (const c of Object.keys(C)) {
       const got = new Set(); let t0 = 0;
-      for (const e of s.log) if (e.p === "drill" && e.c === c && e.ok) { got.add(e.s); if (got.size === C[c].drills.length) { t0 = e.t; got.clear(); } }
+      for (const e of s.log) if (e.p === "drill" && e.c === c && e.ok) { got.add(e.s); if (got.size >= C[c].drills.filter(q => !(q.from > e.t)).length) { t0 = e.t; got.clear(); } }
       const n = s.log.filter(e => !e.ok && e.c === c && e.t > t0).length + Object.values(s.self).filter(x => x?.t > t0 && x.v?.[c] > 0).length; if (n) out.push([c, n]);
     }
     return out.sort((a, b) => b[1] - a[1]);
@@ -116,7 +118,7 @@ const eigoPage = (() => {
     }
     /* 訳例と、要素ごとの確認表。印は、いま解いている回の分だけを残す */
     function model(s) {
-      const r = run(s, p.id), mine = s.self[p.id]?.r === r ? { ...obj(s.self[p.id].v) } : {}, sum = h("p", { class: "eg-sum", role: "status" });
+      const r = run(s, p.id), mine = s.self[p.id]?.r === r ? kept(p.parts, s.self[p.id].v) : {}, sum = h("p", { class: "eg-sum", role: "status" });
       const paint = () => { const v = p.parts.map(x => mine[x[2]]), n = k => v.filter(x => x === k).length, bad = p.parts.filter(x => mine[x[2]] > 0);
         sum.replaceChildren(v.every(x => x == null) ? "自分の訳と見比べて、要素ごとに印を付けてください。" : `${STATE.map((t, k) => `${t} ${n(k)}`).join("・")}（全 ${v.length} 要素）`, ...(bad.length ? [h("span", { class: "chips" }, "戻る原因：", bad.map(x => link(x[2])))] : [])); };
       const set = (c, v) => { mine[c] = v; edit(s => { s.self[p.id] = { r, t: Date.now(), v: { ...mine } }; }); paint(); }; paint();
@@ -231,7 +233,7 @@ ${Object.keys(C).filter(c => !C[c].ex.ja).map(c => c + "＝" + C[c].name).join("
   }
 
   /* 「書く」の画面（kaku.js）に貸す部品。kaku.js を読んでいないときは、タブも出さない */
-  EIGO.ui = { SITE, STATE, LV, own, load, edit, add, run, evs, done, clean, en, link, back, fb, choices, said, passage, saved: () => stored };
+  EIGO.ui = { SITE, STATE, LV, own, load, edit, add, run, evs, done, clean, en, link, back, fb, choices, said, passage, kept, saved: () => stored };
 
   return (main, arg = "") => {
     const box = h("div", { class: "ex eg" }), c = arg.startsWith("c-") ? arg.slice(2) : ""; main.append(box);

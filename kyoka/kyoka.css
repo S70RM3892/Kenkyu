@@ -16,6 +16,8 @@
 .ky-view { position: relative; min-height: 0; flex: 1 1 auto; } .ky-scroll { height: 100%; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--sub) transparent; overscroll-behavior: contain; } .ky-scroll:focus-visible { outline-offset: -3px; } .ky-scroll.tate:focus-visible { outline-offset: 0; }
 .ky-body { position: relative; font: 18px/2 var(--display); padding: 4px 26px 18px 52px; text-align: justify; overflow-wrap: anywhere; } .ky-body p { text-wrap: wrap; } .ky-p.in { text-indent: 1em; }
 .ky-scroll.tate { width: calc(100% - 28px); margin: 0 16px 0 auto; overflow: auto hidden; overflow-anchor: none; } .tate .ky-body { height: 100%; padding: 32px 0 10px; } .tate .ky-p:first-child { padding-block-start: 6px; }
+/* 左端に、まだ見えていない次の行のふりがなと注の印がのぞくので、行と行のすき間の幅だけおおう（--haba は page.js の rule、nozoki は where が入れる。注の所ではおおわない） */
+.ky-view.nozoki::after { content: ""; position: absolute; inset-block: 0; right: calc(16px + var(--haba, 0px) - 6px); width: 6px; background: var(--sheet); pointer-events: none; }
 .ky-num { position: absolute; font: 13px/1 var(--body); color: var(--sub); user-select: none; left: 18px; transform: translateY(-50%); } .tate .ky-num { writing-mode: horizontal-tb; left: auto; top: 10px; transform: translateX(50%); }
 .ky-u.on { background: var(--fill); -webkit-box-decoration-break: clone; box-decoration-break: clone; } .ky .ky-un { font: 700 13px/1 var(--body); color: var(--noki); margin-inline-end: 3px; }
 .ky-term { cursor: pointer; } .ky-term ruby { ruby-align: start; } .ky-term rt, .ky .ky-tn { color: var(--noki); font-family: var(--body); } .ky-term:hover { background: var(--wash); } .ky .ky-tn { font-size: .6em; } .ky-nw, .ky .ky-tn, .ky-term rt { white-space: nowrap; }

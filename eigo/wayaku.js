@@ -3,7 +3,7 @@
    bone（骨組み）→ link（かかり先か省略）→ mean（指示内容か語義）→ slip（1 か所だけずれた訳）の順に解く。
    opts：sv = [主語, 動詞]、en = 英語の選択肢、t = 日本語の選択肢。c = その読み方のもとになる原因の id（causes.js）、why = その読み方をすると訳がどうずれるか。
    slip.lines：bad の行がずれた訳で、fix が理由、right が直した形。ほかの行は正しく、why がその理由。
-   parts は要素ごとの確認表 [英語, 訳に出すこと, 原因の id]。1 題の中で同じ id は 2 度使わない（AI の添削が id ごとに結果を返すため） */
+   parts は要素ごとの確認表 [英語, 訳に出すこと, 原因の id, 付けかえる前の id（付けかえた行だけ）]。1 題の中で同じ id は 2 度使わない（AI の添削が id ごとに結果を返すため） */
 EIGO.wayaku = [
   { id: "seed", title: "土の中で待つ種", topic: "植物", lv: 2, min: 12, syn: ["前置詞+関係詞", "関係詞", "挿入", "省略", "比較", "語義・比喩"],
     pre: "Plow a field and leave it unplanted, and within weeks it will be green with plants that nobody sowed.",
@@ -211,12 +211,12 @@ EIGO.wayaku = [
       { t: "ふつうの家の台所に冷蔵庫が届く前に、家庭では、技を次の世代に伝えるのをやめていた。", bad: 1, c: "order", fix: "Not until A did B は「A して初めて B した」です。伝えるのをやめたのは、冷蔵庫が届いた後です。ずれた訳では、順番が逆になります。", right: "ふつうの家の台所に冷蔵庫が届いて初めて、家庭では、技を次の世代に伝えるのをやめた。" },
       { t: "それは、かつては縫い物と同じくらいありふれていて、", c: "comp", why: "once (they were) as common as sewing です。「縫い物ほどありふれてはいなかった」と読むと、同じ程度という意味が消えます。" },
       { t: "秋から春まで", c: "attach", why: "from autumn to spring は fed にかかり、食べ物が乏しい季節を表します。主節にかけると「秋から春までに伝えるのをやめた」という話になります。" },
-      { t: "祖父母の食事を支えてきた技だった。", c: "natural", why: "keep＋人＋fed を「食事を支える」と開いた、正しい訳です。「祖父母を食べさせられた状態に保った」と直訳すると、日本語として読みにくくなります。" } ] },
+      { t: "祖父母の食事を支えてきた技だった。", c: "voc", why: "keep＋人＋fed を「食事を支える」と開いた、正しい訳です。「祖父母を食べさせられた状態に保った」と直訳すると、日本語として読みにくくなります。" } ] },
     model: "ふつうの家の台所に冷蔵庫が届いて初めて、家庭では、かつては縫い物と同じくらいありふれていて、秋から春まで祖父母の食事を支えてきた技を、次の世代に伝えるのをやめた。",
     parts: [
       ["Not until the refrigerator reached ordinary kitchens did families stop", "「ふつうの家の台所に冷蔵庫が届いて初めて、家庭では〜するのをやめた」", "order"],
       ["passing on the skills", "「技を次の世代に伝える」", "word"],
       ["once as common as sewing", "「かつては縫い物と同じくらいありふれていた」", "comp"],
       ["the skills … that had kept", "that 節は the skills にかける。割り込みをまたぐ", "attach"],
-      ["had kept their grandparents fed from autumn to spring", "「秋から春まで、祖父母が食べていけるようにしていた」", "natural"] ] }
+      ["had kept their grandparents fed from autumn to spring", "「秋から春まで、祖父母が食べていけるようにしていた」", "voc", "natural"] ] }
 ];

@@ -112,6 +112,8 @@ const SUBJECTS = [
 const MI = typeof MICHI !== "undefined" && typeof michiPage === "function" ? MICHI.list : [], units = id => MI.filter(u => u.sub === id).length;
 /* 題を習う順（単元の順、単元が並べた順）に並べる。どの単元にもない題は最後。tsugi は p の次の題 */
 const jun = (sub, P) => { const ids = MI.filter(u => u.sub === sub).sort((a, b) => a.order - b.order).flatMap(u => u.niji?.ids || []), at = p => ids.includes(p.id) ? ids.indexOf(p.id) : ids.length; return [...P].sort((a, b) => at(a) - at(b)); }, tsugi = (sub, P, p) => { const l = jun(sub, P); return l[(l.indexOf(p) + 1) % l.length]; };
+/* 覚えるカード（oboeru/） */
+const OB = typeof oboeruPage === "function" ? oboeruPage : null;
 const art = id => { const e = h("div", { class: "art" }); e.innerHTML = ART[id] || ""; return e; };
 /* 教科の色の帯。big は教科の入口、ふだんは細い帯 */
 /* 教科のメニュー。どの教科も同じ並び：単元の道 → 二次の問題 → 原因 → 傾向 */
@@ -141,7 +143,7 @@ function nextUp() {
 const entry = s => units(s.id) ? "#m-" + s.id : "#" + s.id;
 function home() {
   document.title = "石段 — 初学から京大二次まで";
-  main.append(h("div", { class: "omote full" }, h("h1", {}, "石段", h("small", {}, "初学から京大二次まで")),
+  main.append(h("div", { class: "omote full" }, h("h1", {}, "石段", h("small", {}, "初学から京大二次まで")), OB?.omote(),
     h("nav", { class: "dan", "aria-label": "教科", style: "--n:" + SUBJECTS.length }, SUBJECTS.map((s, i) => h("a", { href: entry(s), "data-kyoka": s.id, style: "--i:" + i }, art(s.id), h("b", {}, s.name), h("span", {}, (units(s.id) ? units(s.id) + " 単元・" : "") + s.n + " 題"))))));
 }
 function diagnosis(rv) {
@@ -347,6 +349,7 @@ function route() {
   const go = (name, f, s) => { view = { name, id }; run = f; if (s) sub = s; };
   if ((m = id.match(/^p-(\w+)$/)) && Object.hasOwn(PB, m[1])) go("p", () => problem(PB[m[1]])); else if ((m = id.match(/^c-(\w+)$/)) && Object.hasOwn(CAUSES, m[1])) go("c", () => cause(m[1])); else if (id === "own") go("own", ownPage); else if (id === "basics") go("basics", basics); else if ((m = id.match(/^exam(?:-(\d+))?$/))) go("exam", () => EXAM.page(m[1])); else if ((m = id.match(/^exam-([a-z]+)(?:-(\d+))?$/)) && mock(m[1])) go("exam", () => EXAM2.page(m[1], m[2]), m[1]); else if (id === "sugaku") go("sugaku", sugaku);
   else if ((m = id.match(/^m-([a-z]+)(?:-([\w-]+))?$/)) && units(m[1])) go("m", () => michiPage(main, m[1], m[2]), m[1]);
+  else if ((m = id.match(/^oboeru-([a-z]+)(?:-(\w+))?$/)) && OB?.sub(m[1])) go("oboeru", () => OB(main, m[1], m[2]), OB.sub(m[1]));
   else if ((m = id.match(/^keikou-kyote-([a-z0-9]+)$/)) && Object.hasOwn(KT, m[1])) go("keikou", () => keikouKyotePage(main, m[1]), KT[m[1]].sub);
   else if ((m = id.match(/^keikou-([a-z]+)$/)) && Object.hasOwn(KK, m[1])) go("keikou", () => keikouPage(main, m[1]), m[1]);
   else if ((m = id.match(/^([a-z]+)(?:-([\w-]+))?$/)) && m[1] !== "sugaku" && SUBJECTS.some(s => s.id === m[1])) go(m[1], () => ({ eigo: () => eigoPage(main, m[2]), butsuri: () => butsuriPage(main, m[2]) }[m[1]] || (() => kyokaPage(main, m[1], m[2])))(), m[1]);

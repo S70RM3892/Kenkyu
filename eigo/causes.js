@@ -1,7 +1,8 @@
-/* 英語編の共通の入れ物 EIGO と、訳や英作文が崩れる原因 14。例文と確認問題はすべて自作。
+/* 英語編の共通の入れ物 EIGO と、訳や英作文が崩れる原因。番号 15（everb）は tsuika4.js にある。例文と確認問題はすべて自作。
    原因は設問の形から考えたもので、実際の答案を数えたものではない。
    ex = { en: 例文, ng: ずれた訳, ok: 直した訳 }（和文英訳の 2 つは ja: 和文、ng / ok が英文）
-   drills の why = その選択肢を選んだ人への説明。文章は app.js の rich で表示する（**強調**） */
+   drills の why = その選択肢を選んだ人への説明。文章は app.js の rich で表示する（**強調**）
+   drills の from = 後から足した問題の時刻。これより前に、ほかの問題をすべて正解した人は、終えたままにする（page.js の weak） */
 const EIGO = { causes: {
   word: { no: 1, name: "単語の意味", lead: "やさしい単語ほど、別の意味や別の品詞を疑います。",
     body: ["知っている意味で訳して文の形に合わないときは、先に品詞を決めます。主語の後ろで目的語を取っていれば、その語は動詞です。", "品詞が決まったら、主語と目的語の両方に合う意味を選びます。"],
@@ -43,7 +44,7 @@ const EIGO = { causes: {
         { t: "followed", why: "that 節の中で the silence を説明する動詞です。" } ] } ] },
 
   attach: { no: 4, name: "かかり先の取り違え", lead: "直前の名詞に飛びつかず、数と文の形で確かめます。",
-    body: ["関係詞の節は、すぐ前の名詞にかかるとは限りません。節の中の動詞が単数か複数か、節の中で名詞が足りない所はどこかを見ます。", "コンマで割り込みが閉じていれば、かかり先は割り込みの前まで戻ります。"],
+    body: ["関係詞の節は、すぐ前の名詞にかかるとは限りません。節の中の動詞が単数か複数か、節の中で名詞が足りない所はどこかを見ます。", "コンマで割り込みが閉じていれば、かかり先は割り込みの前まで戻ります。", "It was 〜 that … で語句を前に出して目立たせる形（強調構文）では、その語句は that の後ろの動詞にかかります。It was と that を外し、もとの場所に戻して確かめます。"],
     ex: { en: "The photographs of the harbor that were taken at dawn sold quickly.", ng: "明け方に撮られた港の、写真はすぐに売れた。", ok: "明け方に撮った、港の写真はすぐに売れた。（were なので photographs にかかる）" },
     drills: [
       { q: "that keeps us awake は、どの語にかかりますか。", en: "The noise of the trains that keeps us awake stops at midnight.", opts: [
@@ -53,7 +54,11 @@ const EIGO = { causes: {
       { q: "that were on the kitchen table は、どの語にかかりますか。", en: "I lost the keys to the house that were on the kitchen table.", opts: [
         { t: "the keys", ok: 1, why: "were は複数の主語に合う形なので、the keys です。" },
         { t: "the house", why: "house は単数なので、かかるなら that was になります。" },
-        { t: "I", why: "that 節は名詞の説明です。I を後ろから説明しているのではありません。" } ] } ] },
+        { t: "I", why: "that 節は名詞の説明です。I を後ろから説明しているのではありません。" } ] },
+      { from: Date.UTC(2026, 11, 24, 23), q: "この文の意味はどれですか。", en: "It is when the children are asleep that the house seems largest.", opts: [
+        { t: "子どもたちが眠っているのは、家がいちばん広く感じられるときだ。", why: "かかり方が逆です。目立たせているのは、It is と that の間にある「子どもたちが眠っているとき」のほうです。" },
+        { t: "家がいちばん広く感じられるのは、子どもたちが眠っているときだ。", ok: 1, why: "It is と that を外して戻すと、The house seems largest when the children are asleep. です。when から asleep までは、seems largest にかかります。" },
+        { t: "それは、子どもたちが眠っている、いちばん広い家だ。", why: "この It は、前に出た物を指す「それ」ではありません。when から asleep までは時を表し、the house の説明ではありません。" } ] } ] },
 
   coord: { no: 5, name: "並列の範囲の取り違え", lead: "and の後ろの形を見て、同じ形を前から探します。",
     body: ["and、or、but は、同じ形のものを結びます。後ろが原形なら前の原形、疑問詞＋to なら前の疑問詞＋to です。", "結ぶ 2 つが決まったら、両方に共通する主語や目的語を確かめます。"],
@@ -147,7 +152,7 @@ const EIGO = { causes: {
         { t: "彼は、島を買いたいと話している。", why: "話の中身は書かれていません。書かれているのは話し方です。" } ] } ] },
 
   order: { no: 12, name: "語順の入れかわりに気づかない", lead: "否定や場所の語句で文が始まったら、do や動詞の後ろに主語がないかを見ます。",
-    body: ["否定の語句や only 〜 が前に出ると、do、did、had などが主語の前に来ます。疑問文と同じ語順ですが、疑問文ではありません。", "コンマやダッシュではさまれた割り込みは、いったん外して主節をつなぎます。"],
+    body: ["否定の語句や only 〜 が前に出ると、do、did、had などが主語の前に来ます。疑問文と同じ語順ですが、疑問文ではありません。", "Had、Were、Should で始まり、疑問符のない文は、if を省いた「もし〜なら」です。主語を前に戻し、if を補って読みます。", "コンマやダッシュではさまれた割り込みは、いったん外して主節をつなぎます。"],
     ex: { en: "Only after the rain stopped did we notice the second bridge.", ng: "雨がやんだ後だけ、2 つ目の橋に注意した。", ok: "雨がやんで初めて、2 つ目の橋に気づいた。" },
     drills: [
       { q: "stood の主語はどれですか。", en: "Behind the counter stood a boy of about ten.", opts: [
@@ -157,7 +162,11 @@ const EIGO = { causes: {
       { q: "この文から言えることはどれですか。", en: "Never had the village seen such a crowd.", opts: [
         { t: "そこまでの人出は、村にとって初めてだった。", ok: 1, why: "The village had never seen such a crowd. の never が前に出た形です。" },
         { t: "村の人は、その人出に気づかなかった。", why: "never は「それまで一度も〜ない」です。目の前の人出を見なかったのではありません。" },
-        { t: "その村に人が集まることは、二度となかった。", why: "had seen は、その時までのことを表します。後のことは書かれていません。" } ] } ] },
+        { t: "その村に人が集まることは、二度となかった。", why: "had seen は、その時までのことを表します。後のことは書かれていません。" } ] },
+      { from: Date.UTC(2026, 11, 24, 23), q: "この文から言えることはどれですか。", en: "Had the letter come a day earlier, he would have taken the job.", opts: [
+        { t: "彼は、その仕事に就かなかった。", ok: 1, why: "If the letter had come a day earlier の if を省き、had を前に出した形です。「手紙が 1 日早く来ていたら、就いていただろう」なので、実際には就いていません。" },
+        { t: "手紙が 1 日早く来たので、彼はその仕事に就いた。", why: "Had を見落として、起きたことと読んだ訳です。would have taken は、起きなかったことを表します。" },
+        { t: "手紙が 1 日早く来たのかどうか、話し手はたずねている。", why: "語順は疑問文と同じですが、疑問符がありません。コンマの後ろには、he would have taken という主節が続いています。" } ] } ] },
 
   esubj: { no: 13, name: "主語の選び方（和文英訳）", lead: "「〜は」がそのまま英文の主語になるとは限りません。",
     body: ["日本語の「〜は」は話題を示す印です。英文では、その動作をするのがだれか、何かを決めてから書き始めます。", "だれでもよいときは you や people を主語にします。"],
@@ -183,5 +192,22 @@ const EIGO = { causes: {
       { q: "「この町に住んで十年になる。」の英文はどれですか。", opts: [
         { en: "I have lived in this town for ten years.", ok: 1, why: "十年前に始まり、いまも続いているので現在完了です。" },
         { en: "I live in this town for ten years.", why: "現在形は、過去から続いた長さを表せません。" },
-        { en: "I am living in this town since ten years.", why: "過去から続くことは have lived で表します。since の後ろには、始まった時点が来ます。" } ] } ] }
+        { en: "I am living in this town since ten years.", why: "過去から続くことは have lived で表します。since の後ろには、始まった時点が来ます。" } ] } ] },
+
+  voc: { no: 16, name: "動詞の後ろの語のつながり", lead: "「何を」の後ろや受け身の後ろに語が残ったら、その語の役目を決めます。",
+    body: ["make、keep、leave、call、have などは、後ろに「何を」と「どうだ」を並べることがあります。間に「は」や「が」を入れて通れば、「A を B にする」「A を B のままにする」「A を B と呼ぶ」です。have＋物＋過去分詞は「物を〜してもらう、〜される」です。", "受け身では「何を」が主語に回り、残りの語が動詞の後ろに続きます。A was made B は「A は B にされた」、A was given B は「A は B を与えられた」です。もとの形に戻すと、残った語の役目がわかります。"],
+    ex: { en: "My grandmother always kept the back door unlocked.", ng: "祖母はいつも、かぎのかかっていない裏口を持っていた。", ok: "祖母はいつも、裏口のかぎを開けたままにしていた。" },
+    drills: [
+      { q: "この文の意味はどれですか。", en: "At the age of nine, she was given a key to the library.", opts: [
+        { t: "9 歳のとき、彼女は図書室のかぎを人にあげた。", why: "was given は受け身です。あげたのは、この文に出てこないほかの人です。" },
+        { t: "9 歳のとき、彼女は図書室にかぎをかけられた。", why: "a key は、与えられた物です。かぎをかける動作は、どこにも書かれていません。" },
+        { t: "9 歳のとき、彼女は図書室のかぎをもらった。", ok: 1, why: "They gave her a key to the library. の her が主語に回り、a key が後ろに残った形です。かぎを受け取ったのは彼女です。" } ] },
+      { q: "木を切ったのはだれですか。", en: "The farmer had the old tree cut down before the storm.", opts: [
+        { t: "農家の人自身", why: "自分で切ったのなら、cut down the old tree か had cut down the old tree です。この文では、had と cut の間に the old tree があります。" },
+        { t: "だれも切っていない。木はあらしで倒れた。", why: "before the storm なので、あらしが来る前のことです。cut down は「切りたおす」で、風で倒れることではありません。" },
+        { t: "農家の人が頼んだ、ほかの人", ok: 1, why: "the old tree と cut down は「木が切られる」という関係です。have＋物＋過去分詞で、「木を切ってもらった」となります。" } ] },
+      { q: "a liar（うそつき）は、だれのことですか。", en: "The guide who had warned the climbers was called a liar.", opts: [
+        { t: "the guide", ok: 1, why: "They called the guide a liar. を受け身にした形です。the guide と a liar が「案内人はうそつきだ」の関係で、「案内人は、うそつきと呼ばれた」となります。" },
+        { t: "the climbers", why: "the climbers は who の節の中で、warned の目的語です。was called の主語は The guide です。" },
+        { t: "案内人を呼びつけた、別の人", why: "「うそつきに呼ばれた」なら、was called by a liar と by が要ります。a liar は、案内人に付けられた呼び名です。" } ] } ] }
 } };

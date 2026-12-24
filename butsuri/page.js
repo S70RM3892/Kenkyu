@@ -167,8 +167,9 @@ const butsuriPage = (() => {
   }
 
   /* ── 文字式の計算 ── */
-  const symsOf = (p, q) => q.syms || p.syms, seen = new Map();
-  const judge = (v, p, q) => { const k = p.id + "|" + q.ans + "|" + v; if (!seen.has(k)) seen.set(k, PExpr.judge(v, q, p)); return seen.get(k); };
+  const symsOf = (p, q) => q.syms || p.syms, seen = new WeakMap();
+  /* 判定の控えは小問ごとに持つ。同じ題に、同じ答えの小問が 2 つあっても、誤答の説明が混ざらない */
+  const judge = (v, p, q) => { const m = seen.get(q) || seen.set(q, new Map()).get(q); if (!m.has(v)) m.set(v, PExpr.judge(v, q, p)); return m.get(v); };
   const ASCII = { "ℓ": "l", "α": "alpha", "β": "beta", "γ": "gamma", "δ": "delta", "ε": "epsilon", "η": "eta", "θ": "theta", "λ": "lambda", "μ": "mu", "ν": "nu", "ρ": "rho", "σ": "sigma", "τ": "tau", "φ": "phi", "ω": "omega" };
   const tell = x => /[ぁ-んァ-ヶ一-龠]/.test(x?.message) ? x.message.replace(/。?$/, "。") : "式を読み取れませんでした。書き方の例を見て、直してください。";
   /* 前に入力した、正しくない式。説明は、記録ではなくいまのデータから作る */
