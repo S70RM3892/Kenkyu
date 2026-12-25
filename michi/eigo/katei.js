@@ -148,14 +148,14 @@ MICHI.add({
 
     { name: "かなわない願いの I wish と、「まるで〜」の as if",
       body: [
-        "「もっと時間があればいいのに」は、I wish I had more time. と言います。**wish** は、かなわないことや、今の様子と違うことを「〜ならいいのに」と願う動詞です。後ろの節は現実と違うので、have を had にずらします。本当は、時間がありません。",
-        "ずらす数の決め方は、if の節と同じです。今のことなら 1 つなので I wish I had more time.、過去のことなら 2 つなので I wish I had brought my camera.（カメラを持ってくればよかった）です。can や will も could や would にずらします。I wish I could stay longer.（もっと長くいられたらいいのに）、I wish it would stop raining.（雨がやんでくれたらいいのに）です。",
+        "「もっと時間があればいいのに」は、I wish I had more time. と言います。**wish** は、かなわないことや、今の様子と違うことを「〜ならいいのに」と願う動詞です。後ろの節は現実と違うので、have を had にずらします。",
+        "ずらす数の決め方は、if の節と同じです。今のことなら 1 つなので I wish I had more time.、過去のことなら 2 つなので I wish I had brought my camera.（カメラを持ってくればよかった）です。can や will も could や would にずらします。I wish it would stop raining.（雨がやんでくれたらいいのに）です。",
         "かなう見込みがある願いには **hope** を使い、形をずらしません。I hope it stops raining soon.（雨が早くやむといいな）です。I wish より強く願うときは、If only I had more time!（ああ、もっと時間があれば）とも言います。",
         "He talks as if he knew everything. は「彼はまるで何でも知っているかのように話す」です。**as if** は「まるで〜のように」で、as though も同じ意味です。本当は何でも知っているわけではないので、know を knew にずらします。",
-        "as if の後ろも、話している様子と同じ時のことなら 1 つ、それより前のことなら 2 つずらします。She described the party as if she had been there.（彼女は、まるでその場にいたかのように、パーティーの様子を話した）では、パーティーは話をした時より前のことなので had been です。",
+        "as if の後ろも、話している様子と同じ時のことなら 1 つ、それより前のことなら 2 つずらします。She described the party as if she had been there.（彼女は、まるでその場にいたかのように、パーティーの様子を話した）です。",
         "同じ時かどうかは、wish や talk の時を基準にして考えます。I wished I had more time. は「もっと時間があればいいのにと思った」です。wish が過去形になっても、願った時と同じ時のことなら had のままです。",
-        "as if があっても、本当にそうらしいと思っているなら、ずらしません。It looks as if it is going to rain.（雨が降りそうだ）です。前の動詞が過去形のときは、時制の一致で、本当らしいことでも過去の形になります。It looked as if it was going to rain.（雨が降りそうだった）です。このときは、形だけでは決められません。現実から離れた話かどうかを、前後の話から考えます。",
-        "「もう〜する時間だ」と急がせるときも、同じ形を使います。It's time you went to bed.（もう寝る時間だよ）です。まだ寝ていないという現実から離れて、寝ている場面を思いえがくので、go を went にずらします。" ],
+        "as if があっても、本当にそうらしいと思っているなら、ずらしません。It looks as if it is going to rain.（雨が降りそうだ）です。前の動詞が過去形のときは、時制の一致で、本当らしいことでも過去の形になります。It looked as if it was going to rain.（雨が降りそうだった）です。このときは形だけでは決まらないので、現実から離れた話かどうかを、前後の話から考えます。",
+        "「もう〜する時間だ」と急がせるときも、同じ形を使います。It's time you went to bed.（もう寝る時間だよ）です。まだ寝ていないので、go を went にずらします。" ],
       ex: { q: "（　）の動詞を正しい形にしなさい。 (1)「フランス語が話せたらいいのに」 I wish I (can) speak French. (2)「昨日、彼にあんなことを言わなければよかった」 I wish I (not say) that to him yesterday.",
         steps: [
           ["(1) could", "今、話せないことを残念に思っています。can を 1 つずらして could にします。"],
@@ -169,14 +169,14 @@ MICHI.add({
 
     { name: "if の節がないときは、仮定を探す",
       body: [
-        "Without your advice, I would have bought the wrong size.（あなたの助言がなかったら、違う大きさのものを買っていただろう）には、if がありません。それでも would have bought とあるので、現実から離れた話だとわかります。本当は、助言のおかげで、正しい大きさのものを買いました。",
+        "Without your advice, I would have bought the wrong size.（あなたの助言がなかったら、違う大きさのものを買っていただろう）には、if がありません。それでも would have bought とあるので、現実から離れた話だとわかります。",
         "**if がなくても、主節に would、could、might があれば、「もし何だったら？」とたずねて、仮定の代わりになる語句を探します。**よくある場所は 4 つです。昔くり返したことや丁寧な頼み方の would と could は別で、最後の節で見分けます。",
         "1 つ目は、**without や with のかたまり**です。without は「〜がなければ、〜がなかったら」、with は「〜があれば、〜があったら」です。With a little more salt, this soup would be perfect.（もう少し塩を入れれば、このスープは申し分ないのに）のように使います。書き言葉の but for も、without と同じ意味で使います。",
         "2 つ目は **otherwise**（そうでなければ、そうしていなければ）です。I took a taxi. Otherwise, I would have been late.（タクシーに乗った。そうしていなければ、遅刻していただろう）では、前の文の事実の逆が仮定になります。",
         "3 つ目は**主語**です。A local person would know a better way.（土地の人なら、もっとよい道を知っているだろう）では、「もしその人が土地の人なら」という仮定が、主語に入っています。日本語にするときは「〜は」とせず、「〜なら」「〜だったら」と訳すと、仮定が伝わります。",
-        "4 つ目は、**時や場所、することを表す語句**です。A hundred years ago, this trip would have taken three days.（100 年前なら、この旅は 3 日かかっただろう）、It would be quicker to go by train.（電車で行けば、そのほうが早いだろう）のように、「〜なら」「〜すれば」と訳せます。",
-        "どこにもないときは、前後の話の中にあります。I would never say such a thing. は「（私がその立場でも）そんなことは決して言わない」です。何と比べて言っているのかを、前の文から考えます。",
-        "訳の終わりは、今かこれからのことなら「〜だろう」、過去のことなら「〜ていただろう」が基本です。そうならなかったのが惜しいと読み取れるときは「〜だろうに」「〜のに」とします。最初の文のように、悪いことが起きずに済んだときは「だろうに」にしません。" ],
+        "4 つ目は、**時や場所、することを表す語句**です。A hundred years ago, this trip would have taken three days.（100 年前なら、この旅は 3 日かかっただろう）、It would be quicker to go by train.（電車で行けば、そのほうが早いだろう）のように使います。",
+        "どこにもないときは、前後の話の中にあります。I would never say such a thing. は「（私がその立場でも）そんなことは決して言わない」です。",
+        "訳の終わりは、今かこれからのことなら「〜だろう」、過去のことなら「〜ていただろう」が基本です。「〜だろうに」「〜のに」は、第 3 節で見たとおり、惜しいと読み取れるときだけ使います。" ],
       ex: { q: "次の文の仮定を日本語で言い、全体を訳しなさい。 With ten more minutes, I could have solved the last problem.",
         steps: [
           ["could have solved", "could と have＋過去分詞があります。過去のことを、現実から離れて言っています。本当は解けませんでした。"],
@@ -191,12 +191,12 @@ MICHI.add({
 
     { name: "if を消して、語順を入れかえる",
       body: [
-        "Had I known your address, I would have sent you a card. は、If I had known your address, …（住所を知っていたら、カードを送ったのに）と同じ意味です。if を消した合図に、had を主語の前へ出しています。",
-        "このように、主語と、その後ろの動詞や助動詞の順を入れかえることを**倒置**といいます。if の代わりに前へ出すのは、were、had、should の 3 つです。Were I in your place, I would say no.（私があなたの立場なら、断るだろう）、Should you have any questions, please ask the staff.（ご質問がありましたら、係の者におたずねください）となります。",
+        "Had I known your address, I would have sent you a card. は、If I had known your address, …（住所を知っていたら、カードを送ったのに）と同じ意味です。",
+        "このように、if を消して had を主語の前へ出しています。主語と、その後ろの動詞や助動詞の順を入れかえることを**倒置**といいます。if の代わりに前へ出すのは、were、had、should の 3 つです。Were I in your place, I would say no.（私があなたの立場なら、断るだろう）、Should you have any questions, please ask the staff.（ご質問がありましたら、係の者におたずねください）となります。",
         "書き言葉や、あらたまった案内で使います。If I knew her name のように、一般の動詞の過去形だけの節では、ふつう、この入れかえをしません。had も、ふつうは、過去分詞といっしょに使う had だけを前に出します。",
         "not が付くときは、主語の後ろに残します。Had it not rained, we would have played the game.（雨が降らなかったら、試合をしていただろう）です。Hadn't it rained とはしません。",
         "「〜がなければ」には、決まった言い方があります。今のことなら **If it were not for** this road, few people would visit the village.（この道がなければ、村を訪れる人はほとんどいないだろう）です。過去のことなら **If it had not been for** the rain, the fire would have spread.（雨が降らなかったら、火は燃え広がっていただろう）です。if を消すと、Were it not for this road、Had it not been for the rain になります。意味は without 〜 と同じです。",
-        "読むときの手順を決めておきます。文が Were、Had、Should と主語で始まり、最後に「?」がなければ、疑問文ではありません。頭に「もし」を補い、コンマの後ろの would や命令文につなげます。" ],
+        "文が Were、Had、Should と主語で始まり、最後に「?」がなければ、疑問文ではありません。頭に「もし」を補い、コンマの後ろの would や命令文につなげます。" ],
       ex: { q: "if を使った文に書きかえて、日本語にしなさい。 Had the train been on time, we would have seen the start of the game.",
         steps: [
           ["If the train had been on time,", "最後が「?」でなく、後ろに would have seen があります。Had を主語 the train の後ろに戻し、If を置きます。"],
@@ -214,9 +214,9 @@ MICHI.add({
         "人に頼むとき、Can you open the window? より Could you open the window?（窓を開けていただけますか）のほうが丁寧です。can を could にずらすと、現実から 1 歩離れて「もしできれば」とたずねる言い方になり、押しつける感じが弱まります。Will you 〜? と Would you 〜? も同じです。",
         "答えるときは、離れる必要がありません。Yes, of course. や Sure. と言います。can を使うなら Yes, I can. で、ふつう Yes, I could. とは言いません。",
         "自分の望みは、I want some water. より I would like some water. が丁寧です。縮めると I'd like です。もっと控えめに頼むときは、I was wondering if you could help me.（手伝っていただけないかと思いまして）と、動詞もずらします。was が付いていても、今の頼みごとです。",
-        "意見をやわらげるときにも使います。That could be true.（それは本当かもしれない）、It might rain.（雨が降るかもしれない）、It would be difficult.（難しいでしょうね）です。どれも、言い切らずに少し離れて述べています。",
-        "助動詞の過去形には、本当に昔のことを言う使い方もあります。My grandfather could swim very fast when he was young.（祖父は若いころ、とても速く泳げた）は昔の能力、She said she would come.（来ると言った）は、時制の単元で習った時制の一致です。When I was small, I would often sleep on the sofa.（小さいころ、よくソファで寝たものだ）の would は、昔くり返したことを表します。時を表す語句や said が目印です。",
-        "**should have＋過去分詞**は、ふつう「〜すべきだったのに（しなかった）」という意味です。You should have told me earlier.（もっと早く言ってくれればよかったのに）では、相手は早く言いませんでした。**could have＋過去分詞**も、if がなければ「〜できたのに（しなかった）」という意味になることがよくあります。",
+        "意見をやわらげるときにも使います。That could be true.（それは本当かもしれない）、It would be difficult.（難しいでしょうね）です。",
+        "助動詞の過去形には、本当に昔のことを言う使い方もあります。昔の能力の could、She said she would come.（来ると言った）のような時制の一致、When I was small, I would often sleep on the sofa.（小さいころ、よくソファで寝たものだ）のような昔のくり返しです。時を表す語句や said が目印です。",
+        "**should have＋過去分詞**は、ふつう「〜すべきだったのに（しなかった）」という意味です。You should have told me earlier.（もっと早く言ってくれればよかったのに）と言います。**could have＋過去分詞**も、if がなければ「〜できたのに（しなかった）」という意味になることがよくあります。",
         "have＋過去分詞が付いても、仮定とは限りません。She is late. She might have missed the bus.（遅いね。バスに乗り遅れたのかもしれない）は、本当はどうなのかわからず、推量しています。本当のことがわかっていて、その逆を言っているときが仮定です。" ],
       ex: { q: "次の could が、昔の能力、丁寧な頼み方、仮定のどれかを答えなさい。 (1) Could you speak more slowly? (2) My sister could read when she was three. (3) We could swim here if the water were warmer.",
         steps: [
@@ -376,7 +376,7 @@ MICHI.add({
   ],
 
   niji: {
-    note: "共テの形では、本当に起きたことと、起きなかったことを分けて読み、合う選択肢を選びます。二次では、その区別を自分の言葉で書きます。和訳では、would や could を見たら、主語、without などのかたまり、前の文から「もし〜なら」を探し、訳に出します。文の終わりは、今かこれからのことなら「〜だろう」、過去のことなら「〜ていただろう」が基本です。「〜だろうに」は、そうならなくて惜しいと読み取れるときに使います。和文英訳では、「〜だろうに」「〜のに」「まるで〜ように」「〜すればよかった」が、形をずらす合図になります。下の小問で練習します。その後の題は、下線部の和訳が 2 題、和文英訳が 2 題、長文が 1 題です。would が名詞を説明する節の中に入っていたり、if の後ろの語が省かれていたりします。関係詞が難しければ、その単元を見直してください。",
+    note: "共テの形では、本当に起きたことと、起きなかったことを分けて読みます。二次では、その区別を自分の言葉で書きます。和訳では、would や could を見たら、主語、without などのかたまり、前の文から「もし〜なら」を探し、訳に出します。文の終わりは、今かこれからのことなら「〜だろう」、過去のことなら「〜ていただろう」が基本です。題には、下線部の和訳、和文英訳、長文があります。関係詞が難しければ、単元『関係詞』を見直してください。",
     ids: ["snow", "jisho", "k-denwa", "k-shimekiri", "nisemono"],
     bridge: [
       { type: "choice", q: "英文の内容を正しく表した訳はどれですか。 A more careful reader would have noticed that the two letters came from the same person.", to: 6, opts: [

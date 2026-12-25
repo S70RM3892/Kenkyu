@@ -13,7 +13,7 @@ MICHI.add({
         "仕事が変わっても、動詞の性質は残ります。to sing an old song on the stage（舞台で古い歌を歌うこと）のように、自分の目的語や修飾語を後ろに連れてきます。to から stage までが 1 つのかたまりです。",
         "「〜すること」のかたまりは、名詞の場所に入ります。She decided to sing.（歌うことに決めた）では目的語、My dream is to sing on the stage.（夢は舞台で歌うことだ）では補語です。主語にするときは、It is hard to sing this song.（この歌を歌うのは難しい）のように、It を先に置いて、中身の to sing this song を後ろに回すのがふつうです。",
         "「〜しないこと」は、to のすぐ前に not を置きます。I decided not to sing. は「歌わないことに決めた」です。",
-        "how や what の後ろにも置けます。how to sing は「歌い方」、I don't know what to sing. は「何を歌えばよいかわからない」です。She showed me how to use the oven.（彼女は私に、オーブンの使い方を教えてくれた）のように、「人」の後ろにも置けます。" ],
+        "how や what の後ろにも置けます。how to sing は「歌い方」、I don't know what to sing. は「何を歌えばよいかわからない」です。" ],
       ex: { q: "文の動詞と「〜すること」のかたまりを見つけ、日本語にしなさい。 My sister wants to study the history of old bridges.",
         steps: [
           ["文の動詞は wants", "s が付いていて、主語 My sister に合っています。study は to の後ろの原形なので、文の動詞ではありません。"],
@@ -89,10 +89,10 @@ MICHI.add({
         "The man is sitting by the door. は「男の人がドアのそばに座っている」という文です。is を外した the man sitting by the door は、「ドアのそばに座っている男の人」という名詞のかたまりです。sitting が、直前の man を説明する形容詞の仕事をしています。",
         "「〜される」側の名詞を説明するときは、過去分詞を使います。前の単元で習った受け身の文 This bridge was built in 1920.（この橋は 1920 年に造られた）から was を外した the bridge built in 1920 は、「1920 年に造られた橋」です。",
         "名詞を説明する ing の形は、**現在分詞**といいます。現在分詞と過去分詞をまとめて**分詞**といいます。名前に「現在」「過去」とありますが、分かれ目は時ではありません。「する」側なら現在分詞、「される」側なら過去分詞です。",
-        "選ぶときは、説明される名詞を主語にして短い文を作ります。「女の人がピアノを弾く」なら the woman playing the piano、「手紙が書かれる」なら a letter written in English です。日本語の「〜している」だけで決めると間違えます。「割れている窓」は、窓が割られたので a broken window です。",
-        "1 語だけなら名詞の前、語句が続くなら名詞の後ろに置きます。a sleeping baby と a baby sleeping on the sofa、a broken window と a window broken by the storm です。",
+        "選ぶときは、説明される名詞を主語にして短い文を作ります。「女の人がピアノを弾く」なら the woman playing the piano です。日本語の「〜している」だけで決めると間違えます。「割れている窓」は、窓が割られたので a broken window です。",
+        "1 語だけなら名詞の前、語句が続くなら名詞の後ろに置きます。a sleeping baby と a baby sleeping on the sofa です。",
         "目的語を取らない動詞の過去分詞には、「〜し終わった」という意味で名詞を説明するものがあります。fallen leaves は「（もう地面に）落ちた葉」、falling leaves は「落ちている途中の葉」です。",
-        "気持ちを表す動詞は、向きに注意します。surprise は「驚かせる」、excite は「わくわくさせる」、bore は「退屈させる」という他動詞です。人を驚かせるニュースは surprising news、驚かされた人は a surprised man です。「私は退屈だ」は I'm bored. で、I'm boring. は「私は人を退屈させる人間だ」になります。",
+        "気持ちを表す動詞は、向きに注意します。surprise は「驚かせる」、bore は「退屈させる」という他動詞です。人を驚かせるニュースは surprising news、驚かされた人は a surprised man です。「私は退屈だ」は I'm bored. で、I'm boring. は「私は人を退屈させる人間だ」になります。",
         "長い文では、名詞の後ろの過去分詞を文の動詞と取り違えないようにします。The letters sent from the island arrived today. の sent は、過去形にも見えます。しかし、後ろに arrived があるので、文の動詞は arrived です。「島から送られた手紙が、今日届いた」という文です。" ],
       ex: { q: "（　）の動詞を正しい形にして、日本語にしなさい。 (1) The people ( wait ) for the bus looked cold. (2) The shop sells bags ( make ) from old sails.",
         steps: [
@@ -109,7 +109,7 @@ MICHI.add({
       body: [
         "Walking in the park, I met an old friend.（公園を歩いていて、昔の友人に会った）の Walking in the park は、主語でも、名詞の説明でもありません。どんなときに会ったのかを文に足しています。分詞が副詞の仕事をするこの形を**分詞構文**といいます。",
         "When I was walking in the park, I met an old friend. と比べると、仕組みがわかります。つなぐ語の When と、後ろと同じ主語 I がなくなり、動詞が Walking になっています。",
-        "意味は、前後の内容から決めます。「〜しながら」は Listening to the radio, he cooked dinner.、「〜なので」は Feeling tired, I went to bed early.、「そして〜」は The train left at noon, arriving in Tokyo at three. です。日本語の「〜て」に近い、ゆるいつなぎ方です。",
+        "意味は、前後の内容から決めます。「〜しながら」は Listening to the radio, he cooked dinner.、「〜なので」は Feeling tired, I went to bed early.、「そして〜」は The train left at noon, arriving in Tokyo at three. です。",
         "「〜される」側なら、過去分詞で始めます。Written in easy English, the book is popular with children.（やさしい英語で書かれていて、その本は子どもに人気がある）です。「〜しない」は、分詞の前に not を置きます。Not feeling well, she stayed home.（気分がよくなかったので、彼女は家にいた）です。",
         "隠れている主語は、文の本体の主語と同じです。Walking in the park, a dog ran up to me. と書くと、公園を歩いていたのは犬だという文になります。「私が歩いていると、犬が駆け寄ってきた」は、When I was walking in the park, a dog ran up to me. とします。",
         "with を使って、同時の様子を足す形もあります。He listened with his eyes closed.（目を閉じて聴いた）は、目が「閉じられる」側なので closed です。She ran with her dog following her.（犬を後ろに従えて走った）は、犬が「ついてくる」側なので following です。" ],
@@ -149,9 +149,9 @@ MICHI.add({
         "The movie made me cry.（その映画を見て、私は泣いた）では、made の後ろに me と cry が並んでいます。「私が泣く」という関係で、S V O C の形です。C に入った、to の付かない原形を**原形不定詞**といいます。",
         "make、let、have は、「〜させる」という意味でこの形を取ります。**使役動詞**といいます。make は「（相手の気持ちに関係なく）させる」、let は「（したいように）させておく」、have は「（頼んで、または仕事として）してもらう」です。My parents made me clean my room.（掃除をさせた）、My parents let me stay up late.（夜ふかしをさせてくれた）、I had the doctor look at my knee.（ひざを診てもらった）です。",
         "get も「してもらう」ですが、to が要ります。I got my brother to help me.（兄に手伝ってもらった）です。help は、help me carry the box と help me to carry the box のどちらも使えます。",
-        "O が「される」側なら、C は過去分詞です。I had my bike repaired. は「自転車を修理してもらった」です。my bike と repaired の間に、「自転車が修理される」という関係があります。困ったことにも使い、I had my bike stolen. は「自転車を盗まれた」です。",
+        "O が「される」側なら、C は過去分詞です。I had my bike repaired. は「自転車を修理してもらった」です。困ったことにも使い、I had my bike stolen. は「自転車を盗まれた」です。",
         "see、watch、hear、feel のような**知覚動詞**も、この形を取ります。I saw a cat climb the tree. は「猫が木に登るのを（登り終えるまで）見た」、I saw a cat climbing the tree. は「登っている途中を見た」です。I heard my name called. は「自分の名前が呼ばれるのを聞いた」です。",
-        "C の形は、O との関係で決まります。「O が〜する」なら原形、「O が〜している」なら doing、「O が〜される」なら done です。keep と leave は原形を取りません。He kept me waiting.（私を待たせておいた）、She left the door locked.（かぎをかけたままにした）となります。",
+        "keep と leave は原形を取らず、He kept me waiting.（私を待たせておいた）、She left the door locked.（かぎをかけたままにした）のように、doing や done を続けます。",
         "受け身にすると、消えていた to が出てきます。My parents made me clean my room. を「私」から言うと、I was made to clean my room. です。see や hear も同じです。let は受け身にせず、I was allowed to stay up late. と言います。" ],
       ex: { q: "「私は昨日、髪を切ってもらった」を英語にしなさい。",
         steps: [
@@ -332,7 +332,7 @@ MICHI.add({
   ],
 
   niji: {
-    note: "共テの形では、だれが何をしたかを、選択肢の中から選びます。二次の和訳では、to do や分詞のかたまりがどの語につながり、だれの動作なのかを、自分の訳に出します。過去形と同じ形の過去分詞や、本体とは別の主語が付いた分詞も出てきます。下の小問で読み方を練習してから、5 題に進んでください。「町の正午と時刻表」では persuade O to do と stop doing、「冬を越す技」では stop doing と keep O done、「指だけが知っている結び方」では find it 〜 to do と文の終わりの分詞、「土の中で待つ種」では別の主語が付いた過去分詞と to do が出てきます。まだ習っていない関係詞なども出てくるので、はじめは「骨組み」の段だけを解いてもかまいません。最後の「肩にもたれて眠る人」は和文英訳です。〜ing や to 〜 の動作をするのがだれかを、決めてから書きます。",
+    note: "共テの形では、だれが何をしたかを、選択肢の中から選びます。二次の和訳では、to do や分詞のかたまりがどの語につながり、だれの動作なのかを、自分の訳に出します。過去形と同じ形の過去分詞や、本体とは別の主語が付いた分詞は、読み違えやすい所です。和文英訳では、〜ing や to 〜 の動作をするのがだれかを、決めてから書きます。和訳の題には、まだ習っていない関係詞なども出てくるので、はじめは「骨組み」の段だけを解いてもかまいません。",
     ids: ["noon", "fuyu", "kutsuhimo", "seed", "k-kata"],
     bridge: [
       { type: "choice", q: "分詞の前に、文の本体とは別の主語が置かれることがあります。They stood in line, each holding a ticket. は「それぞれが切符を手に、列に並んでいた」です。では、次の文の本体の主語と動詞の組はどれですか。 Thousands of letters, many of them written by children, reach the small island every December.", to: 5, opts: [

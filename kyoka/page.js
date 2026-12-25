@@ -249,9 +249,10 @@ const kyokaPage = (() => {
 
       num(g, x) {
         const full = typeof NUM !== "undefined" && typeof NUM?.judge === "function", unit = g.unit && !(full && g.needUnit) ? tx("span", "ky-unit", g.unit) : null, id = "ky-in-" + x.q;
-        const miss = x.ev.filter(e => !e.ok && e.a !== "skip").map(e => { const r = judge(String(e.a), g); return h("div", { class: "miss" }, h("p", { class: "ansline" }, h("s", {}, String(e.a)), mark(false)), fb(false, r.msg || "この値になる、よくある間違い方は見つかりませんでした。途中の式を一行ずつ確かめましょう。", r.c)); });
+        const good = x.ev.find(e => e.ok && judge(String(e.a), g).ok), old = !good && x.ev.some(e => e.ok); /* 問を替える前の記録は出さない */
+        const miss = x.ev.filter(e => !old && !e.ok && e.a !== "skip").map(e => { const r = judge(String(e.a), g); return h("div", { class: "miss" }, h("p", { class: "ansline" }, h("s", {}, String(e.a)), mark(false)), fb(false, r.msg || "この値になる、よくある間違い方は見つかりませんでした。途中の式を一行ずつ確かめましょう。", r.c)); });
         if (x.fin) {
-          const good = x.ev.find(e => e.ok), r = good ? judge(String(good.a), g) : {}, [m, e] = figure(g.ans).split("^");
+          const r = good ? judge(String(good.a), g) : {}, [m, e] = figure(g.ans).split("^");
           const v = good ? [String(good.a)] : full && typeof NUM.tex === "function" ? [math(NUM.tex(g.ans, g.sig || 3, g.unit || ""))] : [m, e && h("sup", {}, e.replace("-", "−"))];
           return [...miss, h("p", { class: "ansline" }, h("span", {}, "答え "), h("b", {}, v), good && /^[\d.,\s×xX*^+−⁰¹²³⁴⁵⁶⁷⁸⁹⁻()eE-]+$/.test(good.a) || !good && !full ? g.unit && tx("span", "ky-unit", g.unit) : null, good && mark(true)), r.msg && tx("p", "quiet", r.msg), h("div", { class: "ky-flat" }, fb(true, g.after))];
         }

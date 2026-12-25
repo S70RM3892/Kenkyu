@@ -148,7 +148,7 @@ MICHI.add({
         "The date is important, but more important is the place.（日付は大切だが、もっと大切なのは場所だ）の後半は、The place is more important. がもとの順です。前の文の important とつながる補語を先に言い、新しい話の the place を最後に置いています。",
         "**このように補語が先頭に出ると、ふつう、be 動詞が主語の前に来ます。**So strong was the wind that we could not stand. は、The wind was so strong that we could not stand.（風がとても強く、立っていられなかった）の so strong が前に出た形です。どれも、書き言葉で使います。",
         "過去分詞でも同じです。Hidden behind the clock was a small key. は「時計の裏に隠してあったのは、小さなかぎだった」となります。",
-        "先頭の形容詞の次が as なら、別の形です。Young as he was, he ran the shop alone.（若かったが、1 人で店を切り回した）の前半は、Though he was young と同じ意味です。he was の「どんなだ」が空いているので、先頭の Young をそこへ戻します。**この as は、ふつう「〜だけれども」です。**Hard as she tried, …（懸命にやってみたが）のように、副詞が前に出ることもあります。",
+        "先頭の形容詞の次が as なら、別の形です。Young as he was, he ran the shop alone.（若かったが、1 人で店を切り回した）では、he was の「どんなだ」が空いているので、先頭の Young をそこへ戻します。**この as は、ふつう「〜だけれども」です。**Hard as she tried, …（懸命にやってみたが）のように、副詞が前に出ることもあります。",
         "目的語が先頭に出ただけなら、主語と動詞の順は変わりません。That story I know well.（その話なら、よく知っている）は、I know that story well. がもとの順です。know の「何を」が空いていることが目印です。ただし、目的語に否定の語が付いていれば、否定の語のときと同じ順になり、Not a word did he say.（彼はひと言も言わなかった）とします。",
         "**見つける** 先頭が形容詞か過去分詞で、次が be 動詞。形容詞か副詞で、次が as。または、名詞の後ろに別の「主語＋動詞」。**戻す** 補語は be 動詞の後ろへ、目的語は動詞の後ろへ。**訳す** 前の文とのつながりが残るように、先頭の語句から訳せないかを考える。" ],
       fig: "gokumae",
@@ -168,9 +168,9 @@ MICHI.add({
       body: [
         "“I like tea.” “So do I.” の So do I. は「私も」です。I like tea, too. と同じことを、so（同じように）を先頭に出して言っています。like tea のくり返しは do で代え、その do が主語の前に来ます。",
         "代わりの語は、前の文に合わせます。be 動詞なら So am I.、助動詞なら So can I. です。My sister works at a hospital, and so does her husband.（夫もそうだ）では、works の代わりが does です。",
-        "**前の文が否定なら、so でなく neither か nor を使います。**“I can't swim.” “Neither can I.”（私も泳げない）です。neither に否定が入っているので、not は足しません。どれも、ふだんの会話でよく使います。語順を変えない I do, too. や I can't, either. も、同じ意味です。",
+        "**前の文が否定なら、so でなく neither か nor を使います。**“I can't swim.” “Neither can I.”（私も泳げない）です。neither に否定が入っているので、not は足しません。語順を変えない I do, too. や I can't, either. も、同じ意味です。",
         "than や as の後ろでも、主語が後ろに回ることがあります。City people walk faster than do people in small towns. の than の後ろは、than people in small towns do に戻ります。He became a doctor, as did both of his sisters. は、as both of his sisters did に戻り、「2 人の姉（妹）と同じように、彼も医者になった」です。主語が長いときなどに使う書き言葉です。",
-        "so は、文の初めの just as と組になることもあります。**Just as A, so B は「A であるのと同じように、B も…」です。**Just as a plant needs light, so a child needs time to play. は「植物に光が要るのと同じように、子どもには遊ぶ時間が要る」となります。この so は「だから」ではありません。あらたまった書き言葉です。so の後ろは、ふつうの語順のまま書けますが、so too does … のように、do や be 動詞が主語の前に出ることもあります。",
+        "so は、文の初めの just as と組になることもあります。**Just as A, so B は「A であるのと同じように、B も…」です。**Just as a plant needs light, so a child needs time to play. は「植物に光が要るのと同じように、子どもには遊ぶ時間が要る」となります。この so は「だから」ではありません。あらたまった書き言葉です。so too does … のように、do や be 動詞が主語の前に出ることもあります。",
         "**見つける** so、neither、than、as の後ろの「do や be ＋名詞」。**戻す** 主語を前に置き、do が代わりをしている動詞を前の文から写す。**訳す**「〜も」「〜と同じように」。",
         "than の後ろでは、主語と be 動詞が消えることもあります。The repair cost more than expected. は「直すのに、思ったよりお金がかかった」です。" ],
       ex: { q: "ふつうの語順に戻してから、日本語にしなさい。 My grandfather got up before sunrise every day, as did most of the fishermen on the island.",
@@ -398,7 +398,7 @@ MICHI.add({
   ],
 
   niji: {
-    note: "共テの形では、語順の動いた文を手がかりに、合う内容を選びます。二次の和訳では、戻した文の意味を、自分の訳で見せます。倒置や強調は、「〜してはじめて」「…なのは〜だ」のように、目立たせた所が伝わる訳にします。省かれた語と、同格の「〜という」は、読み手にわかるように補います。下の小問で練習してから、下の題に進んでください。どれも下線部の和訳です。「冬を越す技」では Not until の倒置とコンマの挿入、「真ん中の青い点」では so の付いた補語が前に出る倒置とコンマの同格、「舞台の袖で待つ人」では否定の付いた目的語が前に出る倒置と、has not の後ろの省略、「軽くなれない円柱」では It is 〜 that の強調が、読み取りの決め手になります。",
+    note: "共テの形では、語順の動いた文を手がかりに、合う内容を選びます。二次の和訳では、もとの語順に戻した文の意味を、自分の訳で見せます。倒置や強調は、「〜してはじめて」「…なのは〜だ」のように、目立たせた所が伝わる訳にします。省かれた語と、同格の「〜という」は、読み手にわかるように補います。意味は合っていても、強めた所や補った語が訳に出ていないと、答案としては足りません。題はどれも、下線部の和訳です。",
     ids: ["fuyu", "chizu", "sode", "kiro"],
     bridge: [
       { type: "choice", q: "正しい訳はどれですか。 It is not what a family album shows but what it leaves out that tells us who kept it, and for whom.（leave out：入れずにおく）", to: 1, opts: [

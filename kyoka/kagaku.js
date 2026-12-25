@@ -11,26 +11,27 @@
   const spot = i => [(.5 + i * .754877666) % 1, (.5 + i * .569840291) % 1];
 
   /* 図 h1：塩化カルシウムとアンモニアの固体と気体が入った容器。固体を加えていき、圧力の線を加えた所までかく */
-  { const U = 1.5e5, G1 = .52, G2 = .3, ZM = .4, NAME = { 8: "CaCl₂·8NH₃", 4: "CaCl₂·4NH₃", 2: "CaCl₂·2NH₃" };
-    const at = (k, z) => { const ca = .2 + z, all = 1.6 + k * z, g = all - G1 >= 4 * ca - 1e-9 ? G1 : Math.max(G2, all - 4 * ca), d = all - g - 4 * ca, n8 = Math.max(0, d / 4), n2 = Math.max(0, -d / 2); return { g, p: g * U, 8: n8, 2: n2, 4: ca - n8 - n2 }; };
+  /* 答えが出ないように、はじめの量と容積を問題と変えてある（CaCl₂·8NH₃ 0.12 mol、8.3 L） */
+  { const U = 3e5, G1 = .26, G2 = .15, ZM = .3, NAME = { 8: "CaCl₂·8NH₃", 4: "CaCl₂·4NH₃", 2: "CaCl₂·2NH₃" };
+    const at = (k, z) => { const ca = .12 + z, all = .96 + k * z, g = all - G1 >= 4 * ca - 1e-9 ? G1 : Math.max(G2, all - 4 * ca), d = all - g - 4 * ca, n8 = Math.max(0, d / 4), n2 = Math.max(0, -d / 2); return { g, p: g * U, 8: n8, 2: n2, 4: ca - n8 - n2 }; };
     FIGS.h1 = host => make(host, { id: "h1", label: "アンモニアと 3 種類の固体が入った容器、それぞれの物質量、加えた固体の量と圧力のグラフ", h: 372, state: { z: 0, k: 2 },
       controls: [{ id: "z", label: "加える量", min: 0, max: ZM, step: .01, fmt: v => v.toFixed(2) + " mol" }, { type: "choice", id: "k", label: "加える固体", options: [[2, NAME[2]], [4, NAME[4]]] }],
       draw(x, w, h, st, c) { const q = at(st.k, st.z), [G, I] = tone(x, c), top = 30, H = 142, bot = top + H, W = Math.max(104, Math.min(210, w * .32)), L = 8, FILL = { 8: c.noki, 4: c.sub, 2: c.red };
-        x.fillStyle = I; x.fillRect(L, top, W, H); let y = bot; for (const k of [4, 8, 2]) { const d = q[k] * 90; if (d < .05) continue; x.fillStyle = FILL[k]; x.fillRect(L, y - d, W, d); y -= d; } x.strokeStyle = c.ink; x.lineWidth = 2; x.strokeRect(L, top, W, H);
+        x.fillStyle = I; x.fillRect(L, top, W, H); let y = bot; for (const k of [4, 8, 2]) { const d = q[k] * 130; if (d < .05) continue; x.fillStyle = FILL[k]; x.fillRect(L, y - d, W, d); y -= d; } x.strokeStyle = c.ink; x.lineWidth = 2; x.strokeRect(L, top, W, H);
         for (let i = 0; i < Math.round(q.g / .01); i++) { const [a, b] = spot(i); dot(x, [L + 8 + a * (W - 16), top + 8 + b * (H - 72)], 3, I, c.noki); } txt(x, `圧力 ${sci(q.p)} Pa`, [L, 14], c.ink, { b: 1 }); txt(x, "1 粒 0.01 mol", [w - 6, 14], c.sub, { s: 12, a: "right" });
-        const X = L + W + 14, B = w - X - 8, bar = (i, name, v, fill, col) => { const Y = top + 6 + i * 36, len = v / .62 * B; txt(x, name, [X, Y], v > 1e-6 ? c.ink : c.sub, { s: 12 }); txt(x, v > 1e-6 ? f(v, 3) + " mol" : "なし", [w - 6, Y], v > 1e-6 ? c.ink : c.sub, { s: 12, b: v > 1e-6, a: "right" }); x.fillStyle = c.line; x.fillRect(X, Y + 10, B, 1); if (v > 1e-6) { x.fillStyle = fill; x.fillRect(X, Y + 10, len, 9); if (col) { x.strokeStyle = col; x.lineWidth = 1.5; x.strokeRect(X + .75, Y + 10.75, len - 1.5, 7.5); } } };
+        const X = L + W + 14, B = w - X - 8, bar = (i, name, v, fill, col) => { const Y = top + 6 + i * 36, len = v / .4 * B; txt(x, name, [X, Y], v > 1e-6 ? c.ink : c.sub, { s: 12 }); txt(x, v > 1e-6 ? f(v, 3) + " mol" : "なし", [w - 6, Y], v > 1e-6 ? c.ink : c.sub, { s: 12, b: v > 1e-6, a: "right" }); x.fillStyle = c.line; x.fillRect(X, Y + 10, B, 1); if (v > 1e-6) { x.fillStyle = fill; x.fillRect(X, Y + 10, len, 9); if (col) { x.strokeStyle = col; x.lineWidth = 1.5; x.strokeRect(X + .75, Y + 10.75, len - 1.5, 7.5); } } };
         [8, 4, 2].forEach((k, i) => bar(i, NAME[k], q[k], FILL[k])); bar(3, "気体の NH₃", q.g, G, c.noki);
-        const A = [34, bot + 42, w - 48, h - bot - 42 - 40], P = plot(A, [0, ZM], [0, 9]); for (const v of [0, 2, 4, 6, 8]) { seg(x, P(0, v), P(ZM, v), c.line, .8); txt(x, String(v), [26, P(0, v)[1]], c.sub, { s: 12, a: "right" }); } for (const v of [0, .1, .2, .3, .4]) { const p = P(v, 0); seg(x, p, [p[0], p[1] + 4], c.sub, 1); txt(x, v ? v.toFixed(1) : "0", [p[0], p[1] + 14], c.sub, { s: 12, a: "center" }); }
+        const A = [34, bot + 42, w - 48, h - bot - 42 - 40], P = plot(A, [0, ZM], [0, 9]); for (const v of [0, 2, 4, 6, 8]) { seg(x, P(0, v), P(ZM, v), c.line, .8); txt(x, String(v), [26, P(0, v)[1]], c.sub, { s: 12, a: "right" }); } for (const v of [0, .1, .2, .3]) { const p = P(v, 0); seg(x, p, [p[0], p[1] + 4], c.sub, 1); txt(x, v ? v.toFixed(1) : "0", [p[0], p[1] + 14], c.sub, { s: 12, a: "center" }); }
         txt(x, "圧力（10^4 Pa）", [6, A[1] - 14], c.sub, { s: 12 }); txt(x, "加えた固体（mol）", [w - 8, h - 9], c.sub, { s: 12, a: "right" });
         for (const [v, s] of [[7.8, "①の平衡"], [4.5, "②の平衡"]]) { seg(x, P(0, v), P(ZM, v), c.sub, 1.2, [3, 4]); txt(x, s, [P(ZM, v)[0] - 2, P(0, v)[1] - 9], c.sub, { s: 12, a: "right", halo: G }); }
         const n = Math.max(1, Math.round(st.z / .005)); path(x, Array.from({ length: n + 1 }, (_, i) => P(st.z * i / n, at(st.k, st.z * i / n).p / 1e4)), c.ink, 2.6); dot(x, P(st.z, q.p / 1e4), 6, c.red, G); },
-      read(st) { const q = at(st.k, st.z), on = [8, 4, 2].filter(k => q[k] > 1e-6); return row(`固体は ${on.map(k => NAME[k]).join(" と ")}${on.length < 2 ? " だけ" : ""}`, q[8] > 1e-6 ? "①\u2060が平衡" : q[2] > 1e-6 ? "②\u2060が平衡" : "①\u2060も\u2060②\u2060も進まない"); } });
-    FIG_TASKS.h1 = ["CaCl₂·2NH₃ を少しずつ増やし、圧力が一定の間と下がる間で、残っている固体の種類を比べる", "加える固体を CaCl₂·4NH₃ に変えて、同じように増やす。圧力と気体の NH₃ の量がどうなるか見る"]; }
+      read(st) { const q = at(st.k, st.z), on = [8, 4, 2].filter(k => q[k] > 1e-6); return row(`固体は ${on.map(k => NAME[k]).join(" と ")}${on.length < 2 ? " だけ" : ""}`); } });
+    FIG_TASKS.h1 = ["CaCl₂·2NH₃ を少しずつ増やし、圧力の変わり方と、残っている固体の種類を見る（はじめの量と容積は、問題とは違う）", "加える固体を CaCl₂·4NH₃ に変えて、同じように増やす。圧力と気体の NH₃ の量がどうなるか見る"]; }
 
-  /* 図 h2：酢酸銀の溶解平衡。陽イオンと陰イオンの電荷を棒の高さで比べる。電荷のつり合いを [H+] について解く */
-  { const Ks = 4e-3, Ka = 1.8e-5, Kw = 1e-14, TOP = .172;
-    const solve = (T, a, b) => { const st = h => { const r = Ka / (Ka + h), s = Math.min(T, Math.sqrt(Ks / r)); return { h, ag: s, ac: s * r, ha: s * (1 - r), solid: Math.max(0, T - s) }; }; return st(10 ** bis(l => { const h = 10 ** l, q = st(h); return q.ag + h + b - q.ac - a - Kw / h; }, -10, 0)); }, now = st => solve(st.e === 1 ? .2 : .1, st.a, st.b);
-    FIGS.h2 = host => make(host, { id: "h2", label: "酢酸銀の固体と溶液、溶液の中の電荷と酢酸の量を表す棒", h: 320, state: { e: 1, a: .06, b: 0 },
+  /* 図 h2：酢酸銀の溶解平衡。陽イオンと陰イオンの電荷を棒の高さで比べる。電荷のつり合いを [H+] について解く。溶解度積と硝酸のはじめの量は問題と変えてある（図の値から答えが出ないように） */
+  { const Ks = 1e-3, Ka = 1.8e-5, Kw = 1e-14, TOP = .172;
+    const solve = (T, a, b) => { const st = h => { const r = Ka / (Ka + h), s = Math.min(T, Math.sqrt(Ks / r)); return { h, ag: s, ac: s * r, ha: s * (1 - r), solid: Math.max(0, T - s) }; }; return st(10 ** bis(l => { const h = 10 ** l, q = st(h); return q.ag + h + b - q.ac - a - Kw / h; }, -10, 0)); }, A0 = .05, T2 = solve(.17, A0, 0).ag, now = st => solve(st.e === 1 ? .17 : T2, st.a, st.b);
+    FIGS.h2 = host => make(host, { id: "h2", label: "酢酸銀の固体と溶液、溶液の中の電荷と酢酸の量を表す棒", h: 320, state: { e: 1, a: A0, b: 0 },
       controls: [{ id: "a", label: "硝酸", min: .01, max: .12, step: .005, fmt: v => v.toFixed(3) + " mol", on: st => { st.b = Math.min(st.b, st.a - .005); } }, { id: "b", label: "水酸化ナトリウム", min: 0, max: .06, step: .005, fmt: v => v.toFixed(3) + " mol", on: st => { st.a = Math.max(st.a, st.b + .005); } }, { type: "choice", id: "e", label: "実験", options: [[1, "実験 1（飽和）"], [2, "実験 2（ろ液）"]] }],
       draw(x, w, h, st, c) { const q = now(st), solid = q.solid > 2e-4, bw = Math.min(150, w * .27), bx = 10, by = h - 30, bh = 200, y0 = h - 34, H = y0 - 34, Y = v => v / TOP * H, S = solid ? Math.max(2, Math.min(1, q.solid / .14) * 60) : 0, [G, I] = tone(x, c);
         x.fillStyle = I; x.fillRect(bx, by - bh + 26, bw, bh - 26); if (solid) { x.fillStyle = c.noki; x.fillRect(bx, by - S, bw, S); } path(x, [[bx, by - bh], [bx, by], [bx + bw, by], [bx + bw, by - bh]], c.ink, 2);
@@ -40,13 +41,13 @@
         const p = bar(0, "＋の電荷", [["Ag^+", q.ag, c.noki, c.paper], ["Na^+", st.b, c.line, c.ink], ["H^+", q.h, c.red, c.paper]]), m = bar(1, "−の電荷", [["CH₃COO^−", q.ac, c.ink, c.paper], ["NO₃^−", st.a, c.line, c.ink]]); bar(2, "電荷なし", [["CH₃COOH", q.ha, c.fill, c.ink]]);
         seg(x, [p[0] + p[2], p[1]], [m[0] + m[2] + 3, p[1]], c.sub, 1.4, [4, 3]); txt(x, "H^+", [p[0], p[1] - 11], c.red, { s: 12, b: 1 }); txt(x, "同じ高さ", [m[0] + m[2] / 2, p[1] - 11], c.sub, { a: "center", s: 12 }); txt(x, "溶液の中の濃度（mol/L）", [w - 6, 12], c.sub, { a: "right", s: 12 }); },
       read(st) { const q = now(st); return row(`[Ag^+] ${f(q.ag, 3)}`, `[CH₃COO^−] ${f(q.ac, 3)}`, `[CH₃COOH] ${f(q.ha, 3)}`, `[H^+] ${sci(q.h)} mol/L`, `[Ag^+]×[CH₃COO^−] ＝ ${sci(q.ag * q.ac)}`); } });
-    FIG_TASKS.h2 = ["実験 1 で硝酸を増やし、増えた分がどの棒に現れるか見る。H⁺ は＋の棒のいちばん上の赤い線で、厚みが見えないほど少ない", "実験 2 で水酸化ナトリウムを 0.030 mol にしてから硝酸を増やし、固体がなくなるまでに足した硝酸の量を、固体の量と比べる"]; }
+    FIG_TASKS.h2 = ["実験 1 で硝酸を増やし、増えた分がどの棒に現れるか見る。H⁺ は＋の棒のいちばん上の赤い線で、厚みが見えないほど少ない（図の溶解度積と硝酸の量は、問題とは違う）", "実験 2 で水酸化ナトリウムを増やして固体を作り、次に硝酸を増やしていく。固体が減る間に、どの棒が伸び、どの棒が縮むか見る"]; }
 
   /* 図 h3：閉じた容器につないだ燃料電池。電気量から物質量を出し、水を水蒸気と液体に分ける */
-  { const F = 9.65e4, I = 2, V = 8.3, SAT = { 60: 2.0e4, 80: 4.7e4 }, TM = 30000;
+  { const F = 9.65e4, I = 2, V = 8.3, SAT = { 70: 3.1e4, 80: 4.7e4 }, TM = 30000;
     const at = (T, t) => { const k = 8.3e3 * (T + 273) / V, n0 = 1e5 / k, end = 2 * n0 * F / I, e = I * Math.min(t, end) / F, w = e / 2, g = Math.min(w, SAT[T] / k); return { k, h2: n0 - e / 2, o2: n0 - e / 4, g, l: w - g, tot: (n0 - e / 4 + g) * k, stop: t >= end }; }, val = (T, t, k) => { const q = at(T, t); return (k === "tot" ? q.tot : q[k] * q.k) / 1e5; };
-    FIGS.h3 = host => make(host, { id: "h3", label: "燃料電池につないだ水素の容器と酸素の容器、酸素の容器の圧力のグラフ", h: 384, state: { t: 0, T: 60 },
-      controls: [{ type: "choice", id: "T", label: "温度", options: [[60, "60 ℃"], [80, "80 ℃"]] }, { id: "t", label: "時間", min: 0, max: TM, step: 100, fmt: v => (v / 1e3).toFixed(1) + "×10³ s" }],
+    FIGS.h3 = host => make(host, { id: "h3", label: "燃料電池につないだ水素の容器と酸素の容器、酸素の容器の圧力のグラフ", h: 384, state: { t: 0, T: 70 },
+      controls: [{ type: "choice", id: "T", label: "温度", options: [[70, "70 ℃"], [80, "80 ℃"]] }, { id: "t", label: "時間", min: 0, max: TM, step: 100, fmt: v => (v / 1e3).toFixed(1) + "×10³ s" }],
       draw(x, w, h, st, c) { const q = at(st.T, st.t), g = 46, W = (w - g - 20) / 2, top = 26, H = 104, bot = top + H, ax = 10, bx = 10 + W + g, [G, I] = tone(x, c);
         const box = (X, name) => { x.fillStyle = I; x.fillRect(X, top, W, H); x.strokeStyle = c.ink; x.lineWidth = 2; x.strokeRect(X, top, W, H); txt(x, name, [X + 2, 13], c.ink, { b: 1 }); }; box(ax, "A（水素）"); box(bx, "B（酸素）");
         const put = (X, n, from, r, fill, col) => { for (let i = 0; i < Math.round(n / .01); i++) { const [a, b] = spot(i + from); dot(x, [X + 8 + a * (W - 16), top + 8 + b * (H - 50)], r, fill, col); } }; put(ax, q.h2, 0, 3, I, c.noki); put(bx, q.o2, 0, 3.6, c.noki); put(bx, q.g, 50, 3, I, c.sub);
@@ -56,9 +57,9 @@
         const B = [40, bot + 56, w - 52, h - bot - 56 - 38], P = plot(B, [0, TM], [0, 1.4]); for (const v of [0, .5, 1]) { seg(x, P(0, v), P(TM, v), c.line, .8); txt(x, v.toFixed(1), [31, P(0, v)[1]], c.sub, { s: 12, a: "right" }); } for (const v of [0, 10, 20, 30]) txt(x, String(v), [P(v * 1e3, 0)[0], B[1] + B[3] + 13], c.sub, { s: 12, a: "center" });
         txt(x, "B の圧力（10^5 Pa）", [6, B[1] - 14], c.sub, { s: 12 }); txt(x, "時間（10^3 s）", [w - 8, h - 8], c.sub, { s: 12, a: "right" });
         const line = (k, col, W2, dash) => path(x, Array.from({ length: 301 }, (_, i) => P(TM * i / 300, val(st.T, TM * i / 300, k))), col, W2, dash); line("o2", c.noki, 1.6, [6, 4]); line("g", c.sub, 1.6, [2, 4]); line("tot", c.ink, 2.6); const s = P(st.t, 0); seg(x, s, [s[0], B[1]], c.sub, 1, [3, 4]); dot(x, P(st.t, q.tot / 1e5), 6, c.red, G);
-        const lab = (s, t, k, col, dy) => { const p = P(t, val(st.T, t, k)); txt(x, s, [p[0], p[1] + dy], col, { s: 12, b: 1, halo: G, a: "center" }); }; lab("全圧", 21000, "tot", c.ink, -14); lab("酸素", st.T === 60 ? 14000 : 9000, "o2", c.noki, 14); lab("水蒸気", 26000, "g", c.sub, 13); },
+        const lab = (s, t, k, col, dy) => { const p = P(t, val(st.T, t, k)); txt(x, s, [p[0], p[1] + dy], col, { s: 12, b: 1, halo: G, a: "center" }); }; lab("全圧", 21000, "tot", c.ink, -14); lab("酸素", st.T === 70 ? 14000 : 9000, "o2", c.noki, 14); lab("水蒸気", 26000, "g", c.sub, 13); },
       read(st) { const q = at(st.T, st.t); return row(`B の全圧 ${sci(q.tot)} Pa`, `酸素 ${sci(q.o2 * q.k)} Pa`, `水蒸気 ${q.g ? sci(q.g * q.k) : "0"} Pa`, q.stop ? "水素がなくなって停止" : q.l > 1e-6 ? "水滴がついている" : q.g ? "水はすべて水蒸気" : "水はまだない"); } });
-    FIG_TASKS.h3 = ["時間を進めて、全圧が最大になる瞬間に B の中で何が起きるか見る", "80 ℃ に変えて、全圧の最大値とその時刻がどう変わるか見る。飽和蒸気圧は 60 ℃ で 2.0×10⁴ Pa、80 ℃ で 4.7×10⁴ Pa としている"]; }
+    FIG_TASKS.h3 = ["時間を進めて、B の全圧と、B の中のようすを見くらべる（図の温度は、問題とは違う）", "80 ℃ に変えて、全圧の変わり方を 70 ℃ のときと比べる。飽和蒸気圧は 70 ℃ で 3.1×10⁴ Pa、80 ℃ で 4.7×10⁴ Pa としている"]; }
 }
 
 KYOKA.add({
@@ -223,7 +224,7 @@ KYOKA.add({
           { t: R`$0.20-a=0.52$`, c: "hyou", why: R`①の係数 4 が抜けています。この式では $a$ が負になるので、立て直しが要ると気づけます。` } ] },
         { type: "multi", ax: "read", name: "固体が足りるかを読む", q: R`状態 I には、$\mathrm{CaCl_2\cdot8NH_3}$ が 0.070 mol、$\mathrm{CaCl_2\cdot4NH_3}$ が 0.13 mol ある。状態 I の容器に次の操作をして変化が止まったとき、アンモニアの圧力が $7.8\times10^4$ Pa になるものをすべて選ぶ。`, opts: [
           { t: "アンモニアを 0.20 mol 取り出す", ok: true, why: R`$\mathrm{CaCl_2\cdot8NH_3}$ が 0.050 mol 分解して、取り出した分を補います。まだ 0.020 mol 残るので、①の平衡が保たれます。` },
-          { t: "アンモニアを 0.60 mol 取り出す", c: "nokori", why: R`$\mathrm{CaCl_2\cdot8NH_3}$ 0.070 mol がすべて分解しても、出るアンモニアは 0.28 mol です。補いきれずに $\mathrm{CaCl_2\cdot8NH_3}$ がなくなり、圧力は下がります。` },
+          { t: "アンモニアを 0.45 mol 取り出す", c: "nokori", why: R`$\mathrm{CaCl_2\cdot8NH_3}$ 0.070 mol がすべて分解しても、出るアンモニアは 0.28 mol です。補いきれずに $\mathrm{CaCl_2\cdot8NH_3}$ がなくなり、圧力は下がります。` },
           { t: "アンモニアを 0.20 mol 加える", ok: true, why: R`$\mathrm{CaCl_2\cdot4NH_3}$ が 0.050 mol だけ $\mathrm{CaCl_2\cdot8NH_3}$ になって、加えた分を吸います。2 つの固体がどちらも残るので、圧力は同じ値に戻ります。` },
           { t: "アンモニアを 0.60 mol 加える", c: "nokori", why: R`$\mathrm{CaCl_2\cdot4NH_3}$ 0.13 mol がすべて $\mathrm{CaCl_2\cdot8NH_3}$ になっても、吸えるのは 0.52 mol です。残りの分だけ気体が増えて、圧力は $9.0\times10^4$ Pa になります。` },
           { t: R`$\mathrm{CaCl_2\cdot4NH_3}$ を 0.10 mol 加える`, ok: true, why: R`①はもう平衡にあり、その圧力は固体の量によりません。加えた固体はそのまま残り、気体の量も変わりません。` } ] },
@@ -241,13 +242,13 @@ KYOKA.add({
           [.5, R`吸わせるアンモニアの物質量です。$\mathrm{CaCl_2\cdot2NH_3}$ 1 mol は、アンモニアを 2 mol 吸います。`, "hyou"],
           [.0833, R`加えた固体が $\mathrm{CaCl_2\cdot8NH_3}$ になるまで吸うとしています。圧力が $7.8\times10^4$ Pa より低くなると、$\mathrm{CaCl_2\cdot4NH_3}$ までしか吸えません。`, "nokori"] ],
           after: R`圧力が $4.5\times10^4$ Pa に下がった瞬間、気体は 0.30 mol で、固体はすべて $\mathrm{CaCl_2\cdot4NH_3}$ です。加えた量を $z$ [mol] とすると、アンモニアの全量から $1.60+2z=4(0.20+z)+0.30$ となり、$z=0.25$ mol です。` },
-        { type: "lines", ax: "logic", name: "(4) の答案の穴", q: "次は (4) の答案です。結論は正しいのですが、誤ったことを書いた行が 1 つあります。その行を選んでください。", c: "kitai", lines: [
+        { type: "lines", ax: "logic", name: "(4) の答案の穴", q: "次は (4) の答案です。結論は正しいのですが、誤ったことを書いた行が 1 つあります。その行を選んでください。", c: "nokori", lines: [
           { t: R`(3) の量を加えたとき、固体は $\mathrm{CaCl_2\cdot4NH_3}$ だけで、アンモニアの圧力は $4.5\times10^4$ Pa、気体のアンモニアは 0.30 mol である。`, why: "圧力がちょうど②の平衡の値まで下がった瞬間です。物質量は、圧力と容積と温度から出せます。" },
           { t: R`ここに $\mathrm{CaCl_2\cdot2NH_3}$ をさらに加えると、②の両辺の固体がそろい、圧力も②の平衡の値に等しいから、②は平衡にある。`, why: "平衡の値と圧力が等しいことと、必要な固体がそろっていることの、両方を確かめています。" },
-          { t: R`加えた $\mathrm{CaCl_2\cdot2NH_3}$ はアンモニアを吸うので、気体のアンモニアは 0.30 mol より少なくなるが、②が平衡にあるから圧力は変わらない。`, bad: true, why: "容積と温度と圧力がどれも同じなら、気体の物質量も同じです。気体が減ったのなら、圧力は下がっているはずです。" },
-          { t: R`②が平衡にあれば $\mathrm{CaCl_2\cdot4NH_3}$ は減らず、$\mathrm{CaCl_2\cdot2NH_3}$ は加え続けているから、どちらの固体もなくならない。`, why: R`$\mathrm{CaCl_2\cdot4NH_3}$ は 0.45 mol のまま変わらず、$\mathrm{CaCl_2\cdot2NH_3}$ は加えた分だけ増えていきます。` },
-          { t: R`2 つの固体があるかぎり②の平衡が保たれるから、アンモニアの圧力は $4.5\times10^4$ Pa のまま変わらない。`, why: "この圧力は固体の量によらない、と問題文にあります。" } ],
-          right: R`②はもう平衡にあって、どちらの向きにも進まない。加えた $\mathrm{CaCl_2\cdot2NH_3}$ はアンモニアを吸わずにそのまま残り、気体のアンモニアは 0.30 mol のままである。` } ],
+          { t: R`②が平衡にあるから、加えた $\mathrm{CaCl_2\cdot2NH_3}$ はそのまま残り、気体のアンモニアも 0.30 mol のまま変わらない。`, why: "②がどちらの向きにも進まないので、固体の量も気体の量も、加えた分のほかは変わりません。" },
+          { t: R`②の平衡の圧力は、固体の量によらない。だから、$\mathrm{CaCl_2\cdot4NH_3}$ と $\mathrm{CaCl_2\cdot2NH_3}$ のどちらか一方が残っていれば、圧力は $4.5\times10^4$ Pa に保たれる。`, bad: true, why: R`量によらないのは、両方の固体があるときです。(2) では、固体が $\mathrm{CaCl_2\cdot4NH_3}$ だけで、圧力は $6.0\times10^4$ Pa でした。` },
+          { t: R`よって、$\mathrm{CaCl_2\cdot2NH_3}$ をさらに加えても、アンモニアの圧力は $4.5\times10^4$ Pa のまま変わらない。`, why: "気体の物質量、容積、温度がどれも変わらないので、圧力も変わりません。" } ],
+          right: R`圧力が $4.5\times10^4$ Pa に保たれるのは、$\mathrm{CaCl_2\cdot4NH_3}$ と $\mathrm{CaCl_2\cdot2NH_3}$ の両方があって、②が平衡にあるときである。ここでは、$\mathrm{CaCl_2\cdot4NH_3}$ が 0.45 mol と、さらに加えた分の $\mathrm{CaCl_2\cdot2NH_3}$ があるから、両方の固体がそろっている。` } ],
       model: [
         R`$\dfrac{RT}V=\dfrac{8.3\times10^3\times300}{16.6}=1.5\times10^5$ Pa/mol だから、気体のアンモニアは、圧力が $7.8\times10^4$ Pa のとき 0.52 mol、$4.5\times10^4$ Pa のとき 0.30 mol である。`,
         R`**(1)** 状態 I の圧力は $7.8\times10^4$ Pa で、②が平衡になる圧力より高いから、$\mathrm{CaCl_2\cdot4NH_3}$ は分解しない。①の係数より、分解した $\mathrm{CaCl_2\cdot8NH_3}$ は $\dfrac{0.52}4=0.13$ mol だから、残りは $0.20-0.13=\mathbf{0.070}$ **mol**。`,
@@ -268,7 +269,7 @@ KYOKA.add({
     /* ───────── 溶解平衡と緩衝液 ───────── */
     { id: "h2", title: "溶かした酢酸銀を、もう一度沈める", topic: "溶解平衡と緩衝液", min: 25, lv: 3, fig: "h2",
       st: [
-        R`酢酸銀 $\mathrm{CH_3COOAg}$（式量 167）は水に少しだけ溶け、溶けた分はすべて $\mathrm{Ag^+}$ と $\mathrm{CH_3COO^-}$ に分かれる。酢酸銀の固体と水溶液が平衡にあるとき、$[\mathrm{Ag^+}][\mathrm{CH_3COO^-}]=4.0\times10^{-3}\ (\mathrm{mol/L})^2$ が成り立つ。酢酸の電離定数は $K_a=1.8\times10^{-5}$ mol/L である。`,
+        R`酢酸銀 $\mathrm{CH_3COOAg}$（式量 167）は水に少しだけ溶け、溶けた分はすべて $\mathrm{Ag^+}$ と $\mathrm{CH_3COO^-}$ に分かれるとする。酢酸銀の固体と水溶液が平衡にあるとき、$[\mathrm{Ag^+}][\mathrm{CH_3COO^-}]=4.0\times10^{-3}\ (\mathrm{mol/L})^2$ が成り立つ。酢酸の電離定数は $K_a=1.8\times10^{-5}$ mol/L である。`,
         R`温度は 20 ℃ で一定とし、固体を溶かしたり、水酸化ナトリウムや硝酸を加えたりしたことによる溶液の体積の変化は無視する。どの溶液も酸性で、$[\mathrm{OH^-}]$ は無視してよい。沈殿するのは酢酸銀だけである。数値は有効数字 2 けたで答えよ。`,
         "**実験 1** 0.060 mol/L の硝酸 1.0 L に、酢酸銀の固体を十分に加えてよくかき混ぜた。固体の一部が溶けずに残り、平衡になった。このときの溶液を A とする。",
         R`(1) 溶液 A の $[\mathrm{Ag^+}]$ を求めよ。`,
@@ -306,9 +307,9 @@ KYOKA.add({
           { t: R`沈殿がちょうどすべて溶けたとき、溶液 1.0 L の中には、$\mathrm{Ag^+}$ が 0.10 mol、$\mathrm{CH_3COO^-}$ と $\mathrm{CH_3COOH}$ が合わせて 0.10 mol ある。`, why: "溶液 A に溶けていた量です。水酸化ナトリウムや硝酸を加えても、銀の量も、酢酸と酢酸イオンの合計も変わりません。" },
           { t: R`この瞬間には溶解平衡の式がまだ成り立つから、$[\mathrm{CH_3COO^-}]=\dfrac{4.0\times10^{-3}}{0.10}=0.040$ mol/L である。`, why: "固体がちょうどなくなる瞬間は、平衡の式が使える最後の点です。" },
           { t: R`よって $\mathrm{CH_3COOH}$ は $0.10-0.040=0.060$ mol である。硝酸を加える前は 0.030 mol だったから、0.030 mol 増えた。`, why: "実験 2 のあとの酢酸は、もとの 0.060 mol から、水酸化ナトリウムと反応した 0.030 mol を引いた量です。" },
-          { t: R`加えた $\mathrm{H^+}$ のうち、酢酸イオンと結びついたのは沈殿から溶け出した分と同じ 0.020 mol で、残りの 0.010 mol は $\mathrm{H^+}$ のまま溶液にある。`, bad: true, why: R`残りの 0.010 mol も、もとから溶液にあった酢酸イオンと結びついて酢酸になります。$\mathrm{H^+}$ が 0.010 mol/L も残ることはありません。` },
+          { t: R`沈殿が残っている間は溶解平衡が成り立ち、$[\mathrm{CH_3COO^-}]$ は変わらない。だから、加えた $\mathrm{H^+}$ と結びついたのは、沈殿から溶け出した $\mathrm{CH_3COO^-}$ だけである。`, bad: true, why: R`溶解平衡で一定なのは、$[\mathrm{Ag^+}]$ と $[\mathrm{CH_3COO^-}]$ の積です。沈殿が溶けると $[\mathrm{Ag^+}]$ が増えるので、$[\mathrm{CH_3COO^-}]$ は減ります。` },
           { t: R`溶液に残る $\mathrm{H^+}$ はごくわずかだから、加えた硝酸の物質量は $\mathrm{CH_3COOH}$ の増えた量に等しく、0.030 mol である。`, why: R`このときの $[\mathrm{H^+}]$ は $2.7\times10^{-5}$ mol/L で、0.030 に比べて無視できます。` } ],
-          right: R`加えた $\mathrm{H^+}$ 0.030 mol は、ほぼすべて酢酸になる。沈殿から溶け出した酢酸イオン 0.020 mol と、溶液にあった酢酸イオン 0.050 mol のうちの 0.010 mol が結びつき、$[\mathrm{CH_3COO^-}]$ は 0.040 mol/L まで下がる。` } ],
+          right: R`$[\mathrm{Ag^+}]$ は 0.080 から 0.10 mol/L に増え、$[\mathrm{CH_3COO^-}]$ は 0.050 から 0.040 mol/L に減る。加えた $\mathrm{H^+}$ 0.030 mol と結びついたのは、沈殿から溶け出した酢酸イオン 0.020 mol と、もとから溶液にあった酢酸イオン 0.010 mol である。` } ],
       model: [
         R`**(1)** $[\mathrm{Ag^+}]=s$ [mol/L] とおく。溶液 A では正と負の電荷がつり合うから、$[\mathrm{Ag^+}]+[\mathrm{H^+}]=[\mathrm{CH_3COO^-}]+[\mathrm{NO_3^-}]$ である。$[\mathrm{H^+}]$ はほかの濃度に比べて十分に小さいとみなす（(2) で確かめる）と、$[\mathrm{CH_3COO^-}]=s-0.060$ となる。`,
         R`固体が残っているから $s(s-0.060)=4.0\times10^{-3}$、すなわち $(s-0.10)(s+0.040)=0$。$s>0$ より $s=0.10$、よって $[\mathrm{Ag^+}]=\mathbf{0.10}$ **mol/L**。`,
@@ -323,19 +324,19 @@ KYOKA.add({
         ["沈殿による銀イオンと酢酸イオンの減り方", R`両方から同じ $y$ を引いた式になっているか。`, "hyou"],
         ["2 次方程式の解の選び方", R`$y=0.15$ を捨てる理由（はじめにある量より多くは沈まない）が書けているか。`, "nokori"],
         ["(3) の答えの単位", "物質量 0.020 mol に式量をかけて、g で答えているか。", "noudo"] ],
-      note: "0.020 mol の沈殿を溶かすのに、硝酸は 0.030 mol 要ります。溶け出した分を酢酸に変えるだけでは足りず、溶液の酢酸イオンも減らさなければならないからです。加えた硝酸は、実験 2 の水酸化ナトリウムとちょうど同じ量で、銀イオンや酢酸の濃度は溶液 A と同じ値に戻っています。なお、実際の濃い溶液ではイオンどうしが影響し合うので、濃度の積はぴったり一定にはなりません。" },
+      note: "0.020 mol の沈殿を溶かすのに、硝酸は 0.030 mol 要ります。溶け出した分を酢酸に変えるだけでは足りず、溶液の酢酸イオンも減らさなければならないからです。加えた硝酸は、実験 2 の水酸化ナトリウムとちょうど同じ量で、銀イオンや酢酸の濃度は溶液 A と同じ値に戻っています。溶液 A は飽和していたので、これを理由にして (4) を答えても正解です。なお、実際の濃い溶液ではイオンどうしが影響し合うので、濃度の積はぴったり一定にはなりません。" },
 
     /* ───────── 電池と蒸気圧 ───────── */
-    { id: "h3", title: "閉じた燃料電池の圧力計", topic: "電池と蒸気圧", min: 25, lv: 2, fig: "h3",
+    { id: "h3", title: "閉じた燃料電池の圧力計", topic: "電池と蒸気圧", min: 20, lv: 2, fig: "h3",
       st: [
         R`固体高分子形の燃料電池の水素極に容器 A を、酸素極に容器 B をつないだ。A と B の容積はどちらも 8.3 L で、全体を 60 ℃（333 K）に保つ。はじめ、A には水素だけ、B には酸素だけが、それぞれ $1.0\times10^5$ Pa で入っている。電流を流すと、次の反応が起こる。`,
         R`水素極：$\mathrm{H_2\longrightarrow2H^++2e^-}$`,
         R`酸素極：$\mathrm{O_2+4H^++4e^-\longrightarrow2H_2O}$`,
-        R`生じた水はすべて B に出る。気体は電解質の膜を通り抜けず、膜に含まれる水の量は変わらない。気体はすべて理想気体とし、液体の水の体積と、水に溶ける気体の量は無視する。60 ℃ での水の飽和蒸気圧を $2.0\times10^4$ Pa、水の分子量を 18、気体定数を $8.3\times10^3$ Pa·L/(K·mol)、ファラデー定数を $9.65\times10^4$ C/mol とし、数値は有効数字 2 けたで答えよ。`,
+        R`生じた水はすべて B に出る。気体は電解質の膜を通り抜けない。膜に含まれる水は蒸発せず、その量は変わらない。気体はすべて理想気体とし、液体の水の体積と、水に溶ける気体の量は無視する。60 ℃ での水の飽和蒸気圧を $2.0\times10^4$ Pa、水の分子量を 18、気体定数を $8.3\times10^3$ Pa·L/(K·mol)、ファラデー定数を $9.65\times10^4$ C/mol とし、数値は有効数字 2 けたで答えよ。`,
         "この燃料電池から 2.0 A の一定の電流を、水素がなくなって電流が止まるまで流し続けた。",
         "(1) B の内側に水滴がつき始めるのは、電流を流し始めてから何秒後か。",
         "(2) B の全圧の最大値を求めよ。",
-        R`(3) B の全圧が、最大になったあと $9.0\times10^4$ Pa まで下がったとき、B にある液体の水の質量を求めよ。`,
+        R`(3) B の全圧が $9.0\times10^4$ Pa になったとき、B にある液体の水の質量を求めよ。`,
         "(4) 電流が止まったときの、B の全圧を求めよ。" ],
       stages: [
         { type: "multi", ax: "read", name: "止まったときに残るもの", q: "電流が止まったとき、容器の中にあるものをすべて選ぶ。", opts: [
@@ -350,7 +351,7 @@ KYOKA.add({
           { t: R`$2.0\,t=2n\times9.65\times10^4,\quad n=\dfrac{1.0\times10^5\times8.3}{8.3\times10^3\times333}$`, c: "jouki", why: "水蒸気の分圧が、はじめの全圧と同じになるまで待っています。水滴がつくのは、水蒸気の分圧が飽和蒸気圧になったときです。" },
           { t: R`$t=2.0\times2n\times9.65\times10^4,\quad n=\dfrac{2.0\times10^4\times8.3}{8.3\times10^3\times333}$`, c: "keta", why: "電気量に電流をかけています。電気量（C）は、電流（A）と時間（s）の積です。" },
           { t: R`$2.0\,t=2n\times9.65\times10^4,\quad n=\dfrac{2.0\times10^4\times8.3}{8.3\times10^3\times333}$`, ok: true, why: R`$n$ は、水蒸気の分圧が飽和蒸気圧になったときの、水蒸気の物質量です。水 1 mol には電子 2 mol が要ります。計算すると $t=5.8\times10^3$ s です。` } ] },
-        { type: "num", ax: "calc", name: "(3) の液体の水", q: R`(3) B の全圧が $9.0\times10^4$ Pa まで下がったとき、液体の水は何 g か。有効数字 2 けたで答える。`, ans: 2.162, tol: .02, sig: 2, unit: "g", c: "keta", traps: [
+        { type: "num", ax: "calc", name: "(3) の液体の水", q: R`(3) B の全圧が $9.0\times10^4$ Pa になったとき、液体の水は何 g か。有効数字 2 けたで答える。`, ans: 2.162, tol: .02, sig: 2, unit: "g", c: "keta", traps: [
           [3.243, "生じた水の全部の質量です。水蒸気になっている 0.060 mol を引きます。", "jouki"],
           [1.081, R`B の全圧 $9.0\times10^4$ Pa を、そのまま酸素の分圧とみています。全圧から水蒸気の分圧 $2.0\times10^4$ Pa を引くと、酸素の分圧になります。水蒸気になっている水も、引かなければなりません。`, "jouki"],
           [.5405, "酸素 1 mol から水が 1 mol できるとしています。反応式の係数は 1：2 です。", "hyou"],
@@ -366,15 +367,15 @@ KYOKA.add({
           { t: "電子が 4 mol 流れるごとに、B では酸素が 1 mol 減り、水が 2 mol 生じる。", why: "酸素極の反応式の係数のとおりです。" },
           { t: "生じた水がすべて水蒸気になっている間は、B の気体は電子 4 mol ごとに 1 mol ずつ増えるから、全圧は上がっていく。", why: "減る酸素 1 mol と増える水蒸気 2 mol の差です。体積と温度が一定なので、気体の物質量が増えれば全圧も上がります。" },
           { t: R`水蒸気の分圧が $2.0\times10^4$ Pa になるまでに、酸素の分圧は $1.0\times10^4$ Pa 下がって $9.0\times10^4$ Pa になる。このときの全圧は $1.1\times10^5$ Pa である。`, why: "体積と温度が一定なので、分圧の変化の比は、物質量の変化の比 1：2 と同じです。" },
-          { t: R`そのあとに生じる水はすべて液体になり、水蒸気の分圧は $2.0\times10^4$ Pa のまま変わらないから、全圧も $1.1\times10^5$ Pa のまま変わらない。`, bad: true, why: "水蒸気の分圧は変わりませんが、酸素は減り続けています。" },
+          { t: "そのあとに生じる水は液体になる。液体の水が増えるにつれて、B の水蒸気は減っていくから、全圧は下がっていく。", bad: true, why: "全圧が下がることは合っています。しかし、液体の水があるかぎり、水蒸気の分圧は飽和蒸気圧のまま変わりません。減っていくのは酸素です。" },
           { t: R`以上より、B の全圧の最大値は $1.1\times10^5$ Pa である。`, why: "最大になるのは、水滴がつき始めるときです。" } ],
-          right: R`そのあとに生じる水はすべて液体になり、水蒸気の分圧は $2.0\times10^4$ Pa のまま変わらない。一方、酸素は減り続けるので、全圧は下がっていく。よって、水滴がつき始めるときに全圧は最大になる。` } ],
+          right: R`そのあとに生じる水はすべて液体になり、水蒸気の分圧は $2.0\times10^4$ Pa のまま変わらない。一方、酸素は減り続けるので、全圧は下がっていく。` } ],
       model: [
         "体積と温度が一定だから、分圧の変化は物質量の変化に比例する。酸素極の反応式より、電子が 4 mol 流れるごとに、B では酸素が 1 mol 減り、水が 2 mol 生じる。",
         R`**(1)** 水滴がつき始めるのは、水蒸気の分圧が $2.0\times10^4$ Pa になるときである。このとき水蒸気は $\dfrac{2.0\times10^4\times8.3}{8.3\times10^3\times333}=0.0601$ mol で、流れた電子は $0.0601\times2=0.120$ mol である。求める時間は $\dfrac{0.120\times9.65\times10^4}{2.0}=5.79\times10^3$ より、$\mathbf{5.8\times10^3}$ **秒後**。`,
         "**(2)** 水滴がつくまでは、電子 4 mol ごとに気体が 1 mol 増えるから、全圧は上がる。水滴がついたあとは、水蒸気の分圧が一定で酸素が減り続けるから、全圧は下がる。よって全圧は、水滴がつき始めるときに最大になる。",
         R`このとき水蒸気の分圧は $2.0\times10^4$ Pa、酸素の分圧は $1.0\times10^5-\dfrac12\times2.0\times10^4=9.0\times10^4$ Pa だから、最大値は $\mathbf{1.1\times10^5}$ **Pa**。`,
-        R`**(3)** 全圧が最大になったあとだから、B には液体の水がある。水蒸気の分圧は $2.0\times10^4$ Pa、酸素の分圧は $9.0\times10^4-2.0\times10^4=7.0\times10^4$ Pa である。酸素の分圧ははじめより $3.0\times10^4$ Pa 下がったから、減った酸素は $\dfrac{3.0\times10^4\times8.3}{8.3\times10^3\times333}=0.0901$ mol、生じた水はその 2 倍の 0.180 mol である。`,
+        R`**(3)** 全圧がはじめの $1.0\times10^5$ Pa より低いから、最大になったあとで、B には液体の水がある。水蒸気の分圧は $2.0\times10^4$ Pa、酸素の分圧は $9.0\times10^4-2.0\times10^4=7.0\times10^4$ Pa である。酸素の分圧ははじめより $3.0\times10^4$ Pa 下がったから、減った酸素は $\dfrac{3.0\times10^4\times8.3}{8.3\times10^3\times333}=0.0901$ mol、生じた水はその 2 倍の 0.180 mol である。`,
         R`このうち 0.0601 mol は水蒸気だから、液体の水は $0.180-0.0601=0.120$ mol で、質量は $0.120\times18=2.16$、よって **2.2 g**。`,
         R`**(4)** はじめの水素と酸素の物質量は等しい。水素がすべて反応すると、その半分の物質量の酸素が減るから、酸素の分圧は $1.0\times10^5\times\dfrac12=5.0\times10^4$ Pa になる。生じた水は、すべて水蒸気なら $1.0\times10^5$ Pa になる量で、飽和蒸気圧を超えるから、液体の水があり、水蒸気の分圧は $2.0\times10^4$ Pa である。よって全圧は $\mathbf{7.0\times10^4}$ **Pa**。` ],
       parts: [

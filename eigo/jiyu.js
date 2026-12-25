@@ -21,8 +21,8 @@ EIGO.jiyu = [
         { t: "市役所が、町のあちこちのスピーカーから流している。", k: "suji", why: "だれが、どこから流すかを答えています。何のためかは、わからないままです。" },
         { t: "静かな曲なので、聞くと気持ちが落ち着く。", k: "suji", why: "曲の感想を答えています。What do you think of it? と聞かれたときの答えです。" } ] },
       { q: "(2) に入る内容として、前の問いにも、後の Emma の言葉にもつながるのはどれですか。", opts: [
-        { t: "必要だ。大地震で電話が使えないときは、あのスピーカーで知らせる。毎日鳴らせば、動くかどうかも確かめられる。", ok: 1, why: "Do we still need it? に「必要だ」と答え、電話だけでは足りない理由を出しています。だから Emma は「ずっと止めないでほしい」と言えます。" },
-        { t: "もう必要ない。時刻は電話でわかるし、音がうるさいという人もいる。", k: "suji", why: "意見としては成り立ちます。ただ、これでは後の I hope they never turn it off, then.（それなら、ずっと止めないでほしい）につながりません。" },
+        { t: "必要だ。大地震で電話が使えなくても、あのスピーカーなら知らせられる。", ok: 1, why: "Do we still need it? に「必要だ」と答え、電話だけでは足りない理由を出しています。だから Emma は「ずっと止めないでほしい」と言えます。" },
+        { t: "もう必要ない。音がうるさいという人もいるし、毎日流すのはむだだ。", k: "suji", why: "意見としては成り立ちます。ただ、これでは後の I hope they never turn it off, then.（それなら、ずっと止めないでほしい）につながりません。" },
         { t: "必要だ。毎日五時に、公園の近くのスピーカーから音楽が流れる。", k: "suji", why: "理由になっていません。Emma が最初に言ったことを、くり返しただけです。" },
         { t: "電話は便利だ。Emma も、もっとよい電話に買いかえたほうがよい。", k: "suji", why: "問われているのは、音楽がまだ必要かどうかです。電話の買い物に、話が移っています。" } ] } ],
     tsunagi: [
@@ -30,7 +30,7 @@ EIGO.jiyu = [
         { en: "but", ok: 1, why: "前は電話のよい点、後ろは電話が使えない場面です。向きが変わるので、but でつなぎます。" },
         { en: "because", k: "imi", why: "「大地震の後に使えないかもしれないから、便利だ」という意味になります。使えないことは、便利な理由になりません。" },
         { en: "if", k: "imi", why: "「大地震の後に使えないかもしれないなら、便利だ」という意味になります。" },
-        { en: "and so", k: "imi", why: "so と同じ意味です。「便利だから、使えないかもしれない」と、理由と結果が合いません。" } ] },
+        { en: "or", k: "imi", why: "「または」と、2 つのうちのどちらかを言う語です。便利なことと、使えないかもしれないことは、どちらも本当のことなので、選ぶ形にはなりません。" } ] },
       { q: "続きの文です。（　）に入れると、「毎日流すこと」と「確かめられること」がつながるのはどれですか。", line: "The city plays music through the speakers every day. (　　), it can make sure that they are working.", opts: [
         { en: "That way", ok: 1, why: "「そうすることで」という意味です。前の文が方法、後ろの文がそれでできることです。" },
         { en: "However", k: "imi", why: "「しかし」と、逆の内容をつなぐ語です。毎日流すことと確かめられることは、逆の内容ではありません。" },
@@ -38,9 +38,9 @@ EIGO.jiyu = [
         { en: "Otherwise", k: "imi", why: "「そうしなければ」という意味です。「流さなければ確かめられる」となり、話が逆になります。" } ] } ],
     weak: { q: "(2) の答案例です。「必要だ」という答えを、かえって弱くしている行が 1 つあります。その行を選んでください。", lines: [
       { t: "Yes, I think we do.", why: "Do we still need it? に、最初に答えています。do は need it の代わりです。" },
-      { t: "Phones may not work after a big earthquake,", why: "電話が使えない場面を出し、「電話がある」という Emma の言葉に答えています。" },
-      { t: "but the speakers around town can still tell everyone what to do.", why: "電話の代わりになることを言い、スピーカーが要る理由にしています。" },
-      { t: "Also, you can easily check the time on your phone.", bad: 1, k: "suji", fix: "時刻が電話でわかるなら、音楽は要らないことになります。「必要だ」という自分の答えと、逆の立場の理由です。", right: "Playing the music every day shows that they are working." } ] },
+      { t: "Small children don’t usually carry phones, so they still need the music.", why: "電話を持たない人を出し、「たいていの人は電話を持っている」という Emma の言葉に答えています。" },
+      { t: "Also, you can easily check the time on your phone.", bad: 1, k: "suji", fix: "時刻が電話でわかるなら、音楽は要らないことになります。「必要だ」という自分の答えと、逆の立場の理由です。", right: "Also, phones do not always work." },
+      { t: "After a big earthquake, those speakers can tell everyone what to do.", why: "災害のときの役目を言い、スピーカーが要る理由を足しています。" } ] },
     models: [
       ["(1) の例", "It tells children that it is time to go home. Many towns play music like that every evening."],
       ["(1) の別の例", "It’s a signal for children playing outside. When they hear it, they know they should go home."],
@@ -79,7 +79,7 @@ EIGO.jiyu = [
       { t: "I agree that being bored is good for us.", why: "賛成だと、最初にはっきり言っています。" },
       { t: "When people have nothing to do, they begin to think for themselves and come up with new ideas.", why: "退屈が何の役に立つかを言った、1 つ目の理由です。" },
       { t: "For example, my grandfather had nothing to do one snowy winter, so he started making toys out of old boxes. Now children in the neighborhood love them.", why: "することがなかった冬に、おもちゃ作りを思いついた話です。前の行の「新しい考えが出る」の実例になっています。" },
-      { t: "Another reason is that many young people use their smartphones every day.", bad: 1, k: "suji", fix: "毎日使う人が多いのは事実かもしれませんが、退屈が役に立つ理由になっていません。Another reason と書いたら、最初の意見を支える内容を続けます。", right: "Another reason is that a quiet hour without a phone lets a tired mind rest." },
+      { t: "Another reason is that many young people use their smartphones every day.", bad: 1, k: "suji", fix: "毎日使う人が多いのは事実かもしれませんが、退屈が役に立つ理由になっていません。次の行にも phone が出ますが、同じ話題の語があるだけで、理由にはなりません。Another reason と書いたら、最初の意見を支える内容を続けます。", right: "Another reason is that a quiet hour without a phone lets a tired mind rest." },
       { t: "So the next time I feel bored, I will not reach for my phone right away.", why: "退屈をすぐに消さないと言い、最初の意見に戻って結んでいます。" } ] },
     models: [
       ["賛成の例", "I agree that being bored is good for us. When we have nothing to do, we start looking for something interesting on our own. For example, last winter my train was delayed for an hour, and my phone battery was dead. I soon got bored, so I took out a pencil and began to draw the people on the platform. I enjoyed it so much that I still draw every day. If I had been busy with my phone, I would never have discovered this hobby. A little boredom gives us a chance to find what we like."],

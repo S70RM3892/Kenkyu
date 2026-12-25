@@ -106,7 +106,7 @@ const FIGS = (() => {
 
   /* 整数2: 平方数の余りと 2^m+65 の余り */
   F.sq = host => { const sets = st => { const s = new Set(), t = new Set(); for (let i = 0; i < st.q; i++) s.add(i * i % st.q); for (let m = st.par ? 1 : 2; m < 60; m += 2) t.add((powmod(2, m, st.q) + 65) % st.q); return [s, t]; };
-    return make(host, { id: "sq", label: "平方数の余りと、2のm乗+65の余りを円の上に並べた図", h: 300, state: { q: 3, par: 1 },
+    return make(host, { id: "sq", label: "平方数の余りと、2のm乗+65の余りを円の上に並べた図", h: 300, state: { q: 4, par: 1 },
       controls: [{ id: "q", label: "割る数", min: 3, max: 11, step: 1 }, { type: "choice", id: "par", label: "mの偶奇", options: [[1, "m が奇数"], [0, "m が偶数"]] }],
       draw(x, w, h, st, c) { const [s, t] = sets(st), R = 98, cx = w / 2, cy = h / 2 - 12;
         x.strokeStyle = c.line; x.lineWidth = 1; x.beginPath(); x.arc(cx, cy, R, 0, TAU); x.stroke();
@@ -196,18 +196,6 @@ const FIGS = (() => {
         rs.filter(r => r <= 9).forEach(r => { dot(x, P(r, r), 5.5, c.red, c.paper); dot(x, Q(r, Math.log(st.a)), 5.5, c.red, c.paper); }); },
       read(st) { const r = roots(st.a); return `解は ${r.length} 個` + (r.length ? `：x ≈ ${r.map(v => v > 9 ? f(v, 1) + "（図の外）" : f(v, 2)).join("、 ")}` : ""); } }); };
 
-  /* 微分2: x^a と e^x */
-  F.xae = host => make(host, { id: "xae", label: "y=e^xとy=x^aのグラフ。x^aが上回る部分を赤で示す", h: 330, state: { a: 2 },
-    controls: [{ id: "a", label: "a", min: -2, max: 5, step: .1, fmt: v => v.toFixed(1).replace("-", "−") }],
-    draw(x, w, h, st, c) { const zoom = st.a <= 0, xr = zoom ? [0, 2] : [0, 7], yr = zoom ? [0, 8] : [-4, 7], B = [36, 28, w - 52, h - 58], P = plot(B, xr, yr), E = zoom ? Math.exp : X => X, A = zoom ? X => X ** st.a : X => st.a * Math.log(X);
-      x.strokeStyle = c.line; x.lineWidth = 1; x.strokeRect(...B); txt(x, zoom ? "y = e^x と y = x^a" : "対数で比べる： y = x と y = a log x", [B[0], 13], c.sub); if (!zoom) seg(x, P(0, 0), P(7, 0), c.line, 1);
-      for (let v = 0; v <= xr[1]; v += zoom ? .5 : 1) txt(x, String(v), [P(v, 0)[0], B[1] + B[3] + 13], c.sub, { a: "center", s: 12 });
-      clip(x, B, () => { x.fillStyle = c.redfill; const n = 400; for (let i = 0; i < n; i++) { const X = xr[0] + (xr[1] - xr[0]) * (i + .5) / n; if (A(X) > E(X)) { const a = P(X, Math.min(A(X), yr[1])), b = P(X, E(X)); x.fillRect(a[0] - B[2] / n / 2, a[1], B[2] / n + .6, b[1] - a[1]); } }
-        path(x, curve(P, E, xr[0], xr[1], [-99, 999], 300), c.noki, 2.4); path(x, curve(P, A, .001, xr[1], [-99, 999], 900), c.red, 2.4);
-        if (st.a > 0) { seg(x, P(st.a, -4), P(st.a, 7), c.sub, 1, [4, 4]); } });
-      if (st.a > 0) txt(x, "x = a", [Math.min(P(st.a, 0)[0] + 6, w - 50), B[1] + B[3] - 12], c.sub, { s: 12, halo: c.paper }); },
-    read(st) { if (st.a < 0) return "x を 0 に近づけると x^a はいくらでも大きくなり、e^x を上回ります。"; if (st.a === 0) return "x^a = 1 なので、つねに e^x より小さくなります。"; const m = st.a * Math.log(st.a) - st.a; return `a log x − x の最大値 ${f(m, 3)}（x = a のとき）→ ${m <= 0 ? "つねに成り立つ" : "赤い部分で成り立たない"}`; } });
-
   /* 積分1: 三角形の回転 */
   F.rot = host => make(host, { id: "rot", label: "三角形とz軸、高さtの切り口を回した円環", h: w => w > 440 ? 310 : 560, state: { t: .25, yaw: .7, pitch: .42 }, drag: orbit,
     controls: [{ id: "t", label: "切る高さ t", min: 0, max: 1, step: .01, fmt: v => v.toFixed(2) }],
@@ -223,14 +211,6 @@ const FIGS = (() => {
       x.beginPath(); x.arc(cx, cy, s * R1, 0, TAU); x.arc(cx, cy, s * R2, 0, TAU, true); x.fillStyle = c.fill; x.fill(); [R1, R2].forEach(r => { x.beginPath(); x.arc(cx, cy, s * r, 0, TAU); x.strokeStyle = c.noki; x.lineWidth = 1.5; x.stroke(); });
       seg(x, q(1, -1.45), q(1, 1.45), c.line, 1, [3, 4]); const fy = Math.abs(a) >= Math.abs(b) ? a : b, ny = near === 0 ? 0 : (Math.abs(a) < Math.abs(b) ? a : b); seg(x, q(0, 0), q(1, fy), c.sub, 1.3); seg(x, q(0, 0), q(1, ny), c.sub, 1.3, [4, 3]); seg(x, q(1, a), q(1, b), c.red, 4); dot(x, q(0, 0), 3.5, c.ink); txt(x, "O", [cx - 12, cy + 10], c.ink); dot(x, q(1, fy), 4.5, c.red, c.paper); dot(x, q(1, ny), 4.5, c.paper, c.red); },
     read(st) { const t = st.t, b = 1 - 2 * t, F2 = 1 + Math.max(t * t, b * b), N2 = b >= 0 ? 1 : 1 + Math.min(t * t, b * b); return `最も遠い点まで² = ${f(F2, 3)}　最も近い点まで² = ${f(N2, 3)}　切り口の面積 = ${f(F2 - N2, 3)}π`; } });
-
-  /* 積分2: 端に集まる面積 */
-  F.conc = host => { const y = (n, x) => n * x ** n / (1 + x * x), I = (n, a, b) => { const N = 4000, h = (b - a) / N; let s = y(n, a) + y(n, b); for (let i = 1; i < N; i++) s += y(n, a + i * h) * (i % 2 ? 4 : 2); return s * h / 3; };
-    return make(host, { id: "conc", label: "y = n x^n/(1+x^2) のグラフと面積", h: 310, state: { n: 3 }, controls: [{ id: "n", label: "n", min: 1, max: 80, step: 1 }],
-      draw(x, w, h, st, c) { const n = st.n, top = Math.max(1, n / 2 * 1.08), B = [40, 30, w - 58, h - 62], P = plot(B, [0, 1], [0, top]); x.strokeStyle = c.line; x.strokeRect(...B); const p = []; for (let i = 0; i <= 600; i++) p.push(P(i / 600, y(n, i / 600)));
-        poly(x, [...p, P(1, 0), P(0, 0)], c.fill); path(x, p, c.noki, 2.4); seg(x, P(.9, 0), P(.9, top), c.red, 1.2, [4, 4]); txt(x, "0.9", [P(.9, 0)[0], B[1] + B[3] + 13], c.red, { a: "center", s: 12 }); txt(x, "0", [P(0, 0)[0], B[1] + B[3] + 13], c.sub, { a: "center", s: 12 }); txt(x, "1", [P(1, 0)[0], B[1] + B[3] + 13], c.sub, { a: "center", s: 12 });
-        txt(x, f(n / 2, 1), [B[0] - 6, P(0, n / 2)[1]], c.sub, { a: "right", s: 12 }); txt(x, "y = n x^n / (1+x²)　縦の目盛りは n に合わせて縮みます", [B[0], 14], c.sub, { s: 12 }); },
-      read(st) { return `面積 ${f(I(st.n, 0, 1), 4)}　そのうち 0.9 より左の分 ${f(I(st.n, 0, .9), 4)}`; } }); };
 
   /* 平面1: 円周上の3点 */
   F.dot = host => { const val = st => { const [a, b, c] = st.p.map(t => [Math.cos(t), Math.sin(t)]); return (b[0] - a[0]) * (c[0] - a[0]) + (b[1] - a[1]) * (c[1] - a[1]); }; const upd = st => { const v = val(st); st.mn = Math.min(st.mn, v); st.mx = Math.max(st.mx, v); };
@@ -264,9 +244,7 @@ const FIG_TASKS = {
   shadow: ["回して、影の面積の最大記録を伸ばす", "記録が最大のとき、赤い 2 辺は床とどんな関係か"],
   locus: ["端から端まで動かして、M の跡を一周させる", "真上から見る向きに回して、曲線の形を確かめる"],
   axx: ["a を 1 のすぐ右にして、2 つ目の解がどこにあるか見る", "a を 1 より小さくすると、下の図で何が変わるか"],
-  xae: ["赤い部分が消えるぎりぎりの a を探す", "a を負にすると、どこで成り立たなくなるか"],
-  rot: ["t を動かし、最も近い点（白丸）が端に移る瞬間を探す", "最も遠い点が入れかわる瞬間とは、同じ高さか"],
-  conc: ["n を増やして、0.9 より左の面積がどうなるか見る", "それでも全体の面積が 0 にならないのはなぜか"],
+  rot: ["t を 0 から 1 まで動かし、円環の外側の円と内側の円の大きさがどう変わるか見る", "外側の円と内側の円は、それぞれ線分のどの点がかいているか"],
   dot: ["A, B, C を動かして、内積の最小の記録を作る", "最小のとき、O, B, A, C はどんな図形になるか"],
   tan: ["3 つの角を、全部同時に赤くする", "いちばん小さい角の正接はどこまで大きくできるか"]
 };

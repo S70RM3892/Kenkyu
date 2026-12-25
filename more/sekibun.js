@@ -7,21 +7,21 @@ const panels = (w, h, top) => w > 440
   ? [[30, 34, w / 2 - 44, h - 62], [w / 2 + 34, 34, w / 2 - 48, h - 62]]
   : [[30, 34, w - 44, top], [30, top + 92, w - 44, h - top - 120]];
 
-/* i11: 直交する 2 直線と放物線 */
-FIGS.i11 = host => { const A = m => (m * m + 2) ** 1.5 / 6, T = d => Math.tan(d * Math.PI / 180), F1 = d => A(T(d)), F2 = d => A(1 / T(d)), F = d => F1(d) + F2(d);
+/* i11: 直交する 2 直線と放物線。答えが読めないよう、A は (0, 1) に変えてある */
+FIGS.i11 = host => { const A = m => (m * m + 4) ** 1.5 / 6, T = d => Math.tan(d * Math.PI / 180), F1 = d => A(T(d)), F2 = d => A(1 / T(d)), F = d => F1(d) + F2(d);
   return make(host, { id: "i11", label: "点Aを通り直交する2直線と放物線、2つの面積とその和のグラフ", h: w => w > 440 ? Math.min(360, w / 2 + 18) : w + 230, state: { d: 28 },
     controls: [{ id: "d", label: "青い直線の角度", min: 18, max: 72, step: 1, fmt: v => v + "°" }],
     draw(x, w, h, st, c) { const [G, K] = panels(w, h, w - 44), m = T(st.d), top = -.35 + 4.6 / G[2] * G[3], P = plot(G, [-2.3, 2.3], [-.35, top]);
-      const reg = (k, fill) => { const r = Math.sqrt(k * k + 2), a = (k - r) / 2, p = []; for (let i = 0; i <= 80; i++) { const X = a + r * i / 80; p.push(P(X, X * X)); } poly(x, p, fill); };
+      const reg = (k, fill) => { const r = Math.sqrt(k * k + 4), a = (k - r) / 2, p = []; for (let i = 0; i <= 80; i++) { const X = a + r * i / 80; p.push(P(X, X * X)); } poly(x, p, fill); };
       clip(x, G, () => { seg(x, P(-3, 0), P(3, 0), c.line, 1); seg(x, P(0, -1), P(0, top), c.line, 1); reg(m, c.fill); reg(-1 / m, c.redfill);
-        path(x, curve(P, X => X * X, -2.4, 2.4, [-1, 99]), c.ink, 2); [[m, c.noki], [-1 / m, c.red]].forEach(([k, col]) => seg(x, P(-3, .5 - 3 * k), P(3, .5 + 3 * k), col, 2)); });
-      const a0 = P(0, .5); dot(x, a0, 5, c.ink, c.paper); txt(x, "A", [a0[0], a0[1] + 17], c.ink, { a: "center", b: 1, halo: c.paper }); frame(x, G, c); txt(x, "y = x^2 と、A を通る 2 直線", [G[0], 16], c.sub);
-      const Q = plot(K, [18, 72], [0, 5]); [1, 2, 3, 4].forEach(v => { seg(x, Q(18, v), Q(72, v), c.line, 1); txt(x, String(v), [K[0] - 7, Q(18, v)[1]], c.sub, { a: "right", s: 12 }); });
+        path(x, curve(P, X => X * X, -2.4, 2.4, [-1, 99]), c.ink, 2); [[m, c.noki], [-1 / m, c.red]].forEach(([k, col]) => seg(x, P(-3, 1 - 3 * k), P(3, 1 + 3 * k), col, 2)); });
+      const a0 = P(0, 1); dot(x, a0, 5, c.ink, c.paper); txt(x, "A", [a0[0], a0[1] + 17], c.ink, { a: "center", b: 1, halo: c.paper }); frame(x, G, c); txt(x, "y = x^2 と、A(0, 1) を通る 2 直線", [G[0], 16], c.sub);
+      const Q = plot(K, [18, 72], [0, 10]); [2, 4, 6, 8].forEach(v => { seg(x, Q(18, v), Q(72, v), c.line, 1); txt(x, String(v), [K[0] - 7, Q(18, v)[1]], c.sub, { a: "right", s: 12 }); });
       clip(x, K, () => { path(x, curve(Q, F1, 18, 72, [0, 99]), c.noki, 1.6); path(x, curve(Q, F2, 18, 72, [0, 99]), c.red, 1.6); path(x, curve(Q, F, 18, 72, [0, 99]), c.ink, 2.6);
-        seg(x, Q(st.d, 0), Q(st.d, 5), c.sub, 1, [4, 4]); [[F1, c.noki], [F2, c.red], [F, c.ink]].forEach(([g, col]) => { if (g(st.d) <= 5) dot(x, Q(st.d, g(st.d)), 5, col, c.paper); }); });
+        seg(x, Q(st.d, 0), Q(st.d, 10), c.sub, 1, [4, 4]); [[F1, c.noki], [F2, c.red], [F, c.ink]].forEach(([g, col]) => { if (g(st.d) <= 10) dot(x, Q(st.d, g(st.d)), 5, col, c.paper); }); });
       frame(x, K, c); txt(x, "面積（黒は 2 つの和）", [K[0], K[1] - 18], c.sub); [30, 45, 60].forEach(d => txt(x, d + "°", [Q(d, 0)[0], K[1] + K[3] + 14], c.sub, { a: "center", s: 12 })); },
     read(st) { return `青の面積 ${f(F1(st.d))}　赤の面積 ${f(F2(st.d))}　和 ${f(F(st.d))}`; } }); };
-FIG_TASKS.i11 = ["青の面積がいちばん小さい角度と、和が最小の角度を比べる", "青い直線を水平に近づけると、赤の面積はどうなるか"];
+FIG_TASKS.i11 = ["この図は、A を (0, 1) に変えたもの。青の面積と、2 つの面積の和が、角度によってどう変わるか見る", "青い直線を水平に近づけると、赤の面積はどうなるか"];
 
 /* i12: 面積 1 の 2 次関数と重心の位置 */
 FIGS.i12 = host => { const K = r => 1 / (1 / 3 - r + r * r), J = r => K(r) * (1 / 4 - 2 * r / 3 + r * r / 2), val = st => (1 - st.h) * J(st.r) + st.h / 2;
@@ -36,7 +36,7 @@ FIGS.i12 = host => { const K = r => 1 / (1 / 3 - r + r * r), J = r => K(r) * (1 
       const Q = plot(L, [-1, 2], [0, 1]); [0, .5, 1].forEach(v => { seg(x, Q(-1, v), Q(2, v), c.line, 1); txt(x, String(v), [L[0] - 6, Q(-1, v)[1]], c.sub, { a: "right", s: 12 }); }); [0, 1].forEach(v => seg(x, Q(v, 0), Q(v, 1), c.line, 1));
       path(x, curve(Q, J, -1, 2, [0, 1]), c.noki, 2.2); seg(x, Q(st.r, .5), Q(st.r, J(st.r)), c.sub, 1, [3, 3]); frame(x, L, c); dot(x, Q(st.r, j), 6, c.red, c.paper); txt(x, "J の値（曲線は底上げ 0）", [L[0], L[1] - 18], c.sub);
       [-1, 0, 1, 2].forEach(v => txt(x, String(v).replace("-", "−"), [Q(v, 0)[0], L[1] + L[3] + 14], c.sub, { a: "center", s: 12 })); txt(x, "r", [Q(.5, 0)[0], L[1] + L[3] + 14], c.sub, { a: "center" }); },
-    read(st) { return `J = ∫ x f(x) dx = ${f(val(st), 4)}（赤い点線の位置）`; } }); };
+    read() { return "赤い点線の位置が、J = ∫ x f(x) dx の値です。"; } }); };
 FIG_TASKS.i12 = ["底上げを 0 にして r を動かし、赤い点線がいちばん右に来る形を探す", "そこで底上げを 0 から 1 まで増やすと、赤い点線はどこまで動くか"];
 
 /* i13: 接線上の長さ 1 の線分が通る部分。g は根元を 1 点に集める割合 */
@@ -55,19 +55,17 @@ FIGS.i13 = host => { const pq = (t, g) => { const n = Math.hypot(1, t), a = [t *
     read(st) { return `線分が通った部分の面積 ≈ ${f(area(st.t, st.g), 4)}`; } }); };
 FIG_TASKS.i13 = ["P を 1 まで動かし、x = 1（縦の点線）の右で上の境界が何になるか見る", "P を止めて「根元を O に集める」を動かす。面積の値は変わるか"];
 
-/* i14: 三角形を貫く回転軸。軸の片側に折り重ねて、回す部分を示す */
-FIGS.i14 = host => { const V = a => a < 0 ? 1 / 3 - a : a <= .5 ? a ** 3 + a * a - a + 1 / 3 : a <= 1 ? a * a - a ** 3 / 3 : a - 1 / 3;
-  return make(host, { id: "i14", label: "三角形と回転軸y=a、軸の片側に折り重ねた図、体積のグラフ", h: w => w > 440 ? Math.min(380, w * .5 + 50) : w * .9 + 260, state: { a: .4 },
+/* i14: 三角形を貫く回転軸。軸の片側に折り重ねて、回す部分を示す。体積の値とグラフは、答えが読めるので出さない */
+FIGS.i14 = host =>
+  make(host, { id: "i14", label: "三角形と回転軸y=a、軸の片側に折り重ねた図", h: w => w > 440 ? 390 : w * .9 + 62, state: { a: .4 },
     controls: [{ id: "a", label: "軸の高さ a", min: -.2, max: 1.2, step: .01, fmt: v => v.toFixed(2).replace("-", "−") }],
-    draw(x, w, h, st, c) { const [G, L] = panels(w, h, w * .9), a = st.a, u = Math.min(G[2] / 1.36, G[3] / 1.58), ox = G[0] + (G[2] - u) / 2, oy = G[1] + G[3] - u * .3, P = (X, Y) => [ox + u * X, oy - u * Y], d = a < .5 ? 1 : -1;
+    draw(x, w, h, st, c) { const G = [30, 34, w - 44, h - 62], a = st.a, u = Math.min(G[2] / 1.36, G[3] / 1.58), ox = G[0] + (G[2] - u) / 2, oy = G[1] + G[3] - u * .3, P = (X, Y) => [ox + u * X, oy - u * Y], d = a < .5 ? 1 : -1;
       const far = s => Math.max(Math.abs(s - a), Math.abs(a)), near = s => a >= 0 && a <= s ? 0 : Math.min(Math.abs(s - a), Math.abs(a)), up = [], lo = []; for (let i = 0; i <= 200; i++) { const s = i / 200; up.push(P(s, a + d * far(s))); lo.push(P(s, a + d * near(s))); }
       poly(x, [P(0, 0), P(1, 0), P(1, 1)], c.fill, c.noki, 2.2); poly(x, [...up, ...lo.reverse()], c.redfill); path(x, up, c.red, 1.8);
       if (a > 0 && a < .5) { path(x, [P(0, 2 * a), P(1, 2 * a)], c.noki, 1.5, [5, 4]); seg(x, P(2 * a, a), P(2 * a, 2 * a), c.sub, 1.2, [3, 3]); } else if (a >= .5 && a < 1) path(x, [P(a, a), P(1, 2 * a - 1)], c.noki, 1.5, [5, 4]);
       seg(x, P(-.14, a), P(1.14, a), c.red, 2.4); txt(x, "回転軸と、回す部分（赤）", [G[0], 16], c.sub); const q = P(-.14, a); txt(x, "y = a", [q[0], q[1] + (a < 0 ? 13 : -12)], c.red, { s: 13, halo: c.paper });
-      const A = P(1, 0), B = P(1, 1), O = P(0, 0); txt(x, "O", [O[0] - 10, O[1] + (a < 0 ? -10 : 12)], c.ink, { a: "center", b: 1, halo: c.paper }); txt(x, "A", [A[0] + 12, A[1] + (a < 0 ? -10 : 12)], c.ink, { a: "center", b: 1, halo: c.paper }); txt(x, "B", [B[0] + 12, B[1] - 8], c.ink, { a: "center", b: 1, halo: c.paper });
-      const Q = plot(L, [-.2, 1.2], [0, .9]); [0, .2, .4, .6, .8].forEach(v => { seg(x, Q(-.2, v), Q(1.2, v), c.line, 1); txt(x, v ? v.toFixed(1) : "0", [L[0] - 6, Q(0, v)[1]], c.sub, { a: "right", s: 12 }); }); [0, .5, 1].forEach(v => { seg(x, Q(v, 0), Q(v, .9), c.line, 1, [3, 4]); txt(x, String(v), [Q(v, 0)[0], L[1] + L[3] + 14], c.sub, { a: "center", s: 12 }); });
-      path(x, curve(Q, V, -.2, 1.2, [0, 1]), c.noki, 2.4); frame(x, L, c); dot(x, Q(a, V(a)), 6, c.red, c.paper); txt(x, "V(a) ÷ π", [L[0], L[1] - 18], c.sub); txt(x, "a", [Q(.75, 0)[0], L[1] + L[3] + 14], c.sub, { a: "center" }); },
-    read(st) { const a = st.a; return `V(a) = ${f(V(a), 4)}π。${a < 0 || a > 1 ? "軸は三角形の外にあります。" : a === 0 ? "軸は x 軸と重なっています。" : a < .5 ? `x = ${f(2 * a, 2)} より右では、軸の上側のほうが遠くまで届きます。` : "軸をまたぐ所では、軸の下側が上側以上に遠くまで届きます。"}`; } }); };
+      const A = P(1, 0), B = P(1, 1), O = P(0, 0); txt(x, "O", [O[0] - 10, O[1] + (a < 0 ? -10 : 12)], c.ink, { a: "center", b: 1, halo: c.paper }); txt(x, "A", [A[0] + 12, A[1] + (a < 0 ? -10 : 12)], c.ink, { a: "center", b: 1, halo: c.paper }); txt(x, "B", [B[0] + 12, B[1] - 8], c.ink, { a: "center", b: 1, halo: c.paper }); },
+    read(st) { const a = st.a; return a < 0 || a > 1 ? "軸は三角形の外にあります。" : a === 0 ? "軸は x 軸と重なっています。" : a === 1 ? "軸は頂点 B を通っています。" : "軸は三角形の内部を通っています。"; } });
 FIG_TASKS.i14 = ["a を 0 から増やし、青い点線（下側の折り返し）が辺 OB と交わる所を見る", "その交点が三角形の外に出るのは、a がいくつのときか"];
 
 /* i15: 曲線の下の格子点 */
@@ -78,7 +76,7 @@ FIGS.i15 = host => { const rows = n => { const r = []; for (let k = 1; k <= n * 
       if (n <= 4) { for (let i = 0; i <= m; i++) { seg(x, P(i / m, 0), P(i / m, 1), c.line, 1); seg(x, P(0, i / m), P(1, i / m), c.line, 1); } r.forEach((v, i) => { for (let k = 1; k <= v; k++) dot(x, P(k / m, (i + 1) / m), n < 4 ? 5 : 4, c.noki, c.paper); }); }
       path(x, Array.from({ length: 201 }, (_, i) => { const t = i / 200; return P(t * t, (1 - t) ** 2); }), c.red, 2.4); frame(x, B, c); txt(x, "√x + √y = n（赤）と、その下の格子点", [Math.max(4, B[0] - 14), 14], c.sub, { s: 13 });
       txt(x, "0", [B[0], B[1] + s + 15], c.sub, { a: "center", s: 12 }); txt(x, "n^2", [B[0] + s, B[1] + s + 15], c.sub, { a: "center", s: 12 }); txt(x, "n^2", [B[0] - 7, B[1] + 6], c.sub, { a: "right", s: 12 }); },
-    read(st) { const v = rows(st.n).reduce((a, b) => a + b, 0); return `格子点は ${v} 個　n^4 で割ると ${f(v / st.n ** 4, 4)}`; } }); };
+    read(st) { const v = rows(st.n).reduce((a, b) => a + b, 0); return `格子点は ${v} 個`; } }); };
 FIG_TASKS.i15 = ["n = 3 で点を数え、点 1 つが正方形 1 つに対応することを確かめる", "n を増やすと、赤い曲線と階段のすき間はどうなるか"];
 
 PROBLEMS.push(
@@ -95,10 +93,8 @@ PROBLEMS.push(
     { t: R`$\dfrac{(m^2+2)^3}6$`, c: "alg", why: R`$m^2+2$ は 2 解の差の 2 乗です。差そのものは $\sqrt{m^2+2}$ です。` },
     { t: R`$\dfrac{m^2+2}6$`, c: "alg", why: R`公式は差の **3 乗** を 6 で割ります。これは差の 2 乗を 6 で割った式です。` } ] },
   calc: [
-    { q: R`$m\ne0$ のとき、$(m^2+2)\left(\dfrac1{m^2}+2\right)$ の最小値は？`, ans: "9", hint: R`展開すると $5+2\left(m^2+\dfrac1{m^2}\right)$ です。`,
-      traps: [["4", R`$m^2+2\ge2$ と $\frac1{m^2}+2\ge2$ を別々に使っています。片方が 2 に近づくと、もう片方は限りなく大きくなります。`, "eq"], ["8", R`2 つのかっこに別々に相加・相乗平均を使っています。等号の条件 $m^2=2$ と $m^2=\frac12$ は両立しません。`, "eq"], ["7", R`$m^2+\frac1{m^2}\ge2$ を使うとき、前についている係数 2 をかけ忘れています。`, "alg"]], after: R`等号は $m^2=\dfrac1{m^2}$、すなわち $m=\pm1$ のときに成り立ちます。` },
-    { q: R`$S_1+S_2$ の最小値は？`, ans: "sqrt(3)", hint: R`相加・相乗平均から $S_1+S_2\ge2\sqrt{S_1S_2}$ です。等号が成り立つ $m$ も確かめます。`,
-      traps: [["2*sqrt(2)/3", R`$S_1,S_2$ のそれぞれを $\frac{2\sqrt2}6$ 以上と評価して足しています。2 つの等号は同時に成り立ちません。`, "eq"], ["1", R`$\frac{(\beta-\alpha)^2}6$ で計算していませんか。公式は 3 乗です。`, "alg"], ["sqrt(3)/2", R`それは $m=1$ のときの $S_1$ だけの値です。$S_2$ も足します。`, "trans"]], after: R`$2\sqrt{S_1S_2}=\dfrac13\left\{(m^2+2)\left(\dfrac1{m^2}+2\right)\right\}^{\frac34}\ge\dfrac13\cdot9^{\frac34}=\sqrt3$ です。` } ],
+    { q: R`$S_1+S_2$ の最小値は？`, ans: "sqrt(3)", hint: R`相加・相乗平均から $S_1+S_2\ge2\sqrt{S_1S_2}$ です。積 $S_1S_2$ の中のかっこを展開して、下からおさえます。等号が成り立つ $m$ も確かめます。`,
+      traps: [["2*sqrt(2)/3", R`$S_1,S_2$ のそれぞれを $\frac{2\sqrt2}6$ 以上と評価して足しています。2 つの等号は同時に成り立ちません。`, "eq"], ["8^(3/4)/3", R`$m^2+2$ と $\frac1{m^2}+2$ のそれぞれに、相加・相乗平均を使っています。等号の条件 $m^2=2$ と $m^2=\frac12$ は両立しません。`, "eq"], ["1", R`$\frac{(\beta-\alpha)^2}6$ で計算していませんか。公式は 3 乗です。`, "alg"], ["sqrt(3)/2", R`それは $m=1$ のときの $S_1$ だけの値です。$S_2$ も足します。`, "trans"]], after: R`$2\sqrt{S_1S_2}=\dfrac13\left\{(m^2+2)\left(\dfrac1{m^2}+2\right)\right\}^{\frac34}\ge\dfrac13\cdot9^{\frac34}=\sqrt3$ です。` } ],
   hole: { lines: [
     { t: R`$\ell_1$ の傾きを $m$ とすると、$\ell_1\perp\ell_2$ だから、$\ell_1:\ y=mx+\frac12,\ \ \ell_2:\ y=-\frac1mx+\frac12$ とおける。`, bad: 1 },
     { t: R`$\ell_1$ と $C$ の交点の $x$ 座標を $\alpha<\beta$ とすると、$\alpha+\beta=m,\ \alpha\beta=-\frac12$ より $\beta-\alpha=\sqrt{m^2+2}$。よって $S_1=\frac16(m^2+2)^{\frac32}$。同様に $S_2=\frac16\left(\frac1{m^2}+2\right)^{\frac32}$。`, why: R`$m$ を $-\frac1m$ にとりかえれば $S_2$ になります。計算は正しいです。` },
@@ -114,7 +110,7 @@ PROBLEMS.push(
     R`また $(m^2+2)\left(\dfrac1{m^2}+2\right)=5+2\left(m^2+\dfrac1{m^2}\right)\ge5+2\cdot2=9$ …② だから、$S_1+S_2\ge\dfrac13\cdot9^{\frac34}=\sqrt3$。`,
     R`②の等号は $m^2=\dfrac1{m^2}$、すなわち $m=\pm1$ のとき成り立つ。このとき $S_1=S_2$ だから、①の等号も成り立つ。また、このとき 2 直線はどちらも $C$ と異なる 2 点で交わる。`,
     R`したがって、$S_1+S_2$ の最小値は $\sqrt3$ である。` ],
-  note: R`点 A を $(0,c)\ (c>0)$ にとりかえても、同じ計算で最小になるのは $m=\pm1$ のときで、最小値は $\dfrac{(1+4c)^{\frac32}}3$ です。指数の $\frac32$ を微分しなくても、積をとると $m^2+\frac1{m^2}$ だけが残るので、数学 II の範囲で解けます。` },
+  note: R`点 A を $(0,c)\ (c>0)$ にとりかえても、同じ計算で最小になるのは $m=\pm1$ のときで、最小値は $\dfrac{(1+4c)^{\frac32}}3$ です。指数の $\frac32$ を微分しなくても、積をとると $m^2+\frac1{m^2}$ だけが残るので、数学 II の範囲で解けます。採点では、$y$ 軸に平行な直線を除いたか、2 回使った不等式の等号が同時に成り立つことを確かめたかを見ます。` },
 
 { id: "i12", field: "積分法", title: "面積 1 の関数のかたより", scope: "文理共通", min: 35, lv: 3, fig: "i12",
   st: R`次数が 2 以下の整式 $f(x)$ が、$0\le x\le1$ においてつねに $f(x)\ge0$ であり、かつ $\displaystyle\int_0^1f(x)\,dx=1$ をみたすとする。このとき、$\displaystyle\int_0^1xf(x)\,dx$ のとりうる値の範囲を求めよ。`,
@@ -122,17 +118,15 @@ PROBLEMS.push(
     { t: R`$f(x)=ax^2+bx+c$ とおいて $c$ を消し、求める積分を $a,b$ で表す。次に、特定の $x$ での $f(x)\ge0$ から範囲をしぼる`, ok: 1, why: R`積分の条件は 1 次の等式なので、文字が 1 つ減ります。残りは「どの $x$ での不等式を使うか」という問題になります。` },
     { t: R`$0\le xf(x)\le f(x)$ を積分して、$0$ 以上 $1$ 以下を答えとする`, c: "eq", why: R`不等式は正しいのですが、値が 1 に近づくには $f$ が $x=1$ の近くだけに集まる必要があります。2 次以下の整式ではそこまで集まれません。` },
     { t: R`$0\le x\le1$ で $f(x)\ge0$ となる条件を、$a$ の符号と軸の位置で場合分けし、$(a,b)$ の範囲を図示する`, c: "fix", why: "間違いではありませんが、遠回りです。境界に曲線が現れます。必要な向きの不等式だけを取り出すほうが早く終わります。" },
-    { t: R`右に寄せるには $f(0)=0$ がよいと考え、$f(x)=3x^2$ のときを最大とする`, c: "ground", why: R`$f(x)=3x^2$ での値は $\frac34=0.75$ です。$x=0.2$ で軸に接する 2 次関数で計算すると $0.788\cdots$ になり、こちらのほうが大きくなります。` } ] },
+    { t: R`右に寄せるには $f(0)=0$ がよいと考え、$f(x)=3x^2$ のときを最大とする`, c: "ground", why: R`$f(x)=3x^2$ での値は $\frac34=0.75$ です。軸に接する場所を少し右にずらした 2 次関数で計算すると、これより大きくなります。` } ] },
   key: { q: R`$c$ を消すと、求める積分は $J=\dfrac12+\dfrac{a+b}{12}$、また $f(t)=\left(t^2-\dfrac13\right)a+\left(t-\dfrac12\right)b+1$ となる。$f(t)\ge0$ から $a+b$ の範囲を出すには、$t$ をどう選ぶ？`, opts: [
     { t: R`$t^2-\dfrac13=t-\dfrac12$ となる $t$`, ok: 1, why: R`$a$ と $b$ の係数がそろい、$f(t)\ge0$ がそのまま $a+b$ についての不等式になります。` },
     { t: R`両端の $t=0$ と $t=1$`, c: "nec", why: R`得られるのは $\frac a3+\frac b2\le1$ と $\frac{2a}3+\frac b2\ge-1$ です。この 2 つだけでは $a+b$ はいくらでも大きくなれるので、範囲が決まりません。` },
     { t: R`真ん中の $t=\dfrac12$`, c: "fix", why: R`$b$ の係数が 0 になり、$a\le12$ しか出ません。$b$ について何もわからないので、$a+b$ は押さえられません。` },
     { t: R`$t=\dfrac1{\sqrt3}$`, c: "fix", why: R`$a$ の係数が 0 になり、$b$ だけの不等式になります。$a+b$ は押さえられません。` } ] },
   calc: [
-    { q: R`$t^2-\dfrac13=t-\dfrac12$ をみたす $t$ は 2 つある。そのうち小さいほうは？`, ans: "(3-sqrt(3))/6", hint: R`整理すると $t^2-t+\dfrac16=0$ です。`,
-      traps: [["(3+sqrt(3))/6", "それは大きいほうの解です。", "trans"], ["(3-sqrt(15))/6", R`定数項の符号が逆です。$-\frac13+\frac12=+\frac16$ です。負の値になると $0\le t\le1$ に入らないので、そこでも気づけます。`, "alg"]], after: R`$t=0.211\cdots$ で、もう 1 つは $0.788\cdots$ です。どちらも $0\le t\le1$ に入っているので、$f(t)\ge0$ が使えます。` },
-    { q: R`$\displaystyle\int_0^1xf(x)\,dx$ の最大値は？`, ans: "(3+sqrt(3))/6", hint: R`小さいほうの $t$ では $t-\dfrac12=-\dfrac{\sqrt3}6$ なので、$f(t)\ge0$ は $a+b\le2\sqrt3$ となります。`,
-      traps: [["3/4", R`$f(x)=3x^2$ のときの値です。軸に接する場所を少し右にずらすと、もっと大きくなります。`, "ground"], ["2/3", R`$f(x)=2x$ のときの値です。1 次以下の整式だけなら最大ですが、2 次の場合が残っています。`, "case"], ["1", R`$xf(x)\le f(x)$ から出る上限ですが、等号になる $f(x)$ はありません。`, "eq"], ["2*sqrt(3)", R`それは $a+b$ の最大値です。$\frac12+\frac{a+b}{12}$ に代入します。`, "trans"]], after: R`$f(x)=6\left(x-\dfrac{3-\sqrt3}6\right)^2$ のときに実現します。` } ],
+    { q: R`$\displaystyle\int_0^1xf(x)\,dx$ のとりうる値の範囲の、両端の値は？（小さい順に、コンマで区切る）`, ans: ["(3-sqrt(3))/6", "(3+sqrt(3))/6"], hint: R`$t^2-\dfrac13=t-\dfrac12$ をみたす $t$ は 2 つあり、どちらも 0 と 1 の間にあります。それぞれの $f(t)\ge0$ から、$a+b$ の範囲の上の端と下の端が出ます。`,
+      traps: [[["1/4", "3/4"], R`$f(x)=3(1-x)^2$ と $f(x)=3x^2$ のときの値です。軸に接する場所を区間の内側に少しずらすと、範囲はもっと広がります。`, "ground"], [["1/3", "2/3"], R`$f(x)=2-2x$ と $f(x)=2x$ のときの値です。1 次以下の整式だけならこの範囲ですが、2 次の場合が残っています。`, "case"], [["0", "1"], R`$0\le xf(x)\le f(x)$ から出る範囲ですが、等号になる $f(x)$ はありません。`, "eq"], [["-2*sqrt(3)", "2*sqrt(3)"], R`それは $a+b$ の範囲の両端です。$\frac12+\frac{a+b}{12}$ に代入します。`, "trans"]], after: R`$p=\dfrac{3-\sqrt3}6,\ q=\dfrac{3+\sqrt3}6$ とおくと、$f(x)=6(x-q)^2$ のときに $p$、$f(x)=6(x-p)^2$ のときに $q$ になります。` } ],
   hole: { lines: [
     { t: R`$f(x)=ax^2+bx+c$ とおくと、$\int_0^1f(x)dx=1$ より $c=1-\frac a3-\frac b2$。よって $J=\int_0^1xf(x)dx=\frac a4+\frac b3+\frac c2=\frac12+\frac{a+b}{12}$。`, why: R`$\frac14-\frac16=\frac1{12}$、$\frac13-\frac14=\frac1{12}$ で、正しいです。$a=0$ の場合も含んでいます。` },
     { t: R`$p=\frac{3-\sqrt3}6,\ q=\frac{3+\sqrt3}6$ とすると、$f(p)=1-\frac{\sqrt3}6(a+b),\ f(q)=1+\frac{\sqrt3}6(a+b)$ となる。`, why: R`$p,q$ は $t^2-\frac13=t-\frac12$ の 2 解で、$p-\frac12=-\frac{\sqrt3}6,\ q-\frac12=\frac{\sqrt3}6$ です。` },
@@ -148,7 +142,7 @@ PROBLEMS.push(
     R`逆に、③の範囲のすべての値をとることを示す。$g(x)=6(x-p)^2,\ h(x)=6(x-q)^2$ とおく。つねに $g(x)\ge0$ であり、$p^2-p=-\dfrac16$ より $\displaystyle\int_0^1g(x)dx=6\left(\frac13-p+p^2\right)=1$ だから、$g$ は条件をみたす。また②で $a=6,\ b=-12p$ として、$g$ に対する $J$ の値は $\dfrac12+\dfrac{6-12p}{12}=1-p=\dfrac{3+\sqrt3}6$。同様に $h$ も条件をみたし、$h$ に対する $J$ の値は $1-q=\dfrac{3-\sqrt3}6$。`,
     R`$0\le s\le1$ に対して $f_s(x)=(1-s)h(x)+s\,g(x)$ とおくと、$f_s(x)$ は次数が 2 以下の整式で、つねに $f_s(x)\ge0$ であり、$\displaystyle\int_0^1f_s(x)dx=(1-s)+s=1$ だから条件をみたす。このとき $J=(1-s)\dfrac{3-\sqrt3}6+s\cdot\dfrac{3+\sqrt3}6$ で、$s$ が 0 から 1 まで動くと、$J$ は③の範囲のすべての値をとる。`,
     R`したがって、求める範囲は $\dfrac{3-\sqrt3}6\le\displaystyle\int_0^1xf(x)dx\le\dfrac{3+\sqrt3}6$。` ],
-  note: R`最大値 $\frac{3+\sqrt3}6$ は $q$ そのものです。3 次以下の整式 $F(x)$ について $\displaystyle\int_0^1F(x)dx=\frac{F(p)+F(q)}2$ が成り立つので、$J=\dfrac{pf(p)+qf(q)}2$ と書けます。$\dfrac{f(p)+f(q)}2=1$ と合わせると、$J$ は $p$ 以上 $q$ 以下であることが一目でわかります。` },
+  note: R`最大値 $\frac{3+\sqrt3}6$ は $q$ そのものです。3 次以下の整式 $F(x)$ について $\displaystyle\int_0^1F(x)dx=\frac{F(p)+F(q)}2$ が成り立つので、$J=\dfrac{pf(p)+qf(q)}2$ と書けます。$\dfrac{f(p)+f(q)}2=1$ と合わせると、$J$ は $p$ 以上 $q$ 以下であることが一目でわかります。この等式を示してから使う答案も正解です。採点では、$p,q$ が 0 と 1 の間にあること、両端の値になる $f(x)$ の例、その間の値もとる理由の 3 つを見ます。` },
 
 { id: "i14", field: "積分法", title: "回転軸を上下に動かす", scope: "理系", min: 30, lv: 2, fig: "i14",
   st: R`座標平面上の 3 点 $O(0,0),\ A(1,0),\ B(1,1)$ を頂点とする三角形（周および内部）を、直線 $y=a$ のまわりに 1 回転させてできる立体の体積を $V(a)$ とする。$a$ がすべての実数を動くとき、$V(a)$ の最小値を求めよ。`,
@@ -198,8 +192,8 @@ PROBLEMS.push(
     { t: R`$(n-\sqrt k)^2\le a_k<(n-\sqrt k)^2+1$`, c: "alg", why: R`$x$ は $(n-\sqrt k)^2$ **以下** の整数なので、個数がこの値を超えることはありません。端数は切り捨てます。` },
     { t: R`$n^2-k-1<a_k\le n^2-k$`, c: "alg", why: R`$(n-\sqrt k)^2=n^2-2n\sqrt k+k$ です。項ごとに 2 乗してはいけません。` } ] },
   calc: [
-    { q: R`$n=3$ のとき、$N_3$ の値は？`, ans: "8", hint: R`$y=1,2,3,\dots$ の順に、$(3-\sqrt y)^2$ 以下の正の整数を数えます。`,
-      traps: [["27", R`$x=0$ や $y=0$ の組も数えています。問題は「正の整数」の組です。`, "trans"], ["3", R`$(1,1),(1,4),(4,1)$ だけを数えています。$\sqrt x$ が整数でなくてもかまいません。`, "case"]], after: R`$y=1,2,3,4$ に対して $4,2,1,1$ 個で、合わせて 8 個です。$y\ge5$ では 0 個です。` },
+    { q: R`$\sqrt x+2\sqrt y\le4$ をみたす正の整数の組 $(x,y)$ の個数は？`, ans: "5", hint: R`$y=1,2,3,\dots$ の順に、$(4-2\sqrt y)^2$ 以下の正の整数 $x$ を数えます。`,
+      traps: [["26", R`$x=0$ や $y=0$ の組も数えています。問題は「正の整数」の組です。`, "trans"], ["2", R`$(1,1),(4,1)$ だけを数えています。$\sqrt x$ や $\sqrt y$ が整数でなくてもかまいません。`, "case"], ["24", R`$x+4y\le16$ として数えています。項ごとに 2 乗してはいけません。`, "alg"]], after: R`$y=1$ では $x\le4$ の 4 個、$y=2$ では $x\le1.37\cdots$ の 1 個で、合わせて 5 個です。$y\ge3$ では 0 個です。` },
     { q: R`求める極限値は？`, ans: "1/6", hint: R`$m=n^2$ とおくと、$\dfrac1{n^4}\displaystyle\sum_{k=1}^{n^2}(n-\sqrt k)^2=\frac1m\sum_{k=1}^m\left(1-\sqrt{\frac km}\right)^2$ です。`,
       traps: [["1/2", R`$(1-\sqrt x)^2$ を $1-x$ としていませんか。真ん中の $-2\sqrt x$ が抜け、$x$ の符号も逆です。`, "alg"], ["1/3", R`$(1-\sqrt x)^2$ の積分を $\frac{(1-\sqrt x)^3}3$ の形で処理していませんか。中身が 1 次式でないので、展開してから積分します。`, "alg"], ["0", R`1 つ 1 つの項は 0 に近づきますが、項が $n^2$ 個あります。和は 0 に近づきません。`, "lim"]], after: R`$\displaystyle\int_0^1(1-2\sqrt x+x)dx=1-\frac43+\frac12=\frac16$ です。` } ],
   hole: { lines: [
@@ -215,6 +209,6 @@ PROBLEMS.push(
     R`$k=1,2,\dots,n^2$ について辺々を加え、$T_n=\displaystyle\sum_{k=1}^{n^2}(n-\sqrt k)^2$ とおくと、$T_n-n^2<N_n\le T_n$。$n^4$ で割って $\dfrac{T_n}{n^4}-\dfrac1{n^2}<\dfrac{N_n}{n^4}\le\dfrac{T_n}{n^4}$ …①`,
     R`$\dfrac{T_n}{n^4}=\dfrac1{n^2}\displaystyle\sum_{k=1}^{n^2}\left(1-\sqrt{\frac k{n^2}}\right)^2$ で、$n\to\infty$ のとき $n^2\to\infty$ だから、区分求積法より $\displaystyle\lim_{n\to\infty}\frac{T_n}{n^4}=\int_0^1(1-\sqrt x)^2dx=\int_0^1(1-2\sqrt x+x)dx=1-\frac43+\frac12=\frac16$。`,
     R`$\dfrac1{n^2}\to0$ だから、①の左辺と右辺はともに $\dfrac16$ に収束する。はさみうちの原理より $\displaystyle\lim_{n\to\infty}\frac{N_n}{n^4}=\frac16$。` ],
-  note: R`$\frac16$ は、曲線 $\sqrt x+\sqrt y=1$ と両座標軸で囲まれた部分の面積です。実際に数えると $N_{10}=1583$ で、$n^4$ で割ると $0.1583$ になります。格子点の個数の極限は、「面積で値を予想し、答案では個数を不等式ではさむ」という順に進めます。` }
+  note: R`$\frac16$ は、曲線 $\sqrt x+\sqrt y=1$ と両座標軸で囲まれた部分の面積です。実際に数えると $N_{10}=1583$ で、$n^4$ で割ると $0.1583$ になります。格子点の個数の極限は、「面積で値を予想し、答案では個数を不等式ではさむ」という順に進めます。採点では、$n^2$ 項分の誤差の合計が $n^4$ に比べて小さいと示したかを見ます。$x$ と $y$ のどちらを固定してもかまいません。` }
 );
 }

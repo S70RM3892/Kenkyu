@@ -23,7 +23,7 @@ EIGO.wayaku.push(
       { t: "円柱の重さは変わらないと定義で決まっているので、変わったかと問うことが成り立たない", ok: 1, why: "1 キログラムは「その円柱の質量」と決められていました（[1]）。円柱がどう変わっても 1 キログラムのままなので、「軽くなったのか」という問いは、立てたとたんに矛盾します。" },
       { t: "国どうしの取り決めがあり、円柱の重さについて人に話すと罰せられることになっていた", c: "idiom", why: "forbidden を、法律で禁じることと取った読みです。取り決めの中身は、1 キログラムの決め方です。後ろの for 以下が述べる理由も、罰ではなく矛盾です。" },
       { t: "差があまりに小さく、そのころの道具では、どちらが変わったのかをはかれなかった", c: "comp", why: "それは unable to answer（答えられない）のほうの理由です。not so much A as B は「A というよりも B」で、言いたいのは B のほうです。" },
-      { t: "写しのほうが重くなったともうわかっていたので、あらためて問う必要がなかった", c: "refer", why: "forbidden は「してはならない」で、「必要がない」ではありません。わかっていたのは、円柱と写しの差が変わったことだけです。科学者が疑っていたのは、写しではなく、もとの円柱のほうです。" } ] },
+      { t: "写しのほうが重くなったともうわかっていたので、あらためて問う必要がなかった", c: "refer", why: "forbidden は「してはならない」で、「必要がない」ではありません。はかってわかったのは、円柱と写しの差が変わったことだけです。下線部の後ろの it was the rest of the world … も、定義どおりに言えばそうなる、という話です。" } ] },
     slip: { lines: [
       { t: "円柱と写しのうち、変わったのはどちらなのかという問いは、", c: "subj", why: "Which から changed までを主語として受け、them の中身を出した、正しい訳です。it was … that は、日本語では「変わったのは」と表せます。" },
       { t: "科学者たちにとって、答えられないというよりも、問うことを許されないものだった。", c: "comp", why: "not so much A as B を「A というよりも B」と訳した、正しい訳です。「答えられず、問うことも許されない」と並べると、どちらに重みがあるのかが消えます。" },
@@ -44,15 +44,15 @@ EIGO.wayaku.push(
 );
 
 EIGO.setsumei.push(
-  { id: "nisemono", title: "だれの目にも偽物", topic: "美術と時代", lv: 4, min: 40, stages: ["ア", "イ", "ウ", "エ", "A", "B", "C"],
+  { id: "nisemono", title: "だれの目にも偽物", topic: "美術と時代", lv: 4, min: 45, stages: ["ア", "イ", "ウ", "エ", "A", "B", "C"],
     paras: [
       "In May 1945, a few weeks after the war ended in the Netherlands, a painter named Han van Meegeren was arrested. A picture believed to be the work of Johannes Vermeer, the seventeenth-century master, had turned up among the possessions of Hermann Göring, one of the most powerful men in Nazi Germany, and the trail had led back to van Meegeren. To help a national treasure into the hands of the enemy was a crime that could be punished by death. After a time in a cell he offered a defense that nobody had expected. He had not sold the enemy a Vermeer, he said. He had sold the enemy a van Meegeren.",
       "At first he was not believed; it is not often that a forger has to beg to be recognized as one. {A|His only hope was to show that the picture was worthless}, and so he was given paints and brushes, and while witnesses looked on he produced one more “Vermeer” before their eyes. The charge of helping the enemy was dropped. He was tried for forgery instead, and in the autumn of 1947 he was sentenced to a year in prison. He died a few weeks later.",
-      "The greater puzzle lies elsewhere. Göring was no scholar, but van Meegeren had fooled far better judges. In 1937 Abraham Bredius, who had spent a long life among Dutch paintings, examined another of his pictures and declared it to be Vermeer's masterpiece. It was bought for a museum in Rotterdam at an enormous price, and one critic wrote that the place where it hung was as quiet as a chapel. Show the same picture to people today, and the usual response is [ア]. The cheeks are hollow, the eyelids are heavy, and the whole scene speaks of the 1930s far more clearly than of the 1660s. How, they ask, could anyone have taken this for a Vermeer? Yet nobody has repainted it. What has changed is the eyes in front of it.",
+      "The greater puzzle lies elsewhere. Göring was no scholar, but van Meegeren had fooled far better judges. In 1937 Abraham Bredius, who had spent a long life among Dutch paintings, examined another of his pictures and declared it to be Vermeer's masterpiece. It was bought for a museum in Rotterdam at an enormous price, and one critic wrote that the place where it hung was as quiet as a chapel. Show the same picture to people today, and the usual response is [ア]. The cheeks are hollow, the eyelids are heavy, and the whole scene speaks of the 1930s far more clearly than of the seventeenth century. How, they ask, could anyone have taken this for a Vermeer? Yet nobody has repainted it. What has changed is the eyes in front of it.",
       "Van Meegeren bought old canvases, and he mixed his colors with a modern resin and baked them, so that the paint would stand up to any [イ] that a dealer of the time was likely to carry out. But no oven could help him with the faces. A forger looks at the past with the eyes of the present, and what he finds beautiful is what his neighbors find beautiful. That would have given him away, if his judges had not been his neighbors too. {B|Had a visitor in 1938 remarked that these hollow faces belonged to the twentieth century, she would have been asked what made her think so, and she would have found it no easier to answer than most of us find it to hear our own accent; for the taste of one's own day is not noticed as a taste at all, but is taken for the way things look when they are beautiful.}",
       "There was a second trap. Once a forgery had been accepted, it took its place among the true Vermeers, and the next one was compared not only with them but also with it. In this way the [ウ] by which a Vermeer was judged moved, step by step, toward van Meegeren. His later pictures were worse than the one in Rotterdam, and they were accepted all the same. Like a family of liars, they vouched for one another. When one fell, the rest fell with it, and once they had been taken out of Vermeer's company, anyone could see whose children they were.",
       "It is pleasant to feel wiser than the experts of 1937, and it costs us nothing, which ought to make us suspicious. It is not that we have better eyes. What we have, and they did not, is [エ]: the taste of the 1930s is now far enough away from us to look like a taste. The taste of our own day is not. Perhaps in some museum there hangs a picture painted ten years ago by a forger as clever as van Meegeren, and visitors stop in front of it and feel that the old master is speaking directly to them, as he has never done in any other picture. {C|That feeling may be the best evidence they will ever have against it.} Their grandchildren will see at once what is wrong, and will wonder how anyone could have been so blind."],
-    gloss: [["forger", "偽物を作る人"], ["canvas", "（絵をかく）画布"], ["resin", "樹脂"], ["dealer", "美術商"], ["vouch for", "〜を本物だと請け合う"]],
+    gloss: [["forger", "偽物を作る人"], ["hollow", "（頬が）こけた"], ["canvas", "（絵をかく）画布"], ["resin", "樹脂"], ["dealer", "美術商"], ["vouch for", "〜を本物だと請け合う"]],
     pool: ["disbelief", "test", "standard", "distance", "praise", "silence"],
     blanks: [
       { k: "ア", line: "Show the same picture to people today, and the usual response is [ア].", ok: "disbelief",
@@ -119,7 +119,7 @@ EIGO.setsumei.push(
 );
 
 EIGO.waei.push(
-  { id: "k-uwasa", title: "本人だけが知らない", topic: "和文英訳", lv: 3, min: 15, syn: ["強調・限定", "一般論の人", "主語なし", "文末のぼかし", "慣用句・比喩"],
+  { id: "k-uwasa", title: "本人だけが知らない", topic: "和文英訳", lv: 3, min: 18, syn: ["強調・限定", "一般論の人", "主語なし", "文末のぼかし", "慣用句・比喩"],
     ja: "うわさは、だれが言い出したのかもわからないまま広まっていく。確かめもせずに人に話してしまうのは、悪意からというより、相手を驚かせたいからなのだろう。そうして町じゅうに知れわたっても、うわさをされている本人の耳にだけは、いつまでたっても届かない。",
     sv: { q: "3 文目の「うわさをされている本人の耳にだけは、…届かない」を英文にします。動詞の後ろに目的語の it（うわさ）を置くとき、主語と動詞の組として正しいのはどれですか。", opts: [
       { sv: ["the person being talked about", "never hears"], ok: 1, why: "本人は、話される側です。talk about の目的語が前に出た受け身なので、being talked about と about まで残します。「耳に届かない」は「聞かない、知らない」と考えます。" },
@@ -140,11 +140,11 @@ EIGO.waei.push(
     err: { lines: [
       { t: "Rumors spread without anyone knowing who started them.", why: "without の後ろに、knowing の主語として anyone を置いた形です。who started them は、だれが始めたかをたずねる節で、who が主語なので、語順は変わりません。" },
       { t: "When people repeat a story without even checking whether it is true,", why: "without の後ろは checking と〜ing にします。「確かめもせずに」の「も」を even で表しています。" },
-      { t: "it is probably not so much out of malice as out of a wish to surprise others.", why: "not so much A as B は「A というより B」です。A と B が、どちらも out of 〜（〜の気持ちから）でそろっています。" },
-      { t: "Even the whole town has heard the story,", bad: 1, k: "bunpo", fix: "even は副詞なので、それだけでは 2 つの文をつなげません。even though や even after のように、接続詞と組にします。", right: "Even after the whole town has heard the story," },
-      { t: "it never reaches the ears of the person being talked about.", why: "being talked about が the person を後ろから説明しています。reach the ears of 〜 は「〜の耳に届く」です。" } ] },
+      { t: "they probably do so less out of malice than out of a wish to surprise others.", why: "do so は、前の行の「確かめずに話す」を受けています。less A than B は「A というより B」で、A と B が、どちらも out of 〜（〜の気持ちから）でそろっています。" },
+      { t: "Even the whole town has heard the story,", bad: 1, k: "bunpo", fix: "even は副詞なので、それだけでは 2 つの文をつなげません。even after、even when、even though のように、接続詞と組にします。although でもつなげます。", right: "Even after the whole town has heard the story," },
+      { t: "it never reaches the ears of the one person it is about.", why: "it は、2 つとも the story です。the one person it is about は「その話の当人ただ 1 人」で、「だけは」の気持ちも出ます。reach the ears of 〜 は「〜の耳に届く」です。" } ] },
     models: [
-      ["英訳例 1", "Rumors spread without anyone knowing who started them. When people pass on a story without even checking whether it is true, it is probably not so much out of malice as out of a wish to surprise the listener. And even when the whole town knows about it, the person being talked about is the only one who never hears it."],
+      ["英訳例 1", "Rumors spread without anyone knowing who started them. When people pass on a story without even checking whether it is true, they probably do so not so much out of malice as out of a wish to surprise the listener. And even when the whole town knows about it, the person being talked about is the only one who never hears it."],
       ["英訳例 2", "A rumor gets around even though nobody knows who first started it. We tell it to others without making sure that it is true, probably not because we mean any harm, but because we want to see how surprised they are. In this way it comes to be known all over town, and yet it never reaches the ears of the very person it is about."]],
     parts: [
       ["うわさは…広まっていく", "いつものことなので現在形。Rumors spread、A rumor gets around、… is passed from one person to another など", "etense", "bunpo"],

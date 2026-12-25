@@ -187,10 +187,10 @@ const butsuriPage = (() => {
     return q.limits?.length > 0 && h("details", {}, h("summary", {}, "極端な場合で確かめる"), h("ul", { class: "bt-lim" }, q.limits.map(one)));
   }
   function calcBody(sec, p, k, es, d, put) {
-    const q = p.calc[+k.slice(1)], S = symsOf(p, q), id = `bt-in-${p.id}-${k}`, dk = p.id + "-" + k, bad = [...new Set(es.filter(e => !e.ok && typeof e.a === "string" && e.a !== "skip").map(e => e.a))];
+    const q = p.calc[+k.slice(1)], S = symsOf(p, q), id = `bt-in-${p.id}-${k}`, dk = p.id + "-" + k, fits = e => { try { return judge(String(e.a), p, q).ok; } catch { return false; } }, old = es.some(e => e.ok) && !es.some(e => e.ok && fits(e)), /* 問を替える前の記録は出さない */ bad = [...new Set(es.filter(e => !old && !e.ok && typeof e.a === "string" && e.a !== "skip").map(e => e.a))];
     sec.append(rich("p", "q", q.q), ...bad.map(v => missed(p, q, v)));
     if (d) {
-      const good = es.find(e => e.ok), ans = [].concat(q.ans); let same = true; try { same = !good || ans.length > 1 || PExpr.tex(String(good.a), S) === PExpr.tex(ans[0], S); } catch { /* 入力した式は出さない */ }
+      const good = es.find(e => e.ok && fits(e)), ans = [].concat(q.ans); let same = true; try { same = !good || ans.length > 1 || PExpr.tex(String(good.a), S) === PExpr.tex(ans[0], S); } catch { /* 入力した式は出さない */ }
       sec.append(h("div", { class: "ansline" }, h("small", {}, "答え"), ans.map(a => show(a, S)), good && mark(true)));
       if (!same) sec.append(h("p", { class: "quiet" }, "入力した式 ", show(String(good.a), S), " は、これと同じ式です。"));
       sec.append(fb(true, q.after)); const l = limits(p, q); if (l) sec.append(l); return;

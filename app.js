@@ -229,7 +229,8 @@ function mcBody(box, p, s, done, after) {
 function calcBody(box, p, s, done, after) {
   const d = p.calc[+s.slice(1)], e = evs(p.id, s), V = d.vars || [], id = "in-" + p.id + "-" + s; box.append(rich("p", "q", d.q));
   const nice = v => Array.isArray(v) ? v.join(", ") : v;
-  if (done) { const good = e.find(x => x.ok); e.filter(x => !x.ok && x.a !== "skip").forEach(x => box.append(pastMiss(d, x)));
+  /* 問を替える前の記録が残っていることがある。今の問に合わない答えは出さない */
+  if (done) { const fits = x => { try { return Expr.match(String(x.a), d.ans, V); } catch { return false; } }, good = e.find(x => x.ok && fits(x)), old = !good && e.some(x => x.ok); e.filter(x => !old && !x.ok && x.a !== "skip").forEach(x => box.append(pastMiss(d, x)));
     box.append(h("p", { class: "ansline" }, h("span", {}, "答え "), h("b", {}, pretty(good ? good.a : nice(d.ans))), good && mark(true)), feedback(true, d.after)); return; }
   e.forEach(x => box.append(pastMiss(d, x)));
   const inp = keep(h("input", { id, type: "text", inputmode: "text", autocomplete: "off", spellcheck: "false", placeholder: Array.isArray(d.ans) ? "例：3, 7" : V.length ? `${V.join(", ")} の式` : "例：3π/4, √2/3" }), id), msg = h("p", { class: "msg", role: "alert" });

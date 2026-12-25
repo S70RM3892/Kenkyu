@@ -171,10 +171,10 @@ MICHI.add({
       body: [
         "かぎがなくて、家に入れません。このとき、英語では I have lost my key. と言います。I lost my key. は、なくしたという過去の出来事を伝えるだけです。have lost とすると、「なくして、今も手元にない」と、今の様子まで伝わります。",
         "「have＋過去分詞」の形を**現在完了**といいます。主語が he、she、it や 1 人の人、1 つの物なら has にします。**過去分詞**は、walk-walked-walked、lose-lost-lost、see-saw-seen、go-went-gone の 3 番目の形です。時の線では、過去から今まで線を引き、今に立って見る形です。意味は、大きく 3 つに分かれます。",
-        "**完了・結果**は「〜したところだ」「もう〜した」です。I have just finished lunch.（ちょうど昼食を終えたところだ）、She has already left.（彼女はもう出た）、I have not finished yet.（まだ終えていない）のように、just、already、yet がよく付きます。yet は、疑問文では「もう」、否定文では「まだ」です。",
-        "**経験**は「〜したことがある」です。I have seen that movie twice.（その映画を 2 回見たことがある）、Have you ever eaten this fruit?（この果物を食べたことがありますか）、I have never eaten it.（一度も食べたことがない）のように言います。",
+        "**完了・結果**は「〜したところだ」「もう〜した」です。I have just finished lunch.（ちょうど昼食を終えたところだ）、I have not finished yet.（まだ終えていない）のように、just、already、yet がよく付きます。yet は、疑問文では「もう」、否定文では「まだ」です。",
+        "**経験**は「〜したことがある」です。Have you ever eaten this fruit?（この果物を食べたことがありますか）、I have never eaten it.（一度も食べたことがない）のように言います。",
         "**継続**は「ずっと〜している」です。We have lived here for ten years.（10 年前からここに住んでいる）、I have known her since 2020.（2020 年から彼女を知っている）です。for の後ろには長さ、since の後ろには始まった時を置きます。日本語では「住んでいる」でも、過去からの長さを言うなら、現在形の live は使えません。",
-        "動作がずっと続いていることは、have been＋ing の**現在完了進行形**でも言います。It has been raining since last night.（昨夜から降り続いている）がその例です。know のような状態の動詞は、この形にしません。",
+        "動作がずっと続いていることは、have been＋ing の**現在完了進行形**でも言います。It has been raining since last night.（昨夜から降り続いている）です。know のような状態の動詞は、この形にしません。",
         "gone と been は、意味がまったく違います。She has gone to Kyoto. は「京都へ行ってしまって、今ここにいない」です。She has been to Kyoto. は「京都へ行ったことがある」で、今は戻ってきています。",
         "時や条件を表す節で「〜し終えたら」と言うときも、現在完了が使えます。I will go out when I have finished my homework.（宿題を終えたら出かける）です。will have finished とはしません。" ],
       ex: { q: "日本語にし、完了・結果、経験、継続のどれかを答えなさい。 (1) I have already cleaned my room. (2) I have climbed this mountain three times. (3) I have had this bike for six years.",
@@ -196,9 +196,9 @@ MICHI.add({
         "When did you buy it?（いつ買ったの）のように、過去の時をたずねるときも過去形です。When have you bought it? とは言いません。",
         "**確かめ 2：今とつながっているか。**1 が当てはまらなければ、結果が今も残っているか、今まで続いているか、今までの経験かを考えます。どれかに当てはまれば、現在完了を使います。",
         "for と since は、分けて考えます。for は長さを言うだけなので、どちらの形とも使えます。We lived in Kobe for three years. は「3 年間住んだ（今は住んでいない）」、We have lived in Kobe for three years. は「3 年前から、今も住んでいる」です。",
-        "since は「〜から今まで」なので、現在完了と使います。「2010 年に始めた」は点なので He started this job in 2010.、「2010 年からしている」は今に届く帯なので He has done this job since 2010. です。yesterday や last week も、since yesterday（昨日から）のように since が付けば、今に届く帯になり、現在完了と使えます。since の後ろに文を置くときは、始まった時が過去の点なので I have played the violin since I was six. と過去形にします。",
+        "since は「〜から今まで」なので、He has done this job since 2010.（2010 年からこの仕事をしている）のように、現在完了と使います。yesterday や last week も、since yesterday（昨日から）のように since が付けば、今に届く帯になり、現在完了と使えます。since の後ろに文を置くときは、始まった時が過去の点なので I have played the violin since I was six. と過去形にします。",
         "today や this week は、まだ終わっていない時です。I have drunk four cups of tea today.（今日はもう 4 杯、お茶を飲んだ）のように、現在完了と使えます。",
-        "アメリカの英語では、I already finished. のように、already や just と過去形をいっしょに使うこともあります。読むときは誤りと決めつけず、自分で書くときは I have already finished. としておけば確かです。" ],
+        "アメリカの英語では、I already finished. のように、already や just と過去形をいっしょに使うこともあります。自分で書くときは I have already finished. としておけば確かです。" ],
       fig: "jiseikanryou",
       ex: { q: "（　）の動詞を正しい形にしなさい。 (1)「1 年生のときに、このクラブに入った」 I (join) this club when I was a first-year student. (2)「2 年前から、このクラブに入っている」 I (be) in this club for two years.",
         steps: [
@@ -214,11 +214,10 @@ MICHI.add({
         "駅に着いたら、電車はもう出た後でした。着いたのは過去で、電車が出たのはそれより前です。英語では When I got to the station, the train had already left. と言います。",
         "「had＋過去分詞」を**過去完了**といいます。現在完了は、今に立って、それまでのことを見る形でした。過去完了では、立つ場所を過去のある時へずらします。上の文は、駅に着いた時に立って、その時までのことを見ています。",
         "意味は、現在完了と同じ 3 つです。had already left は完了・結果です。I had never seen snow before I came here.（ここに来るまで、雪を見たことがなかった）は経験、We had known each other for ten years when we got married.（結婚したとき、知り合って 10 年だった）は継続です。",
-        "過去の 2 つのことのうち、先に起きたほうを示すときにも使います。I found that I had left my phone on the train.（電車に電話を忘れてきたことに気づいた）では、気づいたのが後、忘れたのが先です。文に出てくる順番が起きた順番と逆でも、had を見れば順番がわかります。",
-        "起きた順に並べるだけなら、過去形で足ります。I locked the door and left.（かぎをかけて出かけた）です。before や after があって順番がはっきりしているときも、過去形で済ませることがよくあります。過去の話だからといって、何でも had にしないようにします。",
+        "過去の 2 つのことのうち、先に起きたほうを示すときにも使います。I found that I had left my phone on the train.（電車に電話を忘れてきたことに気づいた）では、気づいたのが後、忘れたのが先です。",
+        "起きた順に並べるだけなら、過去形で足ります。I locked the door and left.（かぎをかけて出かけた）です。before や after があって順番がはっきりしているときも、過去形で済ませることがよくあります。",
         "立つ場所を、これからのある時へずらすこともできます。The train will have left by the time we get to the station.（私たちが駅に着くころには、電車は出てしまっているだろう）です。「will have＋過去分詞」を**未来完了**といいます。by the time の後ろは時を表す節なので、現在形の get を使います。",
-        "継続も言えます。Next April, Ms. Sato will have taught at this school for twenty years.（来年の 4 月で、佐藤先生がこの学校で教えて 20 年になる）です。",
-        "3 つの完了形は、立って見る時だけが違います。今なら have、過去のある時なら had、これからのある時なら will have です。まず見る時を決めてから、形を選びます。" ],
+        "継続も言えます。Next April, Ms. Sato will have taught at this school for twenty years.（来年の 4 月で、佐藤先生がこの学校で教えて 20 年になる）です。" ],
       fig: "jiseidensha",
       ex: { q: "（　）の end を正しい形にしなさい。 (1)「私が着いたとき、会議はもう終わっていた」 The meeting (end) when I got there. (2)「私が着くころには、会議は終わっているだろう」 The meeting (end) by the time I get there.",
         steps: [
@@ -235,11 +234,11 @@ MICHI.add({
       body: [
         "昨日、ケンが I am tired. と言いました。これを別の人に伝えると、Ken said that he was tired. となります。said の後ろの that は「〜と」に当たる語で、省くこともあります。",
         "am が was に変わるのは、said が過去で、ケンが疲れていたのもその時のことだからです。このように、主節の動詞が過去のとき、後ろの節の動詞も過去のほうへずらすことを**時制の一致**といいます。日本語の「疲れていると言った」につられて、is のままにしないようにします。thought（思った）、knew（知っていた）、told me（私に話した）などの後ろでも同じです。",
-        "ずらし方をまとめます。現在形は過去形に、will は would に、can は could にします。He said that he would call me.（電話すると言った）となります。現在完了と過去形は、ふつう、どちらも「had＋過去分詞」にします。She said that she had finished her work.（仕事を終えたと言った）となります。",
+        "現在形は過去形に、will は would に、can は could にします。He said that he would call me.（電話すると言った）となります。現在完了と過去形は、ふつう、どちらも「had＋過去分詞」にします。",
         "人や時を表す語も、伝える側から見た言い方に直します。I は he や she に、tomorrow は the next day（次の日）に、yesterday は the day before（前の日）に変わります。その日のうちに伝えるなら、tomorrow のままで合います。",
         "今も変わらない事実は、現在形のままにできます。Our teacher told us that light travels faster than sound.（光は音より速く進むと、先生が教えてくれた）です。",
         "人の質問を伝えるときは、asked（たずねた）を使います。ケンの Where do you live? を伝えると、Ken asked me where I lived.（ケンは私に、どこに住んでいるのかとたずねた）です。asked に合わせて過去の lived にするほかに、**語順も変わります**。where の後ろは I lived と、主語、動詞の順です。文の一部になった質問では、do、does、did を前に出さず、？も付けません。",
-        "Are you busy? のように、はい・いいえで答える質問には、where のような語がありません。代わりに、「〜かどうか」の if を置きます。She asked me if I was busy.（彼女は私に、忙しいかとたずねた）です。whether も使えます。これからのことなら、She asked me if I would come.（来るかとたずねた）と、will を would にします。" ],
+        "Are you busy? のように、はい・いいえで答える質問なら、「〜かどうか」の if を置きます。She asked me if I was busy.（彼女は私に、忙しいかとたずねた）です。whether も使えます。" ],
       ex: { q: "人の言葉を伝える文にしなさい。 (1) My aunt said, “I have never been abroad.” (2) Tom asked me, “Where did you buy the bag?”",
         steps: [
           ["(1) My aunt said that she had never been abroad.", "おばの言う I は、伝える側から見ると she です。said が過去なので、have never been を had never been にずらします。"],
@@ -391,7 +390,7 @@ MICHI.add({
   ],
 
   niji: {
-    note: "共テの形では、時制から出来事の順番や今の様子を読み取り、合う選択肢を選びます。二次では、それを自分の言葉で書きます。和訳では、have や had が示す「今まで」「その時まで」を日本語に出します。和文英訳では、日本語の「た」や「ている」が 1 つの形に決まらないので、いつのことか、どの時から見ているかを決めてから書きます。下の小問で、その決め方を練習します。その後の 4 題は、和文英訳が 2 題と、下線部の和訳が 2 題です。まだ習っていない関係詞なども出てきます。はじめは、どの時から見ているかだけを確かめ、残りは関係詞の単元の後に戻ってきてもかまいません。「冬を越す技」には語順の動いた文もあるので、語順が動く文の単元の後が合います。「船で届く手紙」では、何度も出てくる would の意味を、1 つずつ決めてから訳します。関係詞も出てくるので、難しければ、関係詞と助動詞の単元の後に戻ってきてください。",
+    note: "共テの形では、時制から出来事の順番や今の様子を読み取ります。二次の和訳では、have や had が示す「今まで」「その時まで」を日本語に出します。和文英訳では、日本語の「た」や「ている」が 1 つの形に決まらないので、いつのことか、どの時から見ているかを決めてから書きます。下線部の和訳には、まだ習っていない形も出てきます。「冬を越す技」は単元『関係詞』と『語順が動く文』、「船で届く手紙」は単元『関係詞』と『助動詞』を学んでから戻ってきてもかまいません。",
     ids: ["k-ame", "k-denwa", "fuyu", "funabin"],
     bridge: [
       { type: "choice", q: "英文の内容を正しく表した訳はどれですか。have や had が示す時に注意します。 The village had been empty for thirty years when a road finally reached it.", to: 7, opts: [

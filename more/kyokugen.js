@@ -17,10 +17,9 @@
           x.fillStyle = c.fill; x.fillRect(X - bw / 2, y1, bw, y0 - y1); seg(x, [X - bw / 2, y0], [X + bw / 2, y0], c.noki, 2);
           if (out) poly(x, [[X - 5, y1 - 3], [X + 5, y1 - 3], [X, y1 - 11]], c.noki); else seg(x, [X - bw / 2, y1], [X + bw / 2, y1], c.noki, 2);
           dot(x, P(n, real(n)), 3.8, c.ink); txt(x, String(n), [X, B[1] + B[3] + 15], c.sub, { a: "center", s: 13 }); }
-        seg(x, P(.4, .25), P(N + .6, .25), c.red, 1.4, [5, 4]); txt(x, "1/4", [B[0] - 7, P(0, .25)[1]], c.red, { a: "right", s: 12, b: 1 });
         txt(x, "n", [B[0] + B[2] + 8, B[1] + B[3] + 15], c.sub, { s: 13 });
       },
-      read(st) { const [lo, hi] = range(N, st.k); return `n = ${N} のときの差の範囲：${st.k ? `約 ${f(lo, 4)} から約 ${f(hi, 4)}` : `${lo} から ${hi}`} まで`; } });
+      read(st) { const [lo, hi] = range(N, st.k), d = hi - lo; return `n = ${N} のときの帯の長さ：${!st.k ? d : d < 1e-4 ? "0.0001 より短い" : "約 " + f(d, 4)}`; } });
   };
   FIG_TASKS.l11 = ["回数を 0 から 1 に変えると、右のほうの帯の長さがどう変わるかを見る", "回数を 2 にし、n が大きい所の帯がどの高さに縮むかを確かめる"];
 
@@ -37,21 +36,21 @@
         txt(x, "最長", [6, 14], c.red, { b: 1 }); txt(x, "2 番目", [44, 14], c.noki, { b: 1 }); txt(x, "点は外接円の中心", [96, 14], c.sub, { s: 12 });
         const B = wide ? [w * .5 + 30, 44, w * .5 - 52, h - 82] : [38, S + 50, w - 62, h - S - 84], P = plot(B, [5, 31], [0, 4]);
         txt(x, "n ×（最長 − 2 番目）", [B[0] - 26, B[1] - 26], c.sub, { s: 13 });
-        seg(x, P(5, 0), P(31, 0), c.sub, 1); [[Math.PI, "π"], [Math.PI / 2, "π/2"]].forEach(([v, t]) => { seg(x, P(5, v), P(31, v), c.line, 1.4, [5, 4]); txt(x, t, [B[0] - 6, P(0, v)[1]], c.ink, { a: "right", s: 13 }); });
+        seg(x, P(5, 0), P(31, 0), c.sub, 1); [1, 2, 3, 4].forEach(v => { seg(x, P(5, v), P(31, v), c.line, 1); txt(x, String(v), [B[0] - 6, P(0, v)[1]], c.sub, { a: "right", s: 12 }); });
         for (let k = 6; k <= 30; k++) { const on = k === n, p = P(k, nd(k)); if (on) seg(x, P(k, 0), p, c.red, 1.4); dot(x, p, on ? 5.5 : 3, on ? c.red : k % 2 ? c.ink : c.paper, on ? c.red : c.ink); }
         [6, 12, 18, 24, 30].forEach(k => txt(x, String(k), [P(k, 0)[0], B[1] + B[3] + 14], c.sub, { a: "center", s: 12 })); txt(x, "n", [B[0] + B[2] + 8, B[1] + B[3] + 14], c.sub, { a: "center", s: 13 });
       },
       read(st) { const [L, M] = LM(st.n); return `最長 ${f(L)}　2 番目 ${f(M)}　差×${st.n} = ${f(nd(st.n))}`; } });
   };
-  FIG_TASKS.l12 = ["n を 1 ずつ増やし、最長の対角線が中心を通るときと通らないときを見分ける", "中の空いた丸（n が偶数）と塗った丸（n が奇数）が、それぞれどの高さに近づくかを見る"];
+  FIG_TASKS.l12 = ["n を 1 ずつ増やし、最長の対角線が中心を通るときと通らないときを見分ける", "n を大きくしたとき、もう 1 枚の図の点がどう並ぶかを見る"];
 
-  /* l13: 0<S≦1 を (1/a, 1/(a−1)] に区切り、残りの和がどの区間に入るかで次の項を決める。和は p/7 */
+  /* l13: 0<S≦1 を (1/a, 1/(a−1)] に区切り、残りの和がどの区間に入るかで次の項を決める。和は p/11（本問の 5/7 は出さない） */
   FIGS.l13 = host => {
-    const run = (p, k) => { const as = []; for (let i = 0; i < k; i++) { const a = Math.floor(7 / p) + 1; as.push(a); p = a * p - 7; } return { as, p, a: Math.floor(7 / p) + 1 }; }, F = p => p === 7 ? "1" : p + "/7";
-    return make(host, { id: "l13", label: "0から1までの数直線を、1/a から 1/(a−1) までの区間に分け、残りの和が入る区間を示した図", h: 250, state: { p: 5, k: 0 },
-      controls: [{ id: "p", label: "はじめの和（7 分の）", min: 1, max: 7, step: 1 }, { id: "k", label: "決めた項の数", min: 0, max: 6, step: 1 }],
+    const N = 11, run = (p, k) => { const as = []; for (let i = 0; i < k; i++) { const a = Math.floor(N / p) + 1; as.push(a); p = a * p - N; } return { as, p, a: Math.floor(N / p) + 1 }; }, F = p => p === N ? "1" : p + "/" + N;
+    return make(host, { id: "l13", label: "0から1までの数直線を、1/a から 1/(a−1) までの区間に分け、残りの和が入る区間を示した図", h: 250, state: { p: 8, k: 0 },
+      controls: [{ id: "p", label: "はじめの和（11 分の）", min: 1, max: 11, step: 1 }, { id: "k", label: "決めた項の数", min: 0, max: 6, step: 1 }],
       draw(x, w, h, st, c) {
-        const { as, p, a } = run(st.p, st.k), T = p / 7, L = 16, W = w - 32, X = v => L + v * W, y = 78, z = 184;
+        const { as, p, a } = run(st.p, st.k), T = p / N, L = 16, W = w - 32, X = v => L + v * W, y = 78, z = 184;
         txt(x, st.k ? `${st.k} 項を決めたあとの残りの和 ${F(p)}` : `はじめの和 ${F(p)}`, [8, 14], c.ink, { b: 1 });
         for (let k = 2; k <= 40; k++) { x.fillStyle = k === a ? c.redfill : k % 2 ? c.wash : c.fill; x.fillRect(X(1 / k), y - 18, X(1 / (k - 1)) - X(1 / k), 36); if (k <= 40) seg(x, [X(1 / k), y - 18], [X(1 / k), y + 18], c.sub, k < 12 ? 1 : .4); }
         x.strokeStyle = c.sub; x.lineWidth = 1; x.strokeRect(L, y - 18, W, 36);
@@ -65,7 +64,7 @@
       },
       read(st) { const { as, p, a } = run(st.p, st.k); return `決めた項 ${as.length ? as.join(", ") : "なし"}　次の項 ${a}`; } });
   };
-  FIG_TASKS.l13 = ["決めた項の数を 1 つずつ増やし、残りの和と次の項がどう変わるかを見る", "残りの和が 1/7 になったとき、赤い点が区間のどこにあるかを確かめる"];
+  FIG_TASKS.l13 = ["決めた項の数を 1 つずつ増やし、残りの和と次の項がどう変わるかを見る", "残りの和が 1/11 になったとき、赤い点が区間のどこにあるかを確かめる"];
 
   PROBLEMS.push(
 { id: "l11", field: "極限", title: "2 の累乗からのずれ", scope: "理系", min: 20, lv: 2, fig: "l11",
@@ -81,8 +80,6 @@
     { t: R`$a_n\ge2^{n-1}$ と合わせて $\dfrac12\le\dfrac{a_n}{2^n}\le1$ とし、はさみうちの原理を使う`, c: "lim", why: R`不等式は正しいのですが、両端が $\dfrac12$ と 1 で違います。はさみうちの原理は、両端が同じ値に近づくときに使えます。` },
     { t: R`$\dfrac{a_n}{2^n}$ の極限を $\beta$ とおき、$\beta=\sqrt{1+\beta}$ を解く`, c: "alg", why: R`$b_n=\dfrac{a_n}{2^n}$ とおくと、漸化式は $b_{n+1}=\dfrac12\sqrt{1+\dfrac{b_n}{2^n}}$ です。$\beta=\sqrt{1+\beta}$ にはなりません。収束することも、まだ示していません。` } ] },
   calc: [
-    { q: R`$\displaystyle\lim_{n\to\infty}\frac{a_n}{2^n}$ の値は？`, ans: "1/2", hint: R`$\dfrac{a_{n+1}}{2^n}=\sqrt{1+\dfrac{a_n}{4^n}}$ の極限を先に求めます。左辺の分母は $2^{n+1}$ ではありません。`,
-      traps: [["1", R`それは $\dfrac{a_{n+1}}{2^n}$ の極限です。番号をそろえて $\dfrac{a_{n+1}}{2^{n+1}}$ にすると、半分になります。`, "init"], ["0", R`それは $\dfrac{a_n}{4^n}$ の極限です。$2^n$ で割ったときは 0 になりません。`, "lim"]], after: R`$a_n$ の大きさは、ほぼ $2^{n-1}$ です。` },
     { q: R`$\displaystyle\lim_{n\to\infty}(a_n-2^{n-1})$ の値は？`, ans: "1/4", hint: R`$a_{n+1}-2^n=\dfrac{a_n}{\sqrt{4^n+a_n}+2^n}$ の分母と分子を $2^n$ で割ります。`,
       traps: [["1/2", R`$\dfrac{a_n}{2^n}$ を 1 に近づくとした値です。$a_n$ はほぼ $2^{n-1}$ なので、この比は $\dfrac12$ に近づきます。`, "init"], ["0", R`比 $\dfrac{a_n}{2^{n-1}}$ が 1 に近づいても、差が 0 に近づくとは限りません。有理化して確かめます。`, "lim"]], after: R`分子が $\dfrac12$、分母が $1+1$ に近づきます。$a_6-2^5=0.2530\cdots$ と、早くから近い値になります。` } ],
   hole: { lines: [
@@ -99,14 +96,14 @@
     R`漸化式の両辺を $2^n$ で割ると $\dfrac{a_{n+1}}{2^n}=\sqrt{1+\dfrac{a_n}{4^n}}$ だから、②より $\displaystyle\lim_{n\to\infty}\frac{a_{n+1}}{2^n}=1$ …③。よって $\displaystyle\lim_{n\to\infty}\frac{a_{n+1}}{2^{n+1}}=\frac12$、すなわち $\displaystyle\lim_{n\to\infty}\frac{a_n}{2^n}=\frac12$ …④。`,
     R`$a_{n+1}{}^2-(2^n)^2=a_n$ だから、$a_{n+1}-2^n=\dfrac{a_n}{a_{n+1}+2^n}=\dfrac{\dfrac{a_n}{2^n}}{\dfrac{a_{n+1}}{2^n}+1}$。③、④より、$n\to\infty$ のとき右辺は $\dfrac{\frac12}{1+1}=\dfrac14$ に収束する。`,
     R`したがって $\displaystyle\lim_{n\to\infty}(a_n-2^{n-1})=\lim_{n\to\infty}(a_{n+1}-2^n)=\frac14$。` ],
-  note: R`粗い評価 $a_n\le2^n$ を漸化式に入れると、$a_{n+1}\le\sqrt{4^n+2^n}<2^n+\dfrac12$ という、ずっと細かい評価が手に入ります。$a_n$ の見積もりの誤差は、$a_{n+1}$ ではおよそ $2\cdot2^n$ で割られるからです。初項を別の正の数にしても極限は $\dfrac14$ のままで、はじめのずれも同じしくみで消えます。` },
+  note: R`答案では、次の 2 つを見ます。**比の極限**：$\dfrac{a_n}{2^n}\to\dfrac12$ を、$a_n$ の上からの評価を使って示していること。この比が収束することを、先に使ってはいけません。**差**：$a_{n+1}-2^n$ を、有理化して比の形に直していること。**ほかの道** $a_n\le2^n$ を漸化式に入れると、$2^n<a_{n+1}\le\sqrt{4^n+2^n}<2^n+\dfrac12$ という、ずっと細かい評価が手に入ります。ここから比の極限を出しても正解です。初項を別の正の数にしても、極限は $\dfrac14$ のままです。` },
 
 { id: "l12", field: "極限", title: "最も長い対角線と 2 番目の差", scope: "理系", min: 25, lv: 2, fig: "l12",
   st: R`$n$ を 6 以上の整数とする。1 辺の長さが 1 の正 $n$ 角形の対角線の長さのうち、最も大きい値を $L_n$、2 番目に大きい値を $M_n$ とする。ただし、長さの等しい対角線は、まとめて 1 つの値と数える。数列 $\{n(L_n-M_n)\}\ (n=6,7,8,\dots)$ が収束するかどうかを調べ、収束するならばその極限値を求めよ。`,
   plan: { q: "最初の一手として、いちばん見込みがあるのは？", opts: [
     { t: R`外接円の半径と $\sin$ で対角線の長さを表し、$n$ の偶奇で分けて $L_n,\ M_n$ を求める`, ok: 1, why: R`対角線は外接円の弦なので、中心角だけで長さが決まります。中心を通る対角線があるのは $n$ が偶数のときだけなので、式が 2 通りになります。` },
     { t: R`$n$ が大きいと正 $n$ 角形は円に近いので、$L_n-M_n$ を 0 とみなし、極限は 0 とする`, c: "lim", why: R`差が 0 に近づいても、限りなく大きくなる $n$ をかけています。どのくらいの速さで 0 に近づくかを調べないと決まりません。` },
-    { t: R`頂点の座標をすべておき、2 点間の距離の 2 乗を比べる`, c: "fix", why: R`間違いではありませんが、遠回りです。円周上の 2 点の距離は、中心角を使えば $\sin$ 1 つで書けます。` },
+    { t: R`$n=6,7,8,\dots,30$ での値を小数で計算し、並び方を見て結論を決める`, c: "ground", why: R`予想には役立ちます。ただし、有限個の値を見ても、その先でどこに近づくかの証明にはなりません。` },
     { t: R`$n=2m$ とおいて $L_n-M_n$ を求め、$m\to\infty$ としたものを答えとする`, c: "case", why: R`偶数の $n$ だけを調べたことになります。$n$ が奇数のときは中心を通る対角線がなく、別の式になります。` } ] },
   key: { q: R`$\theta=\dfrac\pi n$ とおく。$n$ が奇数のとき、$L_n-M_n$ を整理した式は？`, opts: [
     { t: R`$2\sin\dfrac\theta2$`, ok: 1, why: R`$L_n=\dfrac{\cos\frac\theta2}{\sin\theta},\ M_n=\dfrac{\cos\frac{3\theta}2}{\sin\theta}$ で、分子の差は $2\sin\theta\sin\dfrac\theta2$ です。` },
@@ -114,10 +111,8 @@
     { t: R`$2\sin\theta\sin\dfrac\theta2$`, c: "alg", why: R`分子の差だけの式です。外接円の直径 $\dfrac1{\sin\theta}$ をかけるので、$\sin\theta$ は約分で消えます。` },
     { t: R`$\sin\dfrac\theta2$`, c: "alg", why: R`$\cos A-\cos B=-2\sin\dfrac{A+B}2\sin\dfrac{A-B}2$ の係数 2 が落ちています。` } ] },
   calc: [
-    { q: R`$n$ が偶数のとき、$n$ を限りなく大きくすると、$n(L_n-M_n)$ はどんな値に近づくか。`, ans: "pi/2", hint: R`$L_n-M_n=\dfrac{1-\cos\theta}{\sin\theta}=\tan\dfrac\theta2$、$\theta=\dfrac\pi n$ です。`,
-      traps: [["pi/4", R`外接円の半径を、最も長い対角線としていませんか。$n$ が偶数のとき、$L_n$ は直径です。`, "trans"], ["pi", R`$1-\cos\theta$ を $\theta^2$ と同じ大きさとした値です。$\dfrac{1-\cos\theta}{\theta^2}$ は $\dfrac12$ に近づきます。`, "alg"], ["0", R`$L_n-M_n$ だけの極限です。$n$ をかけてから極限をとります。`, "lim"]], after: R`$n\tan\dfrac\pi{2n}=\dfrac\pi2\cdot\dfrac{\tan\frac\pi{2n}}{\frac\pi{2n}}$ です。` },
-    { q: R`$n$ が奇数のとき、$n$ を限りなく大きくすると、$n(L_n-M_n)$ はどんな値に近づくか。`, ans: "pi", hint: R`$n=2m+1$ とおきます。最も長い対角線の中心角の半分は $\dfrac{m\pi}n=\dfrac\pi2-\dfrac\pi{2n}$ です。`,
-      traps: [["pi/2", R`$n$ が偶数のときの値です。奇数のときは、最も長い対角線も中心を通りません。`, "case"], ["pi/8", R`最も長い対角線を直径としていませんか。$n$ が奇数のとき、$L_n$ は直径より少し短くなります。`, "ground"]], after: R`偶数のときの 2 倍です。2 つの値が違うので、数列全体としては収束しません。` } ],
+    { q: R`$n$ を限りなく大きくするとき、$n(L_n-M_n)$ が近づく値を答えよ。1 つに決まらないときは、近づく値をすべて答えよ。（コンマで区切る）`, ans: ["pi/2", "pi"], hint: R`$\theta=\dfrac\pi n$ とおき、$L_n-M_n$ を $\theta$ の式で表してから $n$ をかけます。最も長い対角線が中心を通るかどうかにも気をつけます。`,
+      traps: [[["pi/2"], R`$n$ が偶数のときの値だけです。奇数のときは、最も長い対角線が中心を通りません。`, "case"], [["pi"], R`$n$ が奇数のときの値だけです。偶数のときは、最も長い対角線が中心を通ります。`, "case"], [["pi/4", "pi/2"], R`対角線の長さの式で、外接円の直径のかわりに半径をかけていませんか。長さは $2R\sin k\theta$ です。`, "trans"], [["pi", "2*pi"], R`$1-\cos\theta$ を $\theta^2$ と同じ大きさとした値です。$\dfrac{1-\cos\theta}{\theta^2}$ は $\dfrac12$ に近づきます。`, "alg"], [["pi/2", "pi/8"], R`$n$ が奇数のときも、最も長い対角線を直径としていませんか。$L_n$ は直径より少し短くなります。`, "ground"], [["0"], R`$L_n-M_n$ だけの極限です。$n$ をかけてから極限をとります。`, "lim"]], after: R`偶数のとき $n\tan\dfrac\pi{2n}\to\dfrac\pi2$、奇数のとき $2n\sin\dfrac\pi{2n}\to\pi$ です。2 つの値が違うので、数列は収束しません。` } ],
   hole: { lines: [
     { t: R`$\theta=\dfrac\pi n$ とおく。外接円の半径を $R$ とすると、1 辺の長さが 1 だから $2R\sin\theta=1$ である。`, why: R`1 辺の中心角は $2\theta$ なので、弦の長さは $2R\sin\theta$ です。` },
     { t: R`対角線の長さは $2R\sin k\theta$（$k$ は $2\le k\le\dfrac n2$ をみたす整数）で表され、$k$ が大きいほど長い。`, why: R`中心角 $2k\theta$ が $\pi$ 以下になる側で測っています。$0<k\theta\le\dfrac\pi2$ なので、$\sin k\theta$ は増加します。` },
@@ -133,7 +128,7 @@
     R`**(ii) $n$ が奇数のとき** $k$ の最大値は $\dfrac{n-1}2$、その次は $\dfrac{n-3}2$ で、$k\theta$ はそれぞれ $\dfrac\pi2-\dfrac\theta2,\ \dfrac\pi2-\dfrac{3\theta}2$ である。よって $L_n-M_n=\dfrac{\cos\frac\theta2-\cos\frac{3\theta}2}{\sin\theta}=\dfrac{2\sin\theta\sin\frac\theta2}{\sin\theta}=2\sin\dfrac\theta2$ であり、$n(L_n-M_n)=2n\sin\dfrac\pi{2n}=\pi\cdot\dfrac{\sin\frac\pi{2n}}{\frac\pi{2n}}$。`,
     R`$n$ が奇数の値をとりながら限りなく大きくなるとき、$n(L_n-M_n)$ は $\pi$ に近づく。`,
     R`数列 $\{n(L_n-M_n)\}$ が $\alpha$ に収束するとすれば、偶数番目だけをとっても奇数番目だけをとっても $\alpha$ に近づくから、$\alpha=\dfrac\pi2$ かつ $\alpha=\pi$ となり、矛盾する。したがって、この数列は**収束しない**。` ],
-  note: R`$k\theta=\dfrac\pi2$ となる対角線が直径です。偶数のとき、2 本の対角線の $k\theta$ は $\dfrac\pi2$ から $0$ と $\theta$ だけずれ、奇数のときは $\dfrac\theta2$ と $\dfrac{3\theta}2$ だけずれます。$\sin$ は $\dfrac\pi2$ の近くで、ずれの 2 乗にほぼ比例して小さくなるので、差は $\theta^2-0$ と $\dfrac94\theta^2-\dfrac14\theta^2=2\theta^2$ の比、つまり $1:2$ になります。` },
+  note: R`答案では、次の 3 つを見ます。**長さの順**：$k$ が大きいほど対角線が長い理由。**場合分け**：$n$ の偶奇で、$L_n,\ M_n$ を別々に求めていること。**結び**：近づく値が 2 つあるので収束しない、と書いていること。頂点の座標から長さを求めても正解です。値が 2 倍違う理由は、次のように見えます。偶数のとき、2 本の対角線の $k\theta$ は $\dfrac\pi2$ から $0$ と $\theta$ だけずれ、奇数のときは $\dfrac\theta2$ と $\dfrac{3\theta}2$ だけずれます。$\sin$ は $\dfrac\pi2$ の近くで、ずれの 2 乗にほぼ比例して小さくなるので、差は $\theta^2-0$ と $\dfrac94\theta^2-\dfrac14\theta^2=2\theta^2$ の比、つまり $1:2$ になります。` },
 
 { id: "l13", field: "極限", title: "和から数列を 1 項ずつ決める", scope: "理系", min: 30, lv: 3, fig: "l13",
   st: R`正の整数からなる数列 $\{a_n\}$ は $a_1\le a_2\le a_3\le\cdots$ をみたし、無限級数 $\dfrac1{a_1}+\dfrac1{a_1a_2}+\dfrac1{a_1a_2a_3}+\cdots+\dfrac1{a_1a_2\cdots a_n}+\cdots$ は収束して、その和は $\dfrac57$ である。このような数列 $\{a_n\}$ をすべて求めよ。`,
@@ -148,11 +143,9 @@
     { t: R`$\dfrac1{a_1+1}<S\le\dfrac1{a_1}$`, c: "alg", why: R`第 1 項がすでに $\dfrac1{a_1}$ で、そのあとも正の数を足します。$S$ は $\dfrac1{a_1}$ より大きくなります。` },
     { t: R`$S\ge\dfrac1{a_1-1}$`, c: "alg", why: R`$a_n\ge a_1$ なら $\dfrac1{a_n}\le\dfrac1{a_1}$ です。逆数にすると、不等号の向きが変わります。` } ] },
   calc: [
-    { q: R`$a_1$ が決まったあと、残りの級数 $\dfrac1{a_2}+\dfrac1{a_2a_3}+\dfrac1{a_2a_3a_4}+\cdots$ の和は？`, ans: "3/7", hint: R`$\dfrac1{a_1}<\dfrac57\le\dfrac1{a_1-1}$ で $a_1$ を決めます。残りの和を $T$ とすると $\dfrac57=\dfrac1{a_1}(1+T)$ です。`,
-      traps: [["3/14", R`$\dfrac57-\dfrac12$ の値です。第 2 項から先には $\dfrac1{a_1}$ がかかっているので、$a_1$ 倍します。`, "alg"], ["10/7", R`$a_1$ 倍しただけの値です。第 1 項の分の 1 を引きます。`, "alg"]], after: R`$T=2\cdot\dfrac57-1=\dfrac37$ です。残りの数列も、$a_2\le a_3\le\cdots$ をみたす正の整数の列なので、同じ方法が使えます。` },
-    { q: R`正の整数の列 $b_1\le b_2\le b_3\le\cdots$ から同じ形の級数をつくり、その和が $\dfrac17$ になるとき、$b_1$ の値は？`, ans: "8", hint: R`$\dfrac1{b_1}<\dfrac17\le\dfrac1{b_1-1}$ です。等号に気をつけます。`,
-      traps: [["7", R`第 1 項だけで $\dfrac17$ になり、残りの正の数を足せません。和は第 1 項より大きくなります。`, "eq"], ["14", R`$\dfrac1{14}(1+T)=\dfrac17$ とすると $T=1$ で、$b_2=2$ になります。$b_1\le b_2$ に反します。`, "trans"]], after: R`$b_1=8$ なら残りの和は $8\cdot\dfrac17-1=\dfrac17$ で、もとと同じ値にもどります。` },
-    { q: R`条件をみたす数列で、$a_1a_2a_3a_4$ の値は？`, ans: "192", hint: R`残りの和は、$\dfrac57,\ \dfrac37,\ \dfrac27,\ \dfrac17$ と変わります。`,
+    { q: R`正の整数の列 $b_1\le b_2\le b_3\le\cdots$ から、問題と同じ形の級数 $\dfrac1{b_1}+\dfrac1{b_1b_2}+\dfrac1{b_1b_2b_3}+\cdots$ をつくると、和が $\dfrac9{13}$ になった。$b_1b_2$ の値は？`, ans: "6", hint: R`$\dfrac1{b_1}<\dfrac9{13}\le\dfrac1{b_1-1}$ で $b_1$ を決めます。残りの和を $T$ とすると $\dfrac9{13}=\dfrac1{b_1}(1+T)$ です。`,
+      traps: [["12", R`残りの和を $\dfrac9{13}-\dfrac12=\dfrac5{26}$ として $b_2=6$ としています。第 2 項から先には $\dfrac1{b_1}$ がかかっているので、$b_1$ 倍します。`, "alg"], ["2", R`残りの和を $2\cdot\dfrac9{13}=\dfrac{18}{13}$ として $b_2=1$ としています。第 1 項の分の 1 を引きます。`, "alg"]], after: R`$b_1=2$ で、残りの和は $2\cdot\dfrac9{13}-1=\dfrac5{13}$ です。$\dfrac13<\dfrac5{13}\le\dfrac12$ から $b_2=3$ です。` },
+    { q: R`本問の数列 $\{a_n\}$ で、$a_1a_2a_3a_4$ の値は？`, ans: "192", hint: R`残りの和は、$\dfrac57,\ \dfrac37,\ \dfrac27$ と変わり、その次も同じように求めます。`,
       traps: [["120", R`$2,3,4$ の次を 5 としていませんか。3 項を決めたあとの残りの和は $\dfrac17$ です。`, "ground"], ["168", R`4 番目を 7 とした値です。$a_4=7$ なら、そこで和が $\dfrac57$ になり、続きの正の項を足すとこえてしまいます。`, "eq"]], after: R`$2\cdot3\cdot4\cdot8=192$ です。` } ],
   hole: { lines: [
     { t: R`$a_1=1$ とすると和は 1 より大きくなり、$\dfrac57$ にならない。よって $a_1\ge2$ である。和を $S$ とすると、項はすべて正だから $S>\dfrac1{a_1}$ である。`, why: R`第 2 項も正なので、$S$ は第 1 項に等しくならず、それより大きくなります。` },
@@ -169,6 +162,6 @@
     R`和が $\dfrac17$ のとき、①は $7<b_1\le8$ となるから $b_1=8$ で、②より残りの和は $8\cdot\dfrac17-1=\dfrac17$ となり、もとと同じ値である。よって、$a_4$ から先はすべて 8 である。`,
     R`逆に、$a_1=2,\ a_2=3,\ a_3=4,\ a_n=8\ (n\ge4)$ とすると、$a_1\le a_2\le a_3\le\cdots$ をみたし、級数の第 4 項から先は、初項 $\dfrac1{24}\cdot\dfrac18$、公比 $\dfrac18$ の無限等比級数だから収束する。和は $\dfrac12+\dfrac16+\dfrac1{24}+\dfrac1{24}\cdot\dfrac{\frac18}{1-\frac18}=\dfrac{17}{24}+\dfrac1{168}=\dfrac{120}{168}=\dfrac57$ となり、条件をみたす。`,
     R`したがって、求める数列は $a_1=2,\ a_2=3,\ a_3=4,\ a_n=8\ (n\ge4)$ の 1 つだけである。` ],
-  note: R`分母を 7 のままで書くと、残りの和の分子は $5,3,2,1,1,\cdots$ と進みます。和が $\dfrac pq$（$p<q$）のとき、次の和は $\dfrac{a_1p-q}q$ で、$a_1\le\dfrac qp+1$ から $a_1p-q\le p$ となるので、分子が増えることはありません。分子は正の整数なので、いつか一定になり、そこから先の $a_n$ も一定になります。和が 1 より小さい正の有理数なら、どれでも同じことが起こります。` }
+  note: R`答案では、次の 3 つを見ます。**上からの評価**：$S\le\dfrac1{a_1-1}$ を、等号をふくめて、理由をつけて書いていること。**くり返し**：第 1 項を除いた残りも、同じ条件をみたす列だと書いていること。**逆の確認**：求めた数列で、和が $\dfrac57$ になるのを計算していること。答えは「$2,3,4,8,8,8,\cdots$（4 項目から先はすべて 8）」と書いても正解です。分母を 7 のままで書くと、残りの和の分子は $5,3,2,1,1,\cdots$ と進みます。分子は増えないので、いつか一定になり、そこから先の $a_n$ も一定になります。` }
   );
 }

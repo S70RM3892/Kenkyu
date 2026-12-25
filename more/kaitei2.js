@@ -57,22 +57,21 @@ FIG_TASKS.g21 = ["P で平面をこすり、積が負になる所（赤）を塗
 /* g22: 正接の和が 4 のまま動く三角形と外接円 */
 FIGS.g22 = host => {
   const at = X => { const y = 4 * X * (1 - X), k = (X * X - X + y * y) / (2 * y); return { y, k, R: Math.hypot(.5, k) }; };
-  const go = (st, v) => { v = Math.max(.03, Math.min(.97, v)); const a = Math.round(Math.min(st.x, v) * 100), b = Math.round(Math.max(st.x, v) * 100); for (let i = a; i <= b; i++) { st.seen[i] = 1; const R = at(i / 100).R; st.mn = Math.min(st.mn, R); st.mx = Math.max(st.mx, R); } st.x = v; };
-  const init = { x: .3, seen: Array(101).fill(0), mn: 9, mx: 0 }; go(init, .3);
+  const go = (st, v) => { v = Math.max(.03, Math.min(.97, v)); const a = Math.round(Math.min(st.x, v) * 100), b = Math.round(Math.max(st.x, v) * 100); for (let i = a; i <= b; i++) st.seen[i] = 1; st.x = v; };
+  const init = { x: .3, seen: Array(101).fill(0) }; go(init, .3);
   return make(host, { id: "g22", label: "正接の和が4の三角形ABCと、その外接円", h: 340, state: init,
     drag(st, e) { const s = Math.min(e.w / 1.36, e.h / 1.9); go(st, (e.x - e.w / 2) / s + .5); },
-    controls: [{ id: "x", label: "A を動かす", min: .03, max: .97, step: .01, fmt: () => "", on: st => { const v = st.x; st.x = st.last ?? v; go(st, v); st.last = v; } }, { type: "button", label: "記録を消す", act: st => { st.seen.fill(0); st.mn = 9; st.mx = 0; go(st, st.x); } }],
+    controls: [{ id: "x", label: "A を動かす", min: .03, max: .97, step: .01, fmt: () => "", on: st => { const v = st.x; st.x = st.last ?? v; go(st, v); st.last = v; } }, { type: "button", label: "跡を消す", act: st => { st.seen.fill(0); go(st, st.x); } }],
     draw(x, w, h, st, c) { st.last = st.x;
       const s = Math.min(w / 1.36, h / 1.9), P = (X, Y) => [w / 2 + s * (X - .5), h * .61 - s * Y], { y, k, R } = at(st.x), A = P(st.x, y), B = P(0, 0), C = P(1, 0), O = P(.5, k);
       path(x, st.seen.map((v, i) => v && i > 1 && i < 99 ? P(i / 100, at(i / 100).y) : null), c.red, 2, [2, 5]);
       dot(x, O, s * R, c.fill); x.beginPath(); x.arc(...O, s * R, 0, TAU); x.strokeStyle = c.noki; x.lineWidth = 2; x.stroke();
       poly(x, [A, B, C], c.wash, c.ink, 2.2); seg(x, O, B, c.noki, 1.5, [5, 4]); const m = [(O[0] + B[0]) / 2, (O[1] + B[1]) / 2]; txt(x, "R", [m[0] + 4, m[1] + (k > .1 ? -11 : k < -.02 ? 13 : -11)], c.noki, { a: "center", b: 1, s: 15, halo: c.wash });
-      ["R の記録", "最小 " + f(st.mn, 3), "最大 " + f(st.mx, 3)].forEach((t, i) => txt(x, t, [2, 12 + 19 * i], i ? c.ink : c.sub));
       dot(x, O, 4, c.noki, c.paper); dot(x, A, 8, c.red, c.paper); [B, C].forEach(p => dot(x, p, 4, c.ink));
       txt(x, "B", [B[0] - 14, B[1] + 13], c.ink, { a: "center", b: 1, s: 16, halo: c.paper }); txt(x, "C", [C[0] + 14, C[1] + 13], c.ink, { a: "center", b: 1, s: 16, halo: c.paper }); txt(x, "A", [A[0] + (st.x < .5 ? -14 : 14), A[1] - 13], c.ink, { a: "center", b: 1, s: 16, halo: c.paper }); },
-    read(st) { return `tan B = ${f(4 * (1 - st.x), 2)}　tan C = ${f(4 * st.x, 2)}　R = ${f(at(st.x).R, 3)}`; } });
+    read(st) { return `tan B = ${f(4 * (1 - st.x), 2)}　tan C = ${f(4 * st.x, 2)}`; } });
 };
-FIG_TASKS.g22 = ["A を左右に動かし、R の最小と最大の記録を作る", "R が最小のとき、円の中心は三角形のどこにあるか"];
+FIG_TASKS.g22 = ["A を左右に動かし、円の大きさがどう変わるか見る。B = C のとき、円はいちばん小さいか", "A を端まで動かすと、円はどこまでも大きくなるか"];
 
 PROBLEMS.push(
 { id: "s21", field: "空間図形", title: "立方体の 2 つの影", scope: "文理共通", min: 35, lv: 3, fig: "s21",
@@ -89,10 +88,8 @@ PROBLEMS.push(
     { t: R`$\sqrt{1-a_1^2}+\sqrt{1-a_2^2}+\sqrt{1-a_3^2}$`, c: "trans", why: R`これは、3 方向の辺の影の長さの和です。求めるのは面の影の面積なので、面の法線と光のなす角を使います。` } ] },
   calc: [
     { q: R`$S$ だけを考えたとき、その最大値は？`, ans: "sqrt(3)", hint: R`$a_1^2+a_2^2+a_3^2=1$ のもとで、$|a_1|+|a_2|+|a_3|$ を大きくします。`,
-      traps: [["3", R`3 つの成分が同時に 1 になることはありません。2 乗の和は 1 です。`, "eq"], ["sqrt(2)", R`$a_3=0$ の場合だけを見ています。3 つの成分を全部使うと、もっと大きくなります。`, "case"]], after: R`$|a_1|=|a_2|=|a_3|=\frac1{\sqrt3}$、つまり光が立方体の対角線に平行なときです。$T$ も同時にこうなれるかが、次の問題です。` },
-    { q: R`立方体の 3 方向の辺に平行な座標軸で、$\alpha,\ \beta$ に垂直な単位ベクトルを $\vec u=(a_1,a_2,a_3),\ \vec v=(b_1,b_2,b_3)$ とする。$a_1b_1\ge0,\ a_2b_2\ge0,\ a_3b_3\le0$ の場合、$|a_1|+|b_1|+|a_2|+|b_2|$ の最大値は？`, ans: "2", hint: R`符号がそろっているので $|a_1+b_1|+|a_2+b_2|$ と書けます。$\vec u\perp\vec v$ から $|\vec u+\vec v|^2=2$ です。`,
-      traps: [["sqrt(2)", R`$|\vec u+\vec v|=\sqrt2$ をそのまま答えていませんか。2 つの成分の絶対値の和は、ベクトルの長さより大きくなれます。`, "alg"], ["2*sqrt(2)", R`$|\vec u+\vec v|\le|\vec u|+|\vec v|=2$ と見積もっています。$\vec u\perp\vec v$ を使うと $|\vec u+\vec v|=\sqrt2$ と決まります。`, "trans"], ["4", R`4 つの成分が同時に 1 になることはありません。`, "eq"]], after: R`$(|a_1+b_1|+|a_2+b_2|)^2\le2\{(a_1+b_1)^2+(a_2+b_2)^2\}\le2\cdot2=4$ です。` },
-    { q: R`$S+T$ の最大値は？`, ans: "2+sqrt(2)", hint: R`残りは $|a_3|+|b_3|=|a_3-b_3|$ です。$|\vec u-\vec v|^2$ も 2 になります。`,
+      traps: [["3", R`3 つの成分が同時に 1 になることはありません。2 乗の和は 1 です。`, "eq"], ["sqrt(2)", R`$a_3=0$ の場合だけを見ています。3 つの成分を全部使うと、もっと大きくなります。`, "case"]], after: R`$|a_1|=|a_2|=|a_3|=\frac1{\sqrt3}$、つまり光が立方体の対角線に平行なときです。$T$ も同時にこうなれるかを、次の問いで考えます。` },
+    { q: R`$S+T$ の最大値は？`, ans: "2+sqrt(2)", hint: R`$\beta$ に垂直な単位ベクトルを $\vec v=(b_1,b_2,b_3)$ とします。$\vec u\cdot\vec v=0$ から $|\vec u+\vec v|^2=|\vec u-\vec v|^2=2$ です。$|a_i|+|b_i|$ は、積 $a_ib_i$ の符号で $|a_i+b_i|$ か $|a_i-b_i|$ になります。`,
       traps: [["2*sqrt(3)", R`$S$ と $T$ がどちらも $\sqrt3$ になるには、立方体の 2 本の対角線が垂直でなければなりません。実際には垂直ではありません。`, "eq"], ["sqrt(6)", R`3 つの成分すべてで $|a_i|+|b_i|=|a_i+b_i|$ としています。$\vec u\cdot\vec v=0$ なので、符号が食い違う成分があります。`, "case"], ["2*sqrt(2)", R`1 辺を $\alpha,\beta$ の両方に平行にして、$45^\circ$ 傾けたときの値です。もっと大きくできます。`, "ground"]], after: R`$2+\sqrt2=3.414\cdots$ です。別々の最大値を足した $2\sqrt3=3.464\cdots$ には届きません。` } ],
   hole: { lines: [
     { t: R`立方体の 3 方向の辺に平行に座標軸をとり、$\alpha,\ \beta$ に垂直な単位ベクトルを $\vec u=(a_1,a_2,a_3),\ \vec v=(b_1,b_2,b_3)$ とする。$\alpha\perp\beta$ より $\vec u\cdot\vec v=0$ である。`, why: "立方体を固定して光の向きを動かす設定です。2 つの平面が垂直という条件も式にできています。" },
@@ -108,7 +105,7 @@ PROBLEMS.push(
     R`**上からの評価** $\vec u\cdot\vec v=0$ より $|\vec u+\vec v|^2=|\vec u-\vec v|^2=1+1=2$。実数 $p,q$ について $(p+q)^2\le2(p^2+q^2)$ だから、$(|a_1+b_1|+|a_2+b_2|)^2\le2\{(a_1+b_1)^2+(a_2+b_2)^2\}\le2|\vec u+\vec v|^2=4$。また $|a_3-b_3|\le|\vec u-\vec v|=\sqrt2$。よって $S+T\le2+\sqrt2$。`,
     R`**等号の成立** $\vec u=\left(\dfrac12,\dfrac12,\dfrac{\sqrt2}2\right),\ \vec v=\left(\dfrac12,\dfrac12,-\dfrac{\sqrt2}2\right)$ とすると、$|\vec u|^2=|\vec v|^2=\dfrac14+\dfrac14+\dfrac12=1,\ \vec u\cdot\vec v=\dfrac14+\dfrac14-\dfrac12=0$ をみたし、$S=T=1+\dfrac{\sqrt2}2$ だから $S+T=2+\sqrt2$ となる。`,
     R`したがって、$S+T$ の最大値は $2+\sqrt2$。` ],
-  note: R`最大のとき、2 つの影の面積はどちらも $1+\frac{\sqrt2}2=1.707\cdots$ で、1 つだけなら出せる最大値 $\sqrt3=1.732\cdots$ より少し小さくなります。片方を $\sqrt3$ にすると、もう片方は $\frac{2\sqrt6}3=1.632\cdots$ までしか大きくできず、和は $3.365\cdots$ にとどまります。最大のとき、立方体の 1 方向の辺は $\alpha,\ \beta$ のどちらとも $45^\circ$ をなし、$\alpha$ と $\beta$ の交線は面の対角線に平行です。` },
+  note: R`最大のとき、2 つの影の面積はどちらも $1+\frac{\sqrt2}2=1.707\cdots$ で、1 つだけなら出せる最大値 $\sqrt3=1.732\cdots$ より少し小さくなります。片方を $\sqrt3$ にすると、もう片方は $\frac{2\sqrt6}3=1.632\cdots$ までしか大きくできず、和は $3.365\cdots$ にとどまります。最大のとき、立方体の 1 方向の辺は $\alpha,\ \beta$ のどちらとも $45^\circ$ をなし、$\alpha$ と $\beta$ の交線は面の対角線に平行です。採点で見るのは、影の面積が成分の絶対値の和になる理由、積の符号による場合の整理、最大になる向きの例の 3 つです。向きの例は、軸の番号や符号を入れかえたものでも正解です。` },
 
 { id: "g21", field: "平面図形", title: "4 つの内積の積が負になる点", scope: "文理共通", min: 20, lv: 2, fig: "g21",
   st: R`1 辺の長さが 1 の正方形 ABCD がある。この正方形を含む平面上の点 P のうち、4 つの内積 $\overrightarrow{PA}\cdot\overrightarrow{PB},\ \overrightarrow{PB}\cdot\overrightarrow{PC},\ \overrightarrow{PC}\cdot\overrightarrow{PD},\ \overrightarrow{PD}\cdot\overrightarrow{PA}$ の積が負となるもの全体がつくる図形の面積を求めよ。`,
@@ -123,11 +120,9 @@ PROBLEMS.push(
     { t: "辺 AB の中点を中心とする半径 1 の円の内部", c: "alg", why: R`$|\overrightarrow{PM}|^2<|\overrightarrow{MA}|^2=\frac14$ なので、半径は $\frac12$ です。` },
     { t: "辺 AB を直径とする円の外部", c: "trans", why: "円の外部では角 APB が鋭角になるか、P が直線 AB 上で A, B の外側にあるので、内積は正です。" } ] },
   calc: [
-    { q: R`$\overrightarrow{PA}\cdot\overrightarrow{PB}<0$ をみたす点 P 全体がつくる図形の面積は？`, ans: "pi/4", hint: "辺 AB を直径とする円の内部です。直径が 1 です。",
-      traps: [["pi", R`半径を 1 としています。AB は直径なので、半径は $\frac12$ です。`, "alg"], ["pi/8", "正方形の側の半円だけを数えています。正方形の外側の半円も条件をみたします。", "case"]], after: "ほかの 3 つの内積についても、対応する辺を直径とする、同じ大きさの円の内部になります。" },
-    { q: "辺 AB を直径とする円と、辺 BC を直径とする円の共通部分の面積は？", ans: "pi/8-1/4", hint: R`2 つの円は、頂点 B と正方形の中心で交わります。共通部分は、半径 $\frac12$、中心角 $90^\circ$ の弓形 2 つに分かれます。`,
-      traps: [["pi/16-1/8", "弓形 1 つ分の面積です。共通部分は、弦の両側に弓形が 1 つずつあります。", "case"], ["pi/8-1/8", "直角二等辺三角形を 1 つしか引いていません。扇形 2 つから、三角形 2 つを引きます。", "alg"], ["pi/2-1", R`半径を 1 として計算しています。半径は $\frac12$ です。`, "alg"]], after: R`$2\left(\dfrac14\cdot\pi\cdot\dfrac14-\dfrac12\cdot\dfrac14\right)=\dfrac\pi8-\dfrac14$ です。この部分では内積が 2 つ負になり、積は正です。` },
-    { q: "求める面積は？", ans: "2", hint: "円 1 つの内部から、両どなりの円との共通部分 2 つを除き、4 倍します。",
+    { q: R`別の図形で練習します。1 辺の長さが 1 の正三角形 KLM と同じ平面上で、$\overrightarrow{PK}\cdot\overrightarrow{PL}<0$ と $\overrightarrow{PK}\cdot\overrightarrow{PM}<0$ の両方をみたす点 P 全体がつくる図形の面積は？`, ans: "pi/6-sqrt(3)/8", hint: R`2 つの円は、K と辺 LM の中点で交わります。この 2 点を結ぶ弦の長さは $\frac{\sqrt3}2$、円の半径は $\frac12$ です。`,
+      traps: [["pi/12-sqrt(3)/16", "弓形 1 つ分の面積です。共通部分は、弦の両側に弓形が 1 つずつあります。", "case"], ["pi/6-sqrt(3)/16", "三角形を 1 つしか引いていません。扇形 2 つから、三角形 2 つを引きます。", "alg"], ["2*pi/3-sqrt(3)/2", R`半径を 1 として計算しています。辺は直径なので、半径は $\frac12$ です。`, "alg"]], after: R`弦に対する中心角は $120^\circ$ なので、$2\left(\dfrac13\cdot\dfrac\pi4-\dfrac12\cdot\dfrac14\cdot\dfrac{\sqrt3}2\right)=\dfrac\pi6-\dfrac{\sqrt3}8$ です。` },
+    { q: "問題の図形の面積は？", ans: "2", hint: "4 つの辺を直径とする円をかき、負の内積が奇数個になる所を塗ります。円 1 つから、重なりを除きます。",
       traps: [["pi/2+1", "負の内積が 1 つ以上ある範囲（4 つの円を合わせた図形）の面積です。負が 2 つの所では、積は正になります。", "case"], ["pi", "4 つの円の面積をそのまま足しています。重なった部分では積が正になるので、除きます。", "case"], ["2-pi/2", "正方形の内部だけの面積です。正方形の外側にも条件をみたす点があります。", "case"]], after: R`$4\left\{\dfrac\pi4-2\left(\dfrac\pi8-\dfrac14\right)\right\}=2$ です。$\pi$ が消えます。` } ],
   hole: { lines: [
     { t: R`辺 AB, BC, CD, DA の中点を順に $M_1,M_2,M_3,M_4$ とし、$M_i$ を中心とする半径 $\frac12$ の円の内部を $D_i$ とする。$\overrightarrow{PA}\cdot\overrightarrow{PB}=(\overrightarrow{PM_1}+\overrightarrow{M_1A})\cdot(\overrightarrow{PM_1}-\overrightarrow{M_1A})=|\overrightarrow{PM_1}|^2-\frac14$ だから、これが負となるのは P が $D_1$ に属するときである。ほかの 3 つの内積と $D_2,D_3,D_4$ についても同様である。`, why: R`$\overrightarrow{M_1B}=-\overrightarrow{M_1A}$ を使った、正しい変形です。` },
@@ -143,7 +138,7 @@ PROBLEMS.push(
     R`したがって求める図形は、$D_1,D_2,D_3,D_4$ のうちちょうど 1 つに属し、どの円周上にもない点の全体である。円周の面積は 0 だから、面積を求めるときには円周を考えなくてよい。`,
     R`**となり合う円の共通部分** 正方形の中心を O とすると $M_1B=M_1O=M_2B=M_2O=\dfrac12$ だから、$D_1,D_2$ の境界の円は B と O で交わる。$M_1BM_2O$ は 1 辺 $\dfrac12$ の正方形なので、弦 BO に対する中心角はどちらの円でも $90^\circ$ である。共通部分は弦 BO で 2 つの合同な弓形に分かれ、面積は $2\left(\dfrac14\cdot\dfrac\pi4-\dfrac12\cdot\dfrac14\right)=\dfrac\pi8-\dfrac14$。となり合うほかの 3 組も同じである。`,
     R`**面積** $D_1$ のうち $D_2$ にも $D_4$ にも属さない部分を考える。$D_2$ と $D_4$ は共通の点をもたないから、除く 2 つの共通部分は重ならず、面積は $\dfrac\pi4-2\left(\dfrac\pi8-\dfrac14\right)=\dfrac12$。$D_2,D_3,D_4$ についても同じだから、求める面積は $4\cdot\dfrac12=2$。` ],
-  note: R`正方形の中心を原点、辺を座標軸に平行にとり、$r^2=x^2+y^2$ とすると、4 つの内積は $r^2+y,\ r^2-x,\ r^2-y,\ r^2+x$ です。積は $(r^4-x^2)(r^4-y^2)$ とまとまり、負になる条件は「$r^2$ が $|x|$ と $|y|$ の間にある」と読めます。展開せずに 2 つずつ組にすれば、座標でも解けます。` },
+  note: R`正方形の中心を原点、辺を座標軸に平行にとり、$r^2=x^2+y^2$ とすると、4 つの内積は $r^2+y,\ r^2-x,\ r^2-y,\ r^2+x$ です。積は $(r^4-x^2)(r^4-y^2)$ とまとまり、負になる条件は「$r^2$ が $|x|$ と $|y|$ の間にある」と読めます。展開せずに 2 つずつ組にすれば、座標でも解けます。採点で見るのは、内積の符号を円の内外に直した式、負の内積が 3 つになる点がない理由、重なりを正しく除いた計算の 3 つです。円周上の点は、面積に影響しないと一言書けば十分です。` },
 
 { id: "g22", field: "平面図形", title: "正接の和が 4 の三角形", scope: "文理共通", min: 25, lv: 2, fig: "g22",
   st: R`三角形 ABC が、$BC=1,\ \tan B+\tan C=4$ をみたしながら動く。この三角形の外接円の半径 $R$ のとりうる値の範囲を求めよ。`,
@@ -158,12 +153,10 @@ PROBLEMS.push(
     { t: R`$-\dfrac{t+1}4$`, c: "alg", why: R`$\cos(B+C)=\cos B\cos C-\sin B\sin C$ です。加法定理の符号が逆になっています。` },
     { t: R`$\dfrac4{t-1}$`, c: "trans", why: R`それは $\tan A$ です。分母と分子が逆で、$t=1$、つまり $A=90^\circ$ のときに使えません。` } ] },
   calc: [
-    { q: R`$t=\tan B\tan C$ の最大値は？`, ans: "4", hint: R`$\tan B$ と $\tan C$ はどちらも正で、和が 4 です。`,
-      traps: [["2", R`それは $t$ が最大になるときの $\tan B$ と $\tan C$ の値です。$t$ は 2 つの積です。`, "trans"], ["16", R`$\tan B\tan C\le(\tan B+\tan C)^2$ と見積もっています。相加・相乗平均では、和を 2 で割ってから 2 乗します。`, "alg"]], after: R`$0<t\le4$ で、この範囲のすべての値をとります。` },
-    { q: R`$R$ の最小値は？`, ans: "1/2", hint: R`$\sin A=\dfrac4{\sqrt{16+(t-1)^2}}$ なので、$R=\dfrac{\sqrt{16+(t-1)^2}}8$ です。`,
-      traps: [["sqrt(17)/8", R`$t=0$ を入れた値です。$(t-1)^2$ が最小になるのは $t=1$ のときで、これは $0<t\le4$ に入っています。`, "dom"], ["5/8", R`$B=C$ のときの値です。二等辺三角形のとき最小になる、とは限りません。`, "ground"], ["1", R`正弦定理は $\dfrac{BC}{\sin A}=2R$ です。2 を忘れています。`, "alg"]], after: R`$t=1$、つまり $A=90^\circ$ のときです。このとき BC が外接円の直径になります。` },
-    { q: R`$R$ の最大値は？`, ans: "5/8", hint: R`$0<t\le4$ のとき、$(t-1)^2$ の最大値を求めます。`,
-      traps: [["sqrt(17)/8", R`$t$ を 0 に近づけたときの値です。反対側の端 $t=4$ のほうが、$(t-1)^2$ は大きくなります。`, "case"], ["5/4", R`それは $2R$ の値です。`, "alg"]], after: R`$t=4$、つまり $\tan B=\tan C=2$ の二等辺三角形のときです。$\sqrt{16+9}=5$ となります。` } ],
+    { q: R`$BC=1,\ \tan B+\tan C=6,\ \tan B\tan C=4$ である三角形 ABC の、外接円の半径は？`, ans: "sqrt(5)/4", hint: R`加法定理で $\dfrac{\cos A}{\sin A}$ の値を出し、$\sin A$ に直します。`,
+      traps: [["sqrt(5)/2", R`それは $2R$、つまり外接円の直径です。`, "alg"], ["sqrt(61)/12", R`$\cos A=-\cos(B+C)$ のマイナスか、加法定理の符号が違います。$\dfrac{\cos A}{\sin A}=\dfrac{4-1}6$ です。`, "alg"]], after: R`$\dfrac{\cos A}{\sin A}=\dfrac12$ なので $\sin A=\dfrac2{\sqrt5}$、$R=\dfrac1{2\sin A}=\dfrac{\sqrt5}4$ です。` },
+    { q: R`もとの問題で、$R$ のとりうる値の範囲の、両端の値は？（小さい順に、コンマで区切る。端をふくむかどうかは、答案に書く）`, ans: ["1/2", "5/8"], hint: R`$t=\tan B\tan C$ とすると、$R=\dfrac{\sqrt{16+(t-1)^2}}8$ です。$t$ のとりうる値の範囲を調べます。`,
+      traps: [[["sqrt(17)/8", "5/8"], R`$t$ の範囲の両端を入れただけです。$(t-1)^2$ が最小になるのは、途中の $t=1$ のときです。`, "ground"], [["1/2", "sqrt(17)/8"], R`$\dfrac{\sqrt{17}}8$ は、$t$ を 0 に近づけたときの値です。反対側の端のほうが、$(t-1)^2$ は大きくなります。`, "case"], [["1", "5/4"], R`正弦定理は $\dfrac{BC}{\sin A}=2R$ です。2 を忘れています。`, "alg"]], after: R`$t=1$ のとき $A=90^\circ$ で、BC が外接円の直径になります。$t=4$ のとき $\tan B=\tan C=2$ の二等辺三角形で、$\sqrt{16+9}=5$ です。` } ],
   hole: { lines: [
     { t: R`$\tan B+\tan C=4>0$ だから、$\tan B>0,\ \tan C>0$ である。`, bad: 1 },
     { t: R`$t=\tan B\tan C$ とおくと、相加・相乗平均の関係より $0<t\le\left(\frac{\tan B+\tan C}2\right)^2=4$。逆に $0<t\le4$ のとき、$X^2-4X+t=0$ は判別式が $16-4t\ge0$ で、解の和 4、積 $t$ がともに正だから、正の解だけをもつ（重解を含む）。その 2 つの解を正接とする鋭角 $B,\ C$ をとれば、$B+C<180^\circ$ だから、条件をみたす三角形ができる。よって $t$ は $0<t\le4$ の値をすべてとる。`, why: R`$t$ の範囲を出すだけでなく、範囲のどの値でも実際に三角形ができることまで確かめています。` },
@@ -176,6 +169,6 @@ PROBLEMS.push(
     R`**$\sin A$ を $t$ で表す** $A=180^\circ-(B+C)$ より、$\sin A=\sin(B+C)=\cos B\cos C(\tan B+\tan C)=4\cos B\cos C$、$\cos A=-\cos(B+C)=\cos B\cos C(\tan B\tan C-1)=(t-1)\cos B\cos C$。$\sin^2A+\cos^2A=1$ より $\cos^2B\cos^2C\{16+(t-1)^2\}=1$ で、$\cos B\cos C>0$ だから $\sin A=\dfrac4{\sqrt{16+(t-1)^2}}$。`,
     R`**$R$ の範囲** 正弦定理より $2R=\dfrac{BC}{\sin A}=\dfrac1{\sin A}$ だから、$R=\dfrac{\sqrt{16+(t-1)^2}}8$。$0<t\le4$ のとき $-1<t-1\le3$ だから、$(t-1)^2$ のとりうる値の範囲は $0\le(t-1)^2\le9$ である。`,
     R`したがって $\dfrac12\le R\le\dfrac58$。左の等号は $t=1$（$A=90^\circ$）、右の等号は $t=4$（$\tan B=\tan C=2$）のとき成り立つ。` ],
-  note: R`別解：$B(0,0),\ C(1,0),\ A(x,y)\ (y>0)$ とおくと、条件は $\frac yx+\frac y{1-x}=4$、つまり $y=4x(1-x)\ (0<x<1)$ となり、A は放物線の上を動きます。外心を $\left(\frac12,k\right)$ とすると $k=2x(1-x)-\frac18$ なので、$-\frac18<k\le\frac38$ と $R^2=\frac14+k^2$ から同じ範囲が出ます。` }
+  note: R`答案では、次の 3 つを見ます。$B,\ C$ がどちらも鋭角である理由、$t$ が $0<t\le4$ のすべての値をとること（逆の確認）、$R$ の最小が端ではなく途中の $t=1$ で起こることです。$\tan A=\frac4{t-1}$ を使った答案も、$t=1$ を分けて調べていれば正解です。別解：$B(0,0),\ C(1,0),\ A(x,y)\ (y>0)$ とおくと、条件は $\frac yx+\frac y{1-x}=4$、つまり $y=4x(1-x)\ (0<x<1)$ となり、A は放物線の上を動きます。外心を $\left(\frac12,k\right)$ とすると $k=2x(1-x)-\frac18$ なので、$-\frac18<k\le\frac38$ と $R^2=\frac14+k^2$ から同じ範囲が出ます。` }
 );
 }

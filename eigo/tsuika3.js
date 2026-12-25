@@ -27,7 +27,7 @@ EIGO.wayaku.push(
       { t: "簡単な結び方ひとつ説明できなかったことで、", c: "natural", why: "My failure to explain を「説明できなかったことで」と文に開いた、正しい訳です。物事が主語の文なので、「〜のために」「〜で」と読みかえています。" },
       { t: "自分の手が、その長い年月のあいだ何をしてきたのかを、", c: "attach", why: "what 以下を knew of の目的語と読んだ、正しい訳です。had been doing なので、教えようとした時までずっと続いていたことです。" },
       { t: "自分はほとんど知らなかったのだと思い知らされた。", c: "neg", why: "how little を「ほとんど知らなかった」と訳した、正しい訳です。「どれほどわずかしか知らなかったか」でも合っています。" },
-      { t: "そして、生まれて初めて靴ひもを自分でゆっくりと結び、", bad: 1, c: "word", fix: "without first tying の first は「初めて」ではなく「まず、先に」です。筆者は五十年ほど、毎朝自分で結んでいます。説明するより先に、まず結んでみる必要があった、という順番の話です。", right: "そして、まず靴ひもを自分でゆっくりと結び、" },
+      { t: "そして、靴ひもの初めの所だけを自分でゆっくりと結び、", bad: 1, c: "word", fix: "without first tying の first は副詞で、「まず、先に」です。結ぶのは the shoe、つまり靴ひも全体で、「初めの所」ではありません。説明するより先に、まず結んでみる必要があった、という順番の話です。", right: "そして、まず靴ひもを自分でゆっくりと結び、" },
       { t: "その指を、まるで他人の指であるかのように見つめてみないことには、", c: "mood", why: "as if they belonged を、事実と違うことのたとえとして訳した、正しい訳です。「〜しないことには」は without から来ていて、次の行の「できなかった」と組になります。" },
       { t: "次の手順を言葉にすることは、とてもできなかった。", c: "refer", why: "it の中身を to describe the next step と読んだ、正しい訳です。" } ] },
     model: "簡単な結び方ひとつ説明できなかったことで、自分の手が、その長い年月のあいだ何をしてきたのかを、自分はほとんど知らなかったのだと思い知らされた。そして、まず靴ひもを自分でゆっくりと結び、その指を、まるで他人の指であるかのように見つめてみないことには、次の手順を言葉にすることは、とてもできなかった。",
@@ -36,7 +36,7 @@ EIGO.wayaku.push(
       ["how little I knew of", "「どれほどわずかしか知らなかったか」「ほとんど知らなかったこと」。「少しは知っていた」ではない", "neg"],
       ["what my own hands had been doing all those years", "「自分の手が、その長い年月、何をしてきたのか」「してきたこと」。knew of の目的語", "attach"],
       ["found it impossible to describe the next step", "「次の手順を説明するのは無理だとわかった」「説明できなかった」。it は to describe 以下", "refer"],
-      ["without first tying the shoe myself", "「まず自分で結んでみなければ」「先に自分で結ぶことなしには」。first は「初めて」ではない", "word"],
+      ["without first tying the shoe myself", "「まず自分で結んでみなければ」「先に自分で結ぶことなしには」。first は「初めて」でも「初めの所」でもない", "word"],
       ["watching my fingers", "見つめているのは「私」。「（結びながら）自分の指を見つめて」と、結ぶことに続ける", "ellip"],
       ["as if they belonged to somebody else", "「まるでほかの人の指（もの）であるかのように」。they は my fingers", "mood"] ] }
 );
@@ -52,7 +52,7 @@ EIGO.setsumei.push(
       "Not every kind of writing needs this help. A Japanese newspaper does very well without it, because the Chinese characters stand out among the kana and show where many of the words begin. In textbooks for the youngest children, who know few characters, the gaps are there; they disappear as the children learn more. In Japan, then, the water wings come off when you can swim. {C|In Europe they were never taken off, and it turned out that the strongest swimmers went faster in them.}",
       "I think of the monk whenever I see someone pulling a heavy suitcase up the little slope at a street corner, where the curb has been cut away for wheelchairs. We usually picture help as flowing downward, from the strong to the weak. Now and then it flows the other way. Somebody finds a thing difficult, is honest enough to admit it, and makes a small change, and people who would never have asked for it are carried along. We do not know the monk's name. All he added to the page was a little nothing, and it is still here, between this word and the next."],
     gloss: [["monk", "修道士"], ["water wings", "（泳げない子が両腕に付ける）浮き輪"], ["scribe", "本を書き写す人"], ["bishop", "司教"], ["curb", "（歩道の）縁石"]],
-    pool: ["carelessness", "guide", "proof", "practice", "patience", "memory"],
+    pool: ["carelessness", "guide", "proof", "practice", "patience", "courage"],
     blanks: [
       { k: "ア", line: "It is tempting to put this down to [ア], but the Romans knew perfectly well what they were leaving out.", ok: "carelessness",
         yes: "put A down to B で「A を B のせいだと考える」です。but の後ろの「何を省いているのか、よくわかっていた」が、「不注意のせいだ」という見方を打ち消しています。",
@@ -61,25 +61,25 @@ EIGO.setsumei.push(
           proof: "「証拠のせいだ」となり、意味が通りません。何かの証拠の話は、まだ出ていません。",
           practice: ["「練習のせいだ」となります。but の後ろは、省いたのがうっかりではないという話なので、練習では打ち消す相手になりません。", "attach"],
           patience: "「がまん強さのせいだ」という見方は、後ろの「何を省いているのか、よくわかっていた」では打ち消せません。",
-          memory: "「記憶のせいだ」となり、but の後ろとつながりません。忘れたという意味なら、a poor memory のように書きます。" } },
+          courage: "「勇気のせいだ」という見方は、後ろの「何を省いているのか、よくわかっていた」では打ち消せません。" } },
       { k: "イ", line: "The Irish monk had no such [イ] in his ear.", ok: "guide",
-        yes: "such は、前の文の let his ear lead him（耳に導いてもらう）を受けています。導いてくれるものが guide です。「耳の中の案内役」がいないので、後ろの「目で見るしかなかった」に続きます。",
+        yes: "such は、前の文の let his ear lead him（耳に導いてもらう）を受けています。導いてくれるものが guide です。",
         no: {
           proof: "前の文に、証拠に当たるものがありません。書かれているのは、耳が単語から単語へ導いてくれることです。",
           practice: ["「そのような練習（習慣）はなかった」と読みたくなりますが、後ろの in his ear とつながりません。such が受けるのは、耳が単語から単語へ導いてくれることです。", "refer"],
-          patience: "イタリア人ががまん強かったとは書かれていません。修道士は、目で見て単語を探す、手間のかかるほうです。",
-          memory: "前の文は、耳が単語から単語へ導くという話です。記憶は出てきません。" } },
+          patience: "イタリア人ががまん強かったとは書かれていません。後ろの in his ear ともつながりません。",
+          courage: "前の文は、耳が単語から単語へ導くという話です。勇気は出てきません。" } },
       { k: "ウ", line: "Scholars once took this as [ウ] that hardly anyone in the ancient world could read in silence.", ok: "proof",
         yes: "take A as proof that … で「A を…という証拠と受け取る」です。後ろの there is plenty of evidence that others did so too が、その証拠では足りなかったと述べています。",
         no: {
           practice: "後ろに that の文を続けて、「…という練習」とはいえません。",
           patience: "「…というがまん強さ」となり、that 以下の内容とつながりません。",
-          memory: ["memory that 〜という形はありますが、学者が古代のことを思い出しているのではありません。アウグスティヌスの文章から、昔の人の読み方を判断している所です。", "refer"] } },
+          courage: "「…という勇気」となり、that 以下の内容とつながりません。" } },
       { k: "エ", line: "for we have had years of [エ] in reading with them and none in reading without", ok: "practice",
         yes: "practice in 〜ing で「〜する練習、慣れ」です。空きのある文だけを読み慣れてきたので、速さを比べても公平な試験にならない、という流れです。",
         no: {
           patience: "空きのある文を読むのに、長年のがまんは要りません。何もしてこなかった読み方と比べているので、慣れの話です。",
-          memory: "years of の後ろに置いて「何年分もの記憶」とはしにくく、in reading ともつながりません。" } }],
+          courage: "空きのある文を読むのに、長年の勇気は要りません。速さを比べるときに問題になるのは、慣れているかどうかです。" } }],
     qs: [
       { k: "A", kind: "setsumei", q: "下線部 (A) について、It が指すことを明らかにし、それを「弱さの告白」と言えるのはなぜかを、日本語で説明しなさい。", len: [80, 140],
         model: "アイルランドの修道士が、書き写す本の単語と単語の間に空きを入れたこと。ラテン語に近い言葉を話す人なら、声に出せば耳で単語の切れ目がわかる。空きを入れるのは、ラテン語が外国語の自分たちには、目で見なければ切れ目がわからないと認めることになるから。",
@@ -132,7 +132,7 @@ EIGO.waei.push(
         { t: "聞こえた人も、いたかもしれない", k: "imi", why: "may have heard の意味です。「はずはない」は、もっと強く言い切っています。" },
         { t: "みんなに聞かれてはいけなかった", k: "imi", why: "してはいけないことの話になります。元の文は、聞こえたかどうかを推し量っています。" } ] },
       { q: "「みんなが気づかないふりをしてくれているのだと思うと、かえって恥ずかしくなり」を言いかえます。意味が変わらないのはどれですか。", opts: [
-        { t: "気づいたのに黙っていてくれるとわかるので、いっそう恥ずかしくなり", ok: 1, why: "「かえって」は、ふつうの予想と逆になることを表します。気づかいを受けたら楽になりそうなのに、もっと恥ずかしくなったのです。even more embarrassed と書けます。" },
+        { t: "気づいたのに黙っていてくれるとわかり、もっと恥ずかしくなり", ok: 1, why: "「かえって」は、ふつうの予想と逆になることを表します。気づかいを受けたら楽になりそうなのに、もっと恥ずかしくなったのです。even more embarrassed と書けます。" },
         { t: "気づかないふりをしてもらえたので、恥ずかしさが消えて", k: "imi", why: "予想どおりに楽になった話です。「かえって」が落ちています。" },
         { t: "だれも本当に気づいていないので、恥ずかしがらずにすんで", k: "imi", why: "「気づかないふり」は、気づいているのに、そう見せないことです。" },
         { t: "気づいてほしかったのに知らん顔をされて、恥ずかしくなり", k: "imi", why: "「してくれている」は、ありがたいと受け取る言い方です。気づいてほしかったとは書かれていません。" } ] } ],
@@ -140,7 +140,7 @@ EIGO.waei.push(
       { t: "The exam had started, and the classroom was completely silent.", why: "おなかが鳴った時には、試験はもう始まっていたので had started です。「しんと」は completely silent で表しています。" },
       { t: "Then, of all the stomachs in the room, it was mine that growled.", why: "mine は my stomach のことです。of all 〜 と it was mine that 〜 で「よりによって」の気持ちを出しています。" },
       { t: "Nobody looked up, but they must have heard it.", why: "過去のことを「〜だったにちがいない」と推し量るので、must have＋過去分詞です。nobody を they で受けるのは、ふつうの書き方です。" },
-      { t: "The thought that they were pretending not to notice made me to feel even more embarrassed,", bad: 1, k: "goho", fix: "make＋人の後ろは、to の付かない原形です。「人に〜させる」の force や cause は to do を取りますが、make は取りません。", right: "The thought that they were pretending not to notice made me feel even more embarrassed," },
+      { t: "The thought that they were pretending not to notice only made me to feel more embarrassed,", bad: 1, k: "goho", fix: "make＋人の後ろは、to の付かない原形です。「人に〜させる」の force や cause は to do を取りますが、make は取りません。only は、ここでは「かえって」に当たります。", right: "The thought that they were pretending not to notice only made me feel more embarrassed," },
       { t: "so I coughed to cover it up.", why: "cover 〜 up は「（気持ちや失敗を）隠す」です。it は、恥ずかしいと感じたことを受けています。おなかの音のことと取っても、文は通ります。" } ] },
     models: [
       ["英訳例 1", "The exam had started, and the classroom was completely silent. Then, of all the stomachs in the room, it was mine that growled. No one looked up, but they must have heard it. When I realized that they were all kindly pretending not to notice, I felt even more embarrassed, and I coughed to cover it up."],
@@ -151,12 +151,12 @@ EIGO.waei.push(
       ["ぐうと鳴った", "主語は my stomach。growled、rumbled、made a loud noise。I を主語にするなら I heard my stomach growl", "esubj", "imi"],
       ["聞こえなかったはずはない", "過去のことを強く推し量る。must have heard it、I was sure that everyone had heard it、can’t have missed it など", "etense", "bunpo"],
       ["みんなが気づかないふりをしてくれている", "pretend not to notice、pretend that they hadn’t noticed。「してくれている」は kindly、to be nice などで出すか、文のつながりで伝われば、足さなくてもよい", "furi", "goho"],
-      ["かえって恥ずかしくなり", "even more、all the more で「かえって」を出す。気持ちを感じる人は embarrassed、そうさせる物事は embarrassing", "kaette", "goho"],
+      ["かえって恥ずかしくなり", "even more、all the more、only made me more 〜 などで「かえって」を出す。気持ちを感じる人は embarrassed、そうさせる物事は embarrassing", "kaette", "goho"],
       ["せきをしてごまかした", "「隠すためにせきをした」。coughed to cover it up、tried to hide it by coughing。lie や cheat は、うそやずるの意味になる", "gomakasu", "imi"] ] }
 );
 
 EIGO.jiyu.push(
-  { id: "k-kimekata", title: "多数決か、話し合いか", topic: "2 つの主張から選ぶ", lv: 3, min: 20,
+  { id: "k-kimekata", title: "多数決か、話し合いか", topic: "2 つの主張から選ぶ", lv: 3, min: 25,
     task: "次の (A) と (B) のどちらか 1 つを選び、それを支持する意見を、80〜100 語の英語で書きましょう。選ばなかったほうの言い分にも、必ず触れること。",
     ask: "When people in a group have different opinions, (A) they should take a vote and go with the majority, or (B) they should keep talking until everyone can agree. Which do you support, and why?",
     fields: [["", "自分の答案", 80, 100]],
@@ -167,7 +167,7 @@ EIGO.jiyu.push(
         { t: "話し合いを続ける → 時間はかかる → でも、全員が納得すれば、決めた後によく動く → 多数決で決めた旅行が、とても楽しかった話", k: "suji", why: "例が (A) の実例になっています。話し合って決めた後に、みんながどう動いたかを書きます。" },
         { t: "話し合いを続ける → 時間はかかる → でも、友だちと話すのは楽しい → 昼休みに、いつも友だちと話している話", k: "suji", why: "理由と例が、おしゃべりの楽しさに移っています。問われているのは、意見が分かれたときの決め方です。" } ] },
       { q: "今度は (A) を選んだとします。「多数決では、少ないほうの意見が無視される」という言い分への答えになっているのはどれですか。", opts: [
-        { t: "投票の前に、全員が意見を言う時間を取れば、少ないほうの意見も聞いてから決められる。", ok: 1, why: "「無視される」に、無視しないやり方を出して答えています。(A) の立場も変わっていません。" },
+        { t: "投票の前に全員が話せば、少ないほうの意見も聞いて決められる。", ok: 1, why: "「無視される」に、無視しないやり方を出して答えています。(A) の立場も変わっていません。" },
         { t: "たしかに、少ないほうの意見は無視されるので、投票はしないほうがよい。", k: "suji", why: "相手の言い分に賛成して終わり、(A) を支持できなくなっています。" },
         { t: "投票は手を上げるだけなので、だれにでもすぐにできる。", k: "suji", why: "投票のよい点ですが、「無視される」には答えていません。別の理由として使うなら、ほかの所に書きます。" },
         { t: "四十人の組なら、少ないほうは、多くても十九人だ。", k: "suji", why: "人数を言っただけです。その人たちの意見をどうするのかが、わからないままです。" } ] } ],
@@ -177,11 +177,11 @@ EIGO.jiyu.push(
         { en: "For example", k: "imi", why: "「たとえば」と、実例を出す語です。よく働くことは、時間がかかることの実例ではありません。" },
         { en: "As a result", k: "imi", why: "Therefore と同じく、結果を表します。「時間がかかる結果、よく働く」となり、理由と結果が合いません。" },
         { en: "In other words", k: "imi", why: "「言いかえると」という意味です。前と後ろは、同じ内容ではありません。" } ] },
-      { q: "この例の後に 1 文を足して、「(B) 話し合いを続けるほうがよい」という意見に戻します。どの文を足しますか。", line: "Our class talked for three days before we chose a play for the school festival. When we began to build the stage, all of us came to help.", opts: [
-        { en: "Because nobody felt ignored, everybody was willing to work.", ok: 1, why: "全員が手伝いに来たわけを、話し合ったこと（だれも無視されたと感じなかった）と結び付け、意見に戻っています。" },
-        { en: "The play was about a ghost who lived in an old theater.", k: "suji", why: "劇の中身に、話が移っています。決め方のよさとは関係がありません。" },
-        { en: "That is why we should choose a play more quickly next time.", k: "suji", why: "早く決めたほうがよいという、(A) に近い意見になっています。全員が来たという例とも合いません。" },
-        { en: "The stage was much larger than the one we built last year.", k: "suji", why: "舞台の大きさの話です。話し合って決めたことが、どう役に立ったのかがわかりません。" } ] } ],
+      { q: "（　）に入れて、前の文の内容を正しくまとめて受けるのはどれですか。", line: "Last year, instead of voting, my class talked for three days and combined two ideas for a play. (　　) made everyone willing to help.", opts: [
+        { en: "This way of deciding", ok: 1, why: "三日話し合って案を 1 つにしたことを、「この決め方」とまとめています。例が、決め方のよさにつながります。" },
+        { en: "This difference of opinion", k: "imi", why: "「この意見のちがい」です。前の文は、ちがいがあったことではなく、それを話し合ってまとめたことを言っています。" },
+        { en: "This vote", k: "imi", why: "「この投票」です。instead of voting（投票をしないで）と書いてあるので、受ける投票がありません。" },
+        { en: "These reasons", k: "imi", why: "「これらの理由」です。前の文に書いてあるのは、したことだけで、理由は並んでいません。" } ] } ],
     weak: { q: "(A) を選んだ答案例です（語数は決まりより短くしてあります）。(A) という意見を、かえって弱くしている行が 1 つあります。その行を選んでください。", lines: [
       { t: "I support (A).", why: "どちらを選んだかを、最初にはっきり言っています。" },
       { t: "If everyone has to agree, one person can stop the whole group.", why: "(B) のやり方で困ることを出し、(A) を選ぶ理由にしています。" },

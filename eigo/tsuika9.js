@@ -24,7 +24,7 @@ EIGO.waei.push(
       { t: "Every house has a smell of its own, but the people who live there do not notice it.", why: "every の後ろは単数なので has です。of its own は「それだけの」で、その家だけのものだと言っています。" },
       { t: "One night, I came home after being away during about ten days.", bad: 1, k: "goho", fix: "「十日ほど」と長さを言うときは for です。during の後ろには、during the summer や during my trip のように、いつの間のことかを示す語が来ます。", right: "One night, I came home after being away for about ten days." },
       { t: "When I opened the front door, the house smelled like old books.", why: "においを出しているのは家なので、主語は the house です。smell は受け身にせずに使います。" },
-      { t: "I thought that I had come to the wrong house,", why: "wrong は「まちがったほうの」です。来たのは思うより前なので、had come としています。" },
+      { t: "I thought that I might have come to the wrong house,", why: "wrong は「まちがったほうの」です。「まちがえたのか」と疑っているだけなので might を使い、来たのは思うより前なので have come としています。" },
       { t: "and before I knew it, I was checking the name on the door.", why: "before I knew it は「気がつくともう」で、「つい」に当たります。表札は、戸に付いた名前と考えて書いています。" } ] },
     models: [
       ["英訳例 1", "Every house has a smell of its own, but the people who live there do not notice it. One night, when I came home after being away for about ten days and opened the front door, the house smelled like old books. Wondering if I had come to the wrong house, I found myself checking the name on the door."],
@@ -38,7 +38,7 @@ EIGO.waei.push(
       ["つい", "「考えるより先に」。without thinking、before I knew it、couldn’t help 〜ing、found myself 〜ing など", "tsui", "imi"],
       ["表札を確かめた", "語を知らなければ、「戸の名前を見た」と考える。checked the name on the door、looked at the nameplate など。by the door や on the gate でもよい", "hyosatsu", "imi"] ] },
 
-  { id: "k-annai", title: "教えてしまった道", topic: "和文英訳", lv: 3, min: 15, syn: ["主語なし", "文末のぼかし", "時制・仮定"],
+  { id: "k-annai", title: "教えてしまった道", topic: "和文英訳", lv: 3, min: 18, syn: ["主語なし", "文末のぼかし", "時制・仮定"],
     ja: "道をたずねられ、自信たっぷりに教えてしまってから、まちがいに気づくことがある。追いかけようにも、相手の姿はもう見えない。あの人は私の言葉を信じて、今もちがう方角へ歩いているのではないか。わからないと正直に言えばよかったと、その日は一日、悔やむことになる。",
     sv: { q: "1 文目の「道をたずねられ」を英文にします。動詞の後ろに for directions（道を教えてほしいと）を置くとき、主語と動詞の組として正しいのはどれですか。", opts: [
       { sv: ["I", "am asked"], ok: 1, why: "ask＋人＋for 〜 は「人に〜を求める」です。求められた「私」を主語にして、受け身にします。Someone asks me for directions. と、たずねる人を主語にしても正しい英文です。" },
@@ -47,7 +47,7 @@ EIGO.waei.push(
       { sv: ["the way", "is asked"], k: "bunpo", c: "esubj", why: "ask 〜 for directions の「〜」に来るのは人です。受け身の主語も人になります。「道を」につられて、道を主語にした形です。" } ] },
     iikae: [
       { q: "「自信たっぷりに教えてしまってから、まちがいに気づく」を、英語にしやすい日本語に言いかえます。意味が変わらないのはどれですか。", opts: [
-        { t: "自信を持って教え、もう直せなくなってから、まちがいだとわかる", ok: 1, why: "この「てしまう」は、したことを元に戻せない気持ちを表します。英語にそのまま当たる語はないので、only after 〜（〜した後になって初めて）や too late（もう遅い）などで出します。" },
+        { t: "自信を持って教え終えた後で、まちがいだとわかる", ok: 1, why: "この「てしまう」は、したことを元に戻せない気持ちを表します。英語にそのまま当たる語はないので、only after 〜（〜した後になって初めて）や too late（もう遅い）などで出します。" },
         { t: "自信を持って教え始めるが、最後まで言わないうちに、まちがいだとわかる", k: "imi", why: "before I finish の意味です。それなら、その場で言い直せます。「教えてしまってから」なので、教え終わっています。" },
         { t: "まちがいだと知っているのに、自信があるふりをして教える", k: "imi", why: "うそを教えた話になります。まちがいに気づくのは、教えた後です。" },
         { t: "教えた道が正しかったのに、まちがいだったと思いこむ", k: "imi", why: "「気づく」は、本当のことがわかるという意味です。教えた道は、本当にまちがっていました。" } ] },
@@ -98,7 +98,7 @@ EIGO.waei.push(
       { t: "if there were no deadlines to meet.", why: "締め切りは実際にはあるので、事実と違う仮定として were にしています。meet a deadline は「締め切りに間に合わせる」です。" },
       { t: "And yet I have never once finished a job", why: "今までの経験の話なので現在完了です。never once は「ただの一度も〜ない」です。" },
       { t: "that I took on after being told that there was no hurry.", why: "that が受ける a job は took on（引き受けた）の目的語です。「私」は言われた側なので、being told と受け身にしています。" },
-      { t: "What seems to take away our freedom may actually be what keeps us moving forward.", why: "What から freedom までが主語です。may be の後ろにも what の節を置いて、「〜もの」を 2 つ並べています。" } ] },
+      { t: "The very things that seem to limit our freedom may actually be helping us to move forward.", why: "The very things から freedom までが主語です。things が複数なので、seem に s は付きません。very は「まさにその」で、actually とともに「かえって」の気持ちを出しています。" } ] },
     models: [
       ["英訳例 1", "I sometimes think about how much better my work would be if only there were no deadlines. And yet I have never once finished a job that I took on after being told, “Any time will do.” What seems to take away our freedom may actually be what keeps us moving forward."],
       ["英訳例 2", "“Without deadlines, I could do such wonderful work,” I tell myself from time to time. But of all the jobs I have accepted because I was told there was no hurry, I have not finished a single one. Perhaps the very things that appear to limit our freedom are, in fact, helping us to move forward."]],

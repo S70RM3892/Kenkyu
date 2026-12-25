@@ -16,8 +16,8 @@ EIGO.wayaku.push(
       { sv: ["hundreds of people", "have never met"], c: "attach", why: "who の節の中で people を説明する動詞です。ここを主節にすると「何百人もの人は会ったことがない」が結論になります。" } ] },
     link: { name: "かかり先", q: "on where the path ought to have been laid は、どの語につながりますか。", opts: [
       { en: "a verdict", ok: 1, why: "reached … never met は、コンマ 2 つにはさまれた割り込みです。外すと a verdict on where … とつながり、「どこに〜かについての評決」になります。" },
-      { en: "met", c: "order", why: "「道を通すべきだった場所で会ったことがない」となります。met の後ろのコンマで、割り込みはもう閉じています。" },
-      { en: "cuts", c: "attach", why: "「道を通すべきだった場所の上を横切る」となります。cuts のある that 節は the bus stop で終わり、その後ろから主節の is が始まっています。" },
+      { en: "met", c: "order", why: "「where 以下の場所で会ったことがない」となります。met の後ろのコンマで、割り込みはもう閉じています。" },
+      { en: "cuts", c: "attach", why: "「where 以下の場所の上を横切る」となります。cuts のある that 節は the bus stop で終わり、その後ろから主節の is が始まっています。" },
       { en: "an act of disobedience", c: "comp", why: "less A than B の A の部分で、than の前で終わっています。on 以下は、than の後ろの B の側にあります。" } ] },
     mean: { name: "語義", q: "a verdict … on where the path ought to have been laid とは、ここではどういうことですか。", opts: [
       { t: "「道はここに通すべきだった」という、歩く人たちの判断", ok: 1, why: "verdict は裁判の評決を、人々の判断にたとえた語です。by の後ろの hundreds of people が判断した人で、ought to have been laid は「通すべきだったのに、そうしなかった」を表します。" },
@@ -28,15 +28,15 @@ EIGO.wayaku.push(
       { t: "いま、門からバス停まで芝生を突っ切っている細い茶色の線は、", c: "subj", why: "that now cuts … the bus stop を line の説明として訳した、正しい訳です。cuts を主節の動詞と読むと、後ろの is とつながりません。" },
       { t: "1 つの評決というよりも、決まりに背くふるまいである。", bad: 1, c: "comp", fix: "less A than B は「A というよりも B」で、言いたいのは than の後ろの B です。A が決まりに背くふるまい、B が評決です。ずれた訳では、筆者が歩いた人を責めていることになり、この道を「無料の助言」と受け取る後ろの内容と合いません。", right: "決まりに背くふるまいというよりも、1 つの評決である。" },
       { t: "それは、道をどこに通すべきだったのかについて、", c: "mood", why: "on where … を「どこに〜かについて（の評決）」と受け、ought to have been laid を「通すべきだった」と訳しています。「通っているはずだ」と推量に読むと、設計への注文だという意味が消えます。" },
-      { t: "一度も会ったことのない何百人もの人が、", c: "natural", why: "by hundreds of people を「何百人もの人が」と主語にした、正しい訳です。「何百人もの人によって到達された」と受け身のまま訳すと、だれが何をしたのかが伝わりにくくなります。" },
+      { t: "互いに一度も会ったことのない何百人もの人が、", c: "natural", why: "by hundreds of people を「何百人もの人が」と主語にした、正しい訳です。「何百人もの人によって到達された」と受け身のまま訳すと、だれが何をしたのかが伝わりにくくなります。" },
       { t: "黙ったまま下したものである。", c: "word", why: "reach a verdict は「評決を下す」です。reached を「着いた」と読むと、人々が黙って目的地に着いたという話になります。" } ] },
-    model: "いま、門からバス停まで芝生を突っ切っている細い茶色の線は、決まりに背くふるまいというよりも、道をどこに通すべきだったのかについて、一度も会ったことのない何百人もの人が黙ったまま下した評決なのである。",
+    model: "いま、門からバス停まで芝生を突っ切っている細い茶色の線は、決まりに背くふるまいというよりも、道をどこに通すべきだったのかについて、互いに一度も会ったことのない何百人もの人が黙ったまま下した評決なのである。",
     parts: [
       ["The narrow brown line … is", "主節は「その細い茶色の線は…である」", "subj"],
       ["that now cuts across the lawn from the gate to the bus stop", "「いま、門からバス停まで芝生を突っ切っている」（線の説明）", "attach"],
       ["less an act of disobedience than a verdict", "「決まりに背くふるまいというよりも、評決」", "comp"],
       ["a verdict, reached in silence", "「黙ったまま下された評決（判断）」。reach は「下す」", "word"],
-      ["by hundreds of people who have never met", "「一度も会ったことのない何百人もの人が」と、判断した人を主語にして開く。「〜人によって下された」でも意味は合う", "natural"],
+      ["by hundreds of people who have never met", "「（互いに）一度も会ったことのない何百人もの人が」と、判断した人を主語にして開く。「〜人によって下された」でも意味は合う", "natural"],
       ["on where the path", "on 以下は割り込みを飛びこえて a verdict につなぐ。「どこに〜かについての評決」", "order"],
       ["ought to have been laid", "「（道を）通すべきだった」と、そうならなかったことを出す", "mood"] ] },
 
@@ -57,17 +57,17 @@ EIGO.wayaku.push(
       { en: "if all of the hundreds of days have turned out wet", c: "idiom", why: "at all を「全部」と読んだ形です。at all は「そもそも、少しでも」という熟語で、日数の全部を表しません。" },
       { en: "if the forecaster deals in chances at all", c: "attach", why: "deals in chances は who の節の中で、forecaster を説明しています。予報官が確率を扱うことは前提なので、「そもそも扱うとしても」と弱める理由がありません。" } ] },
     mean: { name: "指示内容", q: "hundreds of such days の such days は、どんな日ですか。", opts: [
-      { t: "雨の確率が 30% と予報された日", ok: 1, why: "前の it gave a thirty percent chance of rain を受けます。そういう日を何百日も集め、雨になった日が 10 日に 3 日に近いかどうかを調べる、という流れに合います。" },
+      { t: "雨の確率が 30% と予報された日", ok: 1, why: "前の it gave a thirty percent chance of rain を受けます。そういう日を何百日も集め、雨になった日の数を 10 日に 3 日と比べる、という流れに合います。" },
       { t: "実際に雨が降った日", c: "refer", why: "雨が降った日だけを集めると、全部が雨の日になります。「何日が雨になったか」を数える意味がありません。" },
       { t: "雨は降らず、一日じゅう晴れると予報された日", c: "neg", why: "前の文は had never claimed that the day would be dry です。「降らない」と言った予報は出てきません。never を落とした読みです。" },
       { t: "予報官が、前の日に出した予報の誤りを認めた日", c: "word", why: "a confession of uncertainty は「確かではないと認めること」で、誤りを認めることではありません。10 日に 3 日と比べる理由も説明できません。" } ] },
     slip: { lines: [
       { t: "雨が降ったから予報は外れだったと言うのは、", c: "subj", why: "To say … rain fell を主語として「〜と言うのは」と受け、it を「予報」と出した、正しい訳です。「予報は外れた」で文を切ると、筆者がそう考えていることになります。" },
-      { t: "約束を、確かではないと打ち明ける言葉と取り違えることである。", bad: 1, c: "idiom", fix: "mistake A for B は「A を B と取り違える」です。A は a confession of uncertainty（確かではないと認める言葉）、B は a promise です。予報は 30% としか言っていません。ずれた訳では、予報が初めから約束をしていたことになります。", right: "確かではないと打ち明ける言葉を、約束と取り違えることである。" },
+      { t: "確かではないと打ち明ける言葉を、約束と取り違えることである。", c: "idiom", why: "mistake A for B は「A を B と取り違える」です。A は a confession of uncertainty、B は a promise です。向きを逆に訳すと、予報が初めから約束をしていたことになります。" },
       { t: "そして、確率を扱う予報官に誤りの責任があると示せるのは、仮に示せるとしても、", c: "ellip", why: "if at all を「仮に示せるとしても」と補った、正しい訳です。「もしすべてなら」と 1 語ずつ訳すと、何の条件なのかがわかりません。" },
       { t: "そういう日を何百日も集め、", c: "refer", why: "such days は「30% と予報された日」です。over は「〜にわたって」で、何百日分をまとめて見ることを表します。" },
       { t: "そのうち何日が雨になったかを数えて、", c: "coord", why: "by の後ろに counting と finding が並んでいます。数えることと、答えを知ることが、続けてする 2 つの作業です。" },
-      { t: "答えが 10 日に 3 日とはかけ離れているとわかったときだけである。", c: "word", why: "a long way from は、ここでは道のりではなく、数の開きを表します。「遠い道のり」と訳すと、3 日という数とつながりません。" } ] },
+      { t: "答えが 10 日に 3 日よりずっと少ないとわかったときだけである。", bad: 1, c: "comp", fix: "a long way from three in ten は「10 日に 3 日から大きく離れている」で、多いほうも少ないほうも入ります。30% と予報した日の 10 日に 8 日が雨になっても、予報官の誤りです。ずれた訳では、雨が多すぎた場合が抜けます。", right: "答えが 10 日に 3 日とはかけ離れているとわかったときだけである。" } ] },
     model: "雨が降ったから予報は外れだったと言うのは、確かではないと打ち明ける言葉を、約束と取り違えることである。そして、確率を扱う予報官に誤りの責任があると示せるのは、仮に示せるとしても、そういう日を何百日も集め、そのうち何日が雨になったかを数えて、答えが 10 日に 3 日とはかけ離れているとわかったときだけである。",
     parts: [
       ["To say that it was wrong because rain fell is", "「雨が降ったから予報は外れだったと言うことは、〜することだ」。it は予報", "subj"],
@@ -82,8 +82,8 @@ EIGO.wayaku.push(
   { id: "chizu", title: "真ん中の青い点", topic: "地図と道具", lv: 3, min: 18, syn: ["倒置", "相関", "関係詞", "同格", "挿入", "名詞節", "並列", "語義・比喩"],
     pre: "My father kept in the car a road map so old that it had worn through at the folds. Before you could use it you had to find yourself on it, and the search, which was not always short, taught you a good deal about the country you were crossing. The map on my phone makes no such demand. It knows where I am before I do.",
     u: "So accustomed have we become to maps that place each of us, a small blue dot, at the center of the world that we forget how recently finding our own position meant looking up from the page, comparing the shape of a hill with the lines that stood for it, and being ready to admit that we were lost.",
-    post: "I would not go back; I have missed too many trains for that. But on my father's map I was one small thing in a landscape that had no particular interest in me, and every journey began with that modest discovery. On the screen it is the landscape that moves while I stay where I am, and it is hard not to come away with the impression that the whole country has been unrolled for my convenience.",
-    gloss: [["fold", "折り目"], ["landscape", "風景、土地"], ["unroll", "（巻いた物を）広げる"]],
+    post: "I would not go back; I have been lost too often for that. But on my father's map I was one small thing in a landscape that had no particular interest in me, and every journey began with that modest discovery. On the screen it is the landscape that moves while I stay where I am, and it is hard not to come away with the impression that the whole country has been unrolled for my convenience.",
+    gloss: [["fold", "折り目"], ["unroll", "（巻いた物を）広げる"]],
     marks: [["動詞", "have"], ["主語", "we"], ["動詞", "become"]],
     bone: { q: "主節の主語と動詞はどれですか。", opts: [
       { sv: ["we", "have … become"], ok: 1, why: "So accustomed が文の頭に出たので、have we become と疑問文の語順になっています。もとの語順は We have become so accustomed to maps … that … です。" },
@@ -96,10 +96,10 @@ EIGO.wayaku.push(
       { en: "maps", c: "coord", why: "maps を説明するのは、直後の that place … です。that we forget … も maps の説明だとすると、forget の目的語が how recently … と maps の 2 つになってしまいます。" },
       { en: "a small blue dot", c: "order", why: "a small blue dot はコンマではさまれた割り込みで、dot の後ろで閉じています。後ろの that 節とはつながりません。" } ] },
     mean: { name: "語義", q: "how recently finding our own position meant … から、わかることはどれですか。", opts: [
-      { t: "少し前まで、居場所を知るには、顔を上げて山と見比べることなどが必要だった。", ok: 1, why: "how recently は「どれほど最近のことか」です。meant は過去形なので、いまはそうではありません。「ついこのあいだまで〜だった」と開けます。" },
-      { t: "最近になって、顔を上げて山と見比べる人が増えてきた。", c: "refer", why: "いまの私たちが慣れているのは、自分が真ん中に出る地図のほうです。山と見比べることは、忘れられている昔のやり方です。" },
+      { t: "少し前まで、居場所を知るには、自分で地図と景色を照らし合わせることが必要だった。", ok: 1, why: "how recently は「どれほど最近のことか」です。meant は過去形なので、いまはそうではありません。「ついこのあいだまで〜だった」と開けます。" },
+      { t: "最近になって、自分で地図と景色を照らし合わせる人が増えてきた。", c: "refer", why: "いまの私たちが慣れているのは、自分が真ん中に出る地図のほうです。景色と照らし合わせることは、忘れられている昔のやり方です。" },
       { t: "昔は、いまよりも速く、自分の居場所を見つけることができた。", c: "word", why: "recently を、quickly のような速さの語と読んだ訳です。recently は「最近」で、時期を表します。" },
-      { t: "いまでも、自分の居場所を正しく知るには、顔を上げて山と見比べるほかに方法がない。", c: "mood", why: "過去形の meant を、いまのことと読んだ訳です。電話の地図は、使う人より先に居場所を知っています。" } ] },
+      { t: "いまでも、居場所を知るには、自分で地図と景色を照らし合わせるほかに方法がない。", c: "mood", why: "過去形の meant を、いまのことと読んだ訳です。電話の地図は、使う人より先に居場所を知っています。" } ] },
     slip: { lines: [
       { t: "私たちは、一人ひとりが小さな青い点となって世界の真ん中に置かれる地図に、すっかり慣れてしまった。", c: "order", why: "So accustomed have we become を、もとの語順に戻した、正しい訳です。疑問文と読んで「慣れただろうか」と訳すと、that 以下とつながりません。" },
       { t: "そのため、ついこのあいだまで、自分の居場所を知るとは次のようなことだったのを、忘れている。", c: "attach", why: "that we forget を So の結果として「そのため」と受けた、正しい訳です。the world にかけると「私たちが忘れている世界」になり、how recently 以下が余ります。" },
@@ -114,7 +114,7 @@ EIGO.wayaku.push(
       ["we forget how recently", "「〜だったのがどれほど最近のことかを忘れている」「ついこのあいだまで〜だったのを忘れている」", "natural"],
       ["finding our own position meant", "how recently の節の主語は finding our own position。「自分の居場所を知るとは、〜することだった」", "subj"],
       ["looking up from the page", "「紙面から顔を上げる」", "word"],
-      ["comparing the shape of a hill with the lines that stood for it", "「山の形を、それを表す線と見比べる」。stand for は「表す」", "idiom"],
+      ["comparing the shape of a hill with the lines that stood for it", "「山の形を、それを表す線（等高線）と見比べる」。stand for は「表す」", "idiom"],
       ["looking up … comparing … and being ready to admit that we were lost", "meant の目的語を 3 つ並べる。「顔を上げ、見比べ、道に迷ったと認める覚悟をすること」", "coord"] ] },
 
   { id: "tsubame", title: "ツバメは冬、どこにいるのか", topic: "科学の歴史", lv: 4, min: 22, syn: ["同格", "挿入", "長い主語", "比較", "指示内容", "後置修飾", "関係詞", "語義・比喩"],
@@ -124,15 +124,15 @@ EIGO.wayaku.push(
     gloss: [["swallow", "ツバメ"], ["solemnly", "まじめくさって"], ["ounce", "オンス（約 28 グラム）"], ["barn", "納屋"], ["reed", "アシ（水辺の草）"]],
     marks: [["主語", "The notion"], ["動詞", "strikes"]],
     bone: { q: "主節の主語と動詞はどれですか。", opts: [
-      { sv: ["The notion", "strikes"], ok: 1, why: "solemnly … centuries は割り込み、that swallows … the ice は notion の中身です。両方を外すと The notion strikes us as absurd が残ります。" },
+      { sv: ["The notion", "strikes"], ok: 1, why: "間にはさまる solemnly … centuries と that swallows … the ice を外すと、The notion strikes us as absurd が残ります。" },
       { sv: ["scholars", "repeated"], c: "order", why: "repeated は過去分詞で、by scholars は「学者によって」です。コンマではさまれた割り込みの中なので、主節になりません。" },
-      { sv: ["swallows", "passed"], c: "subj", why: "notion の中身を表す that 節の中です。ここを主節にすると「ツバメは泥の中で冬を過ごした」が事実として書かれていることになります。" },
+      { sv: ["swallows", "passed"], c: "subj", why: "that swallows … の節の中の主語と動詞です。ここを主節にすると「ツバメは泥の中で冬を過ごした」が事実として書かれていることになります。" },
       { sv: ["we", "have been told"], c: "attach", why: "because の節の中の主語と動詞です。ここを主節にすると、何がばかげて思えるのかが訳に出ません。" } ] },
-    link: { name: "かかり先", q: "コロンの後ろの that a bird … は、どの語の中身を説明していますか。", opts: [
-      { en: "the truth", ok: 1, why: "which is … to believe は the truth の説明です。その後のコロンで、the truth の中身を「〜ということ」と言いかえています。" },
-      { en: "The notion", c: "refer", why: "The notion の中身は、前の that swallows … the ice です。学者たちが唱えたのは泥の中で眠るという考えで、砂漠や海を渡るという話ではありません。" },
-      { en: "the two", c: "comp", why: "the two は、比べている 2 つを合わせた言い方です。that 節が説明しているのは、そのうちの片方だけです。" },
-      { en: "the ice", c: "attach", why: "関係代名詞の that と読んだ形です。that の後ろは a bird … crosses a desert and a sea と、主語も目的語もそろっていて、名詞の抜けた所がありません。" } ] },
+    link: { name: "かかり先", q: "that swallows passed the winter … the ice は、どの語につながりますか。", opts: [
+      { en: "The notion", ok: 1, why: "solemnly … centuries は、2 つのコンマで閉じた割り込みです。外すと The notion that swallows passed … とつながり、that 節は notion の中身（〜という考え）になります。" },
+      { en: "two centuries", c: "attach", why: "直前の語に飛びついた読みです。「ツバメが冬を過ごした 2 世紀」となりますが、centuries の後ろのコンマで、割り込みはもう閉じています。" },
+      { en: "scholars", c: "order", why: "「ツバメが冬を過ごした学者」となり、意味が通りません。that の後ろは主語も目的語もそろっていて、scholars が入る所もありません。" },
+      { en: "strikes", c: "subj", why: "that 節を strikes の主語と読んだ形です。主語は文の初めの The notion なので、この読みでは The notion の行き場がなくなります。" } ] },
     mean: { name: "指示内容", q: "the harder of the two to believe の the two は、何と何ですか。", opts: [
       { t: "泥の中で冬を過ごすという考えと、砂漠と海を渡るという事実", ok: 1, why: "主節の The notion と、because の後ろの the truth です。the＋比較級＋of the two は「2 つのうち、より〜なほう」で、筆者は、事実のほうが信じにくいと言っています。" },
       { t: "砂漠を渡ることと、海を渡ること", c: "refer", why: "a desert and a sea は the two より後ろに出てくる語です。どちらも the truth の中身の一部で、2 つを比べてはいません。" },

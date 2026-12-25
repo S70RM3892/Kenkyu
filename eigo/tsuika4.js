@@ -34,11 +34,11 @@ EIGO.jiyu.push(
         { t: "どうして名前を覚えられないのか。", k: "suji", why: "理由を聞く問いです。Only once. は回数なので、理由の答えとして始められません。" },
         { t: "このクラスには、何人いるのか。", k: "suji", why: "人数は後ろに出てきますが、問いへの答えは、すぐ後の Only once. です。人数の問いには「1 回だけ」と答えられません。" },
         { t: "いつ、このクラスに入ったのか。", k: "suji", why: "時を聞く問いです。Oliver は、もう「1 週間いる」と言っています。" } ] },
-      { q: "(3) に入る内容として、前の問いにも、後の Oliver の言葉にもつながるのはどれですか。", opts: [
-        { t: "正直にあやまって、もう一度聞けばいい。", ok: 1, why: "話している途中でどうするかに答えています。「覚えているふりをするより、ずっといい」という Oliver の言葉にもつながります。" },
-        { t: "覚えているような顔をして、話を続ければいい。", k: "suji", why: "それが pretending to remember（覚えているふり）です。Oliver の「そのほうが、ふりをするよりずっといい」と合いません。" },
-        { t: "次の日までに、もう一度全部覚えてくればいい。", k: "suji", why: "Oliver は、話している途中で忘れたときのことを聞いています。その場でどうするかがわかりません。" },
-        { t: "クラスの人と、もっとたくさん話せばいい。", k: "suji", why: "名前を覚えるための助言で、(2) の話に戻っています。忘れてしまったときの答えになりません。" } ] } ],
+      { q: "(2) に入る内容として、前の問いにも、後の Oliver の言葉にもつながるのはどれですか。", opts: [
+        { t: "話しかけるたびに、相手の名前を呼ぶようにした。", ok: 1, why: "What did you do? に、自分がしたことで答えています。すぐにまねができるので、「やさしそうだ。今日やってみる」にもつながります。" },
+        { t: "ひと月ほどたつと、しぜんに全員を覚えていた。", k: "suji", why: "どうなったかだけで、何をしたかがありません。Oliver は、今日やってみることを決められません。" },
+        { t: "担任の先生が、全員に名札を付けさせてくれた。", k: "suji", why: "先生がしたことです。Yui がしたことの答えにならず、Oliver が自分で今日やってみることもできません。" },
+        { t: "一人ずつ家をたずねて、長い時間話を聞いた。", k: "suji", why: "自分がしたことですが、四十人近くの家を回るのはたいへんです。後の「やさしそうだ。今日やってみる」と合いません。" } ] } ],
     tsunagi: [
       { q: "(2) の途中の文です。「1 週間たったころには覚えていた」という意味になるように、（　）に入れるのはどれですか。", line: "I said “Good morning, Haruka” instead of just “Good morning.” (　　), I knew almost everyone’s name.", opts: [
         { en: "After a week", ok: 1, why: "「1 週間たつと」です。続けたことと、その結果が、時の順につながります。" },
@@ -73,7 +73,7 @@ EIGO.jiyu.push(
       ["語数が決まりに入っている", "(1) は 5〜15 語、(2) は 25〜40 語、(3) は 12〜24 語。短縮形は 1 語と数える", "gosu", "suji"] ] },
 
   { id: "k-hako", title: "箱の中の店番", topic: "場面に合わせて説明する", lv: 2, min: 20,
-    task: "次の問いに、80〜100 語の英語で答えましょう。相手に英語は通じるものとします。machine と button の 2 語は使わず、ほかの言葉で言いかえること。",
+    task: "次の問いに、80〜100 語の英語で答えましょう。相手に英語は通じ、今のお金も渡してあるものとします。machine と button の 2 語は使わず、ほかの言葉で言いかえること。",
     ask: "Imagine that a person from Japan 300 years ago has come to our time. This person sees a vending machine in front of a station and asks you, “What is this big box? I can see bottles behind the glass, but nobody is here to sell them. How can I buy one?” Write your answer to this person. Explain what the box is for, how to buy a drink step by step, and one way in which the box is more convenient than a shop with a shopkeeper.",
     fields: [["", "自分の答案", 80, 100]],
     suji: [
@@ -93,11 +93,11 @@ EIGO.jiyu.push(
         { en: "For the first time", k: "imi", why: "「初めて」という意味です。それまでにしたことがない、という話になります。" },
         { en: "At last", k: "imi", why: "「やっと、ついに」という意味です。待っていたことが起きたときに使います。" },
         { en: "In the end", k: "imi", why: "「結局、最後には」という意味です。1 つ目の手順には使えません。" } ] },
-      { q: "「店の人がいる店とくらべて便利な点」を書きます。前の文に続けるのはどれですか。", line: "A shopkeeper has to go home and sleep.", opts: [
-        { en: "This box works all night, so you can buy a drink even at midnight.", ok: 1, why: "店の人は眠る、箱は一晩じゅう動く、とくらべ、だから夜中でも買える、と便利な点を言っています。" },
+      { q: "「店の人がいる店とくらべて便利な点」を書きます。前の文に続けるのはどれですか。", line: "A shopkeeper has to close the shop and sleep.", opts: [
+        { en: "This box works all night, so you do not have to wait until morning.", ok: 1, why: "店の人は眠る、箱は一晩じゅう動く、とくらべ、だから朝まで待たなくてよい、と便利な点を言っています。" },
         { en: "This box is a little taller than I am, and it is painted blue.", k: "suji", why: "大きさと色の説明です。店の人がいる店とくらべた、便利な点ではありません。" },
         { en: "A shopkeeper can also tell you which drink tastes good.", k: "suji", why: "店の人がいる店のほうの、よい点です。箱の便利な点になっていません。" },
-        { en: "You should go home and sleep, too, if you are tired.", k: "suji", why: "相手の体の話に移っています。箱のことに戻っていません。" } ] } ],
+        { en: "You should get some sleep, too, if you are tired.", k: "suji", why: "相手の体の話に移っています。箱のことに戻っていません。" } ] } ],
     weak: { q: "答案例です（語数は決まりより短くしてあります）。言いたいことと違う意味になっている行が 1 つあります。その行を選んでください。", lines: [
       { t: "This is a box that sells drinks.", why: "a box を that sells drinks で説明し、machine を使わずに、何をする物かを言っています。" },
       { t: "First, put your money into this narrow opening.", why: "put の後ろに、物（your money）と場所（into this narrow opening）がそろっています。" },
@@ -105,7 +105,7 @@ EIGO.jiyu.push(
       { t: "The bottle will appear at the bottom, and you can take it out.", why: "押した後に何が起き、何をすればよいかがわかります。" },
       { t: "This box can buy a drink even at midnight.", bad: 1, k: "imi", c: "esubj", fix: "箱が、飲み物を買うことになります。「この箱は夜中でも飲み物が買える」の「この箱は」は話題です。買うのは人なので、you を主語にします。", right: "You can buy a drink from this box even at midnight." } ] },
     models: [
-      ["店の人とくらべる例", "This is a box that sells drinks. You can buy one even when there is no shopkeeper. First, put your money into this narrow opening. Then press the small square under the drink you want. The bottle will appear at the bottom, and you can take it out through this little door. If you put in too much money, the box will give you your change. A shopkeeper has to go home and sleep, but this box works all night. So even if you get thirsty at midnight, you can buy a cold drink here."],
+      ["店の人とくらべる例", "This is a box that sells drinks. You can buy one even when there is no shopkeeper. First, put your money into this narrow opening. Then press the small square under the drink you want. The bottle will appear at the bottom, and you can take it out through this little door. If you put in too much money, the box will give you your change. A shopkeeper has to close the shop and sleep, but this box works all night. So even if you get thirsty at midnight, you can buy a cold drink here."],
       ["小さな店にたとえる例", "Imagine a small shop that sells drinks and never closes. This box works just like that, but there is nobody inside. To buy a drink, you only need to do three things. First, drop some coins into the small hole on the right. Next, push the small square below the bottle you want. Finally, reach into the opening at the bottom, and your drink will be there. In an ordinary shop, you may have to wait while the shopkeeper is talking to another customer. Here, you can get your drink in a few seconds."]],
     parts: [
       ["何をする物かを言った", "a box that sells drinks など。便利さや見た目だけで終わらない。はじめの 2 文までに置くと、買い方の説明が伝わりやすい", "nanimono", "suji"],
@@ -117,7 +117,7 @@ EIGO.jiyu.push(
       ["put や drop の後ろに、物と場所がある", "put your money into … のように、「何を」と「どこに」を書く。put in your money の in（中へ）だけでもよい。別の動詞なら、その後ろの形を見直す", "everb", "goho"],
       ["語数が 80〜100 語に入っている", "短縮形は 1 語と数える", "gosu", "suji"] ] },
 
-  { id: "k-nayami", title: "人の悩み、自分の悩み", topic: "理由を説明する", lv: 3, min: 20,
+  { id: "k-nayami", title: "人の悩み、自分の悩み", topic: "理由を説明する", lv: 3, min: 25,
     task: "次の問いに、80〜100 語の英語で答えましょう。例には、友だちなど、ほかの人の問題と、自分の問題の両方を入れること。",
     ask: "People often find it easier to solve a friend’s problem than their own. Why do you think this is so? Explain your reason with an example from your own life.",
     fields: [["", "自分の答案", 80, 100]],
@@ -138,11 +138,11 @@ EIGO.jiyu.push(
         { en: "I was able to give her good advice, so I was not angry.", k: "imi", why: "「よい助言ができたので、怒っていなかった」となり、理由と結果が逆です。" },
         { en: "Because I was able to give her good advice, I was not angry.", k: "imi", why: "because の節に、結果のほうを入れています。「よい助言ができたから、怒っていなかった」となります。" },
         { en: "I was able to give her good advice, but I was not angry.", k: "imi", why: "but でつなぐと、逆の内容になります。怒っていなかったことが、理由に見えなくなります。" } ] },
-      { q: "この例の後に 1 文を足して、「自分の問題では、気持ちがじゃまをする」という理由に戻します。どの文を足しますか。", line: "A month later, I had a fight with my brother. The same advice would have helped me, but I did not follow it.", opts: [
-        { en: "I knew what to do, but my feelings got in the way.", ok: 1, why: "どうすればよいか知っていたのに、気持ち（my feelings）がじゃまをした、と言っています。「気持ちがじゃまをする」に戻っています。" },
-        { en: "My brother is three years older than I am.", k: "suji", why: "兄の説明です。助言に従わなかったわけが、わからないままです。" },
-        { en: "That is why I always ask my brother for advice.", k: "suji", why: "兄に相談する話に変わっています。前の文の「助言に従わなかった」とも、つながりません。" },
-        { en: "So brothers should not fight with each other.", k: "suji", why: "「けんかをするべきでない」という、別の意見になっています。なぜ自分の問題が難しいのかに戻っていません。" } ] } ],
+      { q: "緊張していたのも、あやまったのも、友だちの Mika です。それがはっきり伝わるように、2 文目を書き直したものはどれですか。", line: "I told Mika to talk to her sister. She was nervous, but she said sorry that evening.", opts: [
+        { en: "Mika was nervous, but she said sorry that evening.", ok: 1, why: "元の She は、Mika にも妹にも読めます。文の初めで名前をくり返すと、後ろの she も Mika に決まります。" },
+        { en: "She was nervous, but Mika said sorry that evening.", k: "imi", why: "先に She、後で Mika と書くと、2 人は別の人に見えます。緊張していたのは、妹のほうだと読まれます。" },
+        { en: "Her sister was nervous, but she said sorry that evening.", k: "imi", why: "後ろの she が、文の主語の her sister を受けます。緊張したのも、あやまったのも、妹になります。" },
+        { en: "She was nervous, but her sister said sorry that evening.", k: "imi", why: "あやまったのが、妹になります。" } ] } ],
     weak: { q: "答案例です（語数は決まりより短くしてあります）。「なぜか」の説明から外れている行が 1 つあります。その行を選んでください。", lines: [
       { t: "When a problem is our own, strong feelings get in the way.", why: "なぜ自分の問題が難しいのかを、最初に答えています。get in the way は「じゃまをする」です。" },
       { t: "When my friend had a fight with her sister, I told her to say sorry first, and it worked.", why: "友だちの問題のほうは、すぐに解けた例です。" },
@@ -154,7 +154,7 @@ EIGO.jiyu.push(
       ["だれが実行するかで説明する例", "I think the reason is that we do not have to follow the advice we give to others. Once, a classmate wanted to run for the student council but was worried about making a speech. “Just try it,” I said right away. The next year, I wanted to run, too. This time, I was the one who had to make the speech, and I kept making excuses until it was too late. It is easy to tell others to be brave, but it is much harder to be brave ourselves."]],
     parts: [
       ["「なぜか」への答えを、はっきり書いた", "I agree だけで終わらず、自分の問題とほかの人の問題の、何がちがうのかを書く。はじめの 2 文までに置くと伝わりやすい", "riyu", "suji"],
-      ["例に、ほかの人の問題と自分の問題の両方がある", "いつ、だれが、どんなことで困り、どうなったかまで書く", "rei", "suji"],
+      ["例に、ほかの人の問題と自分の問題の両方がある", "いつ、だれが、どんなことで困り、どうなったかまで書く。he や she が、だれのことかわかるように書く", "rei", "suji"],
       ["2 つの結果のちがいが、理由で説明できる", "「気持ちがじゃまをする」と書いたなら、自分の例に、そのときの気持ちが出ているか", "chigai", "suji"],
       ["例を、理由に結びつけた", "例の中か、その後に、「なぜか」への答えとのつながりを書く。友だちの大切さなど、別の話で終わらない", "modoru", "imi"],
       ["Because … だけの文がない", "前の文につないで 1 文にする。The reason is that … や This is because … でもよい", "setsu", "bunpo"],

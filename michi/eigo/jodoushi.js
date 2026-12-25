@@ -50,9 +50,9 @@ MICHI.add({
         "have to の have は、ふつうの動詞と同じ変化をします。She has to go.、Do you have to go?、You don't have to go. となります。",
         "否定にすると、2 つの意味は大きく分かれます。You **must not** open this box. は「開けてはいけない」です。You **don't have to** open this box. は「開けなくてもよい」です。",
         "理由は、not が打ち消す所にあります。must not open では「開けないこと」が必要なので、禁止になります。don't have to open では「開ける必要」がないので、開けても開けなくてもかまいません。",
-        "must には過去の形がありません。昔の「〜しなければならなかった」は **had to**、これからなら will have to です。must have＋過去分詞という形もありますが、これは「〜したに違いない」という推量で、第 7 節で学びます。",
-        "「〜しなくてよい」は、**need not**（縮めると needn't）でも言えます。You need not hurry.（急がなくてよい）です。この need は助動詞なので、後ろに to を付けず、s も付けません。イギリスの英語で、おもに否定文に使います。疑問文の Need we go? は古い言い方です。ふつうの動詞なら You don't need to hurry.、Do we need to go? です。肯定文は You need to rest. と、ふつうの動詞にします。",
-        "**dare** は「〜する勇気がある」です。これも否定文と疑問文で助動詞になり、He dare not tell her the truth.（彼には、彼女に本当のことを言う勇気がない）、Dare we open it?（思い切って開けてみようか）と言います。ふつうの動詞にして、He doesn't dare to tell her. とも言えます。How dare you say that?（よくもそんなことが言えるね）は、怒ったときの決まった言い方です。" ],
+        "must には過去の形がありません。昔の「〜しなければならなかった」は **had to**、これからなら will have to です。",
+        "「〜しなくてよい」は、**need not**（縮めると needn't）でも言えます。You need not hurry.（急がなくてよい）です。この need は助動詞なので、後ろに to を付けず、s も付けません。イギリスの英語で、おもに否定文に使います。ふつうの動詞なら You don't need to hurry. です。肯定文は You need to rest. と、ふつうの動詞にします。",
+        "**dare** は「〜する勇気がある」です。否定文と疑問文で助動詞になり、He dare not tell her the truth.（彼には、彼女に本当のことを言う勇気がない）、Dare we open it?（思い切って開けてみようか）と言います。ふつうの動詞にして、He doesn't dare to tell her. とも言えます。How dare you say that?（よくもそんなことが言えるね）は、怒ったときの決まった言い方です。" ],
       ex: { q: "日本語に合うように、（　）に入る語句を言いなさい。 (1)「自転車が壊れたので、歩いて帰らなければならなかった」 My bike broke down, so I (　) walk home. (2)「明日は休みだから、早く起きなくてよい」 Tomorrow is a holiday, so I (　) get up early.",
         steps: [
           ["(1) had to", "昔の「〜しなければならなかった」です。must には過去の形がないので、have to を過去形にします。"],
@@ -106,12 +106,12 @@ MICHI.add({
     { name: "推量の強さ",
       body: [
         "友達が約束の時間に来ません。「寝ているのかもしれない」なら、He **may** be sleeping. か He **might** be sleeping. と言います。動作の途中のことを推量するので、後ろを be＋ing の形にしています。",
-        "might は may の過去の形ですが、ここでは今のことです。could も He could be sleeping. と、同じように使えます。may と might のどちらが確かかは、説明が分かれます。どれも「〜かもしれない」と覚えておけば足ります。",
+        "might は may の過去の形ですが、ここでは今のことです。could も He could be sleeping. と、同じように使えます。どれも「〜かもしれない」と覚えておけば足ります。",
         "確かな理由があって「〜に違いない」と言うときは **must**、逆に「〜のはずがない」と言うときは **can't**（cannot）です。He can't be sleeping. I saw him at the station just now.（寝ているはずがない。今、駅で見た）となります。must の推量の反対は、ふつう must not とせず can't にします。",
-        "まとめると 3 段です。**そうだと強く思うなら must、どちらもありうるなら may、might、could、そうではないと強く思うなら can't** です。日本語では「〜に違いない」「〜かもしれない」「〜のはずがない」に当たります。",
+        "まとめると 3 段です。**そうだと強く思うなら must、どちらもありうるなら may、might、could、そうではないと強く思うなら can't** です。",
         "may well は「〜する可能性が高い」です。She may well win.（彼女が勝つ見込みは十分ある）のように、may より確かだと見ています。He may well complain about the noise.（彼がその音に文句を言うのも、もっともだ）のように、「〜するのも、もっともだ」という意味になることもあります。",
         "may not には 2 つの意味があります。He may not come today.（今日は来ないかもしれない）は推量です。You may not enter this room.（この部屋に入ってはいけない）は、「〜してよい」という許可の may を否定した、あらたまった言い方です。許可を求める May I sit here?（ここに座ってもよろしいですか）も、あらたまった言い方です。",
-        "can は、目の前の 1 つのことを「〜かもしれない」と推量するときには使いません。「今夜は寒いかもしれない」は It may be cold tonight. です。It can be cold here in May. の can は、「そういうことがある」という一般の話でした。" ],
+        "can は、目の前の 1 つのことを「〜かもしれない」と推量するときには使いません。「今夜は寒いかもしれない」は It may be cold tonight. です。" ],
       ex: { q: "日本語の文の終わりに合わせて、（　）に入る助動詞を言いなさい。 (1)「彼女は 5 分前に学校を出たばかりだ。もう家にいるはずがない」 She left school only five minutes ago. She (　) be home yet. (2)「一日中歩いたのだから、疲れているに違いない」 You walked all day. You (　) be tired.",
         steps: [
           ["(1) can't", "5 分前という理由から、「そうではない」と強く思っています。「〜のはずがない」は can't です。"],
@@ -325,7 +325,7 @@ MICHI.add({
   ],
 
   niji: {
-    note: "共テの形では、助動詞から、確かめた事実と推量を分けて読みます。二次の和訳では、その判断を日本語の文の終わりに出します。must have been を「〜だった」とだけ訳すと、推量だという情報が消えます。「〜だったに違いない」まで書きます。和文英訳では、日本語の文の終わりから助動詞を選びます。「〜したかもしれない」は may have、「〜したはずがない」は can't have、「〜すればよかった」は should have です。「〜はずだ」は 1 つに決まりません。予定どおりならという見込みなら should がよく合い、確かな理由があって「〜に違いない」と言いかえられるなら must も使えます。下の小問で練習します。その後の 4 題は、下線部の和訳が 2 題と、和文英訳が 2 題です。和訳の 2 題では、ought to have や should have が、「どこに〜か」という節や、語の省かれた割り込みの中に入っています。和文英訳では、「〜なかったはずはない」と、文の終わりの「〜のかもしれない」の出し方を考えます。和訳の 2 題には less A than B や no more A than B も出てくるので、難しければ、比較の単元の後に戻ってきてもかまいません。",
+    note: "共テの形では、助動詞から、確かめた事実と推量を分けて読みます。二次の和訳では、その判断を日本語の文の終わりに出し、和文英訳では、日本語の文の終わりから助動詞を選びます。must have been を「〜だった」とだけ訳すと、推量だという情報が消えます。「〜だったに違いない」まで書きます。和訳の「芝生にできた道」と「金色だった肖像画」には、less A than B や no more A than B も出てくるので、難しければ、単元『比較』を学んでから戻ってきてもかまいません。",
     ids: ["shibafu", "gold", "k-onaka", "k-kikite"],
     bridge: [
       { type: "choice", q: "英文の内容を正しく表した訳はどれですか。 These stones must once have been part of a long wall, and the farmer cannot have built it alone.", to: 6, opts: [
