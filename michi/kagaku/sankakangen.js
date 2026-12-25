@@ -137,12 +137,11 @@ MICHI.add({
           { t: "酸化剤で、自分は還元された", why: R`ヨウ化カリウムなどが相手のときの役割です。そのときは酸素が −2 の $\mathrm{H_2O}$ になり、$\mathrm{O_2}$ は出ません。` } ], to: 2 } },
 
     { name: "半反応式を自分で作る", body: [
-        R`酸化剤が電子を受け取る式、還元剤が電子を渡す式を、別々に書いたものを **半反応式** といいます。$\mathrm{Cu\longrightarrow Cu^{2+}+2e^-}$ も半反応式です。長い式も、丸ごと覚える必要はありません。覚えるのは、何が何に変わるかだけです。`,
+        R`酸化剤が電子を受け取る式、還元剤が電子を渡す式を、別々に書いたものを **半反応式** といいます。$\mathrm{Cu\longrightarrow Cu^{2+}+2e^-}$ も半反応式です。覚えるのは、何が何に変わるかだけです。`,
         R`**酸化剤**：$\mathrm{MnO_4{}^-}\to\mathrm{Mn^{2+}}$（酸性のとき）、$\mathrm{Cr_2O_7{}^{2-}}\to\mathrm{2Cr^{3+}}$、$\mathrm{H_2O_2}\to\mathrm{2H_2O}$、濃硝酸 $\mathrm{HNO_3}\to\mathrm{NO_2}$、希硝酸 $\mathrm{HNO_3}\to\mathrm{NO}$、熱濃硫酸（熱した濃硫酸）$\mathrm{H_2SO_4}\to\mathrm{SO_2}$、$\mathrm{Cl_2}\to\mathrm{2Cl^-}$、$\mathrm{SO_2}\to\mathrm{S}$。`,
         R`**還元剤**：$\mathrm{Fe^{2+}}\to\mathrm{Fe^{3+}}$、シュウ酸 $\mathrm{(COOH)_2}\to\mathrm{2CO_2}$、$\mathrm{H_2O_2}\to\mathrm{O_2}$、$\mathrm{SO_2}\to\mathrm{SO_4{}^{2-}}$、$\mathrm{H_2S}\to\mathrm{S}$、$\mathrm{2I^-}\to\mathrm{I_2}$、金属の単体 → 陽イオン。`,
         R`あとは、水溶液の中にいくらでもある $\mathrm{H_2O}$ と、酸からくる $\mathrm{H^+}$ を使って、次の順に合わせます。①変わる前と後を書き、中心の原子の数をそろえる。②$\mathrm{O}$ の数を $\mathrm{H_2O}$ でそろえる。③$\mathrm{H}$ の数を $\mathrm{H^+}$ でそろえる。④電荷の合計を $\mathrm{e^-}$ でそろえる。`,
-        R`濃硝酸で試します。①$\mathrm{HNO_3\longrightarrow NO_2}$。②$\mathrm{O}$ が左に 3 個、右に 2 個なので、右に $\mathrm{H_2O}$ を 1 個。③$\mathrm{H}$ が左に 1 個、右に 2 個なので、左に $\mathrm{H^+}$ を 1 個。④電荷は左が +1、右が 0 なので、左に $\mathrm{e^-}$ を 1 個。$\mathrm{HNO_3+H^++e^-\longrightarrow NO_2+H_2O}$ となります。`,
-        R`できた式は、酸化数で確かめられます。窒素は +5 から +4 に 1 だけ減ったので、受け取る電子は 1 個で合っています。`,
+        R`できた式は、酸化数で確かめられます。電子の数は、中心の原子の酸化数が変わった分の合計と同じになります。`,
         R`過マンガン酸イオンは、酸性では $\mathrm{Mn^{2+}}$ まで進みます。中性や塩基性では $\mathrm{H^+}$ がほとんどないため、酸素を水にしきれず、黒褐色の固体の酸化マンガン(IV) $\mathrm{MnO_2}$ で止まります。式は、①〜④で作った $\mathrm{MnO_4{}^-+4H^++3e^-}\longrightarrow$ $\mathrm{MnO_2+2H_2O}$ の両辺に $\mathrm{OH^-}$ を 4 個ずつ足し、左の $\mathrm{H^+}$ と $\mathrm{OH^-}$ を $\mathrm{H_2O}$ にまとめます。両辺の水を 2 個ずつ消すと、$\mathrm{MnO_4{}^-+2H_2O+3e^-}\longrightarrow$ $\mathrm{MnO_2+4OH^-}$ です。受け取る電子は、酸性なら 5 個、中性なら 3 個に変わります。` ],
       ex: { q: R`硫酸で酸性にした水溶液の中で、過マンガン酸イオンが $\mathrm{Mn^{2+}}$ になる半反応式を作れ。`, steps: [
           [R`$\mathrm{MnO_4{}^-\longrightarrow Mn^{2+}}$`, "変わる前と後を書きます。マンガンは両辺に 1 個ずつです。"],
