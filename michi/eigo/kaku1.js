@@ -263,7 +263,7 @@ MICHI.add({
       { t: "The wind was strongly yesterday.", why: "strongly は副詞なので、be 動詞の後ろで「どんなだ」を表せません。was strong とします。" } ] },
     { type: "word", q: "「ここから駅まで、歩いて 15 分かかる」 （　）に 1 語を入れなさい。 (　) takes fifteen minutes to walk from here to the station.", ans: ["It"], to: 0,
       traps: [["I", "takes は、I に合う形ではありません。かかる時間を言うときは、時間の it を主語にします。"], ["There", "There は「〜がある」の文を作る語です。時間がかかるときは it です。"], ["Here", "Here は「ここに」という副詞なので、主語になりません。"], ["You", "takes は、you に合う形ではありません。時間の it を主語にします。"]],
-      after: "時間がかかるときは It takes 〜 to do です。it は、後ろの to walk 以下を指しています。" },
+      after: "かかる時間を言うときは It takes＋時間＋to do で、「〜するのに…かかる」です。it は「それ」と訳しません。" },
     { type: "order", q: "「母は私に、もっと早く寝るように言った」という英文になるように並べなさい。大文字で始まる語句が先頭、ピリオドの付いた語が最後です。", to: 1,
       items: ["My mother", "told", "me", "to go", "to bed", "earlier."],
       why: "My mother told me to go to bed earlier. tell 人 to do の型です。寝るのは me なので、me を to go の前に置きます。" },
@@ -398,7 +398,7 @@ MICHI.add({
 
   niji: {
     note: "共テの形では、直す文を選びました。二次では、日本語の文章を読んで、自分で英文を書きます。このサイトで調べた京大の和文英訳では、主語が書かれていない文や、たとえや決まり文句を意味に戻す所が、くり返し出ています。題はどれも和文英訳です。まず答案らんに自分の英文を書き、終わりの確認表と比べてください。書いた英文が英訳例と違っていても、確認表の要点が入っていて文法が正しければかまいません。",
-    ids: ["k-hikidashi", "k-ame", "k-onaka", "k-kikite", "k-kasa", "k-uwasa", "k-nioi", "k-annai", "k-heiten", "k-home"],
+    ids: ["k-hikidashi", "k-ame", "k-nioi", "k-onaka", "k-kikite", "k-kasa", "k-heiten", "k-uwasa", "k-annai", "k-home"],
     bridge: [
       { type: "choice", q: "次の文章を英語にする。\n「ベランダでトマトを育て始めてから、天気予報を見る目が変わった。前は雨を嫌っていたのに、今は、しばらく降らないと心配になる。空が、少しだけ身近になった気がする。朝いちばんにするのは、実の色を確かめることだ。」\n1 文目を表す正しい英文はどれですか。", to: 6, opts: [
         { t: "Since I started growing tomatoes on my balcony, the way I look at weather forecasts has changed.", ok: true, why: "「見る目」を「見方」と読みかえています。始めた時は過去形、そこから今までの変化は現在完了です。" },

@@ -63,7 +63,10 @@ const Expr = (() => {
   }
   /* 答えが配列なら、順序を問わない値の集合として比べる */
   function match(input, ans, vars = []) {
-    if (!Array.isArray(ans)) { if (/[,、，]/.test(input)) return false; return same(input, ans, vars); }
+    if (!Array.isArray(ans)) {
+      const one = input.normalize("NFKC").replace(/(^|[^\d.,])(\d{1,3}(?:,\d{3})+)(?![\d,])/g, (_, h, n) => h + n.replace(/,/g, "")); /* 「2,240」は、けたの区切り */
+      if (/[,、]/.test(one)) return false; return same(one, ans, vars);
+    }
     const parts = input.split(/[,、，\s]+/).map(s => s.replace(/^[a-z]=/i, "")).filter(Boolean);
     const vals = [...new Set(parts.map(x => parse(x, vars)({})))].sort((a, b) => a - b);
     const want = ans.map(x => parse(x, vars)({})).sort((a, b) => a - b);

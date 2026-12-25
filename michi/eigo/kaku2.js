@@ -399,7 +399,7 @@ MICHI.add({
 
   niji: {
     note: "共テの形では、直す文を選びました。二次では、理由も例も自分で作って書きます。題には、会話の空所をうめるものと、自分で文章を組み立てるものがあります。会話の空所では、前の問いに答えることに加えて、**空所の後の言葉につながる**ことが要ります。先に、後の言葉を読みます。文章では、理由や例が、自分の答えを支えているかを確かめます。答案らんに自分の英文を書いてから、答案例と確認表で比べてください。",
-    ids: ["k-namae", "k-chime", "k-taikutsu", "k-hako", "k-kimekata", "k-henji", "k-nayami"],
+    ids: ["k-namae", "k-chime", "k-hako", "k-henji", "k-taikutsu", "k-kimekata", "k-nayami"],
     bridge: [
       { type: "choice", q: "(1) に入る発言として、前にも後ろにもつながるものはどれですか。（class diary 学級日誌）\nSho: Today it's my turn to write the class diary. We take turns, and our teacher reads it every day.\nLucy: That sounds like a lot of work. Do you think it's useful?\nSho: ( 1 )\nLucy: I see. So even quiet students can tell the teacher something.", to: 0, opts: [
         { t: "Yes, I do. Some of us find it hard to speak in class, but we can write what we think.", ok: true, why: "useful かという問いに答え、「話すのが苦手でも、書けば伝えられる」と理由を言っています。だから Lucy は「静かな生徒でも先生に伝えられる」と受けられます。" },

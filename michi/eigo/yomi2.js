@@ -432,7 +432,7 @@ MICHI.add({
 
   niji: {
     note: "共テの形では、合う選択肢を選びます。二次では、下線部の和訳や、日本語での説明を自分で書きます。どちらの形でも、下線部だけを見ていては、it や this の中身も、語の意味も決まりません。下線部の前後だけでなく、段落をまたいで本文を追い、指す言葉の中身と、説明に使う所を決めてから書きます。題には、エッセーの下線部和訳と、空所、説明、和訳のそろった長文があります。",
-    ids: ["ketsumatsu", "michishio", "kagami", "sukima", "taion", "shoubou", "kusatori", "mori", "hakushi", "mabataki", "nisemono"],
+    ids: ["ketsumatsu", "banchi", "michishio", "hakushi", "kagami", "sukima", "taion", "shoubou", "kusatori", "mori", "mabataki", "nisemono"],
     bridge: [
       { type: "choice", q: MICHI_A + "The mistake の内容として正しいものはどれですか。", to: 1, opts: [
         { t: "道を楽に歩けるだけなのに、その道をよく知っていると思いこむこと", ok: true, why: "すぐ前の ease is often taken for knowledge（楽に通れることは、知っていることだと、よく思いちがいされる）を受けています。take A for B は「A を B だと思いこむ」です。" },

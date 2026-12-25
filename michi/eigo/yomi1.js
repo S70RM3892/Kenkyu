@@ -422,8 +422,8 @@ MICHI.add({
   ],
 
   niji: {
-    note: "共テの形では、要る一文を見つけて、合う選択肢を選びます。二次の和訳では、その一文の読み方を、自分の訳で全部見せます。動詞を数えて骨組みを決め、and、that、挿入の働きを決めてから、日本語の順に組みかえます。代名詞や this の中身は、言葉にして確かめます。題は下線部の和訳が中心で、長文もあります。和訳は下線部が長いので、はじめは「骨組み」の段だけを解いてもかまいません。「予報は外れたのか」の if at all は、if any の仲間です。",
-    ids: ["kutsuhimo", "chizu", "yohou", "tamago", "chekka", "eki", "chouritsu", "tsuyaku", "tsubame", "okure", "banchi"],
+    note: "共テの形では、要る一文を見つけて、合う選択肢を選びます。二次の和訳では、その一文の読み方を、自分の訳で全部見せます。動詞を数えて骨組みを決め、and、that、挿入の働きを決めてから、日本語の順に組みかえます。代名詞や this の中身は、言葉にして確かめます。題は下線部の和訳が中心で、長文もあります。和訳は下線部が長いので、はじめは「骨組み」の段だけを解いてもかまいません。「隣の家から借りた卵」の be it 〜は、「たとえそれが〜でも」という書き言葉の形です。",
+    ids: ["kutsuhimo", "michishirube", "chizu", "yohou", "tamago", "chekka", "eki", "tsuyaku", "chouritsu", "tsubame", "okure"],
     bridge: [
       { type: "choice", q: "of talking がつながる語はどれですか。 The habit, common among people who live alone, of talking to the objects around them is often taken as a sign of loneliness, but those who have it tend to describe it as a way of keeping their thoughts in order.", to: 3, opts: [
         { t: "The habit", ok: true, why: "common among people who live alone は、コンマにはさまれた割り込みです。外すと The habit of talking to the objects around them is … と続きます。「まわりの物に話しかけるという、一人暮らしの人によくある癖は、さびしさの表れだと受け取られることが多いが、その癖のある人たちは、考えを整理する方法だと言うことが多い」となります。" },

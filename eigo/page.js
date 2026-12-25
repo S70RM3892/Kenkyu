@@ -99,7 +99,7 @@ const eigoPage = (() => {
     const area = h("textarea", { id: "eg-ans", rows: 6, placeholder: "自分で訳してから、訳例と見比べます。", oninput: () => { edit(s => { if (area.value) s.text[p.id] = area.value; else delete s.text[p.id]; }); reflect(); } }), mirror = h("div", { class: "eg-drill" });
     /* 訳例の上に出す、自分の訳の写し */
     const reflect = () => { mirror.hidden = !area.value.trim(); mirror.replaceChildren(h("h3", {}, "自分の訳"), h("p", { class: "eg-mine" }, area.value.trim())); }; area.value = load().text[p.id] || "";
-    const name = k => HEAD[p[k].name || (k === "bone" ? "骨組み" : "訳のずれ")];
+    const name = k => { const n = p[k].name || (k === "bone" ? "骨組み" : "訳のずれ"); return HEAD[n] || n; };
     box.append(back(h("span", {}, `${p.topic}・目安 ${p.min} 分・${LV[p.lv]}`)), say, h("div", { class: "work" },
       h("div", { class: "left" }, h("article", { class: "sheet exam" }, h("header", {}, h("span", { class: "boxno" }, String(p.no)), h("h1", {}, p.title)), text, h("p", { class: "eg-gloss" }, p.gloss.map(([a, b]) => h("span", {}, en(a), " ", b))))), h("div", { class: "ky-main" }, h("section", { class: "stage eg-write" }, h("h2", {}, h("label", { for: "eg-ans" }, "自分の訳")), area, h("button", { class: "btn", type: "button", onclick: () => { peek.add(p.id); draw(); jumpTo($("#eg-model", stages)); } }, "訳例と見比べる")), stages)));
     reflect();

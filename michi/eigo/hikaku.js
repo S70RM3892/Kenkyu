@@ -373,7 +373,7 @@ MICHI.add({
 
   niji: {
     note: "共テの形では、比べた結果を表と照らして選びます。二次の和訳では、than や as の後ろで消えた語を自分で戻し、何と何を比べているかを訳に出します。否定と比較が重なった文は、肯定の最上級に一度言いかえると、向きを間違えません。下線部の和訳のほかに、比べる文を自分で書く和文英訳もあります。関係詞のほかに、まだ習っていない同格や割り込みなども出てくるので、難しければ「骨組み」の段だけを解いてもかまいません。",
-    ids: ["snow", "seed", "shibafu", "gold", "tsubame", "k-asa"],
+    ids: ["snow", "seed", "k-asa", "shibafu", "gold", "tsubame"],
     bridge: [
       { type: "choice", q: "than の後ろに消えた語を戻して、正しい訳を選びなさい。 Children notice far more than the adults around them suppose, and forget less of it than those adults would like.", to: 0, opts: [
         { t: "子どもは、まわりの大人が思っているよりもはるかに多くのことに気づいていて、しかも、大人が望むほどには忘れてくれない。", ok: true, why: "than the adults suppose (they notice)、than those adults would like (them to forget) と戻します。1 つ目は「気づいていると大人が思う量」、2 つ目は「忘れてほしいと大人が望む量」と比べています。" },

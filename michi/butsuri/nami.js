@@ -413,7 +413,7 @@
       bridge: [
         { type: "expr", q: R`$x$ 軸の**負の向き**に速さ $v$ で進む、周期 $T$ の正弦波がある。位置 $x=a$ の媒質の変位は $y=A\sin\dfrac{2\pi}Tt$ である。位置 $x$ の媒質の、時刻 $t$ での変位を $y=A\sin\theta$ と書くとき、$\theta$ を $t,\ x,\ a,\ v,\ T$ で表せ。$\theta$ は時刻とともに増え、$x=a$、$t=0$ で $\theta=0$ とする。円周率は pi と入力せよ。`, ans: "2*pi/T*(t+(x-a)/v)", vars: ["t", "x", "a", "v", "T"], to: 2,
           traps: [["2*pi/T*(t-(x-a)/v)", R`正の向きに進む波の式です。負の向きに進む波は、$x>a$ の点を先に通るので、$x=a$ より早く振動します。`], ["2*pi/T*(t+x/v)", R`動きが分かっているのは、原点ではなく $x=a$ の点です。ずれは、$x=a$ からの距離で測ります。`], ["2*pi*(t+(x-a)/v)", R`角振動数の $\dfrac1T$ が抜けています。$x=a$ に戻したとき、$\dfrac{2\pi}Tt$ にならなければなりません。`]],
-          after: R`波は、位置 $x$ を通ってから、時間 $\dfrac{x-a}v$ のあとに $x=a$ を通ります。だから、位置 $x$ の動きは、$x=a$ の動きより $\dfrac{x-a}v$ だけ早く、$t$ を $t+\dfrac{x-a}v$ に置きかえて $\theta=\dfrac{2\pi}T\left(t+\dfrac{x-a}v\right)$ です。$x<a$ なら、この値は負の遅れ、つまり、あとから届くことを表します。` },
+          after: R`波は、位置 $x$ を通ってから、時間 $\dfrac{x-a}v$ のあとに $x=a$ を通ります。だから、位置 $x$ の動きは、$x=a$ の動きより $\dfrac{x-a}v$ だけ早く、$t$ を $t+\dfrac{x-a}v$ に置きかえて $\theta=\dfrac{2\pi}T\left(t+\dfrac{x-a}v\right)$ です。$x<a$ なら、この値は負で、あとから届くことを表します。` },
         { type: "choice", q: R`$x$ 軸の正の向きに進む正弦波 $y_1=A\sin2\pi\left(\dfrac tT-\dfrac x\lambda\right)$ が、$x=L$ の**固定端**で反射する。$x\leqq L$ での反射波 $y_2$ の式を求める、次の答案がある。
 **(1)** 入射波の $x=L$ での変位は、$A\sin2\pi\left(\dfrac tT-\dfrac L\lambda\right)$ である。
 **(2)** 反射波の $x=L$ での変位は、これと等しい。

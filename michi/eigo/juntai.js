@@ -332,8 +332,8 @@ MICHI.add({
   ],
 
   niji: {
-    note: "共テの形では、だれが何をしたかを、選択肢の中から選びます。二次の和訳では、to do や分詞のかたまりがどの語につながり、だれの動作なのかを、自分の訳に出します。過去形と同じ形の過去分詞や、本体とは別の主語が付いた分詞は、読み違えやすい所です。和文英訳では、〜ing や to 〜 の動作をするのがだれかを、決めてから書きます。和訳の題には、まだ習っていない関係詞なども出てくるので、はじめは「骨組み」の段だけを解いてもかまいません。",
-    ids: ["noon", "fuyu", "kutsuhimo", "seed", "k-kata"],
+    note: "共テの形では、だれが何をしたかを、選択肢の中から選びます。二次の和訳では、to do や分詞のかたまりがどの語につながり、だれの動作なのかを、自分の訳に出します。過去形と同じ形の過去分詞や、本体とは別の主語が付いた分詞は、読み違えやすい所です。和文英訳では、〜ing や to 〜 の動作をするのがだれかを、決めてから書きます。「指だけが知っている結び方」には、まだ習っていない as if（まるで〜のように）も出てきます。",
+    ids: ["carter", "k-kata", "kutsuhimo"],
     bridge: [
       { type: "choice", q: "分詞の前に、文の本体とは別の主語が置かれることがあります。They stood in line, each holding a ticket. は「それぞれが切符を手に、列に並んでいた」です。では、次の文の本体の主語と動詞の組はどれですか。 Thousands of letters, many of them written by children, reach the small island every December.", to: 5, opts: [
         { t: "letters と reach", ok: true, why: "many of them written by children は、コンマではさまれた割り込みです。them は letters で、「その多くは子どもの書いたものだが」と足しています。外すと Thousands of letters reach the small island が残ります。「毎年 12 月になると、その小さな島に何千通もの手紙が届く。多くは、子どもの書いたものだ」という文です。" },
@@ -356,7 +356,7 @@ MICHI.add({
         { t: "年老いた庭師は、ある日の午後だけで 3 人の子どもに同じことをきき、なぜ葉が落ちるのかを改めて考えさせた。", why: "made の後ろは the old gardener think です。考えたのは庭師で、子どもではありません。" },
         { t: "年老いた庭師は、なぜ葉が落ちるのかを、ある日の午後だけで 3 人の子どもに同じ言葉でもう一度説明した。", why: "think again は「改めて考える」です。説明したとは書かれていません。the same question も「同じ質問」です。" } ] },
       { type: "choice", q: "時のずれと、割り込みの she thought に気をつけて、正しい訳を選びなさい。 The writer is said to have burned her early stories, none of them good enough, she thought, to be read by strangers.", to: 8, opts: [
-        { t: "その作家は、初期の作品を焼いてしまったと言われている。どれも、知らない人に読んでもらえる出来ではないと思ったのだ。", ok: true, why: "to have burned は is said より前のことです。none of them (being) good enough は、本体とは別の主語 none of them が付いた形で、焼いた理由を足しています。she thought を外すと、good enough to be read とつながります。" },
+        { t: "その作家は、初期の作品を焼いてしまったと言われている。どれも、知らない人に読んでもらえる出来ではないと思ったのだ。", ok: true, why: "to have burned は is said より前のことです。none of them good enough は、本体とは別の主語 none of them の後ろで、being が省かれた形です。焼いた理由を足しています。she thought を外すと、good enough to be read とつながります。" },
         { t: "その作家は、初期の作品を焼くつもりだと言っている。どれも、知らない人に読んでもらえる出来ではないと思っているのだ。", why: "is said は「言われている」という受け身です。to have burned は、もう焼いたことを表します。" },
         { t: "その作家は、初期の作品を焼いてしまったと言われている。知らない人に、十分に読んでもらえなかったと思ったのだ。", why: "enough を read の説明と読んでいます。enough は直前の good に付き、good enough to be read で「読まれるのに十分なほどよい」です。" },
         { t: "その作家の初期の作品は、焼かれたと言われている。それを読んだ知らない人が、どれもよくないと思ったのだ。", why: "she は作家です。よくないと思ったのも、焼いたのも作家自身で、知らない人はまだ読んでいません。" } ] }

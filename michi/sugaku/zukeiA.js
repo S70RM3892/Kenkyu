@@ -440,7 +440,7 @@ MICHI.add({
       qs: [
         { type: "digits", q: R`(1)　$\mathrm{OQ}:\mathrm{QB}=2:1$ とする。直線 PQ と直線 AB は、どちらも平面 OAB の上にあり、平行でないので、1 点で交わる。この交点を T とすると、T は [ア] にあり、$\mathrm{AT}:\mathrm{TB}=[イ]:1$ である。`, ans: { "ア": 2, "イ": "2" }, to: 2,
           sets: [{ for: ["ア"], opts: ["線分 AB の上", "辺 AB の A を越える延長の上", "辺 AB の B を越える延長の上"] }],
-          traps: [["ア", 0, "三角形 OAB の辺 OA, OB とは、辺の上で交わっています。3 つ目の交点は、辺 AB の延長の上です。"], ["ア", 1, R`$\mathrm{AT}:\mathrm{TB}$ の比の数が小さいほうの端の外側にあります。`], ["イ", "4", R`$\dfrac{\mathrm{AP}}{\mathrm{PO}}$ を $\dfrac12$ としています。P は OA の中点なので 1 です。`]],
+          traps: [["ア", 0, "三角形 OAB の辺 OA, OB とは、辺の上で交わっています。3 つ目の交点は、辺 AB の延長の上です。"], ["ア", 1, R`$\mathrm{AT}:\mathrm{TB}$ の比の数が小さいほうの端の外側にあります。`], ["イ", "4", R`$\dfrac{\mathrm{AP}}{\mathrm{PO}}$ の所に、$\dfrac{\mathrm{AO}}{\mathrm{OP}}=2$ を入れています。P は OA の中点なので 1 です。`]],
           after: R`三角形 OAB と直線 PQ で、$\dfrac{\mathrm{AP}}{\mathrm{PO}}\cdot\dfrac{\mathrm{OQ}}{\mathrm{QB}}\cdot\dfrac{\mathrm{BT}}{\mathrm{TA}}=1\cdot2\cdot\dfrac{\mathrm{BT}}{\mathrm{TA}}=1$ より $\mathrm{AT}:\mathrm{TB}=2:1$ です。T は、B の側の外側にあります。` },
         { type: "digits", q: R`(1) の続き　3 点 T, R, S は、平面 $\alpha$ と平面 [ア] の両方の上にあるので、一直線に並ぶ。三角形 ABC と直線 TR にメネラウスの定理を用いると、$\mathrm{CS}:\mathrm{SA}=1:[イ]$ である。`, ans: { "ア": 0, "イ": "2" }, to: 2,
           sets: [{ for: ["ア"], opts: ["ABC", "OAB", "OBC", "OCA"] }],
@@ -470,7 +470,7 @@ MICHI.add({
 
   niji: {
     note: R`共テの形では、使う三角形や円の名前が示されています。二次では、どれを使うかを自分で選び、それを使える理由も書きます。「4 点が 1 つの円の上にある」なら、どの角が等しいかと、同じ側にあることを書きます。立体では、どの平面を取り出すかを先に書きます。「向かい合う辺が等しい四面体と 2 つの球」の途中の $xy\le\dfrac{x^2+y^2}2$ は、$(x-y)^2\ge0$ から出ます。`,
-    ids: ["g35", "g191", "g251", "g131", "s15", "g32"],
+    ids: ["g35", "g191", "g251", "g36", "g131", "s15", "g32"],
     bridge: [
       { type: "order", q: R`次のことの証明を、筋の通る順に並べよ。「鋭角三角形 ABC の垂心を H とし、A から辺 BC に下ろした垂線の足を D、直線 AD と外接円の交点のうち A と異なるものを K とする。このとき、$\mathrm{HD}=\mathrm{KD}$ である。」`, to: 4,
         fig: { t: "円に内接する鋭角三角形 ABC。A から BC への垂線が、垂心 H、足 D を通り、円と K で交わる。B から CA への垂線も H を通る。B と K が結ばれている", draw: zuTaishou }, items: [
@@ -483,7 +483,7 @@ MICHI.add({
         why: "垂線から直角三角形の角を、円から円周角を取り出し、同じ角に行き着くことを示します。等しい長さは、最後に三角形の合同で言います。角が等しい理由を、弧の名前や直角三角形の名前といっしょに書くのが、二次の答案の形です。" },
       { type: "digits", q: R`長さ $4\sqrt2$ の線分 AB を直径とする円があり、その周上で、直線 AB の上側に点 P をとる。三角形 PAB の内心を I、下側の半円の弧の中点を M とする。P が上側のどこにあっても、$\angle\mathrm{AIB}=[アイウ]^\circ,\ \mathrm{MI}=[エ]$ である。`, ans: { "アイウ": "135", "エ": "4" }, to: 1,
         traps: [["エ", "8", R`MA の長さを $4\sqrt2\times\sqrt2$ としています。AB は、直角二等辺三角形 MAB の斜辺です。`], ["エ", "2", R`$\mathrm{MA}^2+\mathrm{MB}^2=\mathrm{AB}^2=32$ なので、$\mathrm{MA}^2=16$ です。`]],
-        after: R`$\angle\mathrm{APB}=90^\circ$ なので、三角形 PAB の残り 2 つの角の和は $90^\circ$、その半分は $45^\circ$ で、$\angle\mathrm{AIB}=180^\circ-45^\circ=135^\circ$ です。PI は $\angle\mathrm{APB}$ を二等分するので、直線 PI は弧 AB の中点 M を通ります。$\angle\mathrm{IAB}=\angle\mathrm{IAP}=x$ とおくと、$\angle\mathrm{MAI}=\angle\mathrm{MAB}+x=45^\circ+x$ です。三角形 PAI の外角から $\angle\mathrm{MIA}=\angle\mathrm{IPA}+\angle\mathrm{IAP}=45^\circ+x$ です。2 つの角が等しいので $\mathrm{MI}=\mathrm{MA}=4$ です。P が動いても、I は M を中心とする半径 4 の円の上にあります。` },
+        after: R`$\angle\mathrm{APB}=90^\circ$ なので、三角形 PAB の残り 2 つの角の和は $90^\circ$、その半分は $45^\circ$ で、$\angle\mathrm{AIB}=180^\circ-45^\circ=135^\circ$ です。PI は $\angle\mathrm{APB}$ を二等分するので、直線 PI は弧 AB の中点 M を通ります。三角形 MAB は直角二等辺三角形で、$\mathrm{MA}=4,\ \angle\mathrm{MAB}=45^\circ$ です。$\angle\mathrm{IAB}=\angle\mathrm{IAP}=x$ とおくと、$\angle\mathrm{MAI}=45^\circ+x$ です。三角形 PAI の外角から $\angle\mathrm{MIA}=\angle\mathrm{IPA}+\angle\mathrm{IAP}=45^\circ+x$ です。2 つの角が等しいので $\mathrm{MI}=\mathrm{MA}=4$ です。P が動いても、I は M を中心とする半径 4 の円の上にあります。` },
       { type: "expr", q: R`直方体 ABCD-EFGH で、$\mathrm{AB}=3,\ \mathrm{AD}=2,\ \mathrm{AE}=1$ である。頂点 A から出発し、直方体の表面だけを通って頂点 G まで行く。通る道のりの最小値を求めよ。`, ans: "3*sqrt(2)", to: 3,
         fig: { t: "直方体 ABCD-EFGH。AB が 3、BC が 2、AE が 1。頂点 A と、向かい合う頂点 G に印がある", draw: zuTyoku },
         traps: [["sqrt(14)", "直方体の内部を通る対角線 AG の長さです。通れるのは表面だけです。"], ["2*sqrt(5)", R`$\sqrt{(3+1)^2+2^2}$ の開き方です。ほかの開き方とも比べます。`], ["sqrt(26)", R`$\sqrt{(3+2)^2+1^2}$ の開き方です。ほかの開き方とも比べます。`], ["6", "辺だけを通る道のりです。面の上をななめに通ると短くなります。"]],
