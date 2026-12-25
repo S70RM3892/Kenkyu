@@ -67,16 +67,19 @@ const michiPage = (() => {
     const miss = bas.flatMap((z, i) => (r.b.fin || fin(z)) && !clean(z) ? [i] : []);
     const S = { hajime: [hd, sec.length], kiso: [bd, bas.length], kyote: [kd, big_.length], niji: [nd + pd, br.length + ps.length] };
     const live = { hajime: sec.some(z => z.a.length) || Object.keys(r.ex).length > 0, kiso: bas.some(z => z.a.length), kyote: big_.some(k => k.st), niji: br.some(z => z.a.length) || ps.some(p => p.st) };
-    return { r, sec, bas, big: big_, br, ps, miss, dan: Object.fromEntries(DANS.map(d => [d, { d: S[d][0], n: S[d][1], p: S[d][1] ? S[d][0] / S[d][1] : 0, done: S[d][1] > 0 && S[d][0] >= S[d][1], on: live[d] }])), any: Object.values(live).some(Boolean), bridge: nd >= br.length, pd };
+    return { r, sec, bas, big: big_, br, ps, miss, dan: Object.fromEntries(DANS.map(d => [d, { d: S[d][0], n: S[d][1], p: S[d][1] ? S[d][0] / S[d][1] : 0, done: S[d][1] > 0 && S[d][0] >= S[d][1], on: live[d] }])), any: DANS.some(d => live[d] || S[d][0] > 0), bridge: nd >= br.length, pd };
   }
   const at = (u, ...x) => "#" + ["m", u.sub, u.id, ...x].join("-");
-  /* その単元で次にやること。二次は、橋の小問とつながる問題 1 題までを通ったら次の単元へ進む */
+  /* その単元で次にやること。先の段だけに記録があれば（共テ形式から始めた人など）、手つかずの前の段は後に回す。二次は、小問とつながる問題 1 題までを通ったら次の単元へ進む */
   function step(u, s = state(u)) {
-    const D = s.dan, h_ = s.sec.findIndex(z => !fin(z)), b = s.bas.findIndex(z => !fin(z)), k = s.big.findIndex(k => !k.log.length), p = s.ps.find(p => p.st === 1) || s.ps.find(p => !p.st);
+    const on = d => d === "niji" ? s.br.some(z => fin(z) || z.a.length) : s.dan[d].on || s.dan[d].d > 0, far = DANS.findLastIndex(on); return next_(u, s, d => !on(d) && DANS.indexOf(d) < far) || next_(u, s, () => false);
+  }
+  function next_(u, s, off) {
+    const D = s.dan, h_ = off("hajime") ? -1 : s.sec.findIndex(z => !fin(z)), b = s.bas.findIndex(z => !fin(z)), k = off("kyote") ? -1 : s.big.findIndex(k => !k.log.length), p = s.ps.find(p => p.st === 1) || s.ps.find(p => !p.st);
     if (h_ >= 0) return { dan: "hajime", href: at(u, "hajime", h_ + 1), t: `第 ${h_ + 1} 節　${plain(u.lesson[h_].name)}`, go: D.hajime.on || h_ ? `第 ${h_ + 1} 節から続ける` : "はじめる" };
-    if (!D.kiso.done) return { dan: "kiso", href: at(u, "kiso"), t: `基礎の ${u.basic.length} 問`, go: D.kiso.on ? `基礎の問 ${b + 1} から続ける` : "基礎を解く" };
+    if (!D.kiso.done && !off("kiso")) return { dan: "kiso", href: at(u, "kiso"), t: `基礎の ${u.basic.length} 問`, go: D.kiso.on ? `基礎の問 ${b + 1} から続ける` : "基礎を解く" };
     if (k >= 0) return { dan: "kyote", href: at(u, "kyote", k + 1), t: `共テ形式　${plain(u.kyote[k].title)}`, go: s.big[k].st === "on" ? "続きを解く" : `共テ形式の第 ${k + 1} 問を解く` };
-    if (!s.bridge) return { dan: "niji", href: at(u, "niji"), t: "二次への橋", go: D.niji.on ? "橋の小問を続ける" : "橋の小問を解く" };
+    if (!s.bridge) return { dan: "niji", href: at(u, "niji"), t: "二次の前の小問", go: D.niji.on ? "小問を続ける" : "小問を解く" };
     if (p && !s.pd) return { dan: "niji", href: p.href, t: `二次の問題　${plain(p.title)}`, go: p.st ? "続きを解く" : "二次の問題を解く" };
     return null;
   }
@@ -238,11 +241,11 @@ const michiPage = (() => {
     const keys = o.keys && el("div", { class: "mi-keys", role: "group", "aria-label": "記号を入れる" }, o.keys.map(([t, n]) => h("button", { type: "button", "aria-label": n, onclick: () => type(t) }, t))), unit = g.unit && tx("span", "mi-tani", g.unit), row = [h("label", { for: id }, "答え"), el("span", "mi-field", inp, unit)]; preview();
     return [x.set ? el("div", "ans", row) : h("form", { class: "ans", onsubmit: send }, ...row, h("button", { class: "btn primary", type: "submit" }, "答え合わせ")), keys, see, msg];
   }
-  /* 入力した誤答と、その理由 */
-  const missLine = (g, x, a, shown, why, end) => h("div", { class: "miss" + (end && x.fresh ? " fresh" : "") }, el("p", "ansline", el("span", "mi-was", shown), mark(false)), fb(false, why || "この答えになる、よくある間違い方は見つかりませんでした。途中の式を 1 行ずつ確かめましょう。", x, end));
+  /* 入力した誤答と、その理由。理由のない誤答の案内は、いま直している 1 つにだけ付ける */
+  const missLine = (g, x, a, shown, why, end) => h("div", { class: "miss" + (end && x.fresh ? " fresh" : "") }, el("p", "ansline", el("span", "mi-was", shown), mark(false)), (why || end) && fb(false, why || "この答えになる、よくある間違い方は見つかりませんでした。途中の式を 1 行ずつ確かめましょう。", x, end));
   const ansLine = (x, shown, good) => el("p", "ansline" + (x.fresh ? " fresh" : ""), h("span", { class: "mi-k" }, "答え"), el("b", "", shown), good && mark(true));
   /* 入力の問（num, expr, word）に共通の並べ方 */
-  const typed = (g, x, o) => { const J = a => KIND[g.type].judge(g, a), bad = x.tries.filter(a => !J(a).ok), good = x.tries.find(a => J(a).ok), out = bad.map((a, i) => missLine(g, x, a, o.shown(a), J(a).why, !x.fin && i === bad.length - 1 || x.review && i === bad.length - 1));
+  const typed = (g, x, o) => { /* 同じ答えと、同じ理由の誤答は、最後の 1 つだけを出す */ const J = a => KIND[g.type].judge(g, a), key = a => J(a).why || same(a), bad = x.tries.filter((a, i) => !J(a).ok && !x.tries.slice(i + 1).some(b => !J(b).ok && key(b) === key(a))), good = x.tries.find(a => J(a).ok), out = bad.map((a, i) => missLine(g, x, a, o.shown(a), J(a).why, !x.fin && i === bad.length - 1 || x.review && i === bad.length - 1));
     return x.fin ? [out, ansLine(x, good !== undefined ? o.shown(good) : o.right, good !== undefined), h("div", { class: "mi-flat" }, fb(true, g.after))] : [out, field(g, x, o)]; };
 
   /* 種類ごとに、記録の答えの形（valid）、判定（judge → ok, why, err）、画面（view）を持つ。
@@ -371,16 +374,20 @@ const michiPage = (() => {
     return all(q, zus(g.fig), KIND[g.type].view(g, { ...x, q }));
   }
 
-  /* 戻る節へのリンク。節の側に、元の問へ帰るリンクを出す */
+  /* 帰り道。問や結果から節へ行くリンクは、どれも leave で出発点を覚える：{ key 単元, href 画面, t 呼び名, q その画面の中の位置, up ひとつ前の帰り道 }。
+     節の側は「t に戻る」を出し、元の画面に着いたら（ブラウザの「戻る」でも）q まで送って、その帰り道を消す */
   let ret = null;
-  const back = (u, to, from, far) => () => { const s = u.lesson[to]; return s && h("p", { class: "mi-back" }, h("a", { href: at(u, "hajime", to + 1), onclick: () => { ret = { key: u.sub + u.id, href: location.hash, t: from }; } }, ...(far ? bits(u.name + "　") : []), `第 ${to + 1} 節「`, ...bits(s.name), "」に戻る")); };
+  const leave = (u, t, q) => () => { ret = { key: u.sub + u.id, href: location.hash, t, q, up: ret }; };
+  const land = q => { const go = () => { const e = $(q), y = e?.getBoundingClientRect().top; if (y < 0 || y > innerHeight * .5) scrollBy({ top: y - ($(".mi-clock")?.offsetHeight || 0) - 16, behavior: "instant" }); return e; }; requestAnimationFrame(() => { const e = go(); if (!e) return; e.tabIndex = -1; e.focus({ preventScroll: true }); let n = 12; const again = () => { go(); if (--n) requestAnimationFrame(again); }; again(); /* 問題文の欄がたたまれて位置がずれる分を、数こまのあいだ直す */ }); };
+  /* 戻る節へのリンク。いまいる節なら出さない */
+  const back = (u, to, from, q, far) => () => { const s = u.lesson[to], href = at(u, "hajime", to + 1); return !!s && href !== location.hash && h("p", { class: "mi-back" }, h("a", { href, onclick: leave(u, from, q) }, ...(far ? bits(u.name + "　") : []), `第 ${to + 1} 節「`, ...bits(s.name), "」に戻る")); };
 
-  /* その場で答え合わせをする問。o = { id, seed, store, from: 問の呼び名, say, next: 終わった後に焦点を移す先を返す, changed(z) } */
+  /* その場で答え合わせをする問。o = { id, seed, store, from: 問の呼び名, q: 帰ってくる位置, say, next: 終わった後に焦点を移す先を返す, changed(z) } */
   function live(u, g, o) {
     const box = h("div", { class: "mi-live" });
     const draw = fresh => {
       const z = o.store.get(), done = fin(z);
-      box.replaceChildren(...all(ask(g, { id: o.id, seed: o.seed, told: o.told, word: o.word, tries: z.a, fin: done, sk: z.sk, fresh, back: back(u, g.to, o.from), put: a => {
+      box.replaceChildren(...all(ask(g, { id: o.id, seed: o.seed, told: o.told, word: o.word, tries: z.a, fin: done, sk: z.sk, fresh, back: back(u, g.to, o.from, o.q), put: a => {
         const r = KIND[g.type].judge(g, a); if (r.err) return r; o.store.put(a, r.ok); after(r.ok ? "正解です。" : "ちがいます。理由を出しました。もう一度解けます。");
       } }), z.sk && h("p", { class: "quiet" }, "説明を見て進みました。"), !done && h("button", { class: "link", type: "button", onclick: () => { o.store.skip(); after("説明を開きました。"); } }, "わからないので説明を見る")));
     };
@@ -469,7 +476,7 @@ const michiPage = (() => {
 
   /* 段の階段。進んだ分だけ、段の上の線が左から白くなる */
   function stairs(u, s, st) {
-    const say = { hajime: `${u.lesson.length} 節`, kiso: `${u.basic.length} 問`, kyote: `大問 ${arr(u.kyote).length} つ`, niji: s.ps.length ? `橋 ${s.br.length} 問と|${s.ps.length} 題` : `橋 ${s.br.length} 問` }, fold = t => t.replace(/ /g, "\u00a0").split("|").flatMap((x, i) => i ? [h("wbr"), x] : [x]);
+    const say = { hajime: `${u.lesson.length} 節`, kiso: `${u.basic.length} 問`, kyote: `大問 ${arr(u.kyote).length} つ`, niji: s.ps.length ? `小問 ${s.br.length} つと|${s.ps.length} 題` : `小問 ${s.br.length} つ` }, fold = t => t.replace(/ /g, "\u00a0").split("|").flatMap((x, i) => i ? [h("wbr"), x] : [x]);
     return h("ol", { class: "mi-stairs" }, dans(u).map((d, i) => { const D = s.dan[d], cur = st?.dan === d; return h("li", { style: `--i:${i};--p:${D.p}`, class: (D.done ? "done" : cur ? "cur" : "") + (i && s.dan[DANS[i - 1]].done ? " up" : "") },
       h("a", { href: d === "hajime" || d === "kyote" ? (cur ? st.href : at(u, d)) : at(u, d) }, h("b", {}, DAN[d]), h("span", {}, ...fold(say[d])), h("em", {}, D.done ? "済み" : D.d ? `${D.d} / ${D.n}` : cur ? "ここから" : ""))); }));
   }
@@ -486,10 +493,10 @@ const michiPage = (() => {
         : el("div", "mi-next", h("h2", { class: "l" }, "すべての単元を通過しました"), redo ? pill(at(redo, "kiso"), `「${plain(redo.name)}」で落とした問を解き直す`, true) : pill("#" + sub, nm + "の問題へ", true)));
     if (!stored) box.append(noStore());
     const courses = [...new Set(U.map(u => u.course))];
-    box.append(...courses.map((c, ci) => { const us = U.filter(u => u.course === c); return h("section", { class: "mi-course", "aria-labelledby": "mi-c" + ci }, h("h2", { id: "mi-c" + ci }, bits(c)), el("div", "mi-units", h("p", { class: "mi-legend", "aria-hidden": "true" }, DANS.filter(d => us.some(u => dans(u).includes(d))).map(d => h("span", {}, DAN[d]))), us.map(u => {
+    box.append(...courses.map((c, ci) => { const us = U.filter(u => u.course === c); return h("section", { class: "mi-course", "aria-labelledby": "mi-c" + ci }, h("h2", { id: "mi-c" + ci }, bits(c)), el("div", "mi-units", us.map(u => {
       const s = S.get(u), n = N.get(u), lack = needs(u).filter(x => !passed(x, S.get(x)));
-      const note = !n ? (s.miss.length ? `落とした問 ${s.miss.length}` : "通過") : s.any ? [n.dan === "hajime" ? `第 ${s.sec.findIndex(z => !fin(z)) + 1} 節から` : DAN[n.dan] + (s.dan[n.dan].on ? "の続きから" : "へ"), s.miss.length > 0 && `落とした問 ${s.miss.length}`].filter(Boolean).join("・") : lack.length ? `先に ${lack.map(x => plain(x.name)).join("、")}` : u === next ? "ここから" : "";
-      return h("a", { class: "mi-unit" + (u === next ? " mi-now" : ""), href: at(u) }, h("span", { class: "mi-name" }, h("b", {}, bits(u.name)), note && h("small", {}, note)), h("span", { class: "mi-low" }, dans(u).map((d, i) => h("i", { style: `--i:${i};--p:${s.dan[d].p}`, class: s.dan[d].p ? "on" : null })), h("span", { class: "vh" }, dans(u).map(d => `${DAN[d]}：${s.dan[d].done ? "済み" : s.dan[d].d ? `${s.dan[d].n} のうち ${s.dan[d].d}` : "まだ"}`).join("、"))));
+      const note = !n ? (s.miss.length ? `落とした問 ${s.miss.length}` : "通過") : s.any ? [n.dan === "hajime" ? `第 ${s.sec.findIndex(z => !fin(z)) + 1} 節から` : DAN[n.dan] + (s.dan[n.dan].on ? "の続きから" : "へ"), s.miss.length > 0 && `落とした問 ${s.miss.length}`].filter(Boolean).join("・") : lack.length ? `先に ${lack.map(x => plain(x.name)).join("、")}` : "";
+      return h("a", { class: "mi-unit" + (u === next ? " mi-now" : ""), href: at(u) }, h("span", { class: "mi-name" }, h("b", {}, bits(u.name)), note && h("small", {}, note)), s.any && h("span", { class: "mi-low" }, dans(u).map((d, i) => h("span", { "aria-hidden": "true" }, h("small", {}, DAN[d]), h("i", { style: `--i:${i};--p:${s.dan[d].p}` }))), h("span", { class: "vh" }, dans(u).map(d => `${DAN[d]}：${s.dan[d].done ? "済み" : s.dan[d].d ? `${s.dan[d].n} のうち ${s.dan[d].d}` : "まだ"}`).join("、"))));
     }), typeof oboeruPage === "function" && oboeruPage.row(us))); }), ...all(mRows(sub)));
   }
   const noStore = () => h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、進み具合は消えます。");
@@ -511,7 +518,7 @@ const michiPage = (() => {
   function lesson(main, box, u, n) {
     const s = state(u), first = s.sec.findIndex(z => !fin(z)), i = n ? Math.min(n, u.lesson.length) - 1 : Math.max(0, first), x = u.lesson[i], K = "h" + i, last = i === u.lesson.length - 1, say = h("p", { class: "vh", role: "status" }), from = ret && ret.key === u.sub + u.id ? ret : null;
     document.title = `${plain(x.name)}（${plain(u.name)}）` + SITE; if (!n) try { history.replaceState(history.state, "", at(u, "hajime", i + 1)); } catch { /* 番号のない URL のまま続ける */ }
-    const home_ = () => from && pill(from.href, from.t + "に戻る", true);
+    const home_ = () => from && pill(from.href, from.t + "に戻る", !$(".btn.primary", chk)); /* 答え合わせのボタンがある間は、そちらを濃くする */
     const steps = () => dots(u.lesson.map((_, j) => { const z = one(look(u), "h" + j, u.lesson[j].check); return [j === i ? "cur" : colour(z)]; }), j => `第 ${j + 1} 節 ${plain(u.lesson[j].name)}`);
     let S = steps(); band(main, "mi-in", crumb(list(u), home(u), from && h("a", { href: from.href }, from.t + "に戻る")), title(x.name, 0), S);
     box.append(say); const fig = x.fig && figBox(x.fig);
@@ -533,7 +540,7 @@ const michiPage = (() => {
     const foot = h("div", { class: "row mi-foot" }), z = store(u, K, x.check), nextHref = last ? at(u, "kiso") : at(u, "hajime", i + 2), nextT = last ? "基礎へ進む" : `次は、${plain(u.lesson[i + 1].name)}`;
     const feet = () => { const done = fin(z.get()); foot.replaceChildren(...all(home_(), pill(nextHref, done || last ? nextT : "あとで確かめて次の節へ", done && !from), i > 0 && !done && pill(at(u, "hajime", i), "前の節"), done && h("button", { type: "button", class: "link", onclick: () => { z.clear(); chk.replaceWith(chk = quiz()); feet(); redraw(); $("input, .opt", chk)?.focus(); } }, "確かめをもう一度解く"))); };
     const redraw = () => { const t = steps(); S.replaceWith(t); S = t; };
-    const quiz = () => live(u, x.check, { id: K, seed: u.id + K, store: z, from: `第 ${i + 1} 節`, say: t => { say.textContent = t; }, changed: () => { feet(); redraw(); }, next: () => $("a", foot) });
+    const quiz = () => live(u, x.check, { id: K, seed: u.id + K, store: z, from: `第 ${i + 1} 節`, q: ".mi-panel", say: t => { say.textContent = t; }, changed: () => { feet(); redraw(); }, next: () => $("a", foot) });
     let chk = quiz(); feet(); hotkeys(box);
     box.append(el("div", "mi-lesson", el("div", "mi-side", toc), el("div", "mi-main", read_, ex, el("section", "mi-panel", h("h2", {}, "確かめ"), chk), foot)));
   }
@@ -551,7 +558,7 @@ const michiPage = (() => {
       const q = Math.min(j, p.set.length - 1), i = p.set[q], g = Q[i], foot = h("div", { class: "row mi-foot" });
       const feet = () => { const R = look(u), done = fin(z(R, i)), open = p.set.findIndex((v, k) => k > q && !fin(z(R, v))), wrap = p.set.findIndex(v => !fin(z(R, v))), to = open >= 0 ? open : wrap >= 0 ? wrap : p.set.length;
         foot.replaceChildren(...all(done && h("button", { type: "button", class: "btn primary mi-nx", onclick: () => move(to) }, to < p.set.length ? "次の問" : "結果を見る"), q > 0 && h("button", { type: "button", class: "btn", onclick: () => move(q - 1) }, "前の問"))); };
-      const quiz = live(u, g, { id: o.key + i, seed: u.id + o.key + i + p.r, store: store(u, o.key + i, g), from: o.from(i), say: t => { say.textContent = t; }, changed: () => { feet(); o.steps?.(P(look(u)), look(u), q); }, next: () => $(".mi-nx", foot) });
+      const quiz = live(u, g, { id: o.key + i, seed: u.id + o.key + i + p.r, store: store(u, o.key + i, g), from: o.from(i), q: ".mi-no", say: t => { say.textContent = t; }, changed: () => { feet(); o.steps?.(P(look(u)), look(u), q); }, next: () => $(".mi-nx", foot) });
       const head = h("h2", { class: "mi-no", tabindex: "-1" }, h("small", {}, "問"), String(i + 1), h("span", {}, p.set.length < Q.length ? `解き直し ${q + 1} / ${p.set.length}` : `/ ${Q.length}`));
       feet(); box.replaceChildren(part("mi-one", head, el("div", "mi-panel", quiz), foot)); if (focus) { head.focus({ preventScroll: true }); const y = box.getBoundingClientRect().top; if (y < 0 || y > innerHeight * .5) scrollBy(0, y - 24); }
     }
@@ -559,7 +566,7 @@ const michiPage = (() => {
   }
   /* 弱い節。間違えた問の戻る節を数える */
   const weak = (u, gs) => { const n = {}; gs.forEach(g => { if (u.lesson[g.to]) n[g.to] = (n[g.to] || 0) + 1; }); return Object.entries(n).map(([k, v]) => [+k, v]).sort((a, b) => b[1] - a[1] || a[0] - b[0]); };
-  const weakList = (u, w) => h("ul", { class: "mi-weak" }, w.map(([i, n]) => h("li", {}, h("a", { href: at(u, "hajime", i + 1) }, h("span", { class: "no" }, String(i + 1)), tx("span", "ti", u.lesson[i].name)), h("span", { class: "me" }, `${n} 問`))));
+  const weakList = (u, w, from, q) => h("ul", { class: "mi-weak" }, w.map(([i, n]) => h("li", {}, h("a", { href: at(u, "hajime", i + 1), onclick: leave(u, from, q(i)) }, h("span", { class: "no" }, String(i + 1)), tx("span", "ti", u.lesson[i].name)), h("span", { class: "me" }, `${n} 問`))));
   /* 大きな点。満点なら朱の丸で囲む */
   const score = (ok, n, unit) => h("p", { class: "mi-score" + (ok === n ? " full fresh" : "") }, h("b", {}, String(ok)), h("span", {}, `/ ${n} ${unit}`), ok === n && mark(true, true));
 
@@ -569,7 +576,7 @@ const michiPage = (() => {
       steps: (p, r, j) => { const t = dots(u.basic.map((g, i) => [p.set[j] === i ? "cur" : colour(one(r, "b" + i, g))]), i => `問 ${i + 1}`); S.replaceWith(t); S = t; },
       end: e => { const n = u.basic.length, m = e.miss, w = weak(u, m.map(i => u.basic[i])), on = pill(at(u, "kyote"), "共テ形式へ進む", !m.length);
         return part("mi-end", h("h2", {}, e.round && e.set.length < n ? "解き直しの結果" : "基礎の結果"), score(n - m.length, n, "問を一度で正解"),
-          m.length > 0 && el("div", "mi-half", el("div", "", h("h3", {}, "落とした問"), h("ul", { class: "mi-weak" }, m.map(i => h("li", {}, el("span", "mi-line1", h("span", { class: "no" }, String(i + 1)), tx("span", "ti", u.basic[i].q)))))), el("div", "", h("h3", {}, "弱い節"), weakList(u, w))),
+          m.length > 0 && el("div", "mi-half", el("div", "", h("h3", {}, "落とした問"), h("ul", { class: "mi-weak" }, m.map(i => h("li", {}, el("span", "mi-line1", h("span", { class: "no" }, String(i + 1)), tx("span", "ti", u.basic[i].q)))))), el("div", "", h("h3", {}, "弱い節"), weakList(u, w, "基礎の結果", () => ".mi-end"))),
           el("div", "row", m.length > 0 && h("button", { type: "button", class: "btn primary", onclick: () => e.again(m) }, `落とした ${m.length} 問を解き直す`), on, h("button", { type: "button", class: "link", onclick: () => e.again(e.all) }, "はじめから解き直す"))); } }));
   }
 
@@ -577,8 +584,8 @@ const michiPage = (() => {
   function niji(main, box, u) {
     const N = obj(u.niji), ps = probs(u), ST = ["", "途中", "解き終えた"]; document.title = plain(u.name) + "の二次" + SITE; band(main, "mi-in", crumb(list(u), home(u)), h("h1", { tabindex: "-1" }, bits(u.name), "の二次"));
     box.append(tx("p", "lead mi-note", N.note));
-    if (arr(N.bridge).length) box.append(runner(u, { key: "n", qs: N.bridge, from: i => `橋の問 ${i + 1}`, end: e => { const n = N.bridge.length, m = e.miss, w = weak(u, m.map(i => N.bridge[i]));
-      return part("mi-end", h("h2", {}, "橋の小問の結果"), score(n - m.length, n, "問を一度で正解"), w.length > 0 && el("div", "", h("h3", {}, "弱い節"), weakList(u, w)), el("div", "row", m.length > 0 && h("button", { type: "button", class: "btn", onclick: () => e.again(m) }, `落とした ${m.length} 問を解き直す`), h("button", { type: "button", class: "link", onclick: () => e.again(e.all) }, "はじめから解き直す"))); } }));
+    if (arr(N.bridge).length) box.append(runner(u, { key: "n", qs: N.bridge, from: i => `二次の小問 ${i + 1}`, end: e => { const n = N.bridge.length, m = e.miss, w = weak(u, m.map(i => N.bridge[i]));
+      return part("mi-end", h("h2", {}, "小問の結果"), score(n - m.length, n, "問を一度で正解"), w.length > 0 && el("div", "", h("h3", {}, "弱い節"), weakList(u, w, "小問の結果", () => ".mi-end")), el("div", "row", m.length > 0 && h("button", { type: "button", class: "btn", onclick: () => e.again(m) }, `落とした ${m.length} 問を解き直す`), h("button", { type: "button", class: "link", onclick: () => e.again(e.all) }, "はじめから解き直す"))); } }));
     if (ps.length) box.append(part("mi-probs", h("h2", {}, "二次の問題"), h("ul", {}, ps.map(p => h("li", {}, h("a", { href: p.href }, tx("span", "ti", p.title), h("span", { class: "me" }, p.meta), p.st > 0 && h("span", { class: "mi-st" + (p.st === 2 ? " ok" : "") }, ST[p.st])))))));
     box.append(el("div", "row", pill(at(u), "この単元のまとめを見る")));
   }
@@ -604,8 +611,8 @@ const michiPage = (() => {
   const judged = (Q, A) => Q.map((g, i) => { const a = valid(g, A[i]) ? A[i] : undefined; return { ok: a !== undefined && !!KIND[g.type].judge(g, a).ok, a: a === undefined ? [] : [a], none: a === undefined }; });
   const qhead = (i, end) => h("h3", { class: "mi-qh", id: "mi-q" + (i + 1), tabindex: "-1" }, `問 ${i + 1}`, end);
   const verdict = z => z.none ? h("small", {}, "答えていません") : mark(z.ok);
-  /* 採点のあとの、設問ごとの正誤と解説。back(g) は戻る節へのリンクを作る関数を返す */
-  const marked = (P, Q, res, run, back_, end = i => verdict(res[i])) => h("ol", { class: "mi-qs" }, Q.map((g, i) => h("li", {}, qhead(i, end(i)), h("div", { class: "mi-live" }, ...ask(g, { id: "k" + i, seed: run + i, tries: res[i].a, fin: true, review: true, word: P.word(g), sk: res[i].z?.sk, back: back_(g) }), res[i].none && back_(g)()))));
+  /* 採点のあとの、設問ごとの正誤と解説。back_(g, i) は戻る節へのリンクを作る関数を返す */
+  const marked = (P, Q, res, run, back_, end = i => verdict(res[i])) => h("ol", { class: "mi-qs" }, Q.map((g, i) => h("li", {}, qhead(i, end(i)), h("div", { class: "mi-live" }, ...ask(g, { id: "k" + i, seed: run + i, tries: res[i].a, fin: true, review: true, word: P.word(g), sk: res[i].z?.sk, back: back_(g, i) }), res[i].none && back_(g, i)()))));
   /* 問題文の欄。k は大問、ends は片づけの列。広い画面では左に残り、狭い画面では下から引き出せる。shut_ なら、狭い画面でははじめから閉じておく（採点のあと） */
   function pane(k, ends, shut_) {
     const shut = h("button", { type: "button", class: "btn small", onclick: () => close(true) }, "閉じる"), fig = k.fig && figBox(k.fig), book = k.text && reader(k.text), inner = el("div", "mi-paper", el("div", "mi-pbar", h("b", {}, "問題文"), shut), el("div", "mi-lead", lead(arr(k.lead)), book, k.table && table(k.table), fig));
@@ -658,7 +665,7 @@ const michiPage = (() => {
       const finish = () => { flush(); save((z, r) => { z.ms = spent(z); z.at = 0; z.st = "fin"; const ok = Q.filter((g, i) => each ? clean(one(r, key(i), g)) : z.a[i] !== undefined && KIND[g.type].judge(g, z.a[i]).ok).length; z.log = [...z.log, { t: Date.now(), ms: Math.round(z.ms), ok, n: Q.length, m: z.m }].slice(-10); }); draw(true); say.textContent = "採点しました。"; };
       const end = h("button", { type: "button", class: "btn primary", onclick: () => { if (each) return finish(); const e = Q.flatMap((_, i) => empty(i) ? [i] : []), w = e.join(); if (e.length && warned !== w) { warned = w; msg.replaceChildren(...e.flatMap((i, j) => [j > 0 && "、", h("a", { href: "#mi-q" + (i + 1), onclick: ev => { ev.preventDefault(); const t = $("#mi-q" + (i + 1), body); t.scrollIntoView({ block: "center" }); t.focus({ preventScroll: true }); } }, `問 ${i + 1}`)]).filter(Boolean), "がまだ答えられていません。もう一度押すと、このまま採点します。"); return; } finish(); } }, each ? "結果を見る" : "採点する");
       const P = pane(k, ends), foot = h("div", { class: "mi-foot" }, end, msg), upd = () => { const d = tally(); foot.hidden = each && d < Q.length; if (!each) msg.textContent = ""; }; upd();
-      const qs = h("ol", { class: "mi-qs" }, Q.map((g, i) => h("li", {}, qhead(i), each ? live(u, g, { id: "k" + i, seed: run + i, told, word: P.word(g), store: store(u, key(i), g), from: `共テ形式 第 ${idx + 1} 問の問 ${i + 1}`, say: t => { say.textContent = t; }, changed: upd, next: () => fin(Z(i)) && $(`#mi-q${i + 2}`, body) || end })
+      const qs = h("ol", { class: "mi-qs" }, Q.map((g, i) => h("li", {}, qhead(i), each ? live(u, g, { id: "k" + i, seed: run + i, told, word: P.word(g), store: store(u, key(i), g), from: `共テ形式 第 ${idx + 1} 問`, q: "#mi-q" + (i + 1), say: t => { say.textContent = t; }, changed: upd, next: () => fin(Z(i)) && $(`#mi-q${i + 2}`, body) || end })
         : item(i, { seed: run + i, told, word: P.word(g) }, upd))));
       return [el("div", "mi-clock", time, toggle, count), el("div", "mi-desk", P, el("div", "", qs, foot))];
     }
@@ -666,10 +673,12 @@ const michiPage = (() => {
     /* 採点のあと。設問ごとの正誤と解説 */
     function review(x) {
       const r = look(u), run = u.id + k.id + x.run, res = x.m === "each" ? Q.map((g, i) => { const z = one(r, key(i), g); return { ok: clean(z), a: z.a, z }; }) : judged(Q, x.a);
-      const ok = res.filter(z => z.ok).length, P = pane(k, ends, true), w = weak(u, Q.filter((_, i) => !res[i].ok)), nx = idx + 1 < L.length, prev = x.log.at(-2);
+      const ok = res.filter(z => z.ok).length, P = pane(k, ends, true), w = weak(u, Q.filter((_, i) => !res[i].ok)), prev = x.log.at(-2), from = `共テ形式 第 ${idx + 1} 問`, spot = to => "#mi-q" + (Q.findIndex((g, i) => !res[i].ok && g.to === to) + 1);
+      /* 濃いボタンは 1 つ。8 割に届かなければ節へ戻るほう、届いていれば先へ進むほう */
+      const low = ok < Q.length * .8 && w.length > 0, on = (href, t) => pill(href, t, !low);
       return [part("mi-end", [h("h2", {}, "採点の結果")], el("div", "mi-sums", score(ok, Q.length, "問 正解"), x.ms > 0 && h("p", { class: "mi-score" }, h("b", {}, clock(x.ms)), h("span", {}, `めやす ${k.min} 分`))), prev && h("p", { class: "quiet" }, `前の回は ${prev.ok} 問正解${prev.ms ? `、${clock(prev.ms)}` : ""}`),
-        w.length > 0 && el("div", "", h("h3", {}, "弱い節"), weakList(u, w)), el("div", "row", nx ? pill(at(u, "kyote", idx + 2), `第 ${idx + 2} 問へ進む`, true) : u.niji ? pill(at(u, "niji"), "二次へ進む", true) : pill(at(u), "この単元のまとめを見る", true), h("button", { type: "button", class: "btn", onclick: () => { save(y => { y.st = ""; }); draw(true); } }, "もう一度解く"))),
-        el("div", "mi-desk", P, marked(P, Q, res, run, g => back(u, g.to, `共テ形式 第 ${idx + 1} 問`)))];
+        w.length > 0 && el("div", "", h("h3", {}, "弱い節"), weakList(u, w, from, spot)), el("div", "row", low && h("a", { class: "btn primary", href: at(u, "hajime", w[0][0] + 1), onclick: leave(u, from, spot(w[0][0])) }, "いちばん多く落とした節に戻る"), idx + 1 < L.length ? on(at(u, "kyote", idx + 2), `第 ${idx + 2} 問へ進む`) : u.niji ? on(at(u, "niji"), "二次へ進む") : on(at(u), "この単元のまとめを見る"), h("button", { type: "button", class: "btn", onclick: () => { save(y => { y.st = ""; }); draw(true); } }, "もう一度解く"))),
+        el("div", "mi-desk", P, marked(P, Q, res, run, (g, i) => back(u, g.to, from, "#mi-q" + (i + 1))))];
     }
     draw(false);
   }
@@ -741,7 +750,7 @@ const michiPage = (() => {
     function result(x) {
       const S = mScore(m, x), prev = x.log.at(-2), W = new Map(); document.title = name + "の結果" + SITE; band(main, "mi-in", crumb(list(m)), title(m.name + "の結果", 0));
       P.forEach((p, j) => { if (mIn(m, x, j)) p.qs.forEach((g, i) => { const u = !S.P[j].res[i].ok && unitOf(g), k = u && u.id + "." + g.to; if (u) W.set(k, { u, to: g.to, pt: (W.get(k)?.pt || 0) + g.pt }); }); });
-      const w = [...W.values()].sort((a, b) => b.pt - a.pt || a.u.order - b.u.order || a.to - b.to), rows = L => h("ul", { class: "mi-weak mi-modoru" }, L.map(({ u, to, pt }) => h("li", {}, h("a", { href: at(u, "hajime", to + 1), onclick: () => { ret = { key: u.sub + u.id, href: at(m), t: name + "の結果" }; } }, tx("b", "", u.name), h("span", { class: "ti" }, `第 ${to + 1} 節　`, bits(u.lesson[to].name))), h("span", { class: "me" }, `${pt} 点`))));
+      const w = [...W.values()].sort((a, b) => b.pt - a.pt || a.u.order - b.u.order || a.to - b.to), rows = L => h("ul", { class: "mi-weak mi-modoru" }, L.map(({ u, to, pt }) => h("li", {}, h("a", { href: at(u, "hajime", to + 1), onclick: leave(u, name + "の結果", ".mi-modoru") }, tx("b", "", u.name), h("span", { class: "ti" }, `第 ${to + 1} 節　`, bits(u.lesson[to].name))), h("span", { class: "me" }, `${pt} 点`))));
       box.append(...all(part("mi-end", h("h2", {}, "採点の結果"), el("div", "mi-sums", score(S.pt, m.full, "点"), x.ms > 0 && h("p", { class: "mi-score" }, h("b", {}, clock(x.ms)), h("span", {}, `/ ${m.min} 分`))), x.lim && h("p", {}, `${m.min} 分の時点では ${mScore(m, x, x.lim).pt} 点でした。`), prev && h("p", { class: "quiet" }, `前の回は ${mLast(prev)}`), el("div", "row", h("button", { type: "button", class: "btn", onclick: () => { save(y => { y.st = ""; }); draw(true); } }, "もう一度解く"))),
         part("", h("h2", {}, "大問ごとの点と解説"), h("ul", { class: "mi-plist" }, P.map((p, j) => h("li", {}, h("a", { href: at(m, j + 1) }, h("b", {}, p.no), tx("span", "ti", p.title), h("span", { class: "me" }, mIn(m, x, j) ? `${S.P[j].pt} / ${p.pt} 点` : "選んでいない")))))),
         w.length > 0 && part("", h("h2", {}, "戻る単元"), el("div", "", rows(w.slice(0, 8)), w.length > 8 && h("details", { class: "mi-rest" }, h("summary", {}, `ほかの ${w.length - 8} 節`), rows(w.slice(8)))))));
@@ -751,7 +760,7 @@ const michiPage = (() => {
     function explain(x, j) {
       const p = P[j], S = mScore(m, x), res = S.P[j].res, late = i => { const k = mKey(p, i); return x.lim && !res[i].none && JSON.stringify(x.a[k]) !== JSON.stringify(x.lim[k]); }, T = tabs(j, i => mIn(m, x, i) ? `${S.P[i].pt} / ${P[i].pt} 点` : "選んでいない"), nx = j + 1 < P.length;
       document.title = `${p.no}の解説（${name}）` + SITE; band(main, "mi-in", crumb(list(m), h("a", { href: at(m) }, name + "の結果")), head(p), h("p", {}, note(p)));
-      const back_ = g => () => { const u = unitOf(g); return u && back(u, g.to, p.no + "の解説", true)(); };
+      const back_ = (g, i) => () => { const u = unitOf(g); return u && back(u, g.to, p.no + "の解説", "#mi-q" + (i + 1), true)(); };
       const D = pane(p, ends, true); box.append(h("div", { class: "mi-kyote" }, T.nav, el("div", "mi-desk", D, el("div", "", marked(D, p.qs, res, m.id + p.id + x.run, back_, i => all(verdict(res[i]), h("span", { class: "mi-pt" }, `${res[i].ok ? p.qs[i].pt : 0} / ${p.qs[i].pt} 点`), late(i) && h("span", { class: "mi-pt" }, "時間のあと"))),
         el("div", "row", nx && pill(at(m, j + 2), `${P[j + 1].no}の解説へ`, true), pill(at(m), "結果に戻る", !nx)))))); T.show();
     }
@@ -762,11 +771,11 @@ const michiPage = (() => {
   let seen = false;
   const page = (main, sub, arg = "") => {
     const [id, dan, no] = String(arg || "").split("-"), box = h("div", { class: "mi" }); main.append(box);
-    yet = false; if (dan !== "hajime") ret = null; const u = id && units(sub).find(u => u.id === id), m = id && !u && moshis(sub).find(m => m.id === id), n = /^[1-9]\d*$/.test(no || "") ? +no : 0;
+    yet = false; let r = ret; while (r && r.href !== location.hash) r = r.up; if (r) ret = r.up; if (dan !== "hajime") ret = null; const u = id && units(sub).find(u => u.id === id), m = id && !u && moshis(sub).find(m => m.id === id), n = /^[1-9]\d*$/.test(no || "") ? +no : 0;
     if (m) moshi(main, box, m, /^[1-9]\d*$/.test(dan || "") ? +dan : 0);
     else if (id && !u) { document.title = "準備中" + SITE; band(main, "mi-in", crumb(h("a", { href: "#m-" + sub }, (NAMES[sub] || "") + "の単元")), h("h1", { tabindex: "-1" }, "この単元は準備中です")); box.append(h("p", { class: "lead" }, "単元の地図から、いま学べる単元を選んでください。"), el("div", "row", pill("#m-" + sub, "単元の地図へ", true))); }
     else if (!u) map(main, box, sub); else ({ hajime: lesson, kiso, kyote, niji: u.niji && niji }[dan] || entry)(main, box, u, n);
-    if (seen && (document.activeElement === document.body || !document.activeElement)) $("h1", main)?.focus({ preventScroll: true }); seen = true;
+    if (seen && (document.activeElement === document.body || !document.activeElement)) $("h1", main)?.focus({ preventScroll: true }); seen = true; if (r) land(r.q);
   };
   /* app.js の route() が、この教科の画面を出せるかを確かめるのに使う */
   page.has = sub => own(NAMES, sub); page.count = sub => units(sub).length; return page;

@@ -28,6 +28,8 @@ const kyokaPage = (() => {
   const run = (s, p) => s.runs[p] > 0 ? Math.floor(s.runs[p]) : 0, evs = (s, p, k, r = run(s, p)) => s.log.filter(e => e.p === p && e.s === k && e.r === r);
   const done = (s, p, k, r) => evs(s, p, k, r).some(e => e.ok || e.a === "skip"), clean = (s, p, k, r) => !!evs(s, p, k, r)[0]?.ok;
   const keys = p => p.stages.map((_, i) => "s" + i), finished = (s, p, r) => keys(p).every(k => done(s, p.id, k, r)), begun = (s, p, r) => keys(p).some(k => evs(s, p.id, k, r).length > 0);
+  /* 自己採点だけした回か。確認表に 1 つでも印があれば true */
+  const compared = (s, p, r = run(s, p.id)) => { const x = obj(s.self[p.id]); return x.r === r && Object.keys(obj(x.v)).length > 0; };
 
   /* 確認表の行（p.parts）の原因を付けかえたときは、4 つ目に前の id を置く。付けかえる前に付けた印は、前の原因で数える
      （前の原因の確認問題を終えていた人の印が、新しい原因の弱点として戻らないようにするため） */
@@ -276,19 +278,18 @@ const kyokaPage = (() => {
     /* ── 題の一覧 ── */
     function home(main, box) {
       document.title = S.name + "の診断" + SITE;
-      const s = load(), w = weak(s), at = p => Math.max(0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p) && !finished(s, p)), fresh = jun(S.id, P).find(p => !at(p)), any = P.some(at), next = going || fresh || [...P].sort((a, b) => at(a) - at(b))[0];
+      const s = load(), w = weak(s), at = p => Math.max(0, compared(s, p, obj(s.self[p.id]).r) ? s.self[p.id].t : 0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p) && !finished(s, p)), fresh = jun(S.id, P).find(p => !at(p)), any = P.some(at), next = going || fresh || [...P].sort((a, b) => at(a) - at(b))[0];
       const ax = Object.keys(S.axes).map(k => { let n = 0, ok = 0; for (const p of P) p.stages.forEach((g, i) => { if (g.ax === k) for (let r = 0; r <= run(s, p.id); r++) { const e = evs(s, p.id, "s" + i, r)[0]; if (e) { n++; if (e.ok) ok++; } } }); return [S.axes[k], ok, n]; });
       band(main, true, h("h1", { class: "band-name" }, S.name), tx("p", "band-lead", S.lead), next && h("div", { class: "row" }, h("a", { class: "btn primary", href: `${root}-${next.id}` }, (going ? "続きから：" : !any ? "はじめの題：" : fresh ? "次の題：" : "もう一度解く：") + plain(next.title))), tabs(""));
       if (!bk.stored) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と答案は消えます。"));
       fill(box, h("section", { "aria-labelledby": "h-ky-list" }, h("h2", { id: "h-ky-list" }, `問題 ${P.length} 題`), h("div", { class: "list" }, P.map((p, i) => {
           const r = run(s, p.id), rr = !begun(s, p) && r > 0 ? r - 1 : r;
           return h("a", { class: "item", href: `${root}-${p.id}` }, h("span", { class: "no" }, String(i + 1)), tx("span", "ti", p.title), h("span", { class: "me" }, `${plain(p.topic)}・${p.min} 分・${LV[p.lv] || ""}`),
-            h("span", { class: "marks" }, p.stages.map((g, i) => { const k = "s" + i, d = done(s, p.id, k, rr), ok = d && clean(s, p.id, k, rr), n = S.axes[g.ax] || "段", t = n + (d ? (ok ? "：一度で正解" : "：つまずきあり") : "：まだ"); return h("span", { class: "mk " + (d ? (ok ? "ok" : "ng") : ""), title: t }, h("span", { "aria-hidden": "true" }, n[0]), h("span", { class: "vh" }, t + "。")); })));
+            !begun(s, p, rr) ? compared(s, p, rr) && h("span", { class: "me" }, "見比べた") : h("span", { class: "marks" }, p.stages.map((g, i) => { const k = "s" + i, d = done(s, p.id, k, rr), ok = d && clean(s, p.id, k, rr), n = S.axes[g.ax] || "段", t = n + (d ? (ok ? "：一度で正解" : "：つまずきあり") : "：まだ"); return h("span", { class: "mk " + (d ? (ok ? "ok" : "ng") : ""), title: t }, h("span", { "aria-hidden": "true" }, n[0]), h("span", { class: "vh" }, t + "。")); })));
         }))),
         any && h("section", { class: "diag", "aria-labelledby": "h-ky-ax" }, h("h2", { id: "h-ky-ax" }, S.name + "の診断"),
-          h("div", { class: "axes" }, ax.map(([t, ok, n]) => { const v = n ? Math.round(100 * ok / n) : 0; return h("div", {}, h("h3", {}, t), h("p", { class: "axis-v" }, h("b", {}, n ? String(v) : "—"), n ? "%" : null), h("span", { class: "bar", "aria-hidden": "true" }, h("i", { style: `width:${v}%` })), h("p", { class: "quiet" }, n ? `${n} 回のうち ${ok} 回、一度で正解` : "まだ記録がありません")); })),
-          h("div", {}, h("h3", {}, "戻るとよい原因"), w.length ? h("ol", { class: "weak ky-weak" }, w.slice(0, 4).map(([c, n]) => h("li", {}, h("p", {}, link(c), h("small", {}, ` ${n} 回`)), tx("span", "", C[c].lead)))) : h("p", { class: "quiet" }, "いまのところ、残っている間違いはありません。"), w.length > 0 && h("p", { class: "quiet" }, "それぞれの確認問題をすべて正解すると、この一覧から外れます。"))),
-        !any && h("p", { class: "quiet" }, "1 題解くと、観点ごとの割合と、戻るとよい原因がここに並びます。"),
+          ax.some(x => x[2]) && h("div", { class: "axes" }, ax.map(([t, ok, n]) => { const v = n ? Math.round(100 * ok / n) : 0; return h("div", {}, h("h3", {}, t), h("p", { class: "axis-v" }, h("b", {}, n ? String(v) : "—"), n ? "%" : null), h("span", { class: "bar", "aria-hidden": "true" }, h("i", { style: `width:${v}%` })), h("p", { class: "quiet" }, n ? `${n} 回のうち ${ok} 回、一度で正解` : "まだ記録がありません")); })),
+          w.length > 0 && h("div", {}, h("h3", {}, "戻るとよい原因"), h("ol", { class: "weak ky-weak" }, w.slice(0, 4).map(([c, n]) => h("li", {}, h("p", {}, link(c), h("small", {}, ` ${n} 回`)), tx("span", "", C[c].lead)))), h("p", { class: "quiet" }, "それぞれの確認問題をすべて正解すると、この一覧から外れます。"))),
         h("section", { class: "about" }, h("h2", {}, "この問題について"), h("p", {}, "設問、答案、解説は自作です。" + (P.some(p => p.text) ? "引用した本文の出典は、本文の終わりに書いてあります。" : "") + "目安の時間と難しさは、この問題集で決めたものです。模範答案は書き方の一例で、言い方が違っても、必要な要素がそろっていれば正しい答案です。")));
     }
 
@@ -297,12 +298,12 @@ const kyokaPage = (() => {
     function problem(main, box, { p, no }) {
       document.title = plain(p.title) + SITE; const ks = keys(p), text = p.text ? reader(bk, p.text) : null, ask = text ? { word: text.refs } : {};
       const stages = h("div", { class: "stages" }), say = h("p", { class: "vh", role: "status" }), left = h("div", { class: text ? "ky-side" : "left" }), steps = h("ol", { class: "steps", "aria-label": "進み具合" }), unfold = new Set();
-      const listen = []; const area = h("textarea", { id: "ky-ans", rows: p.limit > 150 || !p.limit ? 7 : 5, placeholder: "先に自分で書いておくと、最後の確認表で見比べられます。", oninput: () => { edit(s => { if (area.value) s.text[p.id] = area.value; else delete s.text[p.id]; }); listen.forEach(f => f()); } }); area.value = str(load().text[p.id]);
+      const listen = []; const area = h("textarea", { id: "ky-ans", rows: p.limit > 150 || !p.limit ? 7 : 5, placeholder: "自分で書いてから、模範答案と見比べます。", oninput: () => { edit(s => { if (area.value) s.text[p.id] = area.value; else delete s.text[p.id]; }); listen.forEach(f => f()); } }); area.value = str(load().text[p.id]);
       const sheet = paper(p, text);
       const figOk = p.fig && typeof FIGS !== "undefined" && own(FIGS, p.fig) && typeof FIGS[p.fig] === "function", figBox = figOk && h("section", { class: "figbox", "aria-label": "動く図" }); let figOn = false;
       const showFig = () => { if (!figBox || figOn) return; figOn = true; const f = h("div", { class: "fig panel" }), t = typeof FIG_TASKS !== "undefined" && own(FIG_TASKS, p.fig) ? arr(FIG_TASKS[p.fig]) : []; figBox.replaceChildren(h("h2", {}, "動かして確かめる"), f, h("ul", { class: "tasks" }, t.map(x => tx("li", "", x)))); try { const end = FIGS[p.fig](f); if (typeof end === "function") later(end); } catch { figBox.replaceChildren(h("p", { class: "quiet" }, "図を表示できませんでした。")); } };
       if (figBox && !done(load(), p.id, ks[0]) && !opened.has(p.id)) figBox.append(h("h2", {}, "動かして確かめる"), h("div", { class: "cover-note" }, h("p", {}, "1 段目を終えると、動く図が開きます。まず頭の中で動かしてみてください。"), h("button", { class: "btn small", type: "button", onclick: () => { opened.add(p.id); showFig(); } }, "先に図を触る")));
-      const write = writer(p, area, listen); left.append(...(text ? [text.el] : [sheet, ...(figBox ? [figBox] : []), write]));
+      const write = writer(p, area, listen, () => { shown.add(p.id); draw(); const t = $("#ky-model", stages); t.focus({ preventScroll: true }); t.scrollIntoView({ block: "start" }); }); left.append(...(text ? [text.el] : [sheet, ...(figBox ? [figBox] : []), write]));
       band(main, false, crumb(h("a", { href: root }, S.name + "の問題"), h("span", {}, `${no} 題目・${plain(p.topic)}・`, h("span", { class: "ky-nw" }, `目安 ${p.min} 分・`), h("span", { class: "ky-nw" }, LV[p.lv] || ""))), h("h1", {}, bits(p.title)), steps).classList.add("ky-band");
       fill(box, say, h("div", { class: "work" + (text ? " ky-work" : "") }, left, text ? h("div", { class: "ky-main" }, sheet, figBox, write, stages) : stages));
       text?.ready(); if (figBox && !figBox.children.length) showFig();
@@ -325,17 +326,18 @@ const kyokaPage = (() => {
           stages.append(sec);
         });
         if (rest.length) stages.append(h("p", { class: "rest" }, `このあと、${rest.join("")}の順に開きます。`));
-        if (all) stages.append(result(s)); else if (!shown.has(p.id)) stages.append(h("button", { class: "btn quietbtn", type: "button", onclick: () => { shown.add(p.id); draw(); $("#ky-model", stages).focus(); } }, "先に模範答案を読む"));
-        if (all || shown.has(p.id)) stages.append(model(s));
+        if (all || shown.has(p.id) || compared(s, p)) stages.append(model(s), result(s, all));
         if (focus) { const t = $("#ky-" + focus, stages), b = $("h2", done(s, p.id, focus) ? t.nextElementSibling : t) || $("h2", t); t.classList.add("fresh"); b.tabIndex = -1; b.focus({ preventScroll: true }); }
       }
-      function result(s) {
-        const miss = p.stages.filter((_, i) => !clean(s, p.id, ks[i])), cs = [...new Set(ks.flatMap(k => evs(s, p.id, k).filter(e => !e.ok).flatMap(hit)))], nx = tsugi(S.id, P, p);
+      function result(s, all) {
+        const next = (nx => h("a", { class: "btn primary", href: P.length > 1 ? `${root}-${nx.id}` : root }, P.length > 1 ? "次の題：" + plain(nx.title) : "問題の一覧へ"))(tsugi(S.id, P, p));
+        if (!all) return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断")), h("p", {}, "確認表の印は、弱点の記録に加わります。上の段も解くと、答案が崩れた所が分かります。"), h("div", { class: "row" }, next));
+        const miss = p.stages.filter((_, i) => !clean(s, p.id, ks[i])), cs = [...new Set(ks.flatMap(k => evs(s, p.id, k).filter(e => !e.ok).flatMap(hit)))];
         const again = () => { edit(s => { s.runs[p.id] = run(s, p.id) + 1; }); shown.delete(p.id); unfold.clear(); draw(); const t = $("#ky-s0 h2", stages); t.tabIndex = -1; t.focus(); };
         return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断"), miss.length === 0 && mark(true, true)),
-          h("p", {}, miss.length ? `つまずいたのは${[...new Set(miss.map(g => quote(g.name)))].join("")}です。${cs.length ? "次の原因に戻ると、同じ間違いを防げます。" : ""}` : "すべての段を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。下の確認表で見比べてください。"),
+          h("p", {}, miss.length ? `つまずいたのは${[...new Set(miss.map(g => quote(g.name)))].join("")}です。${cs.length ? "次の原因に戻ると、同じ間違いを防げます。" : ""}` : "すべての段を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。上の確認表で見比べてください。"),
           cs.length > 0 && h("p", { class: "chips" }, cs.map(link)),
-          h("div", { class: "row" }, h("a", { class: "btn primary", href: P.length > 1 ? `${root}-${nx.id}` : root }, P.length > 1 ? "次の題：" + plain(nx.title) : "問題の一覧へ"), h("button", { class: "btn", type: "button", onclick: again }, "はじめから解き直す")));
+          h("div", { class: "row" }, next, h("button", { class: "btn", type: "button", onclick: again }, "はじめから解き直す")));
       }
       /* 模範答案と、要素ごとの確認表。印は、いま解いている回の分だけを残す */
       function model(s) {
@@ -344,28 +346,32 @@ const kyokaPage = (() => {
           sum.replaceChildren(a.every(x => x == null) ? "自分の答案と見比べて、要素ごとに印を付けてください。" : `${STATE.map((t, k) => `${t} ${n(k)}`).join("・")}（全 ${a.length} 要素）`, ...(cs.length ? [h("span", { class: "chips" }, "戻る原因：", cs.map(link))] : [])); };
         const set = (i, x) => { mine[i] = x; edit(s => { s.self[p.id] = { r, t: Date.now(), v: { ...mine } }; }); paint(); }; paint();
         const me = h("div", { class: "ky-mine" }), copy = () => { me.hidden = !area.value.trim(); me.replaceChildren(h("h3", {}, "自分の答案"), h("p", {}, area.value)); }; copy(); listen.push(copy);
-        return h("section", { class: "model ky-model" }, h("h2", { id: "ky-model", tabindex: "-1" }, "模範答案と確認表"),
-          answer(p), p.limit > 0 && h("p", { class: "quiet" }, `模範答案は ${len} 字です（${p.limit} 字以内）。`), me,
+        return h("section", { class: "model ky-model" }, h("h2", { id: "ky-model", tabindex: "-1" }, "模範答案と確認表"), me, h("h3", {}, "模範答案"),
+          answer(p), p.limit > 0 && h("p", { class: "quiet" }, `模範答案は ${len} 字です（${p.limit} 字以内）。`),
           h("p", { class: "quiet" }, "書き方は 1 つに決まりません。言い方が違っても、次の要素がそろっていれば大丈夫です。"),
           h("ol", { class: "ky-parts" }, p.parts.map(([e, t, c], i) => h("li", {}, h("fieldset", {}, h("legend", {}, bits(e)), h("p", {}, bits(t), " ", own(C, c) && h("small", {}, "原因：", link(c))),
-            h("div", { class: "ky-pick" }, STATE.map((n, x) => h("label", {}, h("input", { type: "radio", name: "ky-part-" + i, value: x, checked: mine[i] === x, onchange: () => set(i, x) }), h("span", {}, n)))))))), sum,
+            h("div", { class: "ky-pick" }, STATE.map((n, x) => h("label", {}, h("input", { type: "radio", name: "ky-part-" + i, value: x, checked: mine[i] === x, onchange: () => set(i, x) }), h("span", {}, n)))))))), sum, copier(p, area),
           arr(p.timeline).length > 0 && h("div", { class: "ky-tl" }, h("h3", {}, "年表"), h("ol", {}, p.timeline.map(([y, t]) => h("li", {}, h("b", {}, bits(y)), h("span", {}, bits(t)))))),
           p.note && h("div", { class: "note" }, h("h3", {}, "ひとこと"), tx("p", "", p.note)));
       }
       draw();
     }
 
-    /* 自分の答案（字数つき）と、AI への添削の依頼文 */
-    function writer(p, area, listen) {
-      const msg = h("p", { class: "ky-say", role: "status" }), out = h("div"), n = h("p", { class: "ky-count" });
+    /* 自分の答案（字数つき）。compare は「模範答案と見比べる」を押したときにすること */
+    function writer(p, area, listen, compare) {
+      const n = h("p", { class: "ky-count" });
       const tally = () => { const k = count(area.value), d = k - p.limit; n.classList.toggle("over", p.limit > 0 && d > 0); n.replaceChildren("いま ", h("b", {}, String(k)), p.limit > 0 ? ` 字 ／ ${p.limit} 字` + (d > 0 ? `（${d} 字多い）` : "") : " 字"); }; tally(); listen.push(tally);
+      return h("section", { class: "ky-write" }, h("h2", {}, h("label", { for: "ky-ans" }, "自分の答案")), area, n, h("button", { class: "btn", type: "button", onclick: compare }, "模範答案と見比べる"));
+    }
+    /* AI への添削の依頼文をコピーするボタン。確認表のすぐ下に置く */
+    function copier(p, area) {
+      const msg = h("p", { class: "ky-say", role: "status" }), out = h("div");
       const copy = async () => {
         const mine = area.value.trim(), t = request(p, mine); out.replaceChildren();
         try { await navigator.clipboard.writeText(t); msg.textContent = mine ? "コピーしました。Claude などの AI に貼り付けてください。" : "コピーしました。答案の欄が空なので、紙に書いた答案の写真を一緒に添付してください。"; }
         catch { msg.textContent = "コピーできませんでした。下の文章を選んでコピーしてください。"; const x = h("textarea", { rows: 8, readonly: true, "aria-label": "添削の依頼文" }); x.value = t; out.append(x); x.select(); }
       };
-      return h("section", { class: "ky-write" }, h("h2", {}, h("label", { for: "ky-ans" }, "自分の答案")), area, n, h("button", { class: "btn", type: "button", onclick: copy }, "添削の依頼文をコピー"), msg, out,
-        h("p", { class: "quiet" }, "依頼文には、問題と模範答案と確認表が入ります。返ってきた判定を確認表に写すと、弱点の記録に加わります。"));
+      return h("div", { class: "ky-copy" }, h("button", { class: "btn", type: "button", onclick: copy }, "添削の依頼文をコピー"), msg, out, h("p", { class: "quiet" }, "AI に渡す文章です。返ってきた判定は、上の確認表に写せます。"));
     }
     const request = (p, a) => [`あなたは、大学入試の${S.name}の答案を添削する人です。点数は付けず、答案がどこで崩れたかを見つけます。
 手順：まず自分で問題を解き、模範答案と要素の表が正しいかを確かめる。次に答案を読み、表の要素を 1 つずつ判定する。

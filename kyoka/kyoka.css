@@ -30,7 +30,7 @@
 
 /* 設問、表、自分の答案 */
 .ky-wide { overflow-x: auto; } .ky-table { font-size: 15.5px; } .ky-table caption { caption-side: top; padding: 0 0 8px; } .ky-table th, .ky-table td { text-align: left; vertical-align: top; min-width: 5em; line-height: 1.7; } .ky-table .n { text-align: right; min-width: 3.5em; } .ky-table thead th { vertical-align: bottom; border-bottom: 2px solid var(--ink); font-weight: 700; padding-block: 6px; }
-.ky-write { display: grid; gap: 12px; } .ky .ky-write h2 { font-size: 20px; margin: 0; } .ky-write .btn { justify-self: start; } .ky-write > div:empty, .ky-say:empty { display: none; } .ky-say { font-weight: 700; } .ky-count { font-size: 14.5px; color: var(--sub); margin-top: -4px; text-align: right; font-variant-numeric: tabular-nums; } .ky-count b { font-size: 20px; color: var(--ink); } .ky-count.over, .ky-count.over b { color: var(--red); }
+.ky-write { display: grid; gap: 12px; } .ky .ky-write h2 { font-size: 20px; margin: 0; } .ky-write .btn { justify-self: start; } .ky-copy { display: grid; gap: 10px; justify-items: start; } .ky-copy textarea { width: 100%; } .ky-copy > div:empty, .ky-say:empty { display: none; } .ky-say { font-weight: 700; } .ky-count { font-size: 14.5px; color: var(--sub); margin-top: -4px; text-align: right; font-variant-numeric: tabular-nums; } .ky-count b { font-size: 20px; color: var(--ink); } .ky-count.over, .ky-count.over b { color: var(--red); }
 
 /* 段の種類ごと */
 .ky-go { justify-self: start; } .ky-more { font-weight: 700; } .ky-flat .fb { padding-left: 0; } .ky-right { font-family: var(--display); font-weight: 700; margin-top: 6px; } .ky .ky-right small { font-family: var(--body); font-weight: 400; margin-right: 4px; }
@@ -43,7 +43,7 @@
 
 /* 模範答案と確認表 */
 .ky-ans > p { font: 18px/2.05 var(--display); padding-block: 2px 4px; overflow-wrap: anywhere; } .ky-ans:not(.tate) { display: grid; gap: 10px; } .ky-ans:not(.tate) > p { overflow-x: auto; overflow-y: hidden; }
-.ky-model > p { font: inherit; border: 0; padding: 0; overflow: visible; } .ky-model > .quiet { font-size: 14.5px; } .ky-ans.tate { width: 100%; height: calc(20 * 18px + 46px); overflow: auto hidden; background: var(--wash); border-radius: 10px; padding: 20px 22px; scrollbar-width: thin; scrollbar-color: var(--sub) transparent; } .ky-ans.tate > p { padding: 0; text-wrap: wrap; text-align: justify; }
+.ky-model > p { font: inherit; border: 0; padding: 0; overflow: visible; } .ky-model > .quiet, .ky-copy .quiet { font-size: 14.5px; } .ky-ans.tate { width: 100%; height: calc(20 * 18px + 46px); overflow: auto hidden; background: var(--wash); border-radius: 10px; padding: 20px 22px; scrollbar-width: thin; scrollbar-color: var(--sub) transparent; } .ky-ans.tate > p { padding: 0; text-wrap: wrap; text-align: justify; }
 .ky-mine { background: var(--wash); border-radius: 10px; padding: 14px 18px; } .ky-mine[hidden] { display: none; } .ky-mine p { white-space: pre-wrap; overflow-wrap: anywhere; }
 .ky-parts { list-style: none; padding: 0; } .ky-parts li { border-top: 1px solid var(--line); padding: 14px 0 18px; } .ky-parts fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 8px; } .ky-parts legend { padding: 0; font-weight: 700; font-size: 17px; line-height: 1.6; } .ky-parts small { display: block; } .ky-parts small a { font-weight: 400; }
 .ky-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--wash); border-radius: 8px; padding: 4px; max-width: 27em; } .ky-pick label { position: relative; display: grid; cursor: pointer; }

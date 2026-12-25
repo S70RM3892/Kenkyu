@@ -10,11 +10,11 @@
 .eg-m { color: inherit; background: var(--fill); font-weight: 700; padding: 1px 4px 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; } .eg .eg-m small { display: inline-block; font: 700 12px/1.4 var(--body); color: var(--noki); margin-right: 5px; }
 .eg-m > span { white-space: nowrap; }
 .eg-gloss { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 14px; color: var(--sub); border-top: 1px solid var(--line); padding-top: 12px; }
-.eg-write h2 { font-size: 17px; } .eg-write .btn { justify-self: start; } .eg-write > div:empty { display: none; } .eg-say { font-size: 14px; font-weight: 700; } .eg-say:empty { display: none; }
+.eg-write h2 { font-size: 17px; } .eg-write .btn { justify-self: start; } .eg-copy { display: grid; gap: 10px; justify-items: start; } .eg-copy > div:empty { display: none; } .eg-copy textarea { width: 100%; } .eg-model h3 { margin: 0; } .eg-mine { background: var(--wash); padding: 8px 14px; white-space: pre-wrap; overflow-wrap: anywhere; } .eg-say { font-size: 14px; font-weight: 700; } .eg-say:empty { display: none; }
 .eg-sv { display: flex; flex-wrap: wrap; gap: 2px 20px; } .eg-right { font-family: var(--display); font-weight: 700; margin-top: 6px; } .eg-right small { font: 13px var(--body); margin-right: 4px; }
 
 /* 訳例と確認表 */
-.eg-model { padding: 20px 24px; display: grid; gap: 14px; min-width: 0; } .eg-ja { font: 17px/2.05 var(--display); }
+.eg-model { margin-top: 16px; padding: 20px 24px; display: grid; gap: 14px; min-width: 0; } .eg-ja { font: 17px/2.05 var(--display); }
 .eg-parts { list-style: none; padding: 0; border-bottom: 1px solid var(--line); } .eg-parts li { border-top: 1px solid var(--line); padding: 12px 0 14px; } .eg-parts fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 6px; } .eg-parts legend { padding: 0; font-weight: 700; line-height: 1.6; } .eg-parts p { font-size: 15px; } .eg-parts small { display: block; } .eg-parts small a { font-weight: 400; }
 .eg-pick { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--sub); border-radius: 4px; max-width: 26em; } .eg-pick label { position: relative; display: grid; cursor: pointer; } .eg-pick label + label { border-left: 1px solid var(--line); }
 .eg-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .eg-pick span { display: grid; place-items: center; min-height: 44px; font-size: 14px; } .eg-pick label:hover span { background: var(--wash); } .eg-pick input:checked + span { background: var(--noki); color: var(--noki-ink); font-weight: 700; } .eg-pick input:focus-visible + span { outline: 3px solid var(--noki); outline-offset: 2px; z-index: 1; }

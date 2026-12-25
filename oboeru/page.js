@@ -48,7 +48,7 @@ const oboeruPage = (() => {
     const R = recs(id), d = today(), last = nums(id).length, all = Object.keys(R).map(w => [w, rec(R, w, d)]).filter(([, r]) => r && r[4] >= 1 && r[4] <= last), due = all.filter(([, r]) => r[0] <= d).sort(([, a], [, b]) => a[0] - b[0] || a[4] - b[4] || a[1] - b[1]);
     const box = nums(id).map(n => { const L = all.filter(([, r]) => r[4] === n), ok = L.filter(([, r]) => r[1]).length; return { n, ok, yet: L.length - ok, rest: Math.max(0, size(id, n) - L.length) }; });
     const old = Math.min(MAI, due.length), fresh = Math.min(MAI - old, box.reduce((a, b) => a + b.rest, 0)), did = all.filter(([, r]) => r[1] ? r[0] - MA[r[1] - 1] === d : r[0] === d + 1).length;
-    return { due, box, old, fresh, n: old + fresh, any: all.length > 0, next: Math.min(...all.map(([, r]) => r[0])) - d, more: did >= MAI };
+    return { due, box, old, fresh, n: old + fresh, any: all.length > 0, next: Math.min(...all.map(([, r]) => r[0])) - d, more: did >= MAI, fin: did >= MAI && !due.length };
   }
 
   /* ── カード ── */
@@ -102,11 +102,11 @@ const oboeruPage = (() => {
 
   /* ── 入口 ── */
   function home(main, box, id) {
-    const K = KUMI[id], t = tally(id), lead = !t.n ? `いま出すカードはありません。${when(t.next)}です。` : !t.any ? "忘れたころに、もう一度出します。" : [t.old && `出し直すカード ${t.old} 枚`, t.fresh && `新しいカード ${t.fresh} 枚`].filter(Boolean).join("、"); document.title = K.name + SITE;
-    band(main, "mi-door ob-door", crumb(id), h("h1", { class: "xl", tabindex: "-1" }, K.name), h("p", { class: "band-lead" }, lead), t.n > 0 && h("div", { class: "row" }, h("a", { class: "btn primary", href: at(id, "kai") }, `${t.more ? "もう" : "今日の"} ${t.n} 枚`)));
+    const K = KUMI[id], t = tally(id), lead = t.fin ? "今日は済みました。" : !t.n ? `いま出すカードはありません。${when(t.next)}です。` : !t.any ? "忘れたころに、もう一度出します。" : [t.old && `出し直すカード ${t.old} 枚`, t.fresh && `新しいカード ${t.fresh} 枚`].filter(Boolean).join("、"); document.title = K.name + SITE;
+    band(main, "mi-door ob-door", crumb(id), h("h1", { class: "xl", tabindex: "-1" }, K.name), h("p", { class: "band-lead" }, lead), t.n > 0 && h("div", { class: "row" }, h("a", { class: t.fin ? "link" : "btn primary", href: at(id, "kai") }, `${t.more ? "もう" : "今日の"} ${t.n} 枚`)));
     box.append(...[noStore(), h("section", { class: "mi-course", "aria-labelledby": "ob-h" }, h("h2", { id: "ob-h" }, "100 枚ごと"), h("div", { class: "mi-units" }, t.box.map(({ n, ok, yet, rest }) => {
       const w = x => `width:${100 * x / (ok + yet + rest)}%`;
-      return h("a", { class: "mi-unit", href: at(id, n) }, h("span", { class: "mi-name" }, h("b", {}, range(id, n))), h("span", { class: "ob-now" }, h("span", { class: "bar ob-bar", "aria-hidden": "true" }, h("i", { style: w(ok) }), h("i", { class: "yet", style: w(yet) })), h("span", { class: "me" }, [["言えた", ok], ["まだ", yet], ["まだ見ていない", rest]].map(([t, x]) => h("span", {}, `${t} ${x}`)))));
+      return h("a", { class: "mi-unit", href: at(id, n) }, h("span", { class: "mi-name" }, h("b", {}, range(id, n))), ok + yet > 0 && h("span", { class: "ob-now" }, h("span", { class: "bar ob-bar", "aria-hidden": "true" }, h("i", { style: w(ok) }), h("i", { class: "yet", style: w(yet) })), h("span", { class: "me" }, [["言えた", ok], ["まだ", yet], ["まだ見ていない", rest]].filter(x => x[1]).map(([t, x]) => h("span", {}, `${t} ${x}`)))));
     })))].filter(Boolean));
   }
   const range = (id, n) => `${(n - 1) * HAKO + 1}〜${(n - 1) * HAKO + size(id, n)}`;
@@ -148,9 +148,9 @@ const oboeruPage = (() => {
       /* 答えが画面の下にはみ出すときだけ、押す所が見える所まで送る。例文は画面の上に残す */
       const show = (foot, panel) => { const d = foot.getBoundingClientRect().bottom - innerHeight + 16, m = panel.getBoundingClientRect().top - 8; if (d > 0 && m > 0) scrollBy({ top: Math.min(d, m), behavior: calm.matches ? "auto" : "smooth" }); };
       const end = () => {
-        const R = recs(id), d = today(), row = x => [x.c, when(rec(R, x.c.w)[0] - d)], yet = Q.filter(x => !x.ok), ok = Q.filter(x => x.ok), nx = tally(id), head = h("h2", { tabindex: "-1" }, `${Q.length} 枚が終わりました`);
-        const sec = (t, X) => X.length > 0 && h("div", {}, h("h3", {}, `${t} ${X.length} 枚`), table(id, X.map(row)));
-        box.replaceChildren(...[noStore(), part("mi-end", head, h("div", { class: "row mi-foot" }, nx.n > 0 && btn(`続ける（${nx.n} 枚）`, start), h("a", { class: "btn", href: at(id) }, "やめる")), sec("まだ", yet), sec("言えた", ok))].filter(Boolean)); top(head);
+        const R = recs(id), d = today(), row = x => [x.c, when(rec(R, x.c.w)[0] - d)], yet = Q.filter(x => !x.ok), ok = Q.filter(x => x.ok), nx = tally(id), head = h("h2", { tabindex: "-1" }, `${Q.length} 枚終わり・言えた ${ok.length} 枚`);
+        const sec = (t, X) => X.length > 0 && h("div", {}, h("h3", {}, t), table(id, X.map(row)));
+        box.replaceChildren(...[noStore(), part("mi-end", head, h("div", { class: "row mi-foot" }, h("a", { class: "btn primary", href: "#home" }, "終わる"), nx.n > 0 && h("button", { type: "button", class: "link", onclick: start }, `もう ${nx.n} 枚`)), sec("まだ", yet), sec("言えた", ok))].filter(Boolean)); top(head);
       };
       draw(held);
     };
@@ -168,8 +168,8 @@ const oboeruPage = (() => {
   return Object.assign(page, {
     /* app.js の route() が使う。その組の教科。組がなければ undefined */
     sub: id => own(KUMI, id) ? KUMI[id].sub : undefined,
-    /* 表紙の 1 行。番が来たカードがなければ null */
-    omote() { const L = Object.keys(KUMI).map(id => [id, tally(id).due.length]).filter(x => x[1]); return L.length ? h("p", { class: "ob-omote" }, "出し直すカード", L.map(([id, n]) => h("a", { href: at(id) }, `${KUMI[id].name} ${n} 枚`))) : null; },
+    /* 表紙の「今日のカード」。記録のある組は毎日出す。枚数は、押すと始まる回の枚数。今日の分が済んだ組と、出すカードがない組は、入口へ。どの組も記録がなければ null */
+    omote() { const L = Object.keys(KUMI).map(id => [id, tally(id)]).filter(([, t]) => t.any); return L.length ? h("p", { class: "ob-omote" }, "今日のカード", L.map(([id, t]) => { const go = t.n > 0 && !t.fin; return h("a", { href: at(id, go && "kai") }, `${KUMI[id].name} ${go ? t.n + " 枚" : t.fin ? "今日は済み" : when(t.next)}`); })) : null; },
     /* 単元の地図の 1 行。us はそのまとまりの単元 */
     row(us) { const id = Object.keys(KUMI).find(id => us.some(u => u.sub === KUMI[id].sub && u.id === KUMI[id].units[0])); return id && h("a", { class: "mi-unit", href: at(id) }, h("span", { class: "mi-name" }, h("b", {}, cards(id))), h("span", { class: "mi-was" }, much(id))); },
     /* 単元の入口の 1 段 */

@@ -176,7 +176,7 @@ function sugaku() {
 function problem(p) {
   document.title = p.title + " — 石段";
   const figBox = h("section", { class: "figbox", "aria-label": "動く図" }), stages = h("div", { class: "stages" });
-  const steps = h("ol", { class: "steps", "aria-label": "進み具合" }), opened = new Set();
+  const steps = h("ol", { class: "steps", "aria-label": "進み具合" }), opened = new Set(), mine = grader({ key: "ans-" + p.id, p });
   main.append(band("sugaku", [h("nav", { class: "crumb" }, h("a", { href: "#sugaku" }, "数学の問題"), h("span", {}, `${p.field}・${p.scope}・目安 ${p.min} 分・${["", "基本", "標準", "やや難"][p.lv]}`)), h("h1", {}, p.title), steps]),
     h("div", { class: "work" }, h("div", { class: "left" }, h("article", { class: "exam" }, h("h2", { class: "vh" }, "問題"), rich("p", "stmt", p.st), srcLine(p), stopwatch(p)), figBox), stages));
   let figOn = false;
@@ -194,9 +194,8 @@ function problem(p) {
       if (!done && !cur) { rest.push(name); return; } body(inner, p, s, done, after); box.append(inner);
       stages.append(box); if (cur) open = false; });
     if (rest.length) stages.append(h("p", { class: "rest" }, `このあと、${rest.join("、")}の順に開きます。`));
-    if (open) stages.append(summary(p)); else if (!peek.has("m-" + p.id)) stages.append(h("button", { class: "btn quietbtn", type: "button", onclick: () => { peek.add("m-" + p.id); draw(); } }, "先に模範答案を読む"));
-    if (open || peek.has("m-" + p.id)) stages.append(modelAnswer(p));
-    stages.append(grader({ key: "ans-" + p.id, p }));
+    /* 診断、自分の答案と模範答案、次の問題の順。模範答案は、全部の段を終えるか、「見比べる」を押すと開く */
+    if (open) { stages.append(summary(p)); mine.compare(); } stages.append(mine); if (open) stages.append(onward(p));
     if (focus) { const t = $("#stage-" + focus, stages); t?.classList.add("fresh"); const n = t && t.classList.contains("done") ? (t.nextElementSibling) : t; if (n) { const b = n.querySelector("h2"); b.tabIndex = -1; b.focus({ preventScroll: true }); } }
   };
   /* 終えた段の説明はその場で読めるように開いておき、前の段はたたむ。たたんだ分だけ画面がずれないようにする */
@@ -246,13 +245,14 @@ function holeBody(box, p, s, done, after) {
 }
 
 function summary(p) {
-  const ss = stagesOf(p), miss = ss.filter(s => !cleanStage(p.id, s)), cs = [...new Set(ss.flatMap(s => evs(p.id, s).filter(e => !e.ok && e.c).map(e => e.c)))], nx = tsugi("sugaku", PROBLEMS, p);
+  const ss = stagesOf(p), miss = ss.filter(s => !cleanStage(p.id, s)), cs = [...new Set(ss.flatMap(s => evs(p.id, s).filter(e => !e.ok && e.c).map(e => e.c)))];
   return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この問題の診断"), miss.length === 0 && mark(true, true)),
-    h("p", {}, miss.length === 0 ? "すべての段階を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。下の添削で確かめてください。" : `つまずいたのは「${[...new Set(miss.map(s => AXES[axisOf(s)].name))].join("」「")}」です。${cs.length ? "次の基礎に戻ると、同じ崩れ方を防げます。" : ""}`),
-    cs.length > 0 && h("p", { class: "chips" }, cs.map(causeLink)),
-    h("div", { class: "row" }, h("a", { class: "btn primary", href: "#p-" + nx.id }, "次の問題：" + nx.title), h("button", { class: "btn", type: "button", onclick: () => { Store.again(p.id); peek.delete(p.id); peek.delete("m-" + p.id); route(); } }, "はじめから解き直す")));
+    h("p", {}, miss.length === 0 ? "すべての段階を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。下で模範答案と見比べてください。" : `つまずいたのは「${[...new Set(miss.map(s => AXES[axisOf(s)].name))].join("」「")}」です。${cs.length ? "次の基礎に戻ると、同じ崩れ方を防げます。" : ""}`),
+    cs.length > 0 && h("p", { class: "chips" }, cs.map(causeLink)));
 }
-const modelAnswer = p => h("section", { class: "model" }, h("h2", {}, "模範答案"), p.model.map(l => rich("p", "", l)), h("div", { class: "note" }, h("h3", {}, "ひとこと"), rich("p", "", p.note)));
+/* ページの最後の 1 か所。ここまで来て、次の問題へ進む */
+const onward = p => { const nx = tsugi("sugaku", PROBLEMS, p); return h("div", { class: "row", style: "margin-block:24px" }, h("a", { class: "btn primary", href: "#p-" + nx.id }, "次の問題：" + nx.title), h("button", { class: "btn", type: "button", onclick: () => { Store.again(p.id); peek.delete(p.id); peek.delete("m-" + p.id); route(); } }, "はじめから解き直す")); };
+const modelAnswer = p => h("section", { class: "model" }, h("h2", { tabindex: "-1" }, "模範答案"), p.model.map(l => rich("p", "", l)), h("div", { class: "note" }, h("h3", {}, "ひとこと"), rich("p", "", p.note)));
 
 let ticking = 0;
 function stopwatch(p) {
@@ -310,12 +310,16 @@ const ERR = { not_granted: "Claude の利用が許可されなかったため、
 function grader({ key, p }) {
   const box = h("section", { class: "stage grader" }), own = !p;
   const pq = own && photoPicker("f-q", "問題の写真"), pa = photoPicker("f-" + key, "答案の写真"), q = own && keep(h("textarea", { id: "t-q", rows: 4, placeholder: "写真の代わりに、問題文を入力してもかまいません。" }), "own-q"), a = keep(h("textarea", { id: "t-" + key, rows: own ? 7 : 9, placeholder: "答案を入力します。写真だけでもかまいません。\n例：f(x)=x^2-2x とおくと f'(x)=2x-2 …" }), key);
-  const name = own && keep(h("input", { id: "t-name", type: "text", placeholder: "例：2024 年度 理系 3" }), "own-name"), msg = h("p", { class: "msg", role: "alert" }), out = h("div"), btn = h("button", { class: "btn primary", type: "button" }, "添削してもらう"), stop = h("button", { class: "btn", type: "button", hidden: true }, "やめる"); let ctl;
-  if (!own) box.append(h("header", {}, h("h2", {}, "自分の答案を添削してもらう")), h("p", { class: "q" }, "紙に書いた答案の写真か、入力した文章を、Claude が四つの観点で読みます。"));
+  const name = own && keep(h("input", { id: "t-name", type: "text", placeholder: "例：2024 年度 理系 3" }), "own-name"), msg = h("p", { class: "msg", role: "alert" }), out = h("div"), lead = h("p", { class: "quiet" }, "紙に書いた答案の写真か、入力した文章を、Claude が四つの観点で読みます。"), btn = h("button", { class: own ? "btn primary" : "btn", type: "button" }, "添削してもらう"), stop = h("button", { class: "btn", type: "button", hidden: true }, "やめる"); let ctl;
+  if (!own) box.append(h("header", {}, h("h2", {}, "自分の答案")));
   if (own) box.append(h("label", { for: "t-name" }, "問題の名前"), name, h("h2", {}, "問題"), pq.el, h("label", { for: "t-q", class: "vh" }, "問題文"), q, h("h2", {}, "自分の答案"));
-  box.append(pa.el, h("label", { for: "t-" + key, class: "vh" }, "答案"), a, h("div", { class: "row" }, btn, stop), msg, out);
+  box.append(pa.el, h("label", { for: "t-" + key, class: "vh" }, "答案"), a); const ask = [h("div", { class: "row" }, btn, stop), msg, out];
+  if (own) box.append(...ask);
+  else { /* 答案の欄のすぐ下の 1 つのボタンで、模範答案と添削を開く */
+    const go = h("button", { class: "btn", type: "button", onclick: () => { peek.add("m-" + p.id); box.compare(); $(".model h2", box).focus(); } }, "模範答案と見比べる"); box.append(h("div", { class: "row" }, go));
+    box.compare = () => { if (!$(".model", box)) { go.parentNode?.remove(); box.append(modelAnswer(p), lead, ...ask); } }; if (peek.has("m-" + p.id)) box.compare(); }
   const last = Store.S.grades.filter(g => g.p === (own ? "own" : p.id)).slice(-1)[0]; if (last && !own) out.append(gradeCard(last, true));
-  sampleReady.then(() => { if (!sampleFn) { pa.el.hidden = true; if (pq) pq.el.hidden = true; copyGrader(p, q, a, btn, msg); const lead = $(".q", box); if (lead) lead.textContent = "答案を入力して依頼文をコピーし、Claude などの AI に貼り付けると、四つの観点で添削してもらえます。紙の答案は、写真を一緒に添付します。"; } else if (!limits?.images) { pa.el.hidden = true; if (pq) pq.el.hidden = true; } });
+  sampleReady.then(() => { if (!sampleFn) { pa.el.hidden = true; if (pq) pq.el.hidden = true; copyGrader(p, q, a, btn, msg); lead.textContent = "依頼文をコピーして Claude などの AI に貼り付けると、四つの観点で添削してもらえます。紙の答案は、写真を一緒に添付します。"; } else if (!limits?.images) { pa.el.hidden = true; if (pq) pq.el.hidden = true; } });
   btn.onclick = async () => { msg.textContent = ""; const qi = pq ? pq.files : [], ai = pa.files, qt = own ? q.value.trim() : p.st, at = a.value.trim();
     if (own && !qi.length && !qt) { msg.textContent = "問題の写真か、問題文を入れてください。"; return; } if (!ai.length && !at) { msg.textContent = "答案の写真か、文章を入れてください。"; return; }
     const imgs = [...qi, ...ai].map(f => f.blob), mx = limits?.images?.maxCount; if (mx && imgs.length > mx) { msg.textContent = `写真は合わせて ${mx} 枚までです。${imgs.length - mx} 枚外してください。`; return; }

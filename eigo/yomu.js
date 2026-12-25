@@ -4,7 +4,7 @@
      log の p は題の id、s は "s0" から（空所、問いの順）。空所の a は選択肢の番号。問いは、解答例を開いた時に 1 行（書いて開いた ok: 1、書かずに開いた a: "skip"）。
      text と self は "題の id-記号" ごと。self は確認表の印（0 合っている・1 ずれている・2 書かれていない）。原因の付いた印は、page.js が弱点に数える */
 EIGO.yomu = (() => {
-  const { SITE, STATE, LV, own, load, edit, add, run, evs, done, clean, en, link, back, choices, said, kept, saved } = EIGO.ui;
+  const { SITE, STATE, LV, own, load, edit, add, run, evs, done, clean, en, link, back, choices, said, kept, here, copier, saved } = EIGO.ui;
   const P = EIGO.setsumei || [], BY = Object.fromEntries(P.map((p, i) => [p.id, Object.assign(p, { no: i + 1 })])), NAME = { setsumei: "説明", wayaku: "和訳" };
   const nb = p => p.blanks.length, keyQ = (p, i) => "s" + (nb(p) + i), id = (p, q) => p.id + "-" + q.k, cid = (x, i) => x[2] || "e" + i;
   const blanksDone = (s, p, r) => p.blanks.every((_, i) => done(s, p.id, "s" + i, r)), blanksClean = (s, p, r) => p.blanks.every((_, i) => clean(s, p.id, "s" + i, r));
@@ -25,14 +25,14 @@ EIGO.yomu = (() => {
       h("section", { "aria-labelledby": "h-eg-yomu" }, h("h2", { id: "h-eg-yomu" }, `問題 ${P.length} 題`), h("div", { class: "list" }, P.map(p => {
         const r0 = run(s, p.id), r = !begun(s, p) && r0 > 0 ? r0 - 1 : r0, mk = (name, short, d, ok) => { const t = name + (d ? (ok ? "：そろった" : "：つまずきあり") : "：まだ"); return h("span", { class: "mk " + (d ? (ok ? "ok" : "ng") : ""), title: t }, h("span", { "aria-hidden": "true" }, short), h("span", { class: "vh" }, t + "。")); };
         return h("a", { class: "item", href: "#eigo-" + p.id }, h("span", { class: "no" }, String(p.no)), h("span", { class: "ti" }, p.title), h("span", { class: "me" }, `${p.topic}・${p.min} 分・${LV[p.lv]}`),
-          h("span", { class: "marks" }, mk("空所", "空", blanksDone(s, p, r), blanksClean(s, p, r)), p.qs.map(q => mk(`(${q.k}) ${NAME[q.kind]}`, q.k, full(s, p, q, r), good(s, p, q, r)))));
+          begun(s, p, r) && h("span", { class: "marks" }, mk("空所", "空", blanksDone(s, p, r), blanksClean(s, p, r)), p.qs.map(q => mk(`(${q.k}) ${NAME[q.kind]}`, q.k, full(s, p, q, r), good(s, p, q, r)))));
       }))),
       h("section", { class: "about" }, h("h2", {}, "この問題について"), h("p", {}, "英文、設問、解答例はすべて自作で、過去問の文章は載せていません。文章に出てくる歴史や実験の話は、資料で確かめたものです。目安の時間、字数、難しさは、この問題集で決めたものです。")));
   }
 
   /* ── 1 題 ── */
   function problem(box, p) {
-    document.title = p.title + SITE;
+    document.title = p.title + SITE; here("#eigo-yomu");
     const text = h("div", { class: "exam" }), stages = h("div", { class: "stages" }), say = h("p", { class: "vh", role: "status" }), stage = k => $("#eg-" + k, stages), spot = k => $("#eg-at-" + k, text);
     /* 本文の記号を押すと設問へ、設問の「本文の…を見る」を押すと本文へ行く */
     const jump = (k, name, aria) => h("a", { href: "#eigo-" + p.id, id: "eg-at-" + k, "aria-label": aria, onclick: e => { e.preventDefault(); const t = stage(p.blanks.some(b => b.k === k) ? "blank" : k), b = $("#eg-q-" + k, t) || $("h2", t); b.tabIndex = -1; go(b.tagName === "H2" ? t : b, b); } }, name);
@@ -48,7 +48,7 @@ EIGO.yomu = (() => {
     const head = (n, name, ax, end) => h("header", {}, h("span", { class: "sn" }, String(n)), h("h2", {}, name), h("span", { class: "ax" }, ax), end);
     function draw(focus) {
       const s = load(), secs = [blank(s), ...p.qs.map((q, i) => ask(s, q, i))], cur = secs.findIndex(x => !x.classList.contains("done")); if (cur >= 0) secs[cur].classList.add("cur");
-      paint(); stages.replaceChildren(...secs); if (all(s, p)) stages.append(result(s));
+      paint(); stages.replaceChildren(...secs); if (p.qs.every((_, i) => done(s, p.id, keyQ(p, i)))) stages.append(result(s));
       if (focus) { const t = stage(focus), b = focus === "blank" ? $$("[id^=eg-q-]", t).at(-1) : $("#eg-model-" + focus, t); t.classList.add("fresh"); if (b) { b.tabIndex = -1; b.focus({ preventScroll: true }); } }
     }
     const $$ = (q, e) => [...e.querySelectorAll(q)];
@@ -68,9 +68,9 @@ EIGO.yomu = (() => {
 
     /* 書いて答える問い。答案の欄 → 解答例、よくある答案、確認表 */
     function ask(s, q, i) {
-      const k = keyQ(p, i), key = id(p, q), d = done(s, p.id, k), n = h("p", { class: "quiet", id: "eg-n-" + q.k }), open = h("button", { class: "btn", type: "button", onclick: () => put(k, area.value.trim() ? { ok: 1, a: "open" } : { ok: 0, a: "skip" }, "解答例を開きました。", q.k) });
+      const k = keyQ(p, i), key = id(p, q), d = done(s, p.id, k), n = h("p", { class: "quiet", id: "eg-n-" + q.k }), open = h("button", { class: "btn", type: "button", onclick: () => put(k, area.value.trim() ? { ok: 1, a: "open" } : { ok: 0, a: "skip" }, "解答例を開きました。", q.k) }, "解答例と見比べる");
       const area = h("textarea", { id: "eg-ans-" + q.k, rows: 6, "aria-describedby": n.id, oninput: () => { edit(s => { if (area.value) s.text[key] = area.value; else delete s.text[key]; }); count(); } });
-      const count = () => { const c = area.value.replace(/\s/g, "").length; n.textContent = (c ? `いま ${c} 字。` : "") + (q.len ? `目安は ${q.len[0]}〜${q.len[1]} 字です。` : ""); open.textContent = c ? "解答例と見比べる" : "書かずに解答例を見る"; };
+      const count = () => { const c = area.value.replace(/\s/g, "").length; n.textContent = (c ? `いま ${c} 字。` : "") + (q.len ? `目安は ${q.len[0]}〜${q.len[1]} 字です。` : ""); };
       area.value = s.text[key] || ""; count();
       const sec = h("section", { class: "stage" + (d ? " done" : ""), id: "eg-" + q.k }, head(i + 2, `下線部 (${q.k})`, NAME[q.kind]), h("p", { class: "q" }, q.q), h("p", { class: "eg-line" }, en(p.paras.join("\n").match(new RegExp(`\\{${q.k}\\|([^}]+)\\}`))[1])), see(q.k, `(${q.k})`), h("h3", {}, h("label", { for: area.id }, "自分の答案")), area, n, !d && h("div", { class: "row" }, open));
       if (d) sec.append(...answer(s, q, area));
@@ -85,24 +85,16 @@ EIGO.yomu = (() => {
         h("h3", {}, "よくある答案"), ...q.bad.map(([a, why]) => h("div", {}, h("p", { class: "ex-bad" }, a), h("p", {}, why))),
         h("h3", {}, "確認表"), h("p", { class: "quiet" }, "言い方が違っても、次の要素がそろっていれば伝わります。"),
         h("ol", { class: "eg-parts" }, q.parts.map((x, i) => { const [e, t, c] = x, key = cid(x, i); return h("li", {}, h("fieldset", {}, h("legend", {}, q.kind === "wayaku" ? en(e) : e), h("p", {}, t, c && h("small", {}, "原因：", link(c))),
-          h("div", { class: "eg-pick" }, STATE.map((n, v) => h("label", {}, h("input", { type: "radio", name: `eg-${q.k}-${i}`, value: v, checked: mine[key] === v, onchange: () => set(key, v) }), h("span", {}, n)))))); })), sum, copier(q, area)];
-    }
-    function copier(q, area) {
-      const msg = h("p", { class: "eg-say", role: "status" }), out = h("div");
-      return h("div", { class: "eg-drill" }, h("button", { class: "btn", type: "button", onclick: async () => {
-        const mine = area.value.trim(), t = request(p, q, mine); out.replaceChildren();
-        try { await navigator.clipboard.writeText(t); msg.textContent = mine ? "コピーしました。Claude などの AI に貼り付けてください。" : "コピーしました。答案の欄が空なので、紙に書いた答案の写真を一緒に添付してください。"; }
-        catch { msg.textContent = "コピーできませんでした。下の文章を選んでコピーしてください。"; const x = h("textarea", { rows: 8, readonly: true, "aria-label": "添削の依頼文" }); x.value = t; out.append(x); x.select(); }
-      } }, "添削の依頼文をコピー"), msg, out);
+          h("div", { class: "eg-pick" }, STATE.map((n, v) => h("label", {}, h("input", { type: "radio", name: `eg-${q.k}-${i}`, value: v, checked: mine[key] === v, onchange: () => set(key, v) }), h("span", {}, n)))))); })), sum, copier(a => request(p, q, a), () => area.value.trim())];
     }
     function result(s) {
-      const r = run(s, p.id), nx = tsugi("eigo", P, p), left = p.qs.filter(q => !full(s, p, q)), bad = p.qs.filter(q => full(s, p, q) && !good(s, p, q)), miss = [...(blanksClean(s, p) ? [] : ["空所補充"]), ...bad.map(q => `(${q.k}) の${NAME[q.kind]}`)];
+      const r = run(s, p.id), nx = tsugi("eigo", P, p), left = p.qs.filter(q => !full(s, p, q)), bad = p.qs.filter(q => full(s, p, q) && !good(s, p, q)), fin = blanksDone(s, p), miss = [...(!fin || blanksClean(s, p) ? [] : ["空所補充"]), ...bad.map(q => `(${q.k}) の${NAME[q.kind]}`)];
       const cs = [...new Set([...s.log.filter(e => e.p === p.id && e.r === r && !e.ok).map(e => e.c), ...p.qs.flatMap(q => { const v = marks(s, p, q); return q.parts.filter((x, i) => v[cid(x, i)] > 0).map(x => x[2]); })])].filter(c => own(EIGO.causes, c ?? ""));
       const again = () => { edit(s => { s.runs[p.id] = r + 1; }); draw(); const t = $("h2", stages); t.tabIndex = -1; go(box, t); };
-      return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断"), !miss.length && !left.length && mark(true, true)),
-        h("p", {}, miss.length ? `つまずいたのは「${miss.join("」「")}」です。` : left.length ? "" : "空所をすべて一度で選び、答案の要素もそろいました。", left.length > 0 && `${left.map(q => `(${q.k})`).join("、")} の確認表に印を付けると、答案の分も加わります。`),
+      return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断"), fin && !miss.length && !left.length && mark(true, true)),
+        h("p", {}, miss.length ? `つまずいたのは「${miss.join("」「")}」です。` : left.length || !fin ? "" : "空所をすべて一度で選び、答案の要素もそろいました。", fin ? "" : "まだ選んでいない空所も解くと、つまずく所が分かります。", left.length > 0 && `${left.map(q => `(${q.k})`).join("、")} の確認表に印を付けると、答案の分も加わります。`),
         cs.length > 0 && h("p", { class: "chips" }, "戻るとよい原因：", cs.map(link)),
-        h("div", { class: "row" }, h("a", { class: "btn primary", href: "#eigo-" + nx.id }, "次の題：" + nx.title), h("button", { class: "btn", type: "button", onclick: again }, "はじめから解き直す")));
+        h("div", { class: "row" }, h("a", { class: "btn primary", href: "#eigo-" + nx.id }, "次の題：" + nx.title), fin && h("button", { class: "btn", type: "button", onclick: again }, "はじめから解き直す")));
     }
     draw();
   }

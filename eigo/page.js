@@ -37,6 +37,8 @@ const eigoPage = (() => {
   /* ── 部品 ── */
   const en = t => h("span", { lang: "en", class: "eg-en" }, t), link = c => h("a", { class: "cause", href: "#eigo-c-" + c }, C[c].name);
   const back = (...x) => h("nav", { class: "crumb", "aria-label": "いまの場所" }, h("a", { href: "#eigo" }, "英語"), x);
+  /* 上の帯のメニューで、いまの題がある一覧に下線を付ける（app.js は一覧の画面にしか付けない） */
+  const here = a => $(`#main > .band .sub a[href="${a}"]`)?.setAttribute("aria-current", "page");
   const fb = (ok, text, c, tag = "このずれの原因：") => h("div", { class: "fb " + (ok ? "ok" : "ng") }, h("div", {}, rich("p", "", text), !ok && c && h("p", { class: "tag" }, tag, link(c))));
   const label = o => o.sv ? h("span", { class: "eg-sv" }, h("span", {}, h("small", {}, "主語"), " ", en(o.sv[0])), " ", h("span", {}, h("small", {}, "動詞"), " ", en(o.sv[1]))) : o.en ? en(o.en) : rich("span", "", o.t);
   const said = ok => ok ? "正解です。" : "ちがいます。選んだ所の下に理由があります。";
@@ -46,21 +48,38 @@ const eigoPage = (() => {
     return [h("button", { type: "button", class: "opt" + (show ? (o.ok ? " ok" : " ng") : ""), disabled: fin || t, onclick: () => pick(i, o) }, label(o), show && mark(!!o.ok)), show && fb(!!o.ok, o.why, o.c)];
   }));
 
+  /* 「…と見比べる」を押したとき、確認表の見出しへ移る */
+  const jumpTo = t => { t.tabIndex = -1; t.focus({ preventScroll: true }); t.scrollIntoView({ block: "start" }); };
+  /* 自己採点だけした回か。確認表に 1 つでも印があれば true */
+  const compared = (s, p, r = run(s, p)) => { const x = s.self[p]; return !!x && x.r === r && Object.keys(obj(x.v)).length > 0; };
+  /* AI への添削の依頼文をコピーするボタン。確認表のすぐ下に置く。make(答案) が依頼文を返し、mine() がいまの答案を返す。3 つの画面で使う */
+  function copier(make, mine) {
+    const msg = h("p", { class: "eg-say", role: "status" }), out = h("div");
+    const copy = async () => {
+      const a = mine(), t = make(a); out.replaceChildren();
+      try { await navigator.clipboard.writeText(t); msg.textContent = [a].flat().some(Boolean) ? "コピーしました。Claude などの AI に貼り付けてください。" : "コピーしました。答案の欄が空なので、紙に書いた答案の写真を一緒に添付してください。"; }
+      catch { msg.textContent = "コピーできませんでした。下の文章を選んでコピーしてください。"; const x = h("textarea", { rows: 8, readonly: true, "aria-label": "添削の依頼文" }); x.value = t; out.append(x); x.select(); }
+    };
+    return h("div", { class: "eg-copy" }, h("button", { class: "btn", type: "button", onclick: copy }, "添削の依頼文をコピー"), msg, out, h("p", { class: "quiet" }, "AI に渡す文章です。返ってきた判定は、上の確認表に写せます。"));
+  }
+
   /* ── 題の一覧 ── */
   function home(box) {
     document.title = "英語 下線部和訳の診断" + SITE;
-    const s = load(), w = weak(s), at = p => Math.max(0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p.id) && !finished(s, p.id)), fresh = jun("eigo", P).find(p => !at(p)), any = P.some(at);
+    const s = load(), w = weak(s), at = p => Math.max(0, compared(s, p.id, s.self[p.id]?.r) ? s.self[p.id].t : 0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p.id) && !finished(s, p.id)), fresh = jun("eigo", P).find(p => !at(p)), any = P.some(at);
     const next = going || fresh || [...P].sort((a, b) => at(a) - at(b))[0];
+    /* 帯は、英作文と長文の一覧と同じ細さにする（大きな帯は、教科の入口の「単元の道」だけ） */
+    const b = $("#main > .band.big"); if (b) { b.classList.remove("big"); $(".art", b)?.remove(); }
     box.append(h("h1", {}, "下線部和訳の診断"), h("p", { class: "lead" }, "京大の英語は、下線部を日本語に訳す問題が中心です。短い英文を骨組みから順に確かめ、訳がどこでずれるかを見つけます。"));
     if (!stored) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と訳は消えます。"));
-    box.append(h("div", { class: "row" }, h("a", { class: "btn primary", href: "#eigo-" + next.id }, (going ? "続きから：" : !any ? "はじめの題：" : fresh ? "次の題：" : "もう一度解く：") + next.title), h("a", { class: "btn", href: "#eigo-keikou" }, "20 年分の出題傾向を見る")),
-      h("section", { "aria-labelledby": "h-eg-weak" }, h("h2", { id: "h-eg-weak" }, "戻るとよい原因"), w.length ? h("ol", { class: "weak eg-weak" }, w.slice(0, 4).map(([c, n]) => h("li", {}, h("p", {}, link(c), h("small", {}, `${n} 回`)), h("span", {}, C[c].lead)))) : h("p", { class: "quiet" }, any ? "いまのところ、残っているずれはありません。" : "1 題解くと、訳がずれた原因がここに並びます。"),
-        w.length > 0 && h("p", { class: "quiet" }, "それぞれの確認問題をすべて正解すると、この一覧から外れます。")),
+    box.append(h("div", { class: "row" }, h("a", { class: "btn primary", href: "#eigo-" + next.id }, (going ? "続きから：" : !any ? "はじめの題：" : fresh ? "次の題：" : "もう一度解く：") + next.title)),
       h("section", { "aria-labelledby": "h-eg-list" }, h("h2", { id: "h-eg-list" }, `問題 ${P.length} 題`), h("div", { class: "list" }, P.map(p => {
         const r = run(s, p.id), rr = !begun(s, p.id) && r > 0 ? r - 1 : r;
         return h("a", { class: "item", href: "#eigo-" + p.id }, h("span", { class: "no" }, String(p.no)), h("span", { class: "ti" }, p.title), h("span", { class: "me" }, `${p.topic}・${p.min} 分・${LV[p.lv]}`),
-          h("span", { class: "marks" }, STEPS.map(([k, n]) => { const d = done(s, p.id, k, rr), ok = d && clean(s, p.id, k, rr), t = n + (d ? (ok ? "：一度で正解" : "：つまずきあり") : "：まだ"); return h("span", { class: "mk " + (d ? (ok ? "ok" : "ng") : ""), title: t }, h("span", { "aria-hidden": "true" }, n[0]), h("span", { class: "vh" }, t + "。")); })));
+          !begun(s, p.id, rr) ? compared(s, p.id, rr) && h("span", { class: "me eg-seen" }, "見比べた") : h("span", { class: "marks" }, STEPS.map(([k, n]) => { const d = done(s, p.id, k, rr), ok = d && clean(s, p.id, k, rr), t = n + (d ? (ok ? "：一度で正解" : "：つまずきあり") : "：まだ"); return h("span", { class: "mk " + (d ? (ok ? "ok" : "ng") : ""), title: t }, h("span", { "aria-hidden": "true" }, n[0]), h("span", { class: "vh" }, t + "。")); })));
       }))),
+      w.length ? h("section", { "aria-labelledby": "h-eg-weak" }, h("h2", { id: "h-eg-weak" }, "戻るとよい原因"), h("ol", { class: "weak eg-weak" }, w.slice(0, 4).map(([c, n]) => h("li", {}, h("p", {}, link(c), h("small", {}, `${n} 回`)), h("span", {}, C[c].lead)))),
+        h("p", { class: "quiet" }, "それぞれの確認問題をすべて正解すると、この一覧から外れます。")) : "",
       h("section", { class: "about" }, h("h2", {}, "この問題について"), h("p", {}, "英文、設問、訳例はすべて自作で、過去問の英文は載せていません。答えが英文だけから 1 つに決まる所を設問にし、訳文の良し悪しは AI への添削の依頼文に回しています。目安の時間と難しさは、この問題集で決めたものです。")));
   }
 
@@ -77,12 +96,15 @@ const eigoPage = (() => {
     return [...dan(p.pre + " "), h("span", { class: "vh", lang: "ja" }, "（ここから下線部）"), under(p, marked), h("span", { class: "vh", lang: "ja" }, "（下線部おわり）"), ...dan(" " + p.post)];
   }
   function problem(box, p) {
-    document.title = p.title + SITE;
+    document.title = p.title + SITE; here("#eigo");
     const text = h("p", { class: "eg-text", lang: "en" }), stages = h("div", { class: "stages" }), say = h("p", { class: "vh", role: "status" });
-    const area = h("textarea", { id: "eg-ans", rows: 6, placeholder: "先に自分で訳しておくと、最後の確認表で見比べられます。", oninput: () => edit(s => { if (area.value) s.text[p.id] = area.value; else delete s.text[p.id]; }) }); area.value = load().text[p.id] || "";
+    const area = h("textarea", { id: "eg-ans", rows: 6, placeholder: "自分で訳してから、訳例と見比べます。", oninput: () => { edit(s => { if (area.value) s.text[p.id] = area.value; else delete s.text[p.id]; }); reflect(); } }), mirror = h("div", { class: "eg-drill" });
+    /* 訳例の上に出す、自分の訳の写し */
+    const reflect = () => { mirror.hidden = !area.value.trim(); mirror.replaceChildren(h("h3", {}, "自分の訳"), h("p", { class: "eg-mine" }, area.value.trim())); }; area.value = load().text[p.id] || "";
     const name = k => HEAD[p[k].name || (k === "bone" ? "骨組み" : "訳のずれ")];
     box.append(back(h("span", {}, `${p.topic}・目安 ${p.min} 分・${LV[p.lv]}`)), say, h("div", { class: "work" },
-      h("div", { class: "left" }, h("article", { class: "sheet exam" }, h("header", {}, h("span", { class: "boxno" }, String(p.no)), h("h1", {}, p.title)), text, h("p", { class: "eg-gloss" }, p.gloss.map(([a, b]) => h("span", {}, en(a), " ", b)))), writer(p, area)), stages));
+      h("div", { class: "left" }, h("article", { class: "sheet exam" }, h("header", {}, h("span", { class: "boxno" }, String(p.no)), h("h1", {}, p.title)), text, h("p", { class: "eg-gloss" }, p.gloss.map(([a, b]) => h("span", {}, en(a), " ", b)))), h("section", { class: "stage eg-write" }, h("h2", {}, h("label", { for: "eg-ans" }, "自分の訳")), area, h("button", { class: "btn", type: "button", onclick: () => { peek.add(p.id); draw(); jumpTo($("#eg-model", stages)); } }, "訳例と見比べる"))), stages));
+    reflect();
     const put = (k, e, t) => { add({ p: p.id, r: run(load(), p.id), s: k, ...e }); draw(k); say.textContent = t; };
     const answer = (k, i, ok, c) => put(k, { ok: ok ? 1 : 0, a: i, ...(!ok && c ? { c } : {}) }, said(ok));
 
@@ -98,8 +120,7 @@ const eigoPage = (() => {
         if (cur) { sec.append(skipBtn(() => put(k, { ok: 0, a: "skip" }, "説明を開きました。"))); open = false; } else if (tried.has("skip")) sec.append(h("p", { class: "quiet" }, "説明を見て進みました。次に解くときは自分で選んでみましょう。"));
         stages.append(sec);
       });
-      if (all) stages.append(result(s)); else if (!peek.has(p.id)) stages.append(h("button", { class: "btn quietbtn", type: "button", onclick: () => { peek.add(p.id); draw(); $("#eg-model", stages).focus(); } }, "先に訳例を読む"));
-      if (all || peek.has(p.id)) stages.append(model(s));
+      if (all || peek.has(p.id) || compared(s, p.id)) stages.append(model(s), result(s, all));
       if (focus) { const t = $("#eg-" + focus, stages), b = $("h2", done(s, p.id, focus) ? t.nextElementSibling : t); t.classList.add("fresh"); b.tabIndex = -1; b.focus({ preventScroll: true }); }
     }
     const slip = (tried, d) => h("div", { class: "answer" }, p.slip.lines.flatMap((l, i) => {
@@ -108,13 +129,15 @@ const eigoPage = (() => {
         hit && h("div", { class: "fb ng" }, h("div", {}, rich("p", "", l.fix), h("p", { class: "eg-right" }, h("small", {}, "直した形"), " ", l.right), h("p", { class: "tag" }, "このずれの原因：", link(l.c)))),
         !l.bad && t && fb(false, "この行は合っています。" + l.why, l.c, "ここを疑ったときに戻る所："), !l.bad && !t && d && rich("p", "okwhy", l.why)];
     }));
-    function result(s) {
-      const miss = STEPS.filter(([k]) => !clean(s, p.id, k)), cs = [...new Set(STEPS.flatMap(([k]) => evs(s, p.id, k).filter(e => !e.ok && own(C, e.c ?? "")).map(e => e.c)))], nx = tsugi("eigo", P, p);
+    function result(s, all) {
+      const next = (nx => h("a", { class: "btn primary", href: "#eigo-" + nx.id }, "次の題：" + nx.title))(tsugi("eigo", P, p));
+      if (!all) return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断")), h("p", {}, "確認表の印は、弱点の記録に加わります。上の 4 つの段階も解くと、訳がずれた所が分かります。"), h("div", { class: "row" }, next));
+      const miss = STEPS.filter(([k]) => !clean(s, p.id, k)), cs = [...new Set(STEPS.flatMap(([k]) => evs(s, p.id, k).filter(e => !e.ok && own(C, e.c ?? "")).map(e => e.c)))];
       const again = () => { edit(s => { s.runs[p.id] = run(s, p.id) + 1; }); peek.delete(p.id); draw(); const t = $("#eg-bone h2", stages); t.tabIndex = -1; t.focus(); };
       return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断"), miss.length === 0 && mark(true, true)),
-        h("p", {}, miss.length ? `つまずいたのは「${miss.map(x => x[1]).join("」「")}」です。${cs.length ? "次の原因に戻ると、同じずれを防げます。" : ""}` : "すべての段階を一度で通過しました。あとは、自分の言葉で訳せるかどうかです。下の確認表で見比べてください。"),
+        h("p", {}, miss.length ? `つまずいたのは「${miss.map(x => x[1]).join("」「")}」です。${cs.length ? "次の原因に戻ると、同じずれを防げます。" : ""}` : "すべての段階を一度で通過しました。あとは、自分の言葉で訳せるかどうかです。上の確認表で見比べてください。"),
         cs.length > 0 && h("p", { class: "chips" }, cs.map(link)),
-        h("div", { class: "row" }, h("a", { class: "btn primary", href: "#eigo-" + nx.id }, "次の題：" + nx.title), h("button", { class: "btn", type: "button", onclick: again }, "はじめから解き直す")));
+        h("div", { class: "row" }, next, h("button", { class: "btn", type: "button", onclick: again }, "はじめから解き直す")));
     }
     /* 訳例と、要素ごとの確認表。印は、いま解いている回の分だけを残す */
     function model(s) {
@@ -122,24 +145,14 @@ const eigoPage = (() => {
       const paint = () => { const v = p.parts.map(x => mine[x[2]]), n = k => v.filter(x => x === k).length, bad = p.parts.filter(x => mine[x[2]] > 0);
         sum.replaceChildren(v.every(x => x == null) ? "自分の訳と見比べて、要素ごとに印を付けてください。" : `${STATE.map((t, k) => `${t} ${n(k)}`).join("・")}（全 ${v.length} 要素）`, ...(bad.length ? [h("span", { class: "chips" }, "戻る原因：", bad.map(x => link(x[2])))] : [])); };
       const set = (c, v) => { mine[c] = v; edit(s => { s.self[p.id] = { r, t: Date.now(), v: { ...mine } }; }); paint(); }; paint();
-      return h("section", { class: "sheet eg-model" }, h("h2", { id: "eg-model", tabindex: "-1" }, "訳例と確認表"), h("p", { class: "eg-ja" }, p.model), h("p", { class: "quiet" }, "訳し方は 1 つに決まりません。言い方が違っても、次の要素がそろっていれば意味は伝わります。"),
+      return h("section", { class: "sheet eg-model" }, h("h2", { id: "eg-model", tabindex: "-1" }, "訳例と確認表"), mirror, h("h3", {}, "訳例"), h("p", { class: "eg-ja" }, p.model), h("p", { class: "quiet" }, "訳し方は 1 つに決まりません。言い方が違っても、次の要素がそろっていれば意味は伝わります。"),
         h("ol", { class: "eg-parts" }, p.parts.map(([e, t, c], i) => h("li", {}, h("fieldset", {}, h("legend", {}, en(e)), h("p", {}, t, " ", h("small", {}, "原因：", link(c))),
-          h("div", { class: "eg-pick" }, STATE.map((n, v) => h("label", {}, h("input", { type: "radio", name: "eg-part-" + i, value: v, checked: mine[c] === v, onchange: () => set(c, v) }), h("span", {}, n)))))))), sum);
+          h("div", { class: "eg-pick" }, STATE.map((n, v) => h("label", {}, h("input", { type: "radio", name: "eg-part-" + i, value: v, checked: mine[c] === v, onchange: () => set(c, v) }), h("span", {}, n)))))))), sum, copier(a => request(p, a), () => area.value.trim()));
     }
     draw();
   }
 
-  /* 自分の訳と、AI への添削の依頼文 */
-  function writer(p, area) {
-    const msg = h("p", { class: "eg-say", role: "status" }), out = h("div");
-    const copy = async () => {
-      const mine = area.value.trim(), t = request(p, mine); out.replaceChildren();
-      try { await navigator.clipboard.writeText(t); msg.textContent = mine ? "コピーしました。Claude などの AI に貼り付けてください。" : "コピーしました。訳の欄が空なので、紙に書いた訳の写真を一緒に添付してください。"; }
-      catch { msg.textContent = "コピーできませんでした。下の文章を選んでコピーしてください。"; const x = h("textarea", { rows: 8, readonly: true, "aria-label": "添削の依頼文" }); x.value = t; out.append(x); x.select(); }
-    };
-    return h("section", { class: "stage eg-write" }, h("h2", {}, h("label", { for: "eg-ans" }, "自分の訳")), area, h("button", { class: "btn", type: "button", onclick: copy }, "添削の依頼文をコピー"), msg, out,
-      h("p", { class: "quiet" }, "依頼文には訳例と確認表が入ります。返ってきた判定を確認表に写すと、弱点の記録に加わります。"));
-  }
+  /* AI への添削の依頼文 */
   const request = (p, a) => `あなたは、大学入試の英文和訳を添削する人です。点数は付けず、訳がどこで英文とずれたかを見つけます。
 手順：まず下線部を自分で訳し、要素の表が正しいかを確かめる。次に答案を読み、表の要素を 1 つずつ判定する。
 ・判定は「合っている」「ずれている」「書かれていない」の 3 つだけを使う。
@@ -233,7 +246,7 @@ ${Object.keys(C).filter(c => !C[c].ex.ja).map(c => c + "＝" + C[c].name).join("
   }
 
   /* 「書く」の画面（kaku.js）に貸す部品。kaku.js を読んでいないときは、タブも出さない */
-  EIGO.ui = { SITE, STATE, LV, own, load, edit, add, run, evs, done, clean, en, link, back, fb, choices, said, passage, kept, saved: () => stored };
+  EIGO.ui = { SITE, STATE, LV, own, load, edit, add, run, evs, done, clean, en, link, back, fb, choices, said, passage, kept, here, jumpTo, copier, saved: () => stored };
 
   return (main, arg = "") => {
     const box = h("div", { class: "ex eg" }), c = arg.startsWith("c-") ? arg.slice(2) : ""; main.append(box);

@@ -64,10 +64,10 @@ const butsuriPage = (() => {
     top(box, h("h1", { class: "band-name" }, "物理"), h("p", { class: "band-lead" }, "場面に分け、使える法則を選び、文字式で答える ", h("b", {}, P.length + " 題"), "。"),
       h("div", { class: "row" }, h("a", { class: "btn primary", href: "#butsuri-" + next.id }, (going ? "続きから：" : !any ? "はじめの題：" : fresh ? "次の題：" : "もう一度解く：") + next.title)), subMenu("butsuri"));
     if (!stored) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と答案は消えます。"));
-    box.append(h("section", { class: "index", "aria-labelledby": "h-bt-list" }, h("h2", { id: "h-bt-list" }, "問題"), h("div", { class: "fields" }, fields.map(f => h("section", { class: "field" }, h("h3", {}, f), h("div", { class: "list" }, P.filter(p => p.field === f).map(p => h("a", { class: "item", href: "#butsuri-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, meta(p)), dots(p)))))))),
-      h("section", { class: "index", "aria-labelledby": "h-bt-weak" }, h("h2", { id: "h-bt-weak" }, "戻るとよい原因"), w.length ? h("ol", { class: "weak" }, w.slice(0, 4).map(([c, n]) => h("li", {}, link(c), h("span", {}, C[c].lead, h("i", { class: "bt-n" }, `（${n} 回）`))))) : h("p", { class: "quiet" }, any ? "いまのところ、残っている間違いはありません。" : "1 題解くと、間違えた原因がここに並びます。"),
+    box.append(...[h("section", { class: "index", "aria-labelledby": "h-bt-list" }, h("h2", { id: "h-bt-list" }, "問題"), h("div", { class: "fields" }, fields.map(f => h("section", { class: "field" }, h("h3", {}, f), h("div", { class: "list" }, P.filter(p => p.field === f).map(p => h("a", { class: "item", href: "#butsuri-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, meta(p)), dots(p)))))))),
+      any && h("section", { class: "index", "aria-labelledby": "h-bt-weak" }, h("h2", { id: "h-bt-weak" }, "戻るとよい原因"), w.length ? h("ol", { class: "weak" }, w.slice(0, 4).map(([c, n]) => h("li", {}, link(c), h("span", {}, C[c].lead, h("i", { class: "bt-n" }, `（${n} 回）`))))) : h("p", { class: "quiet" }, "いまのところ、残っている間違いはありません。"),
         w.length > 0 && h("p", { class: "quiet" }, "それぞれの確認問題をすべて正解すると、この一覧から外れます。")),
-      h("section", { class: "about" }, h("h2", {}, "この問題について"), h("p", {}, "問題、解説、図は AI（Claude）で作ったもので、京都大学とは関係がありません。答えは文字式で入力します。書き方が違っても、同じ式なら正解になります。目安の時間と難しさは、この問題集で決めたものです。")));
+      h("section", { class: "about" }, h("h2", {}, "この問題について"), h("p", {}, "問題、解説、図は AI（Claude）で作ったもので、京都大学とは関係がありません。答えは文字式で入力します。書き方が違っても、同じ式なら正解になります。目安の時間と難しさは、この問題集で決めたものです。")) ].filter(Boolean));
   }
 
   /* 問題文と小問。模試（exam-kyoka.js）でも使う */
@@ -109,18 +109,21 @@ const butsuriPage = (() => {
         if (cur) sec.append(skipBtn(() => put(k, { ok: 0, a: "skip", c: k === "hole" ? p.hole.c : [] }, "説明を開きました。"))); else if (d && es.some(e => e.a === "skip")) sec.append(h("p", { class: "quiet" }, "説明を見て進みました。次に解くときは、自分で答えてみましょう。"));
         stages.append(box);
       });
-      if (all) stages.append(result(s)); else if (!peek.has("m-" + p.id)) stages.append(h("button", { class: "btn quietbtn", type: "button", onclick: () => { peek.add("m-" + p.id); draw(); $("#bt-model", stages).focus(); } }, "先に模範答案を読む"));
-      if (all || peek.has("m-" + p.id)) stages.append(h("section", { class: "model" }, h("h2", { id: "bt-model", tabindex: "-1" }, "模範答案"), p.model.map(t => rich("p", "", t)), h("div", { class: "note" }, h("h3", {}, "ひとこと"), rich("p", "", p.note))));
-      stages.append(mine);
+      /* 診断、自分の答案と模範答案、次の題の順。模範答案は、全部の段を終えるか、「見比べる」を押すと開く */
+      if (all) stages.append(result(s)); mine.compare(all || peek.has("m-" + p.id)); stages.append(mine); if (all) stages.append(onward());
       if (focus) { const t = $("#bt-" + focus, stages), b = $("h2", done(s, p.id, focus) ? t.nextElementSibling : t); t.classList.add("fresh"); b.tabIndex = -1; b.focus({ preventScroll: true }); }
     }
     function result(s) {
-      const ks = stagesOf(p), miss = ks.filter(k => !clean(s, p.id, k)), c = uniq(ks.flatMap(k => evs(s, p.id, k).filter(e => !e.ok).flatMap(cs))), nx = tsugi("butsuri", P, p);
-      const again = () => { edit(s => { s.runs[p.id] = run(s, p.id) + 1; for (const k of ks) delete s.draft[p.id + "-" + k]; }); peek.delete(p.id); peek.delete("m-" + p.id); opened.clear(); figure(false); draw(); const t = $("#bt-plan h2", stages); t.tabIndex = -1; t.focus(); };
+      const ks = stagesOf(p), miss = ks.filter(k => !clean(s, p.id, k)), c = uniq(ks.flatMap(k => evs(s, p.id, k).filter(e => !e.ok).flatMap(cs)));
       return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断"), miss.length === 0 && mark(true, true)),
-        h("p", {}, miss.length ? `つまずいたのは「${[...new Set(miss.map(k => AX[axisOf(k)][0]))].join("」「")}」です。${c.length ? "次の原因に戻ると、同じ崩れ方を防げます。" : ""}` : "すべての段階を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。下の依頼文で添削を受けてください。"),
-        c.length > 0 && h("p", { class: "chips" }, c.map(link)),
-        h("div", { class: "row" }, h("a", { class: "btn primary", href: "#butsuri-" + nx.id }, "次の題：" + nx.title), h("button", { class: "btn", type: "button", onclick: again }, "はじめから解き直す")));
+        h("p", {}, miss.length ? `つまずいたのは「${[...new Set(miss.map(k => AX[axisOf(k)][0]))].join("」「")}」です。${c.length ? "次の原因に戻ると、同じ崩れ方を防げます。" : ""}` : "すべての段階を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。下で模範答案と見比べてください。"),
+        c.length > 0 && h("p", { class: "chips" }, c.map(link)));
+    }
+    /* ページの最後の 1 か所。ここまで来て、次の題へ進む */
+    function onward() {
+      const ks = stagesOf(p), nx = tsugi("butsuri", P, p);
+      const again = () => { edit(s => { s.runs[p.id] = run(s, p.id) + 1; for (const k of ks) delete s.draft[p.id + "-" + k]; }); peek.delete(p.id); peek.delete("m-" + p.id); opened.clear(); figure(false); draw(); const t = $("#bt-plan h2", stages); t.tabIndex = -1; t.focus(); };
+      return h("div", { class: "row", style: "margin-block:24px" }, h("a", { class: "btn primary", href: "#butsuri-" + nx.id }, "次の題：" + nx.title), h("button", { class: "btn", type: "button", onclick: again }, "はじめから解き直す"));
     }
     figure(peek.has(p.id) || done(load(), p.id, "plan")); draw();
   }
@@ -229,8 +232,11 @@ const butsuriPage = (() => {
       try { await navigator.clipboard.writeText(t); ok.textContent = mine ? "コピーしました。Claude などの AI に貼り付けてください。" : "コピーしました。Claude などの AI に貼り付け、紙に書いた答案の写真を一緒に添付してください。"; }
       catch { msg.textContent = "コピーできませんでした。下の文章を選んでコピーしてください。"; const x = h("textarea", { rows: 8, readonly: true, "aria-label": "添削の依頼文" }); x.value = t; out.append(x); out.hidden = false; x.select(); }
     };
-    return h("section", { class: "stage grader" }, h("header", {}, h("h2", {}, "自分の答案を添削してもらう")), h("p", { class: "q" }, `Claude などの AI に渡す依頼文を作ります。${p.force ? "力" : "見方"}と図、法則の選択、式、計算と次元、答えの吟味の 5 つを見てもらう文章です。`),
-      h("label", { for: id, class: "vh" }, "自分の答案"), area, h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: copy }, "添削の依頼文をコピー")), ok, msg, out, h("p", { class: "quiet" }, "依頼文には模範答案が入ります。先に自分の答案を書いてから使ってください。AI の添削は、間違うことがあります。"));
+    /* 答案の欄のすぐ下の 1 つのボタンで、模範答案と依頼文を開く */
+    const go = h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: () => { peek.add("m-" + p.id); box.compare(true); $("#bt-model", box).focus(); } }, "模範答案と見比べる")), box = h("section", { class: "stage grader" }, h("header", {}, h("h2", {}, "自分の答案")), h("label", { for: id, class: "vh" }, "自分の答案"), area, go);
+    const rest = [h("section", { class: "model" }, h("h2", { id: "bt-model", tabindex: "-1" }, "模範答案"), p.model.map(t => rich("p", "", t)), h("div", { class: "note" }, h("h3", {}, "ひとこと"), rich("p", "", p.note))),
+      h("p", { class: "quiet" }, `依頼文を Claude などの AI に貼り付けると、${p.force ? "力" : "見方"}と図、法則の選択、式、計算と次元、答えの吟味の 5 つを見てもらえます。AI の添削は、間違うことがあります。`), h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: copy }, "添削の依頼文をコピー")), ok, msg, out];
+    box.compare = on => { for (const e of on ? [go] : rest) e.remove(); box.append(...(on ? rest : [go])); }; return box;
   }
   const plain = t => t.replace(/\*\*/g, ""), dollar = (v, S) => [].concat(v).map(x => { try { return `$${PExpr.tex(x, S)}$`; } catch { return x; } }).join(", ");
   const request = (p, a) => `あなたは、大学入試の物理の答案を添削する人です。点数は付けず、答案がどこで崩れたかを見つけます。
