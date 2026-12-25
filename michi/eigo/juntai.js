@@ -333,7 +333,7 @@ MICHI.add({
 
   niji: {
     note: "共テの形では、だれが何をしたかを、選択肢の中から選びます。二次の和訳では、to do や分詞のかたまりがどの語につながり、だれの動作なのかを、自分の訳に出します。過去形と同じ形の過去分詞や、本体とは別の主語が付いた分詞は、読み違えやすい所です。和文英訳では、〜ing や to 〜 の動作をするのがだれかを、決めてから書きます。「指だけが知っている結び方」には、まだ習っていない as if（まるで〜のように）も出てきます。",
-    ids: ["carter", "k-kata", "kutsuhimo"],
+    ids: ["carter", "simon", "k-kata", "kutsuhimo"],
     bridge: [
       { type: "choice", q: "分詞の前に、文の本体とは別の主語が置かれることがあります。They stood in line, each holding a ticket. は「それぞれが切符を手に、列に並んでいた」です。では、次の文の本体の主語と動詞の組はどれですか。 Thousands of letters, many of them written by children, reach the small island every December.", to: 5, opts: [
         { t: "letters と reach", ok: true, why: "many of them written by children は、コンマではさまれた割り込みです。them は letters で、「その多くは子どもの書いたものだが」と足しています。外すと Thousands of letters reach the small island が残ります。「毎年 12 月になると、その小さな島に何千通もの手紙が届く。多くは、子どもの書いたものだ」という文です。" },

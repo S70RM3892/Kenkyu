@@ -451,7 +451,7 @@ MICHI.add({
 
   niji: {
     note: "共テでは、前後に合う意味を選べれば足ります。二次の和訳では、その意味を、自分の日本語にして文の中に入れます。いつもの訳で変になる語に印を付け、主語と目的語を見て、中心の意味から広げます。抽象名詞は動詞や文に戻します。訳した文は、前後と続けて読み、意味が通るかを確かめます。題はどれも、下線部の和訳です。「どこにでもある一本の木」には、比べる文、仮定法、語順の動いた文も出てくるので、難しければ、単元『語順が動く文』まで学んでから戻ってきてもかまいません。",
-    ids: ["noon", "uwagi", "ringo"],
+    ids: ["cloth", "noon", "uwagi", "ringo"],
     bridge: [
       { type: "choice", q: "正しい訳はどれですか。 The old book gives a full account of how the money was spent, but it does not address the question that interests us most: how such a poor village raised it in a single winter.", to: 5, opts: [
         { t: "その古い本には、お金の使いみちが詳しく書かれている。しかし、私たちがいちばん知りたい問い、つまり、あれほど貧しい村が、どうやって一冬でその金を集めたのかには、触れていない。", ok: true, why: "account of how … は「…の説明」、address the question は「問いに取り組む、触れる」、raise の目的語 it は the money なので「集める」です。" },
