@@ -84,7 +84,7 @@ Object.assign(PCAUSES, {
   { const ZW = 10, ZH = 14, R1 = .3, eq = (m, t, a, up) => { const p = 1 + m + (up ? R1 : 0); return { ro: p / t, h: a * t / p }; };
     const cnt = st => { const z = eq(0, 1, 1, st.up), q = eq(st.m, st.t, st.a, st.up), r = st.up ? R1 : 0; return { ...q, z, yo: ZW * (q.ro - z.ro), ta: ZH * (q.ro * q.h - z.ro * z.h - r * (q.h - z.h)) }; };
     const pts = Array.from({ length: 170 }, (_, i) => [(i * .7549 + .3) % 1, (i * .5698 + .6) % 1]);
-    FIGS.n14 = host => make(host, { id: "n14", label: "ピストンで気体を閉じこめた円筒を、光が横または縦に通る図と、重ねた光の明るさ", h: 340, state: { m: 0, t: 1, a: 1, up: 0, li: 1 },
+    FIGS.bn14 = host => make(host, { id: "bn14", label: "ピストンで気体を閉じこめた円筒を、光が横または縦に通る図と、重ねた光の明るさ", h: 340, state: { m: 0, t: 1, a: 1, up: 0, li: 1 },
       controls: [{ type: "choice", id: "li", label: "光の通り道", options: [[1, "縦の光"], [0, "横の光"]] }, { type: "choice", id: "up", label: "ピストンの上", options: [[0, "上は真空"], [1, "上は気体"]] }, { id: "m", label: "おもり m ÷ M", min: 0, max: 1.5, step: .01, fmt: v => v.toFixed(2) }, { id: "t", label: "温度 ÷ T₀", min: .8, max: 1.2, step: .01, fmt: v => v.toFixed(2) }, { id: "a", label: "気体の量（はじめが 1）", min: .5, max: 1, step: .01, fmt: v => v.toFixed(2) }],
       draw(x, w, h, st, c) { const q = cnt(st), W = Math.min(130, w * .34), xa = Math.max(34, w * .34 - W / 2), yb = h - 36, H = 150, yp = yb - q.h * H, top = 72, n = st.li ? q.ta : q.yo;
         x.fillStyle = c.wash; x.fillRect(xa, yp, W, yb - yp); const N = Math.round(120 * st.a); for (let i = 0; i < N; i++) dot(x, [xa + 6 + pts[i][0] * (W - 12), yp + 5 + pts[i][1] * (yb - yp - 10)], 1.8, c.ink);
@@ -98,11 +98,11 @@ Object.assign(PCAUSES, {
         txt(x, "重ねた光", [X, 48], c.ink, { s: 12 }); txt(x, "はじめから", [X, 62 + sz + 20], c.sub, { s: 12 }); txt(x, f(Math.abs(n), 2) + " 回", [X, 62 + sz + 42], c.red, { s: 17, b: 1 }); txt(x, "光路長は", [X, 62 + sz + 66], c.sub, { s: 12 }); txt(x, Math.abs(n) < .005 ? "変わらない" : n > 0 ? "増えた" : "減った", [X, 62 + sz + 84], c.ink, { s: 13, b: 1 });
         txt(x, st.li ? "縦の光：円筒の軸に沿って進む" : "横の光：円筒を水平に横切る", [8, 13], c.ink, { b: 1 }); },
       read(st) { const q = cnt(st), z = q.z; return `はじめの値との比　気体の ρ：${f(q.ro / z.ro, 2)}　気体の高さ h：${f(q.h / z.h, 2)}　ρ × h：${f(q.ro * q.h / (z.ro * z.h), 2)}`; } });
-    FIG_TASKS.n14 = ["上を真空にして、おもりと温度を変え、横の光と縦の光で、明るさの変わる回数を比べる", "縦の光で、上を気体に切りかえ、おもりを増やすと何が起こるか見る"]; }
+    FIG_TASKS.bn14 = ["上を真空にして、おもりと温度を変え、横の光と縦の光で、明るさの変わる回数を比べる", "縦の光で、上を気体に切りかえ、おもりを増やすと何が起こるか見る"]; }
 
   /* 図 g11：動くポジトロニウムから出る 2 個の光子。mc = 1。光子の向きと運動量は、近似せずに計算する */
   { const ph = (V, deg) => { const g = 1 / Math.sqrt(1 - V * V), a = deg * Math.PI / 180, one = s => [g * (s * Math.cos(a) + V), s * Math.sin(a)], p = one(1), q = one(-1), E = z => Math.hypot(...z), cs = (p[0] * q[0] + p[1] * q[1]) / E(p) / E(q); return { p, q, E1: E(p), E2: E(q), P: 2 * g * V, d: Math.PI - Math.acos(Math.max(-1, Math.min(1, cs))) }; };
-    FIGS.g11 = host => make(host, { id: "g11", label: "動くポジトロニウムから出る 2 個の光子の向きと、運動量の足し算", h: w => w > 620 ? 300 : 500, state: { V: .2, a: 90 },
+    FIGS.bg11 = host => make(host, { id: "bg11", label: "動くポジトロニウムから出る 2 個の光子の向きと、運動量の足し算", h: w => w > 620 ? 300 : 500, state: { V: .2, a: 90 },
       controls: [{ id: "V", label: "速さ V ÷ c", min: 0, max: .3, step: .01, fmt: v => v.toFixed(2) }, { id: "a", label: "光子の出る向き", min: 0, max: 90, step: 5, fmt: v => v + "°" }],
       draw(x, w, h, st, c) { const wide = w > 620, q = ph(st.V, st.a), hw = wide ? w / 2 : w, u = Math.min(92, (hw - 60) / 2.9), O = [hw / 2, 156], z = p => [p[0] * u, -p[1] * u];
         const wave = (v, E, col) => { const L = Math.hypot(...v), n = [v[0] / L, v[1] / L], N = Math.round(L * 2), r = []; for (let i = 0; i <= N; i++) { const s = 12 + (L - 22) * i / N, y = 4 * Math.sin(TAU * s * E / 13); r.push([O[0] + n[0] * s - n[1] * y, O[1] + n[1] * s + n[0] * y]); } path(x, r, col, 1.7); arrow(x, [O[0] + n[0] * (L - 10), O[1] + n[1] * (L - 10)], [n[0] * 12, n[1] * 12], col); };
@@ -114,7 +114,7 @@ Object.assign(PCAUSES, {
         txt(x, "運動量の足し算", [wide ? w * .5 + 8 : 8, wide ? 13 : 282], c.ink, { b: 1 }); arrow(x, [A[0], A[1] - (flat ? 9 : 0)], [b[0], flat ? 0 : b[1]], c.red); arrow(x, [A[0] + b[0], A[1] + (flat ? 9 : b[1])], [v[0], flat ? 0 : v[1]], c.noki);
         arrow(x, [A[0], y], [q.P * u, 0], c.ink, 3.2); txt(x, st.V > 0 ? "合計は P の運動量" : "合計は 0", [A[0] + q.P * u / 2, y + 19], c.ink, { s: 12, a: "center", halo: c.paper }); },
       read(st) { const q = ph(st.V, st.a); return `光子 2 個のエネルギー（mc^2 を 1 とした値）：${f(q.E1, 2)} と ${f(q.E2, 2)}　正反対からのずれ δ ＝ ${f(q.d, 3)}` + (st.a === 90 ? `（2V ÷ c ＝ ${f(2 * st.V, 3)}）` : ""); } });
-    FIG_TASKS.g11 = ["向きを 0° と 90° にして、2 個の光子のエネルギーの差と、角のずれを比べる", "向きを 90° にして V を変え、δ が 2V÷c とどこまで合うか確かめる"]; }
+    FIG_TASKS.bg11 = ["向きを 0° と 90° にして、2 個の光子のエネルギーの差と、角のずれを比べる", "向きを 90° にして V を変え、δ が 2V÷c とどこまで合うか確かめる"]; }
 
   PPROBLEMS.push(
 /* ───────── 剛体 ───────── */
@@ -181,7 +181,7 @@ Object.assign(PCAUSES, {
   note: R`小物体が右へ動くことは同じでも、ブロックの受ける力は違います。巻き取り機を床に置いて引けば、糸の力はブロックにはたらかないので、実験 1 と同じように傾くことがあります。$M=m,\ \mu'=0.50,\ a=0.40$ m、$b=1.0$ m なら、$x_1=0.10$ m、$v_1$ は約 1.0 m/s です。ブロックは、小物体が左端の近くにいるうちに、もう傾き始めます。` },
 
 /* ───────── 光の干渉 ───────── */
-{ id: "n14", field: "波", title: "光で気体の量をはかる", scope: "理系", min: 25, lv: 3, fig: "n14",
+{ id: "n14", field: "波", title: "光で気体の量をはかる", scope: "理系", min: 25, lv: 3, fig: "bn14",
   syms: { k: "体積", w: "長さ", "λ": "長さ", S: "面積", M: "質量", m: "質量", g: "加速度", R: "M L^2 T^-2 K^-1", T_0: "温度" },
   st: R`空気を抜いた部屋の中に、断面積 $S$ の円筒が鉛直に立っている。円筒には質量 $M$ のピストンがなめらかにはまり、その下に理想気体が閉じこめられている。円筒の底には弁があり、はじめは閉じている。真空中での波長が $\lambda$ のレーザー光を 2 つに分け、光 1 と光 2 として別の道を通してから重ね、その明るさを測る。光 1 の光路長はいつも一定である。光 2 の通り道には、次の 2 通りがある。**横の光**は、いつもピストンより下の所で円筒を水平に 1 回横切り、気体の中を距離 $w$ だけ進む。**縦の光**は、円筒の軸に沿って鉛直に上がり、底、気体、ピストン、ピストンの上の空間をこの順に 1 回ずつ通る。そのあと、円筒の上に固定した鏡で向きを変え、円筒には戻らない。光は、底、壁、ピストンの透明な平らな板に垂直に当たり、板の中の光路長は変わらない。`,
   asks: [
@@ -239,7 +239,7 @@ Object.assign(PCAUSES, {
   note: R`縦の光の光路長は、真空のときより $k\rho h=\dfrac{k\times(\text{気体の物質量})}S$ だけ長くなっています。圧力や温度が変わっても、通り道にある気体の量だけで決まります。横の光は「濃さ」を、縦の光は「量」をはかる装置だといえます。0 °C、1 気圧の空気の屈折率は約 1.00029 です。$w=10$ cm、$\lambda=6.3\times10^{-7}$ m の横の光なら、真空から 1 気圧まで空気を入れる間に、明るさは約 46 回くり返して変わります。屈折率の差はわずかでも、波長が短いので、よく見えます。` },
 
 /* ───────── 原子 ───────── */
-{ id: "g11", field: "原子", title: "消える原子の速さを光子で読む", scope: "理系", min: 25, lv: 2, fig: "g11",
+{ id: "g11", field: "原子", title: "消える原子の速さを光子で読む", scope: "理系", min: 25, lv: 2, fig: "bg11",
   syms: { m: "質量", c: "速さ", V: "速さ", k_0: "M L^3 T^-4 I^-2", e: "電荷", r: "長さ" },
   st: R`陽電子は、電子と同じ質量 $m$ をもち、正の電気量 $e$ をもつ粒子である。電子の電気量は $-e$ である。電子と陽電子は、静電気力で引き合って、原子のように結びつくことがある。これをポジトロニウムといい、以下では P と書く。P の中では、電子と陽電子が、間の距離を $r$ に保ち、2 つの真ん中の点（P の重心）を中心とする同じ円の上を、等速円運動しているとする。P はやがて消えて、光子になる。ここでは、2 個の光子になる場合だけを考える。このとき、P の運動量と、質量のエネルギーも含めた P のエネルギーは、すべて光子に受けつがれる。真空中の光の速さを $c$、プランク定数を $h$、クーロンの法則の比例定数を $k_0$ とする。電子と陽電子が円運動をする速さも、P の重心の速さも、$c$ より十分に小さい。重力は考えない。`,
   asks: [

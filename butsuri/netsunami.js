@@ -71,7 +71,7 @@ Object.assign(PCAUSES, {
   { const T = 4, B0 = 1.12, rnd = seq(11), pts = Array.from({ length: 150 }, (_, i) => [(i * .7549 + .3) % 1, (i * .5698 + .6) % 1, rnd() * TAU, .7 + rnd() * .6]);
     const at = (a, t) => { const i = Math.min(T - 1, Math.floor(t)), s = t - i, r = 1 - (1 - a) * .4 ** i, x1 = .6 * (1 - r), x = x1 * Math.min(1, s * 2), n = r + x, flow = s < .5 && t < T, c = Math.max(0, s * 2 - 1), pE = r + x1, p = flow ? r + x * 5 / 3 : 1 - (1 - pE) * c;
       return { i, flow, p, n, th: n > 1e-9 ? p / n : 5 / 3, B: B0 - (r - a) - x, q: (r - a) + 1.5 * (flow ? 0 : 1 - p), end: t >= T }; };
-    FIGS.n11 = host => player(host, { id: "n11", label: "弁でつないだ容器 A と、ピストンのついた円筒 B。操作をくり返したときの、A の圧力と温度のグラフ", T, rate: .42, h: 350, state: { t: 0, a: .2, ar: "none" },
+    FIGS.bn11 = host => player(host, { id: "n11", label: "弁でつないだ容器 A と、ピストンのついた円筒 B。操作をくり返したときの、A の圧力と温度のグラフ", T, rate: .42, h: 350, state: { t: 0, a: .2, ar: "none" },
       controls: [{ id: "a", label: "はじめの圧力の比 a", min: 0, max: .9, step: .05, fmt: v => v.toFixed(2) }, { type: "choice", id: "ar", label: "矢印", options: [["none", "矢印なし"], ["force", "ピストンの力"]] }],
       draw(x, w, h, st, c) { const q = at(st.a, st.t), W = Math.min(140, w * .33), H = 84, yb = 166, xa = Math.max(12, w / 2 - W * 1.42), xb = Math.min(w - 12 - W, w / 2 + W * .42), yp = yb - q.B * H, hot = Math.max(0, Math.min(1, (q.th - 1) * 1.5));
         const wig = (k, j) => Math.sin(pts[k][2] + st.t * 22 * pts[k][3] + j) * 3;
@@ -93,14 +93,14 @@ Object.assign(PCAUSES, {
         path(x, cv("th", st.t), c.noki, 2.2); path(x, cv("p", st.t), c.red, 2.4); for (let v = 0; v <= T && v <= st.t + 1e-9; v++) dot(x, P(v, 1 - (1 - st.a) * .4 ** v), 4, c.red, c.paper);
         txt(x, "A の圧力 ÷ P", [B[0] + 2, B[1] - 10], c.red, { s: 12 }); txt(x, "A の温度 ÷ T₀", [B[0] + B[2], B[1] - 10], c.noki, { s: 12, a: "right" }); txt(x, "終わった操作の回数", [B[0] + B[2], h - 9], c.sub, { s: 12, a: "right" }); },
       read(st) { const q = at(st.a, st.t); return `A の圧力 ${f(q.p, 3)} P　A の温度 ${f(q.th, 3)} T₀　A が放出した熱量の合計 ${f(q.q, 3)} PV`; } });
-    FIG_TASKS.n11 = ["赤い点（操作が終わったときの A の圧力）と破線の差が、1 回の操作のたびに何倍になるか見る", "a を 0 と 0.9 にして、弁を開けたときに A の温度がどこまで上がるか比べる"]; }
+    FIG_TASKS.bn11 = ["赤い点（操作が終わったときの A の圧力）と破線の差が、1 回の操作のたびに何倍になるか見る", "a を 0 と 0.9 にして、弁を開けたときに A の温度がどこまで上がるか比べる"]; }
 
   /* 図 n12：はね返った箱と、中の気体。箱の長さ、分子の速さ v、気体の質量 m を 1 とする。途中の変化は、(1) の力が相対速度に比例し続けるとした計算 */
   { const T = 5, t0 = 1, D = .02, N = 44;
     const at = (M, w, t) => { const s = t - t0, U = -(M - 1) / (M + 1) * w, e = s < 0 ? 1 : Math.exp(-4 / 3 * (1 + 1 / M) * s), I = (1 - e) / (4 / 3 * (1 + 1 / M)); return s < 0 ? { hit: 0, W: w, G: w, X: w * s, d: 0, th: 0 } : { hit: 1, W: U + (-w - U) * e, G: U + (w - U) * e, X: U * s + (-w - U) * I, d: 2 * w * e, th: 4 * w * w * M / (M + 1) * (1 - e * e) }; };
     /* 分子の位置。箱の壁ではね返る模式的な動き */
     const mol = memo((M, w) => { const r = seq(7), a = Array.from({ length: N }, () => { const q = r() * TAU, s = .75 + r() * .5; return [r(), r(), s * Math.cos(q), s * Math.sin(q)]; }), out = []; for (let i = 0; i <= T / D + 1; i++) { out.push(a.map(p => [p[0], p[1]])); const d = at(M, w, i * D).d; for (const p of a) { p[0] += (p[2] + d) * D; p[1] += p[3] * D * 1.6; if (p[0] > 1) { p[0] = Math.max(0, 2 - p[0]); p[2] = -Math.abs(p[2]); } if (p[0] < 0) { p[0] = -p[0]; p[2] = Math.abs(p[2]); } if (p[1] > 1 || p[1] < 0) { p[1] = p[1] > 1 ? 2 - p[1] : -p[1]; p[3] = -p[3]; } } } return out; });
-    FIGS.n12 = host => player(host, { id: "n12", label: "床の上で壁に当たってはね返る箱と、中の気体。箱と気体の速度のグラフ", T, rate: .6, h: 350, state: { t: 0, M: 3, w: .2, ar: "vel" },
+    FIGS.bn12 = host => player(host, { id: "n12", label: "床の上で壁に当たってはね返る箱と、中の気体。箱と気体の速度のグラフ", T, rate: .6, h: 350, state: { t: 0, M: 3, w: .2, ar: "vel" },
       controls: [{ id: "M", label: "質量の比 M ÷ m", min: 1, max: 9, step: .5, fmt: v => v.toFixed(1) }, { id: "w", label: "速さの比 w ÷ v", min: .05, max: .3, step: .05, fmt: v => v.toFixed(2) }, { type: "choice", id: "ar", label: "矢印", options: [["none", "矢印なし"], ["vel", "速度"], ["force", "気体が壁を押す力"]] }],
       draw(x, w, h, st, c) { const q = at(st.M, st.w, st.t), k = Math.min(200, (w - 40) / 2.25), H = Math.min(86, k * .6), Y = 150, wx = w / 2 + k * 1.125 - 2, R = wx + q.X * k, L = R - k, top = Y - H;
         seg(x, [0, Y], [w, Y], c.sub, 1.5); x.fillStyle = c.line; x.fillRect(wx, top - 26, 14, H + 26); seg(x, [wx, Y], [wx, top - 26], c.ink, 2);
@@ -114,12 +114,12 @@ Object.assign(PCAUSES, {
         path(x, cv("G", st.t), c.red, 2.4); path(x, cv("W", st.t), c.noki, 2.2); dot(x, P(st.t, q.G / st.w), 4, c.red, c.paper); dot(x, P(st.t, q.W / st.w), 4, c.noki, c.paper);
         txt(x, "速度 ÷ w（右が正）", [B[0] + 2, B[1] - 10], c.sub, { s: 12 }); txt(x, "箱", [B[0] + B[2] - 64, B[1] - 10], c.noki, { s: 12, a: "right", b: 1 }); txt(x, "気体全体", [B[0] + B[2], B[1] - 10], c.red, { s: 12, a: "right", b: 1 }); txt(x, "時刻は、分子が箱の長さを進む時間が 1", [B[0] + B[2], h - 9], c.sub, { s: w < 360 ? 11 : 12, a: "right" }); },
       read(st) { const q = at(st.M, st.w, st.t); return `箱の速度 ${f(q.W / st.w, 2)} w　気体全体の速度 ${f(q.G / st.w, 2)} w　温度の上昇 ${f(q.th * 100, 1)} %` + (st.ar === "force" ? `　壁を押す力（p S を 1 とした値）：右 ${f((1 + q.d) ** 2, 2)}、左 ${f((1 - q.d) ** 2, 2)}` : ""); } });
-    FIG_TASKS.n12 = ["箱の質量を気体と同じにして、箱が最後にどうなるか見る", "w ÷ v を 0.1 から 0.2 にすると、温度の上昇が何倍になるか確かめる"]; }
+    FIG_TASKS.bn12 = ["箱の質量を気体と同じにして、箱が最後にどうなるか見る", "w ÷ v を 0.1 から 0.2 にすると、温度の上昇が何倍になるか確かめる"]; }
 
   /* 図 n13：揺れるおもりで引いた弦。Mg = 1、B からおもりまでの長さ = 1、重力加速度 = 1 とする */
   { const T = 7.2, D = .005;
     const sim = memo(deg => { const a = deg * Math.PI / 180, out = []; let q = a, p = 0, ph = 0; for (let i = 0; i <= T / D + 1; i++) { const ten = 3 * Math.cos(q) - 2 * Math.cos(a); out.push({ q, ten, ph }); const g = q => -Math.sin(q), k1 = g(q), k2 = g(q + p * D / 2), k3 = g(q + (p + k1 * D / 2) * D / 2), k4 = g(q + (p + k2 * D / 2) * D); q += D * (p + (k1 + k2 + k3) * D / 6); p += D * (k1 + 2 * k2 + 2 * k3 + k4) / 6; ph += Math.sqrt(Math.max(0, ten)) * D; } return out; });
-    FIGS.n13 = host => player(host, { id: "n13", label: "水平に張った弦と、その先で揺れるおもり。弦の張力、または音の高さのグラフ", T, rate: 1.1, h: 350, state: { t: 0, al: 50, ex: 1, ar: "none" },
+    FIGS.bn13 = host => player(host, { id: "n13", label: "水平に張った弦と、その先で揺れるおもり。弦の張力、または音の高さのグラフ", T, rate: 1.1, h: 350, state: { t: 0, al: 50, ex: 1, ar: "none" },
       controls: [{ type: "choice", id: "ex", label: "実験", options: [[1, "実験 1（装置で揺らす）"], [2, "実験 2（はじく）"]] }, { id: "al", label: "放す角 α", min: 4, max: 80, step: 1, fmt: v => v + "°" }, { type: "choice", id: "ar", label: "矢印", options: [["none", "矢印なし"], ["force", "おもりの力"]] }],
       draw(x, w, h, st, c) { const S = sim(st.al), q = S[Math.round(st.t / D)], l = Math.min(112, w * .3), bx = Math.min(w - l - 12, w / 2 + 150), ax = Math.max(22, bx - 330), Ln = bx - ax, y0 = 52, k = 3 * Math.PI / Math.sqrt(q.ten), one = st.ex === 1, amp = one ? 2.6 / Math.hypot(Math.sin(k), .1) : 20, shape = s => one ? Math.sin(k * (1 - s)) : Math.sin(Math.PI * s), osc = Math.cos(TAU * 1.9 * (one ? st.t : q.ph));
         const cv = z => Array.from({ length: 121 }, (_, i) => [ax + Ln * i / 120, y0 - amp * shape(i / 120) * z]); path(x, cv(1), c.line, 1.4); path(x, cv(-1), c.line, 1.4); path(x, cv(osc), c.noki, 2.4);
@@ -133,11 +133,11 @@ Object.assign(PCAUSES, {
         path(x, line(T / D), c.line, 1.4); path(x, line(n), c.red, 2.4); dot(x, P(st.t, val(q)), 5, c.red, c.paper);
         txt(x, one ? "弦の張力と、腹の数ごとの定常波ができる張力" : "弦の音の振動数。破線（おんさ）との差がうなり", [B[0] - 26, B[1] - 11], c.sub, { s: w < 340 ? 11 : 12 }); txt(x, "時刻は √(ℓ/g) が 1（ℓ は B からおもりまで）", [w - 8, h - 9], c.sub, { s: w < 360 ? 11 : 12, a: "right" }); txt(x, "弦の揺れは、大きく、遅くかいた", [w - 8, h - 25], c.sub, { s: w < 360 ? 11 : 12, a: "right" }); },
       read(st) { const q = sim(st.al)[Math.round(st.t / D)], r = Math.sqrt(q.ten); return st.ex === 1 ? `cosα ＝ ${f(Math.cos(st.al * Math.PI / 180), 3)}　cosθ ＝ ${f(Math.cos(q.q), 3)}　張力 ${f(q.ten, 3)} Mg` : `弦の音の振動数 ${f(r, 4)} f₀　f₀ が 400 Hz なら、うなりは 1 秒に ${f(Math.abs(r - 1) * 400, 1)} 回`; } });
-    FIG_TASKS.n13 = ["実験 1 で α を大きくしていき、最下点で腹が 2 個の定常波がはじめてできる角を探す", "実験 2 で α を 20° から 10° にすると、最下点でのうなりの回数が何分の 1 になるか確かめる"]; }
+    FIG_TASKS.bn13 = ["実験 1 で α を大きくしていき、最下点で腹が 2 個の定常波がはじめてできる角を探す", "実験 2 で α を 20° から 10° にすると、最下点でのうなりの回数が何分の 1 になるか確かめる"]; }
 
   PPROBLEMS.push(
 /* ───────── 気体の状態変化 ───────── */
-{ id: "n11", field: "熱", title: "弁を開けて、冷まして、くり返す", scope: "理系", min: 25, lv: 2, fig: "n11",
+{ id: "n11", field: "熱", title: "弁を開けて、冷まして、くり返す", scope: "理系", min: 25, lv: 2, fig: "bn11",
   syms: { P: "圧力", V: "体積", T_0: "温度", a: "数", k: "整数" }, when: ["1-a"],
   st: R`容積 $V$ の容器 A と、鉛直に立てた円筒 B が、弁のついた細い管でつながっている。A も B も断熱材で囲まれている。B にはなめらかに動くピストンがはまっていて、その下に単原子分子の理想気体が入っている。ピストンには重さがあり、ピストンの上は大気である。ピストンが静止しているときも、ゆっくり動いているときも、B の中の気体の圧力は $P$、絶対温度は $T_0$ である。はじめ弁は閉じていて、A には、B と同じ種類の気体が圧力 $aP\ (0\leqq a<1)$、絶対温度 $T_0$ で入っている。次の手順 1 と手順 2 をこの順に行うことを 1 回の操作とし、操作をくり返す。管の容積、容器とピストンの熱容量、気体にはたらく重力は無視できる。ピストンは B の底に着かない。答えは、$P,V,T_0,a,k$ のうち必要なものを使って表せ。`,
   asks: [
@@ -197,7 +197,7 @@ Object.assign(PCAUSES, {
   note: R`A がはじめ真空なら $T_1=\dfrac53T_0$ で、$T_0$ が 300 K なら 500 K です。(5) は、くり返しの途中を計算しなくても出せます。A に移った気体は、はじめも終わりも $T_0$ なので、内部エネルギーは変わりません。だから、放出した熱量の合計は、ピストンにされた仕事の合計に等しくなります。最後の A の圧力は $P$ なので、移った気体が B の中で占めていた体積の合計は $(1-a)V$ です。` },
 
 /* ───────── 気体と力学 ───────── */
-{ id: "n12", field: "熱", title: "はね返った箱が遅くなる", scope: "理系", min: 25, lv: 3, fig: "n12",
+{ id: "n12", field: "熱", title: "はね返った箱が遅くなる", scope: "理系", min: 25, lv: 3, fig: "bn12",
   syms: { M: "質量", m: "質量", w: "速さ", v: "速さ", p: "圧力", S: "面積", n: "数", R: "M L^2 T^-2 K^-1" }, when: ["M-m"],
   st: R`水平でなめらかな床の上に、質量 $M$ の密閉された直方体の箱がある。箱の中には、質量の合計が $m\ (m<M)$、物質量が $n$ の単原子分子の理想気体が入っている。箱の左右の壁は鉛直で、内側の面積はどちらも $S$ である。箱は熱を通さず、箱の熱容量は無視できる。はじめ、箱と中の気体は、一緒に右向きに速さ $w$ で動いていて、気体の圧力は $p$、絶対温度は $T$ であった。やがて箱は、床に固定された壁に右側の面全体で当たり、はね返った。この衝突は弾性衝突で、一瞬で終わる。その間に気体が箱に与える力積は無視できるので、衝突の直後に、箱は左向きに速さ $w$ で動き、気体は衝突の前と同じ運動を続けている。そのあと、分子は箱の壁や、ほかの分子との弾性衝突をくり返し、気体全体は少しずつ箱と同じ速度で動くようになる。`,
   asks: [
@@ -251,7 +251,7 @@ Object.assign(PCAUSES, {
   note: R`室温のヘリウムでは $v$ はおよそ 1400 m/s なので、$w$ が 14 m/s でも $\dfrac{\varDelta T}T$ は 1 万分の 4、300 K の気体で約 0.1 K です。一方、壁を押す力の差は $\dfrac F{pS}=\dfrac{8w}v$ で、8 % になります。力の差は速さの比の 1 次、温度の上昇は 2 次です。小さな量を扱うときは、何次の量かを見ると、大きさの見当がつきます。` },
 
 /* ───────── 弦の定常波 ───────── */
-{ id: "n13", field: "波", title: "揺れるおもりと弦の音", scope: "理系", min: 25, lv: 2, fig: "n13",
+{ id: "n13", field: "波", title: "揺れるおもりと弦の音", scope: "理系", min: 25, lv: 2, fig: "bn13",
   syms: { M: "質量", g: "加速度", L: "長さ", "ρ": "M L^-1", "θ": "数", "α": "数", f_0: "T^-1" }, when: ["pi/2-α", "α-θ"],
   st: R`一様な弦の一端を、振動装置 A に取りつける。弦を水平に張り、A から距離 $L$ の所に固定した小さな輪 B に通して下へ垂らし、先に質量 $M$ の小さなおもりをつける。弦は伸び縮みせず、線密度（単位長さあたりの質量）は $\rho$ である。輪はなめらかで、弦の重さは、おもりの重さに比べて無視できる。弦の AB の部分には、A と B を節とする定常波ができる（A の振動の幅は小さいので、A は節とみなす）。張力の大きさが $F$ の弦を伝わる波の速さは $\sqrt{\dfrac F\rho}$ である。おもりの揺れは、弦の振動に比べて十分にゆっくりで、どの瞬間にも、弦の張力の大きさは A からおもりまで一様とみなせる。弦の振動がおもりの動きに与える影響と、空気の抵抗は無視できる。重力加速度の大きさを $g$ とする。`,
   asks: [

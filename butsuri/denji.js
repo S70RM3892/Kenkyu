@@ -72,7 +72,7 @@ Object.assign(PCAUSES, {
     const at = (t, e, s) => { const vf = s * e - 1, d = 1 - Math.exp(-t), v = vf * d, X = vf * (t - d), I = s * e - v, bat = s * e * (s * e * t - X), kin = v * v / 2; return { v, X, I, bat, kin, pot: X, heat: bat - X - kin }; };
     /* 置き場所。広いときは回路を坂の右に、狭いときは坂の下に置く */
     const lay = w => { const side = w >= 470, W = side ? w - 150 : Math.min(w, 380), base = (W - 34) * S / C + 54, X1 = side ? w - 112 : (w - W) / 2 + 34, Y1 = side ? 62 : base + 38, bar = side ? base + 34 : Y1 + 104; return { side, W, x0: side ? 0 : (w - W) / 2, base, X1, Y1, bar, h: bar + 116 }; };
-    FIGS.d11 = host => player(host, { id: "d11", label: "電池と抵抗をつないだ坂のレールの上を動く導体棒と、エネルギーの出入りの棒グラフ", T, rate: .8, h: w => lay(w).h, state: { t: 0, e: 2, s: 1, ar: "none" },
+    FIGS.bd11 = host => player(host, { id: "d11", label: "電池と抵抗をつないだ坂のレールの上を動く導体棒と、エネルギーの出入りの棒グラフ", T, rate: .8, h: w => lay(w).h, state: { t: 0, e: 2, s: 1, ar: "none" },
       controls: [{ type: "choice", id: "s", label: "電池の向き", options: [[1, "つなぎ方 1"], [-1, "つなぎ方 2"]] }, { type: "choice", id: "ar", label: "矢印", options: [["none", "矢印なし"], ["force", "力"]] }, { id: "e", label: "起電力 E ÷ E₀", min: .5, max: 3, step: .25, fmt: v => v.toFixed(2) }],
       draw(x, w, h, st, c) { const q = at(st.t, st.e, st.s), { side, W, x0, base, X1, Y1, bar } = lay(w), len = (W - 34) / C, a = [x0 + 10, base], P = (d, m = 0) => [a[0] + d * C - m * S, a[1] - d * S - m * C];
         /* 坂と棒 */
@@ -90,14 +90,14 @@ Object.assign(PCAUSES, {
         const end = at(T, st.e, st.s), M = Math.max(1, ...["bat", "pot", "kin", "heat"].map(k => Math.abs(end[k]))), bx = side ? 6 : Math.max(0, x0), L = bx + 96, R = side ? w - 46 : Math.min(w, x0 + W) - 40, neg = Math.min(end.bat, end.pot) < 0, k = (neg ? (R - L - 32) / 2 : R - L) / M, zero = neg ? L + 32 + M * k : L;
         txt(x, side ? "放してからの合計（電池が出した分は、下の 3 つの和）" : "放してからの合計", [bx + 2, bar], c.sub, { s: 12 }); [["電池が出した", q.bat, c.noki], ["位置エネルギー", q.pot, c.ink], ["運動エネルギー", q.kin, c.ink], ["熱", q.heat, c.red]].forEach(([t, v, col], i) => { const y = bar + 22 + i * 24; txt(x, t, [L - 8, y], c.ink, { a: "right", s: 12 }); x.fillStyle = col; x.fillRect(Math.min(zero, zero + v * k), y - 7, Math.max(1, Math.abs(v * k)), 14); txt(x, f(v, 1), [zero + v * k + (v < -.05 ? -5 : 5), y], c.ink, { a: v < -.05 ? "right" : "left", s: 12 }); }); seg(x, [zero, bar + 11], [zero, bar + 106], c.sub, 1.2); },
       read(st) { const q = at(st.t, st.e, st.s), v = Math.abs(q.v) < .005; return `${v ? "棒は止まっている" : (q.v > 0 ? "棒は登っている　速さ " : "棒は降りている　速さ ") + f(Math.abs(q.v), 2)}　電流の大きさ ${f(Math.abs(q.I), 2)}（E₀/(Bℓ) と E₀/R を 1 とした値）`; } });
-    FIG_TASKS.d11 = ["つなぎ方 2 で「力」を出し、放した直後から一定の速さになるまでに、磁場の力と電池の棒グラフの向きがいつ変わるかを見る", "つなぎ方 1 のまま E を E₀ より小さくする。棒が降りているとき、電池は充電されているか"]; }
+    FIG_TASKS.bd11 = ["つなぎ方 2 で「力」を出し、放した直後から一定の速さになるまでに、磁場の力と電池の棒グラフの向きがいつ変わるかを見る", "つなぎ方 1 のまま E を E₀ より小さくする。棒が降りているとき、電池は充電されているか"]; }
 
   /* 図 d12：2 つの電池の間で極板を動かして 1 周する。d = C = V = 1。t の整数部分が過程の番号 − 1 */
   { const at = (t, n, k) => { const i = Math.min(3, Math.floor(t)), s = Math.min(1, t - i), go = (a, b) => a + (b - a) * s, W1 = (k - 1) / 2, W2 = k * (n - k) / (2 * n), W3 = -k * (k - 1) / (2 * n), q = 1 - k / n;
       if (i === 0) { const d = go(1, k); return { i, d, Q: 1, U: d, W: (d - 1) / 2, b2: 0, b1: 0 }; } if (i === 1) { const d = go(k, n); return { i, d, Q: k / d, U: k, W: W1 + k * k / 2 * (1 / k - 1 / d), b2: k * (1 - k / d), b1: 0 }; }
       if (i === 2) { const d = go(n, n / k); return { i, d, Q: k / n, U: k * d / n, W: W1 + W2 - k * k / (2 * n * n) * (n - d), b2: k * q, b1: 0 }; } const d = go(n / k, 1); return { i, d, Q: 1 / d, U: 1, W: W1 + W2 + W3 - (1 / d - k / n) / 2, b2: k * q, b1: 1 / d - k / n }; };
     const fix = st => { st.k = Math.min(st.k, Math.round((st.n - .1) * 10) / 10); };
-    FIGS.d12 = host => player(host, { id: "d12", label: "2 つの電池の間でスイッチを切りかえながら極板を動かす図と、電位差と電気量のグラフ", T: 4, rate: .5, tl: "進み", tf: v => v >= 4 ? "1 周" : "過程 " + (Math.floor(v) + 1), h: w => w < 520 ? 500 : 292, state: { t: 0, n: 3, k: 2, ar: "none" },
+    FIGS.bd12 = host => player(host, { id: "d12", label: "2 つの電池の間でスイッチを切りかえながら極板を動かす図と、電位差と電気量のグラフ", T: 4, rate: .5, tl: "進み", tf: v => v >= 4 ? "1 周" : "過程 " + (Math.floor(v) + 1), h: w => w < 520 ? 500 : 292, state: { t: 0, n: 3, k: 2, ar: "none" },
       controls: [{ type: "choice", id: "ar", label: "矢印", options: [["none", "矢印なし"], ["force", "Q にはたらく力"]] }, { id: "n", label: "いちばん広い間隔 n", min: 2, max: 4, step: .5, fmt: v => v.toFixed(1), on: fix }, { id: "k", label: "電池 2 の起電力 k", min: 1.1, max: 3.9, step: .1, fmt: v => v.toFixed(1), on: fix }],
       draw(x, w, h, st, c) { const { n, k } = st, q = at(st.t, n, k), narrow = w < 520, A = narrow ? Math.min(w, 380) : Math.min(w * .5, 330), ox = narrow ? (w - A) / 2 : 0, u = (A - 178) / 4.2, px = ox + 100, qx = px + 14 + q.d * u, y1 = 34, y2 = 118, ym = 76, xr = ox + A - 12, yb = 246, ys = 158;
         /* 導線とスイッチ */
@@ -114,7 +114,7 @@ Object.assign(PCAUSES, {
         seg(x, V(0, 0), V(n + .35, 0), c.ink, 1.4); seg(x, V(0, 0), V(0, 1.18), c.ink, 1.4); const near = V(k, 0)[0] - V(1, 0)[0] < 22 ? 8 : 0; for (const [v, t, z] of [[1, "V", -near], [k, "kV", near]]) { seg(x, V(v, 0), V(v, .03), c.ink, 1.4); txt(x, t, [V(v, 0)[0] + z, B[1] + B[3] + 12], c.ink, { a: "center", s: 12 }); } for (const [v, t] of [[1, "CV"], [k / n, "kCV/n"]]) { seg(x, V(0, v), V(.05, v), c.ink, 1.4); txt(x, t, [B[0] - 5, V(0, v)[1]], c.ink, { a: "right", s: 12 }); }
         txt(x, "電気量", [B[0] - 36, B[1] - 12], c.sub, { s: 12 }); txt(x, "電位差", [B[0] + B[2], B[1] + B[3] + (narrow ? 26 : 28)], c.sub, { s: 12, a: "right" }); dot(x, V(q.U, q.Q), 6, c.red, c.paper); },
       read(st) { const q = at(st.t, st.n, st.k); return `外力の仕事 ${f(q.W, 2)}　電池 2 が受け取った ${f(q.b2, 2)}　電池 1 が出した ${f(q.b1, 2)}　静電エネルギー ${f(q.Q * q.U / 2, 2)}　（CV^2 を 1 とした、はじめからの合計。静電エネルギーは今の値）`; } });
-    FIG_TASKS.d12 = ["過程 1 と過程 2 で、外力のした仕事と静電エネルギーの増え方を比べる。過程 2 で静電エネルギーが減るのはなぜか", "n を決めて k を動かし、1 周の仕事（塗った長方形の面積）が最も大きくなる k を探す"]; }
+    FIG_TASKS.bd12 = ["過程 1 と過程 2 で、外力のした仕事と静電エネルギーの増え方を比べる。過程 2 で静電エネルギーが減るのはなぜか", "n を決めて k を動かし、1 周の仕事（塗った長方形の面積）が最も大きくなる k を探す"]; }
 
   /* 図 d13：z 軸の向きの磁場の中を進む電子と、蛍光面の点。横の長さは、B = 0 で u = u₀ の電子が蛍光面でずれる距離を 1 とする。
      らせんの進みは z/L。β = B/B₁。mode 1 = 偏向板、2 = 穴（横の長さは L が単位で、αL/π が 1 に見えるようにかく） */
@@ -122,7 +122,7 @@ Object.assign(PCAUSES, {
     const rays = st => st.md === 1 ? [-1, -.5, .5, 1].map(u => [Math.abs(u), u > 0 ? Math.PI / 2 : -Math.PI / 2, 1]) : Array.from({ length: 6 }, (_, i) => [Math.tan(st.al) / (st.al / Math.PI), TAU * i / 6 + .3, 1 / Math.cos(st.al)]); // [横の速さ, 向き, 着くまでの時間の倍率]
     const pos = (ray, s, be) => { const [u, a, m] = ray; return m === 1 ? hit(u, a, s, be) : hit(u / m, a, s * m, be); };
     const rad = (al, be) => { let r = 0; for (let i = 0; i <= 40; i++) { const a = al * i / 40, p = Math.PI * be / Math.cos(a); r = Math.max(r, be ? Math.sin(a) * Math.abs(Math.sin(p)) / (Math.PI * be) : Math.tan(a)); } return r; };
-    FIGS.d13 = host => player(host, { id: "d13", label: "z 軸の向きの磁場の中をらせんをえがいて進む電子と、蛍光面に見える点", T: 1, rate: .4, tl: "進み", tf: v => v >= 1 ? "蛍光面" : f(v, 2), h: w => w < 560 ? 470 : 300, state: { t: 1, md: 1, be: .3, al: .3 },
+    FIGS.bd13 = host => player(host, { id: "d13", label: "z 軸の向きの磁場の中をらせんをえがいて進む電子と、蛍光面に見える点", T: 1, rate: .4, tl: "進み", tf: v => v >= 1 ? "蛍光面" : f(v, 2), h: w => w < 560 ? 470 : 300, state: { t: 1, md: 1, be: .3, al: .3 },
       controls: [{ type: "choice", id: "md", label: "電子の出し方", options: [[1, "偏向板"], [2, "穴から広がる"]] }, { id: "be", label: "磁場 B ÷ B₁", min: 0, max: 1.2, step: .02, fmt: v => v.toFixed(2) }, { id: "al", label: "広がりの角 α", min: .1, max: .4, step: .05, fmt: v => v.toFixed(2) + " rad" }],
       draw(x, w, h, st, c) { const narrow = w < 560, A = narrow ? w : w * .56, k = narrow ? Math.min(58, w * .15) : 58, X0 = 30, X1 = A - 34 - k * .5, y0 = narrow ? 112 : 158, D = (p, s) => [X0 + (X1 - X0) * s + p[0] * k * .42, y0 - p[1] * k - p[0] * k * .3], R = rays(st), one = st.md === 1;
         const clip = (a, b, c2, d, fn) => { x.save(); x.beginPath(); x.rect(a, b, c2, d); x.clip(); fn(); x.restore(); };
@@ -138,11 +138,11 @@ Object.assign(PCAUSES, {
         else { if (st.t >= 1) { const r = rad(st.al, st.be) * Math.PI / st.al * z; if (r <= q) dot(x, O, Math.max(1.5, r), c.redfill, c.red); } R.forEach(r => { const p = F(pos(r, st.t, st.be)); if (Math.abs(p[0] - O[0]) < q && Math.abs(p[1] - O[1]) < q) dot(x, p, 3, c.red); }); }
         txt(x, one ? "破線は B = 0 のときの線分" : "横の向きは広げてかいてある", [O[0], O[1] + q + 13], c.sub, { a: "center", s: 12 }); },
       read(st) { if (st.md === 2) return st.t < 1 ? "進みを「蛍光面」まで動かすと、像の半径が出ます。" : `像の半径は L の ${f(rad(st.al, st.be), 5)} 倍　（B が B₁ のときの近似 α^3÷2 は ${f(st.al ** 3 / 2, 5)}）`; const p = Math.PI * st.be * st.t, r = p < 1e-9 ? 1 : Math.abs(Math.sin(p) / p); return st.t < 1 ? `正面から見た電子の並びは、反時計回りに ${f(p * 180 / Math.PI, 0)}° 回った` : `線分の長さは、B = 0 のときの ${f(r, 2)} 倍　反時計回りに ${f(p * 180 / Math.PI, 0)}° 回った`; } });
-    FIG_TASKS.d13 = ["B を 0 から B₁ まで少しずつ大きくして、線分の長さと傾きを見る。B₁ のちょうど半分では、線分はどちらを向くか", "「穴から広がる」で B を B₁ に合わせ、α を 0.4 から 0.2 にすると、像の半径が何分の 1 になるかを読み取る"]; }
+    FIG_TASKS.bd13 = ["B を 0 から B₁ まで少しずつ大きくして、線分の長さと傾きを見る。B₁ のちょうど半分では、線分はどちらを向くか", "「穴から広がる」で B を B₁ に合わせ、α を 0.4 から 0.2 にすると、像の半径が何分の 1 になるかを読み取る"]; }
 
   PPROBLEMS.push(
 /* ───────── 電磁誘導 ───────── */
-{ id: "d11", field: "電磁気", title: "電池で登り、電池に返す", scope: "理系", min: 30, lv: 2, fig: "d11",
+{ id: "d11", field: "電磁気", title: "電池で登り、電池に返す", scope: "理系", min: 30, lv: 2, fig: "bd11",
   syms: { m: "質量", g: "加速度", "θ": "数", R: "抵抗", B: "磁束密度", "ℓ": "長さ" }, when: ["pi/2-θ"],
   st: R`水平面と角 $\theta\ \left(0<\theta<\dfrac\pi2\right)$ をなす斜面の上に、2 本のまっすぐな導体のレールが、斜面の最も急な向きに沿って、間隔 $\ell$ で平行に固定されている。レールは十分に長く、その上端の間には、抵抗値 $R$ の抵抗と起電力 $E$ の電池が直列につながれている。斜面に垂直に、磁束密度の大きさ $B$ の一様な磁場がかかっている。質量 $m$ の導体棒を 2 本のレールにのせる。棒は、いつもレールに垂直で、レールに触れたまま、なめらかに動く。電池の起電力は一定である。電池の正極へ外から電流が押しこまれると、電池は充電され、入った電気量と起電力の積だけのエネルギーを蓄える。重力加速度の大きさを $g$ とする。$R$ のほかの抵抗、回路の電流がつくる磁場、空気の抵抗は考えない。`,
   asks: [
@@ -204,7 +204,7 @@ Object.assign(PCAUSES, {
   note: R`「降りれば電池は充電される」とは限りません。つなぎ方 1 のまま $E$ を $E_0$ より小さくすると、棒は速さ $\dfrac{E_0-E}{B\ell}$ で降ります。このときも、棒を支える電流の向きは変わらないので、電流は電池の正極から流れ出し、電池はエネルギーを出し続けます。充電されるかどうかは、棒の動く向きを見るだけでは決まりません。電流が正極から出るか、正極へ入るかで決まります。` },
 
 /* ───────── コンデンサー ───────── */
-{ id: "d12", field: "電磁気", title: "極板で電気をくみ上げる", scope: "理系", min: 25, lv: 2, fig: "d12",
+{ id: "d12", field: "電磁気", title: "極板で電気をくみ上げる", scope: "理系", min: 25, lv: 2, fig: "bd12",
   syms: { C: "電気容量", V: "電圧", k: "数", n: "数" }, when: ["k-1", "n-k"],
   st: R`真空中に、同じ形の平らな極板 P と Q を、平行に向かい合わせたコンデンサーがある。P は固定されていて、Q は、P に平行なまま、間隔が変わる向きに動かせる。間隔が $d$ のときの電気容量は $C$ である。間隔は $d$ から $nd\ (n>1)$ まで変えられ、極板の大きさに比べて十分に小さい。起電力 $V$ の電池 1 と、起電力 $kV\ (1<k<n)$ の電池 2 があり、2 つの電池の負極は、どちらも Q につながれている。スイッチ S によって、P を、電池 1 の正極につなぐ、電池 2 の正極につなぐ、どちらにもつながない、の 3 通りに切りかえられる。はじめ、間隔は $d$ で、P は電池 1 の正極につながれ、十分に時間がたっている。ここから次の過程 1 から過程 4 を順に行うと、コンデンサーははじめの状態に戻る。これを 1 周とよぶ。Q は外から力を加えてゆっくり動かし、導線と電池の抵抗、重力、極板の端の影響は考えない。答えは、$C,V,k,n$ のうち必要なものを用いて表せ。`,
   asks: [
@@ -267,7 +267,7 @@ Object.assign(PCAUSES, {
   note: R`外力の仕事は、電気を、起電力の低い電池 1 から高い電池 2 へくみ上げるのに使われました。間隔を少ししか変えられないときは、$n=1+\varepsilon$（$\varepsilon$ は 1 に比べて十分小さい）とおくと、$W$ の最大値はおよそ $\dfrac{\varepsilon^2CV^2}4$ です。動かせる幅が半分になると、1 周の仕事はおよそ $\dfrac14$ になります。過程を逆の順にたどると、反対に、電池 2 が出したエネルギーの一部が外への仕事に変わります。` },
 
 /* ───────── 荷電粒子の運動 ───────── */
-{ id: "d13", field: "電磁気", title: "らせんで一点に集める", scope: "理系", min: 30, lv: 3, fig: "d13",
+{ id: "d13", field: "電磁気", title: "らせんで一点に集める", scope: "理系", min: 30, lv: 3, fig: "bd13",
   syms: { m: "質量", e: "電荷", V: "電圧", L: "長さ", "β": "数", "α": "数" }, when: ["1-β", "1-α"],
   st: R`真空中に、互いに垂直な $x$ 軸、$y$ 軸、$z$ 軸をとる。$z$ 軸の正の側から原点 O の向きに見ると、$x$ 軸の正の向きは右、$y$ 軸の正の向きは上である。静止していた質量 $m$、電気量 $-e\ (e>0)$ の電子を電圧 $V$ で加速して、速さ $v$ にし、$z$ 軸に沿って正の向きに進ませる。O にはごく短い偏向板があり、電子が O を通る一瞬の間に、$y$ 軸方向の速度 $u$ が加わる。$z$ 軸方向の速度は変わらない。$u$ は電子ごとに異なり、$-u_0$ から $u_0$ までのいろいろな値をとる。$z>0$ の領域には、$z$ 軸の正の向きに、磁束密度の大きさ $B$ の一様な磁場をかけることができる。$z=L$ には、$z$ 軸に垂直な蛍光面があり、電子が当たった点が光る。光った点を、$z$ 軸の正の側から見る。$B=0$ のときは、$y$ 軸に平行で、中点が $z$ 軸の上にある、長さ $a_0$ の線分が見えた。重力と、電子どうしが及ぼし合う力は考えない。`,
   asks: [
