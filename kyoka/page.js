@@ -275,26 +275,25 @@ const kyokaPage = (() => {
       }
     };
 
-    /* ── 題の一覧 ── */
+    /* ── 題の一覧。題が最後に出てくる単元で、分野を決める ── */
+    const BUNYA = { kagaku: [["物質と状態", "kousei ketsugou mol joutai youeki"], ["反応と平衡", "sanenki sankakangen netsu heikou denri denchi"], ["無機物質", "hikinzoku kinzoku"], ["有機化合物", "yuuki1 yuuki2 kouzou"], ["高分子化合物", "tou amino gousei"]], kokugo: [["現代文", "gendai1 gendai2 gendai3 hyougen"], ["古文", "jodoushi joshi keigo kobun ronjiru waka"]] }[S.id] || [];
+    const wake = () => { const nokori = new Set(jun(S.id, P)), out = [...BUNYA].reverse().map(([t, us]) => { const ids = us.split(" ").flatMap(u => MI.find(m => m.sub === S.id && m.id === u)?.niji?.ids || []), l = [...nokori].filter(p => ids.includes(p.id)); l.forEach(p => nokori.delete(p)); return [t, l]; }).reverse(); if (nokori.size) out.push([BUNYA.length ? "そのほか" : "問題", [...nokori]]); return out.filter(x => x[1].length); };
     function home(main, box) {
       document.title = S.name + "の診断" + SITE;
       const s = load(), w = weak(s), at = p => Math.max(0, compared(s, p, obj(s.self[p.id]).r) ? s.self[p.id].t : 0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p) && !finished(s, p)), fresh = jun(S.id, P).find(p => !at(p)), any = P.some(at), next = going || fresh || [...P].sort((a, b) => at(a) - at(b))[0];
       const ax = Object.keys(S.axes).map(k => { let n = 0, ok = 0; for (const p of P) p.stages.forEach((g, i) => { if (g.ax === k) for (let r = 0; r <= run(s, p.id); r++) { const e = evs(s, p.id, "s" + i, r)[0]; if (e) { n++; if (e.ok) ok++; } } }); return [S.axes[k], ok, n]; });
       band(main, true, h("h1", { class: "band-name" }, S.name), tx("p", "band-lead", S.lead), next && h("div", { class: "row" }, h("a", { class: "btn primary", href: `${root}-${next.id}` }, (going ? "続きから：" : !any ? "はじめの題：" : fresh ? "次の題：" : "もう一度解く：") + plain(next.title))), tabs(""));
       if (!bk.stored) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と答案は消えます。"));
-      fill(box, h("section", { "aria-labelledby": "h-ky-list" }, h("h2", { id: "h-ky-list" }, `問題 ${P.length} 題`), h("div", { class: "list" }, P.map((p, i) => {
+      fill(box, shindan(S.name, ax, w.slice(0, 3).map(([c]) => link(c))), ichiran(`問題 ${P.length} 題`, wake(), (p, t) => {
           const r = run(s, p.id), rr = !begun(s, p) && r > 0 ? r - 1 : r;
-          return h("a", { class: "item", href: `${root}-${p.id}` }, h("span", { class: "no" }, String(i + 1)), tx("span", "ti", p.title), h("span", { class: "me" }, `${plain(p.topic)}・${p.min} 分・${LV[p.lv] || ""}`),
-            !begun(s, p, rr) ? compared(s, p, rr) && h("span", { class: "me" }, "見比べた") : h("span", { class: "marks" }, p.stages.map((g, i) => { const k = "s" + i, d = done(s, p.id, k, rr), ok = d && clean(s, p.id, k, rr), n = S.axes[g.ax] || "段", t = n + (d ? (ok ? "：一度で正解" : "：つまずきあり") : "：まだ"); return h("span", { class: "mk " + (d ? (ok ? "ok" : "ng") : ""), title: t }, h("span", { "aria-hidden": "true" }, n[0]), h("span", { class: "vh" }, t + "。")); })));
-        }))),
-        any && h("section", { class: "diag", "aria-labelledby": "h-ky-ax" }, h("h2", { id: "h-ky-ax" }, S.name + "の診断"),
-          ax.some(x => x[2]) && h("div", { class: "axes" }, ax.map(([t, ok, n]) => { const v = n ? Math.round(100 * ok / n) : 0; return h("div", {}, h("h3", {}, t), h("p", { class: "axis-v" }, h("b", {}, n ? String(v) : "—"), n ? "%" : null), h("span", { class: "bar", "aria-hidden": "true" }, h("i", { style: `width:${v}%` })), h("p", { class: "quiet" }, n ? `${n} 回のうち ${ok} 回、一度で正解` : "まだ記録がありません")); })),
-          w.length > 0 && h("div", {}, h("h3", {}, "戻るとよい原因"), h("ol", { class: "weak ky-weak" }, w.slice(0, 4).map(([c, n]) => h("li", {}, h("p", {}, link(c), h("small", {}, ` ${n} 回`)), tx("span", "", C[c].lead)))), h("p", { class: "quiet" }, "それぞれの確認問題をすべて正解すると、この一覧から外れます。"))),
+          return h("a", { class: "item", href: `${root}-${p.id}` }, tx("span", "ti", p.title), h("span", { class: "me" }, `${plain(p.topic).replace(t + "・", "")}・${p.min} 分・${LV[p.lv] || ""}`),
+            !begun(s, p, rr) ? compared(s, p, rr) && h("span", { class: "mita" }, "見比べた") : h("span", { class: "marks" }, p.stages.map((g, i) => { const k = "s" + i, d = done(s, p.id, k, rr), ok = d && clean(s, p.id, k, rr), n = S.axes[g.ax] || "段", t = n + (d ? (ok ? "：一度で正解" : "：つまずきあり") : "：まだ"); return h("span", { class: "mk " + (d ? (ok ? "ok" : "ng") : ""), title: t }, h("span", { "aria-hidden": "true" }, n[0]), h("span", { class: "vh" }, t + "。")); })));
+        }),
         h("section", { class: "about" }, h("h2", {}, "この問題について"), h("p", {}, "設問、答案、解説は自作です。" + (P.some(p => p.text) ? "引用した本文の出典は、本文の終わりに書いてあります。" : "") + "目安の時間と難しさは、この問題集で決めたものです。模範答案は書き方の一例で、言い方が違っても、必要な要素がそろっていれば正しい答案です。")));
     }
 
     /* ── 診断 ── */
-    const shown = new Set(), opened = new Set();
+    const shown = new Set(), opened = new Set(), hiraku = new Set();
     function problem(main, box, { p, no }) {
       document.title = plain(p.title) + SITE; const ks = keys(p), text = p.text ? reader(bk, p.text) : null, ask = text ? { word: text.refs } : {};
       const stages = h("div", { class: "stages" }), say = h("p", { class: "vh", role: "status" }), left = h("div", { class: text ? "ky-side" : "left" }), steps = h("ol", { class: "steps", "aria-label": "進み具合" }), unfold = new Set();
@@ -303,9 +302,9 @@ const kyokaPage = (() => {
       const figOk = p.fig && typeof FIGS !== "undefined" && own(FIGS, p.fig) && typeof FIGS[p.fig] === "function", figBox = figOk && h("section", { class: "figbox", "aria-label": "動く図" }); let figOn = false;
       const showFig = () => { if (!figBox || figOn) return; figOn = true; const f = h("div", { class: "fig panel" }), t = typeof FIG_TASKS !== "undefined" && own(FIG_TASKS, p.fig) ? arr(FIG_TASKS[p.fig]) : []; figBox.replaceChildren(h("h2", {}, "動かして確かめる"), f, h("ul", { class: "tasks" }, t.map(x => tx("li", "", x)))); try { const end = FIGS[p.fig](f); if (typeof end === "function") later(end); } catch { figBox.replaceChildren(h("p", { class: "quiet" }, "図を表示できませんでした。")); } };
       if (figBox && !done(load(), p.id, ks[0]) && !opened.has(p.id)) figBox.append(h("h2", {}, "動かして確かめる"), h("div", { class: "cover-note" }, h("p", {}, "1 段目を終えると、動く図が開きます。まず頭の中で動かしてみてください。"), h("button", { class: "btn small", type: "button", onclick: () => { opened.add(p.id); showFig(); } }, "先に図を触る")));
-      const write = writer(p, area, listen, () => { shown.add(p.id); draw(); const t = $("#ky-model", stages); t.focus({ preventScroll: true }); t.scrollIntoView({ block: "start" }); }); left.append(...(text ? [text.el] : [sheet, ...(figBox ? [figBox] : []), write]));
-      band(main, false, crumb(h("a", { href: root }, S.name + "の問題"), h("span", {}, `${no} 題目・${plain(p.topic)}・`, h("span", { class: "ky-nw" }, `目安 ${p.min} 分・`), h("span", { class: "ky-nw" }, LV[p.lv] || ""))), h("h1", {}, bits(p.title)), steps).classList.add("ky-band");
-      fill(box, say, h("div", { class: "work" + (text ? " ky-work" : "") }, left, text ? h("div", { class: "ky-main" }, sheet, figBox, write, stages) : stages));
+      const write = writer(p, area, listen, () => { shown.add(p.id); draw(); const t = $("#ky-model", stages); t.focus({ preventScroll: true }); t.scrollIntoView({ block: "start" }); }); left.append(...(text ? [text.el] : [sheet, ...(figBox ? [figBox] : [])]));
+      band(main, false, crumb(h("a", { href: root }, S.name + "の問題"), h("span", {}, `${plain(p.topic)}・`, h("span", { class: "ky-nw" }, `目安 ${p.min} 分・`), h("span", { class: "ky-nw" }, LV[p.lv] || ""))), h("h1", {}, bits(p.title)), steps).classList.add("ky-band");
+      fill(box, say, h("div", { class: "work" + (text ? " ky-work" : "") }, left, text ? h("div", { class: "ky-main" }, sheet, figBox, write, stages) : h("div", { class: "ky-main" }, write, stages)));
       text?.ready(); if (figBox && !figBox.children.length) showFig();
       /* 終えた段の説明はその場で読めるように開いておき、前の段はたたむ。たたんだ分だけ画面がずれないようにする */
       const put = (k, es, t) => {
@@ -315,17 +314,20 @@ const kyokaPage = (() => {
 
       function draw(focus) {
         const s = load(), all = finished(s, p), r = run(s, p.id), rest = []; let open = true; stages.replaceChildren(); steps.replaceChildren(); listen.length = 1;
+        /* まだ何も答えていない題では、段を閉じておく。選択肢が、自分で書く前に目に入らないようにする */
+        const shut = !begun(s, p) && !shown.has(p.id) && !compared(s, p) && !hiraku.has(p.id);
         p.stages.forEach((g, i) => {
           const k = ks[i], d = done(s, p.id, k), cur = open && !d, ok = d && clean(s, p.id, k), ev = evs(s, p.id, k), ax = S.axes[g.ax] || "";
           steps.append(h("li", { class: d ? (ok ? "ok" : "ng") : cur ? "cur" : null, "aria-current": cur ? "step" : null }, ax || `${i + 1}`, h("span", { class: "vh" }, `（${plain(g.name)}）` + (d ? (ok ? "：一度で正解" : "：直した") : cur ? "：いまここ" : "：まだ"))));
           if (!d && !cur) { rest.push(quote(g.name)); return; }
+          if (shut) { open = false; stages.append(h("section", { class: "stage shut", id: "ky-shut" }, h("h2", {}, "段に分けて考える"), h("p", { class: "quiet" }, "先に自分で書くときは、書いたあとで開いてください。段の選択肢は、答えの手がかりになります。"), h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: () => { hiraku.add(p.id); draw(k); } }, "1 段目を開く")))); return; }
           const on = !d || unfold.has(k), inner = h("div", { class: "stage-in", id: "ky-in-stage-" + k, hidden: !on }), fold = d && h("button", { class: "fold", type: "button", "aria-expanded": String(on), "aria-controls": inner.id, "aria-label": plain(g.name) + "の説明", onclick: () => { const now = !unfold.delete(k); if (now) unfold.add(k); inner.hidden = !now; sec.classList.toggle("open", now); fold.setAttribute("aria-expanded", String(now)); } });
           const sec = h("section", { class: "stage " + (d ? "done" + (on ? " open" : "") : "cur"), id: "ky-" + k }, h("header", {}, h("span", { class: "sn" }, String(i + 1)), h("h2", {}, bits(g.name)), h("span", { class: "ax" }, ax), d && (ok ? mark(true) : h("span", { class: "fixed" }, "直した")), fold), inner);
           inner.append(tx("p", "q", g.q, ask)); const f = own(KIND, g.type) && KIND[g.type]; fill(inner, ...(f ? f(g, { ev, fin: d, seed: p.id + k + r, put: (es, t) => put(k, es, t), q: k }) : [h("p", { class: "msg" }, "この段は表示できません。")]));
           if (cur) { inner.append(skipBtn(() => put(k, [{ ok: 0, a: "skip" }], "説明を開きました。"))); open = false; } else if (ev.some(e => e.a === "skip")) inner.append(h("p", { class: "quiet" }, "説明を見て進みました。次に解くときは自分で考えてみましょう。"));
           stages.append(sec);
         });
-        if (rest.length) stages.append(h("p", { class: "rest" }, `このあと、${rest.join("")}の順に開きます。`));
+        if (rest.length && !shut) stages.append(h("p", { class: "rest" }, `このあと、${rest.join("")}の順に開きます。`));
         if (all || shown.has(p.id) || compared(s, p)) stages.append(model(s), result(s, all));
         if (focus) { const t = $("#ky-" + focus, stages), b = $("h2", done(s, p.id, focus) ? t.nextElementSibling : t) || $("h2", t); t.classList.add("fresh"); b.tabIndex = -1; b.focus({ preventScroll: true }); }
       }
@@ -333,7 +335,7 @@ const kyokaPage = (() => {
         const next = (nx => h("a", { class: "btn primary", href: P.length > 1 ? `${root}-${nx.id}` : root }, P.length > 1 ? "次の題：" + plain(nx.title) : "問題の一覧へ"))(tsugi(S.id, P, p));
         if (!all) return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断")), h("p", {}, "確認表の印は、弱点の記録に加わります。上の段も解くと、答案が崩れた所が分かります。"), h("div", { class: "row" }, next));
         const miss = p.stages.filter((_, i) => !clean(s, p.id, ks[i])), cs = [...new Set(ks.flatMap(k => evs(s, p.id, k).filter(e => !e.ok).flatMap(hit)))];
-        const again = () => { edit(s => { s.runs[p.id] = run(s, p.id) + 1; }); shown.delete(p.id); unfold.clear(); draw(); const t = $("#ky-s0 h2", stages); t.tabIndex = -1; t.focus(); };
+        const again = () => { edit(s => { s.runs[p.id] = run(s, p.id) + 1; }); shown.delete(p.id); hiraku.delete(p.id); unfold.clear(); draw(); const t = $("h2", stages); t.tabIndex = -1; t.focus(); };
         return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断"), miss.length === 0 && mark(true, true)),
           h("p", {}, miss.length ? `つまずいたのは${[...new Set(miss.map(g => quote(g.name)))].join("")}です。${cs.length ? "次の原因に戻ると、同じ間違いを防げます。" : ""}` : "すべての段を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。上の確認表で見比べてください。"),
           cs.length > 0 && h("p", { class: "chips" }, cs.map(link)),

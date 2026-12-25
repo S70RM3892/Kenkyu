@@ -64,9 +64,8 @@ const butsuriPage = (() => {
     top(box, h("h1", { class: "band-name" }, "物理"), h("p", { class: "band-lead" }, "場面に分け、使える法則を選び、文字式で答える ", h("b", {}, P.length + " 題"), "。"),
       h("div", { class: "row" }, h("a", { class: "btn primary", href: "#butsuri-" + next.id }, (going ? "続きから：" : !any ? "はじめの題：" : fresh ? "次の題：" : "もう一度解く：") + next.title)), subMenu("butsuri"));
     if (!stored) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と答案は消えます。"));
-    box.append(...[h("section", { class: "index", "aria-labelledby": "h-bt-list" }, h("h2", { id: "h-bt-list" }, "問題"), h("div", { class: "fields" }, fields.map(f => h("section", { class: "field" }, h("h3", {}, f), h("div", { class: "list" }, P.filter(p => p.field === f).map(p => h("a", { class: "item", href: "#butsuri-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, meta(p)), dots(p)))))))),
-      any && h("section", { class: "index", "aria-labelledby": "h-bt-weak" }, h("h2", { id: "h-bt-weak" }, "戻るとよい原因"), w.length ? h("ol", { class: "weak" }, w.slice(0, 4).map(([c, n]) => h("li", {}, link(c), h("span", {}, C[c].lead, h("i", { class: "bt-n" }, `（${n} 回）`))))) : h("p", { class: "quiet" }, "いまのところ、残っている間違いはありません。"),
-        w.length > 0 && h("p", { class: "quiet" }, "それぞれの確認問題をすべて正解すると、この一覧から外れます。")),
+    const ax = Object.entries(AX).map(([a, [n]]) => { let all = 0, ok = 0; for (const p of P) for (const k of stagesOf(p)) if (axisOf(k) === a) for (let r = 0; r <= run(s, p.id); r++) { const e = evs(s, p.id, k, r)[0]; if (e) { all++; if (e.ok) ok++; } } return [n, ok, all]; });
+    box.append(...[shindan("物理", ax, w.slice(0, 3).map(([c]) => link(c))), ichiran("問題", fields.map(f => [f, P.filter(p => p.field === f)]), p => h("a", { class: "item", href: "#butsuri-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, meta(p)), dots(p))),
       h("section", { class: "about" }, h("h2", {}, "この問題について"), h("p", {}, "問題、解説、図は AI（Claude）で作ったもので、京都大学とは関係がありません。答えは文字式で入力します。書き方が違っても、同じ式なら正解になります。目安の時間と難しさは、この問題集で決めたものです。")) ].filter(Boolean));
   }
 

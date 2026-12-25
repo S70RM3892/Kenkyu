@@ -110,6 +110,13 @@ const SUBJECTS = [
 ].filter(Boolean);
 /* 単元の道（michi/）。まだ単元がないうちは、入口を出さない */
 const MI = typeof MICHI !== "undefined" && typeof michiPage === "function" ? MICHI.list : [], units = id => MI.filter(u => u.sub === id).length;
+/* 一覧の上に出す短い診断。axes は [名前, 一度で正解した数, 答えた数]。ichiran は分野ごとの一覧で、wake は [分野, 題の並び] */
+const shindan = (name, axes, links) => { const on = axes.some(x => x[2]); return (on || links.length > 0) && h("section", { class: "diag mini", "aria-labelledby": "h-mini" }, h("h2", { id: "h-mini" }, name + "の診断"),
+  on && h("p", { class: "quiet" }, "一度で正解した割合"), on && h("div", { class: "axes" }, axes.map(([t, ok, n]) => { const v = n ? Math.round(100 * ok / n) : 0; return h("div", {}, h("h3", {}, t), h("p", { class: "axis-v" }, h("b", {}, n ? String(v) : "—"), n ? "%" : ""), h("span", { class: "bar", "aria-hidden": "true" }, h("i", { style: `width:${v}%` }))); })),
+  links.length > 0 && h("div", {}, h("h3", {}, "戻るとよい原因"), h("ul", { class: "links yoko" }, links.map(a => h("li", {}, a))))); };
+const ichiran = (title, wake, item) => h("section", { class: "index", "aria-labelledby": "h-ichi" }, h("h2", { id: "h-ichi" }, title),
+  wake.length > 1 && h("nav", { class: "jump", "aria-label": "分野へ移る" }, wake.map(([t, l], i) => h("button", { type: "button", onclick: () => { const e = $("#bu-" + i); e.scrollIntoView({ block: "start" }); e.focus({ preventScroll: true }); } }, t, h("span", {}, String(l.length))))),
+  h("div", { class: "fields" }, wake.map(([t, l], i) => h("section", { class: "field" }, h("h3", { id: "bu-" + i, tabindex: "-1" }, t), h("div", { class: "list" }, l.map(p => item(p, t)))))));
 /* 題を習う順（単元の順、単元が並べた順）に並べる。どの単元にもない題は最後。tsugi は p の次の題 */
 const jun = (sub, P) => { const ids = MI.filter(u => u.sub === sub).sort((a, b) => a.order - b.order).flatMap(u => u.niji?.ids || []), at = p => ids.includes(p.id) ? ids.indexOf(p.id) : ids.length; return [...P].sort((a, b) => at(a) - at(b)); }, tsugi = (sub, P, p) => { const l = jun(sub, P); return l[(l.indexOf(p) + 1) % l.length]; };
 /* 覚えるカード（oboeru/） */
@@ -146,13 +153,14 @@ function home() {
   main.append(h("div", { class: "omote full" }, h("h1", {}, "石段", h("small", {}, "初学から京大二次まで")), OB?.omote(),
     h("nav", { class: "dan", "aria-label": "教科", style: "--n:" + SUBJECTS.length }, SUBJECTS.map((s, i) => h("a", { href: entry(s), "data-kyoka": s.id, style: "--i:" + i }, art(s.id), h("b", {}, s.name), h("span", {}, (units(s.id) ? units(s.id) + " 単元・" : "") + s.n + " 題"))))));
 }
+/* 一覧の前に置くので、短く。数字 4 つと、戻る先と、近い復習だけ */
 function diagnosis(rv) {
-  const st = axisStats(), wk = weakness();
-  return h("section", { class: "diag", "aria-labelledby": "h-diag" }, h("h2", { id: "h-diag" }, "数学の診断"),
-    h("div", { class: "axes" }, Object.entries(AXES).map(([k, a]) => h("div", {}, h("h3", {}, a.name), h("p", { class: "axis-v" }, st[k].n ? [h("b", {}, String(Math.round(100 * st[k].ok / st[k].n))), "%"] : h("b", {}, "—")), h("span", { class: "bar" }, h("i", { style: `width:${st[k].n ? 100 * st[k].ok / st[k].n : 0}%` })), h("p", { class: "quiet" }, st[k].n ? `${st[k].n} 回のうち ${st[k].ok} 回、一度で正解` : "まだ記録がありません")))),
-    h("div", { class: "diag-two" },
-      h("div", {}, h("h3", {}, "戻るとよい基礎"), wk.length ? h("ol", { class: "weak" }, wk.slice(0, 4).map(([c]) => h("li", {}, causeLink(c), h("span", {}, CAUSES[c].lead)))) : h("p", { class: "quiet" }, "いまのところ、くり返している間違いはありません。")),
-      h("div", {}, h("h3", {}, "復習の予定"), rv.length ? h("ul", { class: "due" }, rv.slice(0, 5).map(x => { const d = Math.ceil((x.due - Date.now()) / DAY); return h("li", {}, h("a", { href: "#p-" + x.p.id }, x.p.title), h("span", { class: d <= 0 ? "now" : "" }, d <= 0 ? "今日" : `${d} 日後`)); })) : h("p", { class: "quiet" }, "解き終えた問題が、間隔をあけてここに戻ってきます。"))));
+  const st = axisStats(), wk = weakness().slice(0, 3), late = rv.slice(0, 3);
+  return h("section", { class: "diag mini", "aria-labelledby": "h-diag" }, h("h2", { id: "h-diag" }, "数学の診断"), h("p", { class: "quiet" }, "一度で正解した割合"),
+    h("div", { class: "axes" }, Object.entries(AXES).map(([k, a]) => { const v = st[k].n ? Math.round(100 * st[k].ok / st[k].n) : 0; return h("div", {}, h("h3", {}, a.name), h("p", { class: "axis-v" }, st[k].n ? [h("b", {}, String(v)), "%"] : h("b", {}, "—")), h("span", { class: "bar", "aria-hidden": "true" }, h("i", { style: `width:${v}%` }))); })),
+    (wk.length > 0 || late.length > 0) && h("div", { class: "diag-two" },
+      wk.length > 0 && h("div", {}, h("h3", {}, "戻るとよい基礎"), h("ul", { class: "links" }, wk.map(([c]) => h("li", {}, causeLink(c))))),
+      late.length > 0 && h("div", {}, h("h3", {}, "復習の予定" + (rv.length > 3 ? `（全部で ${rv.length} 題）` : "")), h("ul", { class: "due" }, late.map(x => { const d = Math.ceil((x.due - Date.now()) / DAY); return h("li", {}, h("a", { href: "#p-" + x.p.id }, x.p.title), h("span", { class: d <= 0 ? "now" : "" }, d <= 0 ? "今日" : `${d} 日後`)); })))));
 }
 const aboutBox = () => h("section", { class: "about" }, h("p", {}, "四つの観点は、京都大学が公表した出題意図を参考に決めました。観点と難易は学習の目安で、大学の採点基準ではありません。参考：", h("a", { href: "https://www.kyoto-u.ac.jp/sites/default/files/inline-files/admissionsundergradpast_eqR08_eqdocumentsR08_3_M04-c07252a84dded205bf1b783c16958a54.pdf" }, "令和 8 年度 出題意図 数学（理系）"), "、", h("a", { href: "https://kaisoku.kawai-juku.ac.jp/nyushi/honshi/26/k01/" }, "河合塾 2026 年度 京都大学前期 分析")));
 

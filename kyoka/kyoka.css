@@ -52,7 +52,7 @@
 .ky-tl { display: grid; gap: 12px; margin-top: 10px; } .ky-tl ol { list-style: none; padding: 0; } .ky-tl li { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 0 30px; position: relative; padding-bottom: 14px; line-height: 1.7; } .ky-tl li b { text-align: right; font-variant-numeric: tabular-nums; } .ky-tl li::before { content: ""; position: absolute; left: calc(5.4em + 14px); top: 1em; bottom: -.7em; width: 2px; background: var(--line); } .ky-tl li:last-child::before { display: none; } .ky-tl li::after { content: ""; position: absolute; left: calc(5.4em + 9px); top: .5em; width: 12px; height: 12px; border-radius: 50%; background: var(--noki); }
 
 /* 一覧と原因 */
-.ky .axes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); } .ky-weak { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 40px; margin-bottom: 8px; }
+.item .mita { font-size: 13px; color: var(--sub); white-space: nowrap; } @media (max-width: 640px) { .ky .axes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; } }
 .ky-causes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 48px; } .ky-causes li { display: grid; grid-template-columns: 2em minmax(0, 1fr); gap: 10px; border-top: 1px solid var(--line); padding: 14px 0 16px; } .ky-causes .cause { font-size: 18px; } .ky-causes .now { margin-left: 12px; }
 .ky-ex { display: grid; gap: 16px; } .ky-exline { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; } .ky .ky-exline small { display: block; line-height: 1.5; font-family: var(--body); } .ky-exline p { font: 18px/1.9 var(--display); } .ky-drill { display: grid; gap: 14px; }
 
