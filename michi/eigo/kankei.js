@@ -127,7 +127,7 @@ MICHI.add({
 
     { name: "where、when、why、how でつなぐ",
       body: [
-        "This is the town.（これがその町だ）と I was born in the town.（私はその町で生まれた）を 1 つにします。前の節のやり方なら This is the town in which I was born. です。この in which を 1 語で言いかえたのが where で、This is the town where I was born. となります。",
+        "This is the town.（これがその町だ）と I was born in the town.（私はその町で生まれた）を 1 つにします。前に習った形なら This is the town in which I was born. です。この in which を 1 語で言いかえたのが where で、This is the town where I was born. となります。",
         "where は in the town、つまり「そこで」の代わりです。「そこで」は副詞の働きなので、where を**関係副詞**といいます。時には when、理由には why を使います。the day when we met（私たちが会った日）、the reason why he left（彼が去った理由）です。",
         "場所を表す名詞の後ろが、いつも where になるとは限りません。the town which I visited では、visited の「何を」が空いているので、名詞の代わりをする which を使います。the town where I was born では、I was born に足りない名詞がありません。",
         "見分ける手順は 2 つです。まず、関係詞の後ろに、主語や目的語、前置詞の後ろの名詞が欠けていないかを見ます。欠けていれば which や that、欠けていなければ where や when を選びます。",
@@ -144,7 +144,7 @@ MICHI.add({
         { t: "which", ok: true, why: "もとの文は We spent the week on the island. です。spent の「何を」が欠けているので、目的語の代わりをする which を入れます。that でも正しく、省くこともできます。" },
         { t: "when", why: "week という時の名詞につられた答えです。後ろの spent に目的語が欠けているので、名詞の代わりをする語が要ります。" },
         { t: "where", why: "island につられた答えです。先行詞は、すぐ前の the week です。" },
-        { t: "what", why: "what は、前に説明される名詞があるときには使えません。くわしくは次の節で学びます。" } ] } },
+        { t: "what", why: "what は、前に説明される名詞があるときには使えません。くわしくは次に学びます。" } ] } },
 
     { name: "先行詞をのみこんだ what",
       body: [
@@ -227,7 +227,7 @@ MICHI.add({
 
   points: [
     ["文の形をした説明は、名詞のすぐ後ろに置く。代名詞を関係代名詞に変えて、説明の先頭に出す。", "2 つの文を 1 つにするときの基本です。もとの代名詞は残しません。"],
-    ["人は who、物は which。that はどちらにも使える。", "主語や目的語の代わりをするときに使います。that は、前置詞のすぐ後ろと、コンマの後ろには置けません。先行詞に all や the only、最上級が付くときは、that がよく使われます。"],
+    ["人は who、物は which。that はどちらにも使える。", "主語や目的語の代わりをするときに使います。that は、前置詞やコンマのすぐ後ろには置けません。先行詞に all、the only、the best などが付けば、that をよく使います。"],
     ["関係代名詞の後ろは 1 か所が空く。空いた所に先行詞を戻して読む。", "読むときも、書いた文を見直すときも使います。前置詞が落ちていないかも、これでわかります。関係副詞の後ろには、欠けた名詞がありません。"],
     ["省ける関係代名詞は、目的語の代わりをする who、whom、which、that。", "名詞の後ろにすぐ別の主語と動詞が続くときに思い出します。主語の代わりをする形、whose、前置詞のすぐ後ろ、コンマの後ろは省けません。"],
     ["whose の後ろは名詞。「その人の〜」「その物の〜」を表す。", "his、her、its、their の代わりに使います。whose と名詞の間に、the や her は入れません。"],

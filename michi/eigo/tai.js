@@ -54,7 +54,7 @@ MICHI.add({
         "小川先生の話をしているなら、逆です。Ms. Ogawa teaches art. の次は、She designed our theater. と能動で続けます。英文は、**もう出たものから始めて、新しいことを後ろに置く**と、話がつながりやすくなります。される側がもう出ているとき、それを主語に置くために受け身を使います。",
         "2 つ目のわけは、**する人を言わなくてよい**ことです。だれがしたかわからない（My lunch was stolen. 弁当が盗まれた）、だれでもよい（Rice is grown in this area. この辺りでは米が作られる）、言わなくてもわかる（The thief was caught. どろぼうが捕まった）といった場合です。",
         "その代わり、受け身の文では、だれがしたかが隠れることがあります。花びんを割った人が The vase was broken. とだけ言えば、うそは言っていませんが、大事なことが抜けています。読むときは、「だれが」が書いてあるか、なくてもわかるかを確かめます。",
-        "この 2 つのどちらにも当てはまらなければ、能動で書きます。受け身に書きかえられるというだけでは、受け身を選ぶわけになりません。" ],
+        "2 つのわけのどちらにも当てはまらなければ、能動で書きます。受け身に書きかえられるだけでは、受け身を選ぶわけになりません。" ],
       fig: "taitsunagu",
       ex: { q: "1 文目に続けるなら、どちらがよくつながりますか。わけも言いなさい。 (1) I bought an old desk at the market. (It was made / Someone made it) about a hundred years ago. (2) My aunt is a carpenter（大工）. (This house was built by her. / She built this house.)",
         steps: [

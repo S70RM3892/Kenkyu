@@ -65,7 +65,7 @@ MICHI.add({
     { name: "場所をうめる it",
       body: [
         "It is dangerous to walk on the ice.（氷の上を歩くのは危ない）の本当の主語は to walk on the ice です。長いので後ろに回し、空いた先頭には It を置いて、主語の場所をうめています。場所をうめるだけのこの It を**形式主語**といいます。",
-        "英語は語順で意味が決まるので、語順が動いた文は、もとの順に戻すと読めます。この単元では、どの節でも同じ 3 つの手順を使います。",
+        "英語は語順で意味が決まるので、語順が動いた文は、もとの順に戻すと読めます。この単元では、いつも同じ 3 つの手順を使います。",
         "**見つける** ふつうと違う目印を見つける。**戻す** ふつうの語順に戻す。**訳す** 戻した文で意味を取り、日本語にする。上の文なら、It と、後ろの to walk を見つけ、To walk on the ice is dangerous. に戻してから訳します。",
         "後ろに回るのは、to do のほか、that や whether の節、who や what などの節です。It doesn't matter who wins. は Who wins doesn't matter. に戻り、「だれが勝ってもかまわない」です。",
         "目的語の場所を it でうめることもあります。I found it hard to sleep in the tent.（テントで眠るのは難しいとわかった）です。found の「何を」の場所にある it が**形式目的語**で、中身は後ろの to sleep です。found [to sleep in the tent] hard と戻して意味を取ります。この順は読むときだけのもので、英文としては使いません。",
@@ -129,12 +129,12 @@ MICHI.add({
         "否定の語のときと違い、do は出ません。**動詞がそのまま、主語の前に来ます。**この形になりやすいのは、be、stand、lie、hang、live、come のように、「ある、いる、現れる」と言う動詞です。",
         "先頭は in や on で始まるまとまりなので、その中の名詞は主語になりません。動詞の形は、後ろの主語に合わせます。Behind the house are two tall trees. は、two tall trees が主語なので are です。",
         "**見つける** 先頭の場所の語句と、すぐ後ろの動詞。**戻す** 動詞の後ろの名詞を先頭に置き、場所を文の終わりに回す。**訳す** 英語の順のまま「〜には、…がある」とすると、書き手の見せ方が残ります。",
-        "場所が先頭にあっても、必ず倒置になるわけではありません。新しい物を最後に見せたいときに、書き手が選ぶ形です。In this room my father wrote his books. は、主語が動詞の前にある、ふつうの順です。wrote のように「何を」が続く動詞では、ふつう、この倒置をしません。",
+        "場所が先頭でも、必ず倒置になるわけではありません。新しい物を最後に見せたいときの形です。In this room my father wrote his books. は、主語が動詞の前にある、ふつうの順です。wrote のように「何を」が続く動詞では、ふつう、この倒置をしません。",
         "この倒置は、物語や説明の文でよく使います。会話でも、来るものを見て Here comes the bus!（バスが来たよ）と言います。主語が it や he のような代名詞なら、Here it comes! と、主語が動詞の前に残ります。" ],
       ex: { q: "ふつうの語順に戻してから、日本語にしなさい。 On the wall above the desk hang three photographs of a lighthouse that no longer exists.",
         steps: [
           ["見つける：On the wall above the desk ＋ hang", "場所の語句のすぐ後ろに動詞があります。the wall も the desk も、前置詞の後ろの名詞なので、主語ではありません。"],
-          ["戻す：Three photographs of a lighthouse … hang on the wall above the desk.", "hang に s がないので、主語は複数の three photographs です。that no longer exists は a lighthouse の説明です。"],
+          ["戻す：Three photographs of a lighthouse … hang on the wall above the desk.", "hang に s がないので、主語は複数の three photographs です。that no longer exists（もう存在しない）は a lighthouse（灯台）の説明です。"],
           ["訳す：「壁には、写真が 3 枚掛かっている」", "英語の順にそって、場所を先に訳します。"] ],
         a: "「机の上の壁には、今はもうない灯台の写真が 3 枚掛かっている」" },
       check: { type: "choice", q: "At the top of the stairs stood the girl's father with a lamp in his hand. 階段の上に立っていたのは、だれですか。", to: 3, opts: [

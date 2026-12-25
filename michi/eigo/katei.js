@@ -84,7 +84,7 @@ MICHI.add({
           ["(2) 主節は would call なので were", "「私があなたなら」は、実際にはありえないことです。am を were にずらします。人にすすめるときの決まった言い方です。"] ],
         a: "(1) find「傘が見つかったら、お電話します」　(2) were「私があなたなら、今すぐ彼女に電話するよ」" },
       check: { type: "word", q: "「この部屋のかぎを持っていれば、開けてあげるのに」 （　）に have を正しい形にして、1 語で入れなさい。 If I (　) the key to this room, I would open it for you.", ans: ["had"], to: 1,
-        traps: [["have", "have だと、かぎを持っているかもしれないという話になり、主節の would と合いません。今持っていないので、1 つ昔へずらします。"], ["has", "主語は I です。また、持っていないことを仮に考えているので、過去形にずらします。"], ["would have", "if の節の中には、ふつう would を置きません。1 語の過去形にします。"], ["have had", "have had は、過去から今までの継続や経験を表す現在完了です。ここでは、have を 1 つ昔へずらすだけです。"], ["had had", "had had は 2 つずらした形で、過去のことを仮に考えるときに使います。次の節で学びます。"]],
+        traps: [["have", "have だと、かぎを持っているかもしれないという話になり、主節の would と合いません。今持っていないので、1 つ昔へずらします。"], ["has", "主語は I です。また、持っていないことを仮に考えているので、過去形にずらします。"], ["would have", "if の節の中には、ふつう would を置きません。1 語の過去形にします。"], ["have had", "have had は、過去から今までの継続や経験を表す現在完了です。ここでは、have を 1 つ昔へずらすだけです。"], ["had had", "had had は 2 つずらした形で、過去のことを仮に考えるときに使います。この後で学びます。"]],
         after: "主節に would があり、本当はかぎを持っていません。今のことを現実から離れて言うので、have を 1 つ昔へずらした had にします。" } },
 
     { name: "過去の「もし」は、もう 1 つ昔へ",
@@ -111,7 +111,7 @@ MICHI.add({
     { name: "if の節と主節で、時が違うとき",
       body: [
         "「昨夜もっと寝ていれば、今こんなに眠くないのに」は、If I had slept more last night, I would not be so sleepy now. と言います。",
-        "if の節は昨夜のことなので、2 つずらして had slept にします。主節は今のことなので、1 つずらして would not be にします。前の節で習った形と、最初の節で習った形が、1 つの文に入っています。",
+        "if の節は昨夜のことなので、2 つずらして had slept にします。主節は今のことなので、1 つずらして would not be にします。過去の「もし」の形と、今の「もし」の形が、1 つの文に入っています。",
         "**if の節と主節は、それぞれ「いつのことか」を考えて、別々に形を決めます。**今のことや、いつもそうであることなら 1 つずらします。過去のことなら 2 つずらします。片方が had＋過去分詞でも、もう片方が would have＋過去分詞になるとは限りません。",
         "逆の組み合わせもあります。If I spoke Spanish, I would have taken that job last year.（スペイン語が話せるなら、去年、あの仕事を引き受けていただろうに）です。話せないことは今も続いているので spoke、引き受けなかったのは去年のことなので would have taken です。",
         "now、today、still（今も）、last night、then（そのとき）のような語は、どちらの時かを教えてくれます。日本語の「今ごろは」「今も」も同じです。時を表す語がないときは、前後の話から決めます。" ],
@@ -170,7 +170,7 @@ MICHI.add({
     { name: "if の節がないときは、仮定を探す",
       body: [
         "Without your advice, I would have bought the wrong size.（あなたの助言がなかったら、違う大きさのものを買っていただろう）には、if がありません。それでも would have bought とあるので、現実から離れた話だとわかります。",
-        "**if がなくても、主節に would、could、might があれば、「もし何だったら？」とたずねて、仮定の代わりになる語句を探します。**よくある場所は 4 つです。昔くり返したことや丁寧な頼み方の would と could は別で、最後の節で見分けます。",
+        "**if がなくても、主節に would、could、might があれば、「もし何だったら？」とたずねて、仮定の代わりになる語句を探します。**よくある場所は 4 つです。昔のくり返しや丁寧な頼み方の would と could は別で、単元の終わりで見分けます。",
         "1 つ目は、**without や with のかたまり**です。without は「〜がなければ、〜がなかったら」、with は「〜があれば、〜があったら」です。With a little more salt, this soup would be perfect.（もう少し塩を入れれば、このスープは申し分ないのに）のように使います。書き言葉の but for も、without と同じ意味で使います。",
         "2 つ目は **otherwise**（そうでなければ、そうしていなければ）です。I took a taxi. Otherwise, I would have been late.（タクシーに乗った。そうしていなければ、遅刻していただろう）では、前の文の事実の逆が仮定になります。",
         "3 つ目は**主語**です。A local person would know a better way.（土地の人なら、もっとよい道を知っているだろう）では、「もしその人が土地の人なら」という仮定が、主語に入っています。日本語にするときは「〜は」とせず、「〜なら」「〜だったら」と訳すと、仮定が伝わります。",
@@ -216,8 +216,8 @@ MICHI.add({
         "自分の望みは、I want some water. より I would like some water. が丁寧です。縮めると I'd like です。もっと控えめに頼むときは、I was wondering if you could help me.（手伝っていただけないかと思いまして）と、動詞もずらします。was が付いていても、今の頼みごとです。",
         "意見をやわらげるときにも使います。That could be true.（それは本当かもしれない）、It would be difficult.（難しいでしょうね）です。",
         "助動詞の過去形には、本当に昔のことを言う使い方もあります。昔の能力の could、She said she would come.（来ると言った）のような時制の一致、When I was small, I would often sleep on the sofa.（小さいころ、よくソファで寝たものだ）のような昔のくり返しです。時を表す語句や said が目印です。",
-        "**should have＋過去分詞**は、ふつう「〜すべきだったのに（しなかった）」という意味です。You should have told me earlier.（もっと早く言ってくれればよかったのに）と言います。**could have＋過去分詞**も、if がなければ「〜できたのに（しなかった）」という意味になることがよくあります。",
-        "have＋過去分詞が付いても、仮定とは限りません。She is late. She might have missed the bus.（遅いね。バスに乗り遅れたのかもしれない）は、本当はどうなのかわからず、推量しています。本当のことがわかっていて、その逆を言っているときが仮定です。" ],
+        "助動詞の単元で習った **should have＋過去分詞**（〜すべきだったのに）と、if のない **could have＋過去分詞**（〜できたのに）は、ふつう、しなかったことを言います。",
+        "しかし、have＋過去分詞が付いても、仮定とは限りません。She is late. She might have missed the bus.（遅いね。バスに乗り遅れたのかもしれない）は、本当はどうなのかわからず、推量しています。本当のことがわかっていて、その逆を言っているときが仮定です。" ],
       ex: { q: "次の could が、昔の能力、丁寧な頼み方、仮定のどれかを答えなさい。 (1) Could you speak more slowly? (2) My sister could read when she was three. (3) We could swim here if the water were warmer.",
         steps: [
           ["(1) 相手に頼んでいる", "Could you 〜? と、相手にしてほしいことを言っています。丁寧な頼み方です。"],

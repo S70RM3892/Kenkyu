@@ -144,9 +144,9 @@
 
       { name: "エネルギーの分け方", body: [
           R`運動エネルギーの和 $\dfrac12mv_{\mathrm{A}}^2+\dfrac12Mv_{\mathrm{B}}^2$ に、第 4 節の $v_{\mathrm{A}}=v_{\mathrm{G}}-\dfrac{Mu}{m+M}$、$v_{\mathrm{B}}=v_{\mathrm{G}}+\dfrac{mu}{m+M}$ を入れます。`,
-          R`2 乗を開くと、$v_{\mathrm{G}}$ と $u$ の積の項は、A から $-\dfrac{mM}{m+M}v_{\mathrm{G}}u$、B から $+\dfrac{mM}{m+M}v_{\mathrm{G}}u$ が出て、消えます。残りをまとめると、次の式になります。`,
+          R`2 乗を開くと、$v_{\mathrm{G}}$ と $u$ の積の項は、A から $-\dfrac{mM}{m+M}v_{\mathrm{G}}u$、B から $+\dfrac{mM}{m+M}v_{\mathrm{G}}u$ が出て、消えます。$u^2$ の項は、たすと $m+M$ で約分でき、次の式になります。`,
           R`**$\dfrac12mv_{\mathrm{A}}^2+\dfrac12Mv_{\mathrm{B}}^2=\dfrac12(m+M)v_{\mathrm{G}}^2+\dfrac12\cdot\dfrac{mM}{m+M}u^2$**`,
-          R`右辺の第 1 項は、重心の運動の分です。第 2 項は、相対運動の分です。質量が換算質量で、速さが $u$ の、1 つの物体の運動エネルギーと同じ形をしています。`,
+          R`右辺の第 1 項は重心の運動の分、第 2 項は相対運動の分です。質量が換算質量で、速さが $u$ の、1 つの物体の運動エネルギーと同じ形です。`,
           R`外力がなければ $v_{\mathrm{G}}$ は変わらないので、第 1 項も変わりません。**ばねにたくわえたり、摩擦や衝突で失ったりできるのは、第 2 項だけ**です。`,
           R`ばねが最も縮むときや、小物体が板の上ですべり終わるときは、$u=0$ です。はじめの相対速度の大きさを $u_0$、換算質量を $m_{\mathrm{r}}$ とすると、最も縮んだときの縮み $x$ は $\dfrac12m_{\mathrm{r}}u_0^2=\dfrac12kx^2$、板の上ですべった距離 $\ell$ は $\dfrac12m_{\mathrm{r}}u_0^2=f\ell$（$f$ は動摩擦力の大きさ）と、1 本の式で求まります。` ],
         ex: { q: R`なめらかな水平面の上で、右へ 4.0 m/s で進む質量 1.0 kg の台車 A と、左へ 2.0 m/s で進む質量 3.0 kg の台車 B が、正面から近づく。B の前には、ばね定数 300 N/m の軽いばねがついている。(1) 運動エネルギーの和を、重心の分と相対運動の分に分けよ。(2) ばねの縮みの最大値を求めよ。(3) 最も縮んだときの、A と B の速度を求めよ。`,
@@ -173,8 +173,8 @@
 
       { name: "小さい量の 1 次の近似", fig: "juushinKinji", body: [
           R`$(1+x)^2$ を開くと $1+2x+x^2$ です。$x=0.01$ なら $1+0.02+0.0001$ で、最後の項はほとんど効きません。$x$ の大きさが 1 よりずっと小さいとき（$|x|\ll1$ と書きます）、$x^2$ の項を捨てて $(1+x)^2\fallingdotseq1+2x$ とします。これが **1 次の近似**です。`,
-          R`ほかの指数でも同じ形になります。**$|x|\ll1$ のとき $(1+x)^n\fallingdotseq1+nx$** です。$n$ は負の数でも分数でもかまいません。例えば、$(1+x)(1-x)=1-x^2\fallingdotseq1$ なので $\dfrac1{1+x}\fallingdotseq1-x$、$\left(1+\dfrac x2\right)^2=1+x+\dfrac{x^2}4\fallingdotseq1+x$ なので $\sqrt{1+x}\fallingdotseq1+\dfrac x2$ です。`,
-          R`図のように、曲線を、$x=0$ で接する直線に置きかえたことになります（傾きが $n$ になることは、数学III の微分で学びます）。`,
+          R`ほかの指数でも同じ形になります。**$|x|\ll1$ のとき $(1+x)^n\fallingdotseq1+nx$** です。$n$ は負の数でも分数でもよく、$(1+x)^{-1}=\dfrac1{1+x}$、$(1+x)^{\frac12}=\sqrt{1+x}$ です。例えば、$(1+x)(1-x)=1-x^2\fallingdotseq1$ なので $\dfrac1{1+x}\fallingdotseq1-x$、$\left(1+\dfrac x2\right)^2=1+x+\dfrac{x^2}4\fallingdotseq1+x$ なので $\sqrt{1+x}\fallingdotseq1+\dfrac x2$ です。`,
+          R`図のように、曲線を、$x=0$ で接する直線に置きかえたことになります。`,
           R`使うときは、大きい量をくくり出して、**1 ＋（小さい量）の形にします。** $\dfrac1{(a+x)^2}=\dfrac1{a^2}\left(1+\dfrac xa\right)^{-2}\fallingdotseq\dfrac1{a^2}\left(1-\dfrac{2x}a\right)$ です。1 より小さいことが要るのは、$x$ そのものではなく、比 $\dfrac xa$ です。`,
           R`小さい量どうしの積も捨てます。$(1+x)(1+y)\fallingdotseq1+x+y$ です。`,
           R`角 $\theta$（rad）が小さいときは、$\sin\theta\fallingdotseq\theta$、$\tan\theta\fallingdotseq\theta$、$\cos\theta\fallingdotseq1$ です。$\cos\theta$ のずれは 2 次なので、$1-\cos\theta$ のように 1 が消える式では、2 次まで残して $1-\cos\theta\fallingdotseq\dfrac{\theta^2}2$ とします。` ],

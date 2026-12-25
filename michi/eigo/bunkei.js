@@ -206,7 +206,7 @@ MICHI.add({
       traps: [["run", "主語の Her uncle は 1 人で、現在のことです。動詞に s が要ります。"], ["ran", "ran は過去の形です。「経営している」と、現在のことを言っています。"]],
       after: "run のすぐ後ろに目的語 a small hotel があるときは、「経営する」です。目的語がなければ「走る」です。" },
     { type: "choice", q: "The sky grew dark.（空が暗くなった）と同じ文型の文はどれですか。", to: 5, opts: [
-      { t: "The boy stayed calm.", ok: true, why: "The boy＝calm（落ち着いた）の関係です。どちらも S V C の第 2 文型です。「男の子は落ち着いたままだった」です。" },
+      { t: "The boy stayed quiet.", ok: true, why: "The boy＝quiet（静かな）の関係です。どちらも S V C の第 2 文型です。「男の子は静かなままだった」です。" },
       { t: "The farmer grew corn.", why: "同じ grew ですが、The farmer と corn はイコールになりません。「農家の人はトウモロコシを育てた」という S V O です。" },
       { t: "The bus turned left.", why: "left は「左へ」という副詞で、バスの様子を表していません。骨組みは The bus turned で、S V です。" },
       { t: "The family stayed at a hotel.", why: "stayed は同じですが、a hotel は at のかたまりの中にあります。外すと S V だけが残ります。" } ] },

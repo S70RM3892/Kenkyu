@@ -147,9 +147,9 @@ MICHI.add({
     { name: "三角形の五心",
       body: [
         R`三角形には、3 本の線が 1 点で交わる組がいくつかあります。どの線を引いたかで、点の名前と性質が決まります。`,
-        R`**重心** G は、3 本の**中線**（頂点と、向かい合う辺の中点を結ぶ線分）の交点です。辺 CA, AB の中点を M, N とすると、中点連結定理から NM は BC に平行で、長さは半分です。だから中線 BM と CN の交点は、BM を $2:1$ に分けます。中線 AL も BM を同じ $2:1$ に分けるので、3 本は 1 点で交わります。`,
+        R`**重心** G は、3 本の**中線**（頂点と、向かい合う辺の中点を結ぶ線分）の交点です。辺 BC, CA, AB の中点を L, M, N とすると、中点連結定理から NM は BC に平行で、長さは半分です。だから中線 BM と CN の交点は、BM を $2:1$ に分けます。中線 AL も BM を $2:1$ に分けるので、3 本は 1 点で交わります。`,
         R`**外心** O は、3 辺の垂直二等分線の交点です。AB の垂直二等分線の上では $\mathrm{OA}=\mathrm{OB}$、BC の垂直二等分線の上では $\mathrm{OB}=\mathrm{OC}$ です。交点では $\mathrm{OA}=\mathrm{OC}$ にもなり、3 本目も通ります。外接円の中心です。`,
-        R`**内心** I は、3 つの内角の二等分線の交点です。3 辺までの距離が等しく、内接円の中心です。1 つの内角と、残り 2 つの外角の二等分線が交わる点は**傍心**といい、三角形の外側に 3 つあります。`,
+        R`**内心** I は、3 つの内角の二等分線の交点です。3 辺までの距離が等しく、内接円の中心です。1 つの内角と、残り 2 つの外角の二等分線が交わる点は**傍心**といい、外側に 3 つあります。`,
         R`**垂心** H は、各頂点から、向かい合う辺やその延長に下ろした 3 本の垂線の交点です。A, B, C を通り、向かい合う辺に平行な直線を 3 本引くと、大きな三角形ができます。A, B, C はその 3 辺の中点になるので、3 本の垂線は大きな三角形の垂直二等分線です。だから 1 点で交わります。`,
         { cap: "同じ三角形の外心 O と垂心 H", t: "同じ形の鋭角三角形 ABC が 2 つ。左は、3 辺の中点から垂直に引いた線が O で交わり、O を中心に 3 頂点を通る円がある。右は、3 頂点から向かい合う辺に下ろした垂線が H で交わる", draw: zuGosui },
         R`鋭角三角形では、O も H も内部にあります。直角三角形では、O は斜辺の中点、H は直角の頂点です。鈍角三角形では、どちらも外部に出ます。重心と内心は、いつも内部です。` ],
@@ -168,8 +168,8 @@ MICHI.add({
 
     { name: "チェバとメネラウス", fig: "zukeiHi",
       body: [
-        R`三角形 ABC の辺 AB の上に点 R、辺 CA の上に点 Q をとり、BQ と CR の交点を O、直線 AO と辺 BC の交点を P とします。このとき、$\dfrac{\mathrm{AR}}{\mathrm{RB}}\cdot\dfrac{\mathrm{BP}}{\mathrm{PC}}\cdot\dfrac{\mathrm{CQ}}{\mathrm{QA}}=1$ です。これが**チェバの定理**です。図で R と Q を動かして、確かめてください。`,
-        R`三角形 OAB の面積を $\triangle\mathrm{OAB}$ と書きます。共通の辺 OA を底辺とみると、$ {\dfrac{\mathrm{BP}}{\mathrm{PC}}=\dfrac{\triangle\mathrm{OAB}}{\triangle\mathrm{OCA}}}$ です。同じように $ {\dfrac{\mathrm{AR}}{\mathrm{RB}}=\dfrac{\triangle\mathrm{OCA}}{\triangle\mathrm{OBC}}}$, $ {\dfrac{\mathrm{CQ}}{\mathrm{QA}}=\dfrac{\triangle\mathrm{OBC}}{\triangle\mathrm{OAB}}}$ なので、掛けると 1 になります。`,
+        R`三角形 ABC の辺 AB の上に点 R、辺 CA の上に点 Q をとり、BQ と CR の交点を O、直線 AO と辺 BC の交点を P とします。このとき、$\dfrac{\mathrm{AR}}{\mathrm{RB}}\cdot\dfrac{\mathrm{BP}}{\mathrm{PC}}\cdot\dfrac{\mathrm{CQ}}{\mathrm{QA}}=1$ です。これが**チェバの定理**です。`,
+        R`三角形 OAB の面積を $\triangle\mathrm{OAB}$ と書きます。共通の辺 OA を底辺とみると、高さの比は $\mathrm{BP}:\mathrm{PC}$ なので、$ {\dfrac{\mathrm{BP}}{\mathrm{PC}}=\dfrac{\triangle\mathrm{OAB}}{\triangle\mathrm{OCA}}}$ です。同じように $ {\dfrac{\mathrm{AR}}{\mathrm{RB}}=\dfrac{\triangle\mathrm{OCA}}{\triangle\mathrm{OBC}}}$, $ {\dfrac{\mathrm{CQ}}{\mathrm{QA}}=\dfrac{\triangle\mathrm{OBC}}{\triangle\mathrm{OAB}}}$ なので、掛けると 1 になります。`,
         R`図を「1 本の直線」に切りかえると、P は直線 RQ と、辺 BC の延長の交点になります。このときも同じ式が成り立ちます。頂点を通らない直線が、三角形の 3 辺かその延長と交わるときの、**メネラウスの定理**です。`,
         R`C を通り RQ に平行な直線と、直線 AB の交点を D とすると、$ {\dfrac{\mathrm{BP}}{\mathrm{PC}}=\dfrac{\mathrm{BR}}{\mathrm{RD}}}$, $ {\dfrac{\mathrm{CQ}}{\mathrm{QA}}=\dfrac{\mathrm{DR}}{\mathrm{RA}}}$ です。$\dfrac{\mathrm{AR}}{\mathrm{RB}}$ に掛けると、約分されて 1 になります。`,
         R`式は、A→R→B→P→C→Q→A と、頂点と交点を交互に通って一周します。P が延長の上にあっても、B から P へ、P から C へ進みます。`,
@@ -217,7 +217,7 @@ MICHI.add({
       body: [
         R`中学で学んだ**円周角の定理**から始めます。弧 AB を 1 つ決めると、その弧の外にある円周上のどの点 P から見ても、$\angle\mathrm{APB}$ は同じ大きさで、中心角の半分です。弧 AB が半円なら $90^\circ$ です。`,
         { cap: "同じ弧に対する円周角と、内接四角形の外角", t: "左は、円周上の 2 点 P、Q から弦 AB の両端を見た角に印がある。右は、円に内接する四角形 ABCD で、角 A と、頂点 C の外角に印がある", draw: zuEnshu },
-        R`右の図のように四角形 ABCD が円に内接するとき、向かい合う角の和は $180^\circ$ です。$\angle\mathrm A$ と $\angle\mathrm C$ に対する 2 つの弧を合わせると、1 周になるからです。だから、C の外角は、向かい合う $\angle\mathrm A$ に等しくなります。`,
+        R`右の図のように四角形 ABCD が円に内接するとき、向かい合う角の和は $180^\circ$ です（「図形と計量」で習った性質）。だから、C の外角は、向かい合う $\angle\mathrm A$ に等しくなります。`,
         R`逆向きに使うと、4 点が 1 つの円の上にあることを示せます。次のどれかをさがします。`,
         R`(1) C, D が直線 AB の同じ側にあり、$\angle\mathrm{ACB}=\angle\mathrm{ADB}$ である。(2) 四角形の向かい合う角の和が $180^\circ$ である。(3) 四角形の外角が、向かい合う内角に等しい。`,
         R`(1) の「同じ側」は落とせません。C, D が AB の反対側にあるときは、和が $180^\circ$ かどうかを見ます。`,

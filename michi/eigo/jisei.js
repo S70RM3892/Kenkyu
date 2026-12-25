@@ -206,7 +206,7 @@ MICHI.add({
           ["(2) have been", "for two years は長さです。今も入っていて、帯が今に届いているので、現在完了の継続にします。was にすると「2 年間入っていた（今はやめた）」になります。"] ],
         a: "(1) I joined this club when I was a first-year student.　(2) I have been in this club for two years." },
       check: { type: "word", q: "「彼は 3 年前に、この町へ引っ越してきた」 （　）に move を正しい形にして入れなさい。 He (　) to this town three years ago.", ans: ["moved"], to: 6,
-        traps: [["has moved", "three years ago は、過去のいつかを表す語句です。今に立って見る現在完了とは、いっしょに使えません。"], ["move", "過去のことなので、過去形にします。"], ["moves", "moves は、いつものことを表す現在形です。3 年前の 1 回のことなので、過去形にします。"], ["had moved", "had moved は、過去のある時より前のことを言う形で、次の節で学びます。ここには、比べる過去の時がありません。"]],
+        traps: [["has moved", "three years ago は、過去のいつかを表す語句です。今に立って見る現在完了とは、いっしょに使えません。"], ["move", "過去のことなので、過去形にします。"], ["moves", "moves は、いつものことを表す現在形です。3 年前の 1 回のことなので、過去形にします。"], ["had moved", "had moved は、過去のある時より前のことを言う形で、この後で学びます。ここには、比べる過去の時がありません。"]],
         after: "three years ago は、今と切れた過去の点です。過去形の moved にします。He has lived in this town for three years. なら、今までの長さを言う文です。" } },
 
     { name: "見る時をずらす：過去完了と未来完了",

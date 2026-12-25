@@ -119,7 +119,7 @@ MICHI.add({
         "and のすぐ前は fifty years ですが、いちばん近い語が相手とは限りません。先に、and のすぐ後ろの形を見ます。**手順 1** 後ろの形を言う。ここでは to turn という to do です。**手順 2** 前へさかのぼって、同じ形をさがす。to read があります。**手順 3** 両方を同じ場所に入れて、意味が通るかを確かめる。",
         "She learned [to read the sky …] and [to turn back …] とつながり、「空の読み方と、空が変わり始めたら引き返すことを学んだ」となります。",
         "but と or も同じです。not A but B（A でなく B）では、A と B の形がそろいます。He went to the harbor not to buy fish but to hear the news. は、to buy fish と to hear the news が組です。「魚を買うためでなく、知らせを聞くために港へ行った」となります。",
-        "3 つ以上を並べるときは、A, B, and C とコンマを使います。A、B、C が文の動詞なら、このコンマも and と同じように、つなぐ語 1 つに数えます。",
+        "3 つ以上を並べる A, B, and C で、A、B、C が文の動詞なら、コンマも and と同じように、つなぐ語 1 つに数えます。",
         "and の後ろの形が前に見つからないときは、and の後ろに割り込みがないかを見ます。and, to our surprise, left では、コンマにはさまれた所を飛ばして、left が後ろの形です。" ],
       ex: { q: "2 つの and が結んでいるものをそれぞれ答えてから、日本語にしなさい。 My aunt sold the house and the land around it, gave the money to the school where she had taught for thirty years, and moved to a room above the shoe shop.",
         steps: [
@@ -198,7 +198,7 @@ MICHI.add({
       body: [
         "意味の取れない所があったら、知らない構文だと思う前に、語が消えていないかを考えます。「語順が動く文」の単元で見た、省かれた語を戻す読み方を、長い文で使います。",
         "消えた所は、3 つの目印で見つけます。**(1)** 語句が並ぶだけで、間に動詞がない。**(2)** when、though、if などのすぐ後ろに、主語がない。**(3)** 助動詞や to、be 動詞で、急に文が終わる。(1) と (3) は前の文の動詞や補語を写し、(2) は「主語＋be 動詞」を補います。",
-        "Some of the letters were addressed to his wife, and others to a woman nobody knew. の others の後ろには、動詞がありません。写すときは、残っている語が、前の文のどの場所に当たるかを先に決めます。others は Some of the letters と、to a woman は to his wife と並んでいます。間にある were addressed が、消えた語です。",
+        "Some of the letters were addressed to his wife, and others to a woman nobody knew. の others の後ろには、動詞がありません。others は Some of the letters と、to a woman は to his wife と並んでいます。間にある were addressed が、消えた語です。",
         "「妻あての手紙もあれば、だれも知らない女の人にあてたものもあった」と訳します。Some …, and others … は、「〜もあれば、…もあった」とまとめると、同じ動詞を 2 度訳さずにすみます。" ],
       ex: { q: "消えている語を 2 か所で補ってから、日本語にしなさい。 When asked why he still repaired shoes that nobody came back for, the old man said that a shoe should be ready even if its owner never was.",
         steps: [
@@ -215,14 +215,14 @@ MICHI.add({
     { name: "名詞を文にほどく",
       body: [
         "「語順が動く文」の単元で見た**名詞構文**を、長い文の中でほどきます。Her refusal to answer は、She refused to answer. に戻し、「彼女が答えようとしなかったこと」と訳します。長い文では、このような名詞に of や that の説明が重なって、主語や目的語が長くなります。",
-        "**手順 1** 骨組みを出し、動詞や形容詞からできた名詞に印を付ける。arrival（arrive）、discovery（discover）、loss（lose）、silence（silent）などです。**手順 2** of や 's の付いた名詞が「だれが」か「何を」かを決める。**手順 3** 短い文にして、骨組みの訳の中へ入れる。名詞のまま訳して通じる所は、ほどかなくてもかまいません。",
-        "物やことがらが主語になり、人に何かをさせる文もあります。この主語を**無生物主語**といいます。The arrival of the doctor allowed us to sleep. を「医者の到着が、私たちが眠ることを許した」と訳すと、かたくなります。主語を「〜ので」「〜すると」「〜のおかげで」と訳し、人を主語にします。「医者が着いたので、私たちは眠ることができた」となります。",
+        "**手順 1** 骨組みを出し、動詞や形容詞からできた名詞に印を付ける。arrival（arrive）、discovery（discover）、loss（lose）、silence（silent）などです。**手順 2** of や 's の付いた名詞が「だれが」か「何を」かを決める。**手順 3** 短い文にして、骨組みの訳の中へ入れる。名詞のまま通じる所は、ほどかなくてかまいません。",
+        "物やことがらが主語になり、人に何かをさせる文もあります。この主語を**無生物主語**といいます。The arrival of the doctor allowed us to sleep. を「医者の到着が、私たちが眠ることを許した」では、かたくなります。主語を「〜ので」「〜すると」「〜のおかげで」と訳し、人を主語にします。「医者が着いたので、私たちは眠ることができた」となります。",
         "allow、enable（できるようにする）、force（無理に〜させる）、make、keep、prevent（妨げる）、remind（思い出させる）、tell、show などの動詞が、この形でよく出ます。" ],
       ex: { q: "名詞をほどいて、日本語にしなさい。 A sudden change in the color of the water warned the fishermen of the approach of a storm that no one on the shore had yet noticed.",
         steps: [
           ["A change in the color ＝ The color changed", "change は動詞にもなります。「水の色が急に変わった」です。"],
           ["the approach of a storm ＝ A storm was approaching", "of の後ろの a storm は「何が」に当たります。「嵐が近づいていること」です。"],
-          ["warned the fishermen of …", "主語は人ではありません。「水の色が急に変わったので、漁師たちは…を知った」と、人を主語にします。"],
+          ["warned the fishermen of …", "warn は「危険を知らせる」です。「水の色が急に変わったので、漁師たちは…を知った」と、人を主語にします。"],
           ["a storm [that no one … had yet noticed]", "noticed の「何を」が空いているので、関係代名詞です。"] ],
         a: "「水の色が急に変わったので、漁師たちは、岸にいる人がまだだれも気づいていない嵐が近づいていることを知った」" },
       check: { type: "choice", q: "正しい訳はどれですか。 The discovery of a mistake on the first page forced the publisher to print the whole book again, and its author to write to everyone who had bought a copy.", to: 7, opts: [

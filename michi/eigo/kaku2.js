@@ -155,12 +155,12 @@ MICHI.add({
 
     { name: "ゆずって返す",
       body: [
-        "違う道で帰るのはよい、と書きました。読む人は「時間がかかる」と思うかもしれません。先に答えておくと、意見が強くなります。",
+        "はじめの節で、違う道で帰るのはよい、と書きました。読む人は「時間がかかる」と思うかもしれません。先に答えると、意見が強くなります。",
         "It is true that the new way took twenty minutes longer. But I would have spent that time looking at my phone.",
         "1 文目で相手の言い分を認め、2 文目で自分の側へ戻します。読む単元で習った譲歩を、自分で使う形です。",
-        "**形**は 2 つ覚えれば足ります。自分も本当だと思うことなら It is true that … But …、ほかの人の考えとして出すなら Some people say that … However, … です。",
+        "**形**は 2 つで足ります。自分も本当だと思うことなら It is true that … But …、ほかの人の考えとして出すなら Some people say that … However, … です。",
         "**返す文は、相手が言ったその点に答えます。**「時間がかかる」に But the river is beautiful. と返すと、時間の話に答えていません。But I don't think so. も、反対だと言っただけです。",
-        "譲る文は 1 文で足ります。長く書くと、反対の立場の作文に見えてしまいます。語数が少ないときは、譲歩を入れずに、例を詳しくするほうを先にします。" ],
+        "譲る文は 1 文で足ります。長く書くと、反対の立場の作文に見えてしまいます。語数が少ないときは、譲歩より、例を詳しくするほうを先にします。" ],
       ex: { q: "主張は Our town library should open on Sundays. です。反対の人が言いそうなことを 1 つ認めてから返す 2 文を、紙に書いてから、2 行目から開いて比べなさい。",
         steps: [
           ["書く前に：反対の人が言いそうなことを 1 つ選ぶ", "働く人が要る、お金がかかる、来る人が少ない、などがあります。答えられるものを選びます。"],
@@ -266,7 +266,7 @@ MICHI.add({
       sets: [ { for: ["ア", "イ", "ウ"], rep: true, opts: ["理由", "例", "どちらでもない"] } ],
       traps: [["ア", 0, "近所の人 1 人の話です。「だれが」に答えられるので、例です。"], ["ア", 2, "65 歳で習い始めて、次の練習を待ちきれずにいます。(c) の「明日を楽しみにする」の 1 つの場合です。"], ["イ", 0, "弦の数や材料は、習いたいわけになりません。"], ["イ", 1, "バイオリンについての知識です。新しいことを習った人の話ではありません。"], ["ウ", 1, "「新しいことを習っている人は」と、広く言っています。1 つの場合の話ではありません。"], ["ウ", 2, "「明日を楽しみにする。だから、60 歳を過ぎても習いたい」とつながります。"]],
       after: "主張 → (c) 理由 → (a) 例、の順に並べると段落になります。(b) は本当のことでも、主張を助けていないので外します。" },
-    { type: "choice", q: "次の理由の例になっているものはどれですか。\nPeople become more careful with a thing after they repair it themselves.（自分で直した物は、前よりも大切に使う）", to: 1, opts: [
+    { type: "choice", q: "次の理由の例になっているものはどれですか。\nPeople become more careful with a thing after they repair it themselves.（自分で直した物は、前よりも大切に使う）（tip 〜 back 〜を後ろに傾ける）", to: 1, opts: [
       { t: "Since I fixed a leg of my chair, I have never tipped it back on two legs.", ok: true, why: "いすの脚を直してから、後ろの 2 本の脚だけで立つように傾けることを、一度もしていません。大切に使うようになった 1 つの場合です。" },
       { t: "When a leg of my chair broke, my father bought me a better one.", why: "自分で直していません。新しいいすを買ってもらった話です。" },
       { t: "Since I fixed a leg of my chair, I have repaired two other chairs.", why: "直した話ですが、ほかのいすも直したことを言っています。大切に使うようになったかが分かりません。" },
@@ -282,7 +282,7 @@ MICHI.add({
       { t: "Small shops are very nice, and a lot of people in our town like them.", why: "nice や a lot of だけで、店の人が何を知っているのかが出ていません。" },
       { t: "The bakery near the station opened thirty years ago and sells twenty kinds of bread.", why: "数があって具体的ですが、店の紹介です。客を知っている話ではありません。" },
       { t: "At a big supermarket, I once waited fifteen minutes to pay for one bottle of water.", why: "大きな店で待たされた話です。小さな店の人が客を知っていることの例になりません。" } ] },
-    { type: "order", q: "主張、理由、例、まとめの順の段落になるように並べなさい。例は 2 文あります。", to: 0,
+    { type: "order", q: "主張、理由、例、まとめの順の段落になるように並べなさい。例は 2 文あります。（grow out of 〜 大きくなって〜が着られなくなる）", to: 0,
       items: ["Students should pass their old uniforms on to younger students.", "A uniform costs a lot, but we grow out of it in a year or two.", "I grew out of mine last spring, for example, and gave it to a boy in the tennis club.", "He wears it every day, and his parents did not have to buy a new one.", "So if yours is too small for you now, someone else may be waiting for it."],
       why: "主張は should のある文、理由は、制服全体について言った A uniform costs a lot … です。grow out of は「大きくなって着られなくなる」です。mine（私の制服）と for example で例に入り、a boy を He で受けます。終わりの文は、So でここまでを受け、読む人に呼びかけて主張に戻っています。" },
     { type: "choice", q: "[ア] と [イ] に入る語の組はどれですか。\nMy brother does not use an alarm clock. [ア], he leaves his curtain open, and the sun wakes him up. [イ], one dark, rainy morning last week, he slept until ten.", cols: ["ア", "イ"], to: 4,

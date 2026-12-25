@@ -93,11 +93,11 @@ MICHI.add({
         "1 語だけなら名詞の前、語句が続くなら名詞の後ろに置きます。a sleeping baby と a baby sleeping on the sofa です。",
         "目的語を取らない動詞の過去分詞には、「〜し終わった」という意味で名詞を説明するものがあります。fallen leaves は「（もう地面に）落ちた葉」、falling leaves は「落ちている途中の葉」です。",
         "気持ちを表す動詞は、向きに注意します。surprise は「驚かせる」、bore は「退屈させる」という他動詞です。人を驚かせるニュースは surprising news、驚かされた人は a surprised man です。「私は退屈だ」は I'm bored. で、I'm boring. は「私は人を退屈させる人間だ」になります。",
-        "長い文では、名詞の後ろの過去分詞を文の動詞と取り違えないようにします。The letters sent from the island arrived today. の sent は、過去形にも見えます。しかし、後ろに arrived があるので、文の動詞は arrived です。「島から送られた手紙が、今日届いた」という文です。" ],
+        "長い文では、名詞の後ろの過去分詞を文の動詞と取り違えないようにします。The letters sent from the island arrived today. の sent は、過去形にも見えます。でも、後ろに arrived があるので、文の動詞は arrived です。「島から送られた手紙が、今日届いた」です。" ],
       ex: { q: "（　）の動詞を正しい形にして、日本語にしなさい。 (1) The people ( wait ) for the bus looked cold. (2) The shop sells bags ( make ) from old sails.",
         steps: [
           ["(1) The people と wait：人々が待つ", "説明される名詞が「する」側です。現在分詞 waiting にします。文の動詞は looked です。"],
-          ["(2) bags と make：かばんが作られる", "かばんは、何かを作る側ではありません。「される」側なので、過去分詞 made にします。"] ],
+          ["(2) bags と make：かばんが作られる", "sails は「帆」です。かばんは「される」側なので、過去分詞 made にします。"] ],
         a: "(1) waiting「バスを待っている人々は寒そうだった」　(2) made「その店は、古い帆から作られたかばんを売っている」" },
       check: { type: "choice", q: "「私は、英語で書かれた手紙を受け取った」 （　）に入る語はどれですか。 I got a letter (　) in English.", to: 4, opts: [
         { t: "written", ok: true, why: "「手紙が書かれる」という関係です。名詞が「される」側なので、過去分詞にします。" },

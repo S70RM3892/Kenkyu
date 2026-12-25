@@ -203,14 +203,14 @@ MICHI.add({
 
     { name: "角の足し算（加法定理）",
       body: [
-        R`$\sin(30^\circ+60^\circ)$ は 1 ですが、$\sin30^\circ+\sin60^\circ$ は約 1.37 です。$\sin$ は、かっこの中の足し算で分けられません。正しい分け方を、単位円の上の距離から作ります。`,
-        R`単位円の上に、角 $\alpha$ の点 P$(\cos\alpha,\ \sin\alpha)$ と、角 $\beta$ の点 Q$(\cos\beta,\ \sin\beta)$ をとります。2 乗を広げて $\sin^2\alpha+\cos^2\alpha=1$ などを使うと、$\mathrm{PQ}^2=(\cos\alpha-\cos\beta)^2+(\sin\alpha-\sin\beta)^2=2-2(\cos\alpha\cos\beta+\sin\alpha\sin\beta)$ です。`,
-        R`次に、図の全体を $-\beta$ だけ回します。Q は $(1,\ 0)$、P は $(\cos(\alpha-\beta),\ \sin(\alpha-\beta))$ に移ります。回しても距離は変わらないので、同じように計算して $\mathrm{PQ}^2=2-2\cos(\alpha-\beta)$ です。`,
+        R`$\sin(30^\circ+60^\circ)$ は 1 ですが、$\sin30^\circ+\sin60^\circ$ は約 1.37 です。$\sin$ は、かっこの中の足し算で分けられません。正しい分け方を、単位円から作ります。`,
+        R`単位円の上に、角 $\alpha$ の点 P$(\cos\alpha,\ \sin\alpha)$ と、角 $\beta$ の点 Q$(\cos\beta,\ \sin\beta)$ をとります。三平方の定理で式を作り、$\sin^2\alpha+\cos^2\alpha=1$ などを使うと、$\mathrm{PQ}^2=(\cos\alpha-\cos\beta)^2+(\sin\alpha-\sin\beta)^2=2-2(\cos\alpha\cos\beta+\sin\alpha\sin\beta)$ です。`,
+        R`図の全体を $-\beta$ だけ回します。Q は $(1,\ 0)$、P は $(\cos(\alpha-\beta),\ \sin(\alpha-\beta))$ に移ります。回しても距離は変わらないので、同じように計算して $\mathrm{PQ}^2=2-2\cos(\alpha-\beta)$ です。`,
         R`2 つを比べると $\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$ となります。$\beta$ を $-\beta$ に変えると、$\sin\beta$ の符号だけが変わるので、$\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$ です。`,
         R`$\sin$ は $\cos$ に直して作ります。$\sin(\alpha+\beta)=\cos\left\{\left(\dfrac\pi2-\alpha\right)-\beta\right\}$ に上の差の式を使います。$\cos\left(\dfrac\pi2-\alpha\right)=\sin\alpha$ などから、$\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$ です。$\beta$ を $-\beta$ に変えて、$\sin(\alpha-\beta)=\sin\alpha\cos\beta-\cos\alpha\sin\beta$ です。これらを**加法定理**といいます。`,
-        R`$\sin(\alpha+\beta)$ を $\cos(\alpha+\beta)$ で割り、分母と分子を $\cos\alpha\cos\beta$ で割ると、$\tan(\alpha+\beta)=\dfrac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}$ です。差のときは $\tan(\alpha-\beta)=\dfrac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}$ です。$\tan$ は直線の傾きなので、2 直線のなす角もわかります。傾き 3 と $\dfrac12$ なら、$\left(3-\dfrac12\right)\div\left(1+\dfrac32\right)=1$ で、なす角は $\dfrac\pi4$ です。`,
+        R`$\sin(\alpha+\beta)$ を $\cos(\alpha+\beta)$ で割り、分母と分子を $\cos\alpha\cos\beta$ で割ると、$\tan(\alpha+\beta)=\dfrac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}$ です。差のときは $\tan(\alpha-\beta)=\dfrac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}$ です。$\tan$ は直線の傾きなので、2 直線のつくる角（なす角）もわかります。傾き 3 と $\dfrac12$ なら、$\left(3-\dfrac12\right)\div\left(1+\dfrac32\right)=1$ で、なす角は $\dfrac\pi4$ です。`,
         R`加法定理を 2 つ並べて足し引きすると、**積を和に直す式**ができます。$\sin(\alpha+\beta)$ と $\sin(\alpha-\beta)$ を足すと $\cos\alpha\sin\beta$ が消えて、$\sin\alpha\cos\beta=\dfrac12\{\sin(\alpha+\beta)+\sin(\alpha-\beta)\}$ です。$\cos$ の 2 つを足すと $\cos\alpha\cos\beta=\dfrac12\{\cos(\alpha+\beta)+\cos(\alpha-\beta)\}$、引くと $\sin\alpha\sin\beta=\dfrac12\{\cos(\alpha-\beta)-\cos(\alpha+\beta)\}$ です。`,
-        R`逆向きに使えば、**和を積に直す式**です。$\alpha+\beta=A,\ \alpha-\beta=B$ とおくと $\alpha=\dfrac{A+B}2,\ \beta=\dfrac{A-B}2$ なので、$\sin A+\sin B=2\sin\dfrac{A+B}2\cos\dfrac{A-B}2$、$\cos A+\cos B=2\cos\dfrac{A+B}2\cos\dfrac{A-B}2$ です。引き算の式も、同じ手順で作れます。$\sin4\theta+\sin2\theta=2\sin3\theta\cos\theta$ のように積になるので、「積が 0」の形にして方程式を解けます。` ],
+        R`逆向きに使えば、**和を積に直す式**です。$\alpha+\beta=A,\ \alpha-\beta=B$ とおくと $\alpha=\dfrac{A+B}2,\ \beta=\dfrac{A-B}2$ なので、$\sin A+\sin B=2\sin\dfrac{A+B}2\cos\dfrac{A-B}2$、$\cos A+\cos B=2\cos\dfrac{A+B}2\cos\dfrac{A-B}2$ です。引き算の式も同じです。$\sin4\theta+\sin2\theta=2\sin3\theta\cos\theta$ のように積になるので、「積が 0」の形にして方程式を解けます。` ],
       ex: { q: R`$\alpha$ は鋭角、$\beta$ は鈍角で、$\sin\alpha=\dfrac35,\ \cos\beta=-\dfrac5{13}$ である。$\sin(\alpha+\beta)$ の値を求めよ。`,
         steps: [
           [R`$\cos\alpha=\sqrt{1-\dfrac9{25}}=\dfrac45$`, R`加法定理には、4 つの値が要ります。$\alpha$ は鋭角なので、$\cos\alpha$ は正です。`],
@@ -294,7 +294,7 @@ MICHI.add({
     [R`単位円の点 P の横が $\cos\theta$、縦が $\sin\theta$、OP の傾きが $\tan\theta$。$\sin^2\theta+\cos^2\theta=1$。`, R`値の符号、$-\theta$ や $\pi-\theta$ の式、方程式や不等式の解は、どれも円の図から出せます。$\tan$ は、P が真上か真下の角では使えません。`],
     [R`$y=a\sin k(\theta-p)+q$ は、周期 $\dfrac{2\pi}k$、右へ $p$、上へ $q$。`, R`$k>0$ のときの式です。かっこの中を $\theta$ の係数でくくってから、$p$ を読みます。$\tan$ の周期は $\dfrac\pi k$ です。`],
     [R`かっこの中を $t$ とおいたら、$t$ の範囲をすぐ書く。`, R`方程式、不等式、最大・最小のどれでも使います。$2\theta$ なら範囲も 2 倍、$\theta+\alpha$ なら範囲も $\alpha$ だけずれます。`],
-    [R`$\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$、$\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta$。`, R`2 倍角、3 倍角、半角、合成は、すべてここから作れます。$2\sin\alpha\cos\beta=\sin(\alpha+\beta)+\sin(\alpha-\beta)$ のような積と和の式も、2 つ足せば出ます。$\cos$ だけ符号が逆になります。$\tan$ は $\sin$÷$\cos$ で作ります。`],
+    [R`$\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$、$\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta$。`, R`符号は、上どうし、下どうしで読みます。2 倍角、3 倍角、半角、合成は、ここから作れます。$2\sin\alpha\cos\beta=\sin(\alpha+\beta)+\sin(\alpha-\beta)$ のような式も、2 つ足せば出ます。$\tan$ は $\sin$÷$\cos$ で作ります。`],
     [R`$\cos2\alpha=2\cos^2\alpha-1=1-2\sin^2\alpha$、$\sin2\alpha=2\sin\alpha\cos\alpha$。`, R`左から右へ使うと、角がそろいます。右から左へ使うと、2 次の式が 1 次になります。`],
     [R`$a\sin\theta+b\cos\theta=\sqrt{a^2+b^2}\sin(\theta+\alpha)$。$\alpha$ は点 $(a,\ b)$ の角。`, R`角が同じ $\sin$ と $\cos$ の、1 次の和で使います。$\sin\theta+\cos2\theta$ のように角が違うと使えません。`],
     [R`$t=\sin\theta+\cos\theta$ とおくと $\sin\theta\cos\theta=\dfrac{t^2-1}2$。`, R`和と積だけでできた式で使います。$\theta$ が自由なら $-\sqrt2\le t\le\sqrt2$ で、$\theta$ に範囲があれば合成して調べ直します。`]

@@ -168,7 +168,7 @@ MICHI.add({
       ex: { q: R`定積分 $\displaystyle\int_{-3}^3\dfrac{x^3+1}{x^2+9}\,dx$ を求めよ。`,
         steps: [
           [R`$\dfrac{x^3}{x^2+9}$ は奇関数、$\dfrac1{x^2+9}$ は偶関数`, R`範囲が $-3$ から 3 までなので、項ごとに対称を調べます。`],
-          [R`与式 $=2\displaystyle\int_0^3\dfrac{dx}{x^2+9}$`, R`奇関数の部分は 0 です。割り算をする必要はありません。`],
+          [R`もとの式 $=2\displaystyle\int_0^3\dfrac{dx}{x^2+9}$`, R`奇関数の部分は 0 です。割り算は要りません。`],
           [R`$x=3\tan\theta$ とおくと $dx=\dfrac3{\cos^2\theta}\,d\theta$、$\theta$ は 0 から $\dfrac\pi4$ まで`, R`$x=3$ のとき $\tan\theta=1$ です。`],
           [R`$2\displaystyle\int_0^{\frac\pi4}\dfrac{\cos^2\theta}9\cdot\dfrac3{\cos^2\theta}\,d\theta=2\int_0^{\frac\pi4}\dfrac13\,d\theta$`, R`$x^2+9=9(1+\tan^2\theta)=\dfrac9{\cos^2\theta}$ です。`],
           [R`$=2\cdot\dfrac13\cdot\dfrac\pi4=\dfrac\pi6$`, R`残ったのは、定数の積分だけです。`] ],
@@ -220,10 +220,10 @@ MICHI.add({
       body: [
         R`2 つのグラフの間の面積は、どんな関数でも「上 − 下」の積分です。$y$ について解いた式が扱いにくいときは、**横に切る**こともできます。曲線 $x=g(y)$（$g(y)\ge0$）と $y$ 軸の間の、$c\le y\le d$ の部分の面積は $\displaystyle\int_c^dg(y)\,dy$ です。`,
         R`たとえば、曲線 $y=\log x$ と $x$ 軸、$y$ 軸、直線 $y=1$ で囲まれた部分は、$x=e^y$ とみて $\displaystyle\int_0^1e^y\,dy=e-1$ です。`,
-        R`**媒介変数の曲線では、面積の式を立ててから、$t$ に置換します。**微分法の単元で見た、円が転がる曲線 $x=t-\sin t,\ y=1-\cos t$（$0\le t\le2\pi$）と $x$ 軸で囲まれた面積は、$\displaystyle\int_0^{2\pi}y\,dx=\int_0^{2\pi}(1-\cos t)(1-\cos t)\,dt=3\pi$ です。左の $dx$ の範囲は $x$ が 0 から $2\pi$ まで、右の範囲は $t$ です。$x$ が減る向きに $t$ が進む曲線では、範囲の順に気をつけます。`,
+        R`**媒介変数の曲線では、面積の式を立ててから、$t$ に置換します。**円が転がる曲線（サイクロイド）$x=t-\sin t,\ y=1-\cos t$（$0\le t\le2\pi$）と $x$ 軸で囲まれた面積は、$\displaystyle\int_0^{2\pi}y\,dx=\int_0^{2\pi}(1-\cos t)(1-\cos t)\,dt=3\pi$ です。左の $dx$ の範囲は $x$ が 0 から $2\pi$ まで、右の範囲は $t$ です。$x$ が減る向きに $t$ が進む曲線では、範囲の順に気をつけます。`,
         { draw: kizami, t: "曲線の上の、近い 2 点を結ぶ短い線分と、その横の幅 Δx、縦の幅 Δy がつくる直角三角形" },
-        R`曲線の長さは、短い線分の長さ $\sqrt{(\Delta x)^2+(\Delta y)^2}$ を足して考えます。$\Delta t$ で割って極限をとると、$a\le t\le b$ の長さは **$\displaystyle\int_a^b\sqrt{\left(\dfrac{dx}{dt}\right)^2+\left(\dfrac{dy}{dt}\right)^2}\,dt$** です。$y=f(x)$ なら $\displaystyle\int_a^b\sqrt{1+\{f'(x)\}^2}\,dx$ です。`,
-        R`$t$ が時刻なら、$\dfrac{dx}{dt}$ は横向き、$\dfrac{dy}{dt}$ は縦向きの速度です。$\Delta t$ の間に進む長さを $\Delta t$ で割り、$\Delta t\to0$ とすると、三平方の定理から、上の積分の中の根号の式になります。これが点の**速さ**です。速さを時刻で積分すると、点が動いた**道のり**が出ます。`,
+        R`$x,\ y,\ t$ の増えた分を $\Delta x,\ \Delta y,\ \Delta t$ と書きます。曲線の長さは、短い線分の長さ $\sqrt{(\Delta x)^2+(\Delta y)^2}=\sqrt{\left(\dfrac{\Delta x}{\Delta t}\right)^2+\left(\dfrac{\Delta y}{\Delta t}\right)^2}\,\Delta t$ を足して考えます。極限をとると、$a\le t\le b$ の長さは **$\displaystyle\int_a^b\sqrt{\left(\dfrac{dx}{dt}\right)^2+\left(\dfrac{dy}{dt}\right)^2}\,dt$** です。$y=f(x)$ なら $\displaystyle\int_a^b\sqrt{1+\{f'(x)\}^2}\,dx$ です。`,
+        R`$t$ が時刻なら、$\dfrac{dx}{dt}$ は横向き、$\dfrac{dy}{dt}$ は縦向きの速度です。三平方の定理で 2 つを合わせた、上の積分の中の根号の式が、点の**速さ**です。速さを時刻で積分すると、点が動いた**道のり**が出ます。`,
         R`数直線の上を動く点では、速度 $v$ の符号が動く向きを、$|v|$ が速さを表します。位置の変化は $\displaystyle\int_a^bv\,dt$、道のりは $\displaystyle\int_a^b|v|\,dt$ です。` ],
       ex: { q: R`曲線 $x=3t^2,\ y=3t-t^3$（$0\le t\le\sqrt3$）を $C$ とする。$C$ と $x$ 軸で囲まれた部分の面積 $S$ と、$C$ の長さ $L$ を求めよ。`,
         steps: [

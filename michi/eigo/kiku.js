@@ -250,9 +250,9 @@ MICHI.add({
     { name: "何人かの意見を分ける",
       body: [
         "3 人の話し合いでは、だれがどちらの立場かを問われます。聞く前に紙に 3 人の名前を書き、賛成は ○、反対は ×、まだ分からないなら ？ を付けます。",
-        "はじめに、短い会話を聞いてください。声は女性 2 人と男性 1 人です。だれの発話かは、声のほかに、呼びかける名前からも分かります。Then I'm in, Wendy. と言うのは、Wendy でない人です。",
+        "短い会話を聞いてください。声は女性 2 人と男性 1 人です。だれの発話かは、声のほかに、呼びかける名前からも分かります。Then I'm in, Wendy.（私も加わる）と言うのは、Wendy でない人です。",
         { koe: IKEN.map(l => [l[0], l[1]]) },
-        "**たずねただけの人は数えません。** Isn't it too cold? は、心配を口にした質問です。立場は、その後の発話で決まります。",
+        "**たずねただけの人は数えません。** Isn't it too cold? は、心配を口にした質問です。立場は、後の発話で決まります。",
         "**考えを変える人がいます。** then、in that case、you're right の後で、印を書き直します。",
         "**fine や I see your point は、賛成とは限りません。** 相手の言うことを認めてから、but で自分の考えを言う形です。but の後ろを聞いて決めます。" ],
       fig: "kikuIken",
@@ -274,7 +274,7 @@ MICHI.add({
 
   points: [
     ["**聞く前に決める**\n選択肢の違う所、だれのことか、いつのことか", "音声が流れる前の時間に使う。聞こえた語が入っているだけの選択肢は選ばない。"],
-    ["**強い語 → 弱い語**\n名詞、動詞、数、否定をつなぎ、冠詞、前置詞、助動詞は文法で補う", "弱い語が聞こえなかったとき。文の終わりや、比べて目立たせるときは、弱い語も強く読まれる。"],
+    ["**強い語 → 弱い語**\n名詞、動詞、数、否定をつなぎ、a や the、前置詞、助動詞は文法で補う", "弱い語が聞こえなかったとき。文の終わりや、比べて目立たせるときは、弱い語も強く読まれる。"],
     ["**つながる、消える**\n子音＋母音、同じ子音、子音にはさまれた t、弱い him や her の h", "知らない語に聞こえたとき、切れ目を入れ直す。いつも起こるわけではない。"],
     ["**時刻はさかのぼる**\n始まる → 着く → 出る", "出発の時刻を問われたとき。a quarter to seven は 6:45。計算が 1 つ残っていないかを見る。"],
     ["**案が変わる合図**\nbut、actually、then、how about、in that case", "どうすることに決めたかを問われたとき。最後の案と、それに同意した発話で決める。"],
@@ -338,7 +338,7 @@ MICHI.add({
       fig: { koe: [["", "Before you turn on the projector, close the curtains. When the light comes on, connect your computer. Oh, and take off the lens cap before you do anything else. We often forget that."]] },
       items: ["レンズのふたを外す", "カーテンを閉める", "プロジェクターの電源を入れる", "コンピューターをつなぐ"],
       why: "ふたのことは終わりに言いますが、before you do anything else（ほかの何よりも前に）なので 1 番目です。カーテンは電源を入れる前、コンピューターは明かりがついた後です。" },
-    { type: "digits", q: "パンの話を聞き、メモの空欄に入る語を選びなさい。\nYeast (tiny living things) eats [ア] → makes [イ] → the dough gets bigger\nCold kitchen → it takes [ウ] time", ans: { "ア": 2, "イ": 0, "ウ": 1 }, to: 7,
+    { type: "digits", q: "パンの話を聞き、メモの空欄に入る語を選びなさい。（dough パン生地）\nYeast (tiny living things) eats [ア] → makes [イ] → the dough gets bigger\nCold kitchen → it takes [ウ] time", ans: { "ア": 2, "イ": 0, "ウ": 1 }, to: 7,
       fig: { koe: [["", "Bread is full of small holes. Where do they come from? The answer is yeast, tiny living things in the dough. Yeast eats sugar and gives off a gas. The gas can't get out easily, so it pushes the dough up from inside. This works well in a warm room. In a cold kitchen, however, yeast works slowly, and you have to wait longer. When the dough is baked, the holes stay in the bread."]] },
       sets: [ { for: ["ア", "イ"], opts: ["gas", "salt", "sugar", "water"] }, { for: ["ウ"], opts: ["less", "more"] } ],
       traps: [["ア", 0, "ガスは、イーストが出すほうです。Yeast eats sugar and gives off a gas. と言っています。"], ["ア", 1, "塩の話は出ていません。"], ["ア", 3, "水の話は出ていません。"], ["イ", 2, "砂糖は、イーストが食べるほうです。"], ["イ", 1, "塩の話は出ていません。"], ["イ", 3, "水の話は出ていません。"], ["ウ", 0, "however の後です。寒いとゆっくり働くので、待つ時間は長くなります。"]],

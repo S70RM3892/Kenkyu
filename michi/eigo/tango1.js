@@ -115,12 +115,12 @@ MICHI.add({
 
     { name: "語の前に付く形",
       body: [
-        "happy に un を付けると unhappy、understand に mis を付けると misunderstand（誤解する）です。語の前に付いて意味を足す部分を **接頭辞** といいます。\nun・in・dis：〜でない、反対　mis：誤って\npre：前もって　re：もとへ、再び　over：越えて、上から",
+        "happy に un を付けると unhappy、understand に mis を付けると misunderstand（誤解する）です。語の前に付いて意味を足す部分を **接頭辞** といいます。\nun・in・dis：〜でない、反対　mis：誤って\npre：前もって　re：もとへ、後ろへ、再び　over：越えて、上から",
         "**discourage** やる気をなくさせる\nThe rain did not discourage the runners.＝雨でも、走者たちのやる気はなくならなかった。\n**disappear** 消える\nThe snow disappeared in a day.＝雪は 1 日で消えた。",
         "**mislead** 誤解させる\nThe photo on the box misled many buyers.＝箱の写真が、多くの買い手を誤解させた。\n**predict** 予測する\nNobody can predict the exact time.＝正確な時刻は、だれにも予測できない。",
         "**replace** 取って代わる、取りかえる\nBuses replaced the old trains.＝古い列車に代わって、バスが走るようになった。\n**overlook** 見落とす\nI overlooked a mistake on page 3.＝3 ページの誤りを見落とした。気づいていて許すなら「大目に見る」、丘や部屋が主語なら「見下ろす」です。",
         "**independent** 頼らない、独立した\nShe wants to be independent of her parents.＝彼女は、親に頼らずに暮らしたいと思っている。\n**invaluable** とても貴重な\nYour advice was invaluable.＝あなたの助言は、とても貴重だった。「値を付けられないほど」なので、「価値がない」とは逆です。",
-        "形だけで決めると、外れることもあります。include の in は「中に」です。understand は「下に立つ」と分けても、今の意味になりません。形は予想に使い、必ず文に入れて確かめます。" ],
+        "形だけで決めると、外れることもあります。include の in は「中に」です。understand は「下に立つ」と分けても、意味が出ません。形は予想に使い、文に入れて確かめます。" ],
       ex: { q: "overlooked を訳しなさい。 Many readers overlooked the date at the top of the page and believed that the old story was today's news.",
         steps: [
           ["前後：古い記事を、今日のニュースだと信じた", "日付を見ていれば、そうは思いません。日付に気づかなかったのです。"],
@@ -174,7 +174,7 @@ MICHI.add({
 
     { name: "前後の文から決める",
       body: [
-        "初めて見る語の近くには、手がかりが置かれていることがよくあります。手がかりには、4 つの型があります。",
+        "初めて見る語の近くには、手がかりが置かれていることがよくあります。型は 4 つです。",
         "**(1) 言いかえ**　コンマ、that is（つまり）、or（すなわち）の後ろで説明する型です。\n**drought** 日照り、干ばつ\nThe farmers feared a drought, that is, a long time without rain.＝農家の人たちは、日照り、つまり長く雨の降らないことを恐れていた。",
         "**(2) 対比**　but、while、unlike、however、by contrast の前と後は、反対の意味になることが多くあります。\n**scarce** 足りない\nWater is easy to find in winter but scarce in August.＝水は、冬はすぐ見つかるが、8 月には足りなくなる。",
         "反対の語は、組で覚えます。\n**temporary** 仮の　**permanent** ずっと続く\nThis bridge is only temporary; a permanent one will open next year.＝この橋は仮のもので、ずっと使う橋が来年開通する。\n**rural** いなかの　**urban** 都市の\nHe left his quiet rural village for an urban life.＝彼は静かないなかの村を出て、都市で暮らし始めた。",
@@ -188,7 +188,7 @@ MICHI.add({
           ["「無口な」", "2 つの手がかりのどちらにも合います。"] ],
         a: "無口な、あまり話さない" },
       check: { type: "choice", q: "obsolete の意味はどれですか。 By 1990 the machine was obsolete: newer ones did the same job in half the time, and nobody made parts for it any more.", to: 4, opts: [
-        { t: "時代おくれの", ok: true, why: "コロンの後ろが説明です。新しい機械のほうが速く、部品も作られていないので、「古くなって、もう使われない」です。" },
+        { t: "時代おくれの", ok: true, why: "コロン（:）の後ろが説明です。新しい機械のほうが速く、部品も作られていないので、「古くなって、もう使われない」です。" },
         { t: "発明されたばかりの", why: "newer ones は、別の新しい機械です。この機械のほうが古いので、逆の意味になります。" },
         { t: "値段の高い", why: "値段の話は出てきません。説明にあるのは、速さと部品のことです。" },
         { t: "手入れの行き届いた", why: "部品を作る人がいないので、直すのもむずかしい機械です。" } ] } },
@@ -255,12 +255,12 @@ MICHI.add({
 
     { name: "論説の抽象語",
       body: [
-        "論説には、形のないものを表す名詞が続きます。漢字 2 字の訳を当てるだけで止まらず、**動詞や文に戻して** 訳すと、意味が見えます。",
+        "論説には、形のないものを表す名詞が続きます。漢字 2 字の訳で止まらず、**動詞や文に戻して** 訳すと、意味が見えます。",
         "**concept** 概念、考え方\nChildren learn the concept of time slowly.＝子どもは、時間という考え方を少しずつ身につける。\n**perspective** 見方\nLook at the room from a child's perspective.＝子どもの身になって、部屋を見なさい。",
-        "**assumption** 正しいとしていること（← assume）\nThe plan rests on the assumption that oil will stay cheap.＝その計画は、石油がずっと安いと決めてかかっている。\n**evidence** 証拠\nThere is no evidence that he was there.＝彼がそこにいたという証拠はない。どちらも、後ろの that 〜が中身を言っています。",
+        "**assumption** 正しいとしていること（← assume）\nThe plan rests on the assumption that oil will stay cheap.＝その計画は、石油がずっと安いと決めてかかっている。\n**evidence** 証拠\nThere is no evidence that he was there.＝彼がそこにいたという証拠はない。assumption と同じく、後ろの that 〜が中身です。",
         "**principle** 原理、主義\nThe two machines work on the same principle.＝その 2 つの機械は、同じ原理で動く。\n**consequence** 結果\nThe delay had serious consequences for the farmers.＝その遅れは、農家の人に重い結果をもたらした。of no consequence は「取るに足らない」です。",
         "**distinction** 区別、違い（← distinguish）\nWe must draw a distinction between price and value.＝値段と値打ちを、分けて考えなければならない。\n**tendency** 傾向（← tend to do）\nPeople have a tendency to remember the last thing they hear.＝人は、最後に聞いたことを覚えていることが多い。",
-        "ここまでの 65 語は「まとめ」に並べてあります。下の図は、その語の札です。1 日に 1 組ずつ、訳を言ってからめくってください。" ],
+        "65 語は「まとめ」に並べてあります。下の図は、その語の札です。1 日に 1 組ずつ、訳を言ってからめくってください。" ],
       fig: "tangofuda",
       ex: { q: "名詞を動詞に戻して訳しなさい。 There is a growing tendency to overlook the distinction between having information and understanding it.",
         steps: [
@@ -320,7 +320,7 @@ MICHI.add({
       { t: "緑が多く、豊かな", why: "それは南の様子です。by contrast を見落とし、前と後ろを同じ意味だと読んでいます。" },
       { t: "平らで、低い", why: "hills の反対を考えた読みです。南の説明の中心は、雨と森です。" },
       { t: "人が少なく、静かな", why: "人の数の話は出てきません。" } ] },
-    { type: "choice", q: "frugal の意味はどれですか。 My uncle is rich but frugal. He mends his old socks, makes his own lunch every day, and turns off every light he can.", to: 4, opts: [
+    { type: "choice", q: "frugal の意味はどれですか。 My uncle is rich but frugal. He mends his old socks, makes his own lunch every day, and turns off every light he can.（mend 直す）", to: 4, opts: [
       { t: "むだづかいをしない", ok: true, why: "2 つ目の文に、例が 3 つ並んでいます。どれも、お金や物を大切に使う行動です。but は、金持ちなのに、とつないでいます。" },
       { t: "人にお金をよく使う", why: "but の前の rich から、気前のよい人だと予想した読みです。例は、どれも出ていくお金を減らす行動です。" },
       { t: "約束をよく忘れる", why: "明かりを消して回る人です。忘れることを示す例はありません。" },

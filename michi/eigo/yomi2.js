@@ -85,13 +85,13 @@ MICHI.add({
 
     { name: "前の文を受ける言葉",
       body: [
-        "2 つ目からの文には、たいてい、前の文を受ける言葉が入っています。it、they、this、that、such、there などです。これを**指示語**といいます。指示語の中身が決まると、文と文がつながります。",
+        "2 つ目からの文には、たいてい、前の文を受ける言葉が入っています。it、they、this、that、such、there などです。これを**指示語**といいます。その中身が決まると、文と文がつながります。",
         "**this と that** は、1 つの名詞だけでなく、前の文の内容全体も受けます。this habit や this difference のように名詞が付けば、その名詞が、中身の種類を教えてくれます。",
         "**such ＋名詞** は「前に言ったような〜」です。such people なら、前に出た特徴を持つ人たち全体を言います。前に出た人だけに限りません。",
         "**名詞の言いかえ** もあります。「語のつながりと言いかえ」の単元で見た this decline と同じ受け方です。The town closed the main street to cars. Shop owners hated the decision at first. A year later, the experiment had doubled their sales. の the decision も the experiment も、「大通りに車を入れないことにした」という 1 つのことです。決めた面から見れば decision、試した面から見れば experiment です。",
-        "英語の文章では、同じ語のくり返しをさけることがよくあります。the の付いた名詞が初めて出てきたように見えたら、前に出たものの言いかえかもしれません。",
+        "英語では、同じ語のくり返しをさけることがよくあります。the の付いた名詞が急に出たら、前に出たものの言いかえかもしれません。",
         "さがす手順です。**手順 1** 受ける言葉のある文を、終わりまで読む。**手順 2** 近い所から順に、前へさがす。**手順 3** 見つけた中身を入れて、意味が通るかを確かめる。" ],
-      ex: { q: "this waste、the same habit、Such mornings が受けているものを、それぞれ答えなさい。（waste むだ）\nBefore he leaves the workshop, my uncle always breaks one thing that he has made that day. He makes it again the next morning. His students were shocked by this waste. Years later, most of them had the same habit. “Such mornings taught me more than my successes,” one of them told me.",
+      ex: { q: "this waste、the same habit、Such mornings が受けているものを、それぞれ答えなさい。（waste むだ　workshop 仕事場）\nBefore he leaves the workshop, my uncle always breaks one thing that he has made that day. He makes it again the next morning. His students were shocked by this waste. Years later, most of them had the same habit. “Such mornings taught me more than my successes,” one of them told me.",
         steps: [
           ["were shocked by this waste", "学生が驚いたことが入ります。前の 2 文から「その日に作った物を 1 つこわすこと」です。"],
           ["waste は、学生から見た言い方", "おじはむだと思っていません。名詞の言いかえには、だれかの見方が入ることがあります。"],
@@ -167,8 +167,8 @@ MICHI.add({
 
     { name: "だれの意見か",
       body: [
-        "文章には、筆者のほかの人の考えも出てきます。Many people think that a good memory is like a full shelf. と始まっても、これは「多くの人」の考えです。筆者がどう思うかは、まだ分かりません。",
-        "ほかの人の考えの目印は、Some people say …、It is often said that …、According to 〜 などです。筆者の考えの目印は、I think、in my view、should、must です。目印のない言い切りの文も、ふつうは筆者の考えか、筆者の知っている事実です。",
+        "文章には、筆者のほかの人の考えも出てきます。Many people think that a good memory is like a full shelf. と始まっても、これは「多くの人」の考えです。筆者の考えは、まだ分かりません。",
+        "ほかの人の考えの目印は、Some people say …、It is often said that …、According to 〜（〜によれば）などです。筆者の考えの目印は、I think、in my view、should、must です。目印のない言い切りの文も、ふつうは筆者の考えか、知っている事実です。",
         "紹介した考えに筆者が賛成かどうかは、後ろの文で決まります。But this is only half the story. なら、賛成していません。Indeed, …（実際に）と支える文が続けば、賛成です。",
         "動詞にも、筆者の見方が出ます。He claims that … は「彼は〜だと言っている」で、証明されていないという感じがあります。He is right that … なら、筆者も認めています。",
         "意見と事実も分けます。**事実**は、数えたり調べたりして、合っているかを確かめられることです。**意見**は、その人の考えや評価です。The hall has 300 seats. は事実、The hall is too small. は意見です。good、too、best、should などの語が手がかりです。",
