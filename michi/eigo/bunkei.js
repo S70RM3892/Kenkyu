@@ -306,8 +306,8 @@ MICHI.add({
   ],
 
   niji: {
-    note: "共テの形では、内容に合う選択肢を選びます。二次の和訳では、訳を自分で書きます。主語と動詞を取り違えると、残りの単語が合っていても文全体の訳がずれます。主語の後ろに長い説明が付いたり、コンマではさんだ説明が割り込んだりする文が多いので、下の小問で骨組みの取り出し方を練習します。その後の 3 題には、まだ習っていない関係詞なども出てきます。はじめは「骨組み」の段だけを解き、残りは関係詞の単元の後に戻ってきてもかまいません。",
-    ids: ["snow", "seed", "noon"],
+    note: "共テの形では、内容に合う選択肢を選びます。二次の和訳では、訳を自分で書きます。主語と動詞を取り違えると、残りの単語が合っていても文全体の訳がずれます。主語の後ろに長い説明が付いたり、コンマではさんだ説明が割り込んだりする文が多いので、下の小問で骨組みの取り出し方を練習します。その後の 4 題には、まだ習っていない関係詞なども出てきます。はじめは「骨組み」の段だけを解き、残りは関係詞の単元の後に戻ってきてもかまいません。",
+    ids: ["snow", "seed", "noon", "michishirube"],
     bridge: [
       { type: "choice", q: "主語の中心と動詞の組はどれですか。 The first light of the morning on the walls of the old castle draws painters from all over the country.", to: 3, opts: [
         { t: "light と draws", ok: true, why: "The first light (of the morning) (on the walls) (of the old castle) draws painters (from all over the country) と区切ります。draw は「引き寄せる」です。「古い城の壁に当たる朝一番の光にひかれて、国中から画家が集まってくる」という文です。" },

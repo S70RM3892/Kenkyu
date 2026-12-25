@@ -381,8 +381,8 @@ MICHI.add({
   ],
 
   niji: {
-    note: "共テの形では、内容に合う選択肢を選びます。二次の和訳では、説明がどの名詞にかかるかを、自分の訳で示します。説明を付ける名詞を 1 つ間違えると、文全体の意味が変わります。まず [ ] で区切り、空いた所に先行詞を戻してから訳を書きます。下の小問では、長い文で読み違えやすい 5 つの形を練習します。前置詞と関係詞の組、離れた先行詞、間に入った he knew、what little、前の内容を受ける which です。その後の 4 題には、比べる文や、Not until で始まる、語順の動いた文も出てきます。難しければ、比較や、語順が動く文の単元の後に戻ってきてもかまいません。",
-    ids: ["snow", "seed", "noon", "fuyu"],
+    note: "共テの形では、内容に合う選択肢を選びます。二次の和訳では、説明がどの名詞にかかるかを、自分の訳で示します。説明を付ける名詞を 1 つ間違えると、文全体の意味が変わります。まず [ ] で区切り、空いた所に先行詞を戻してから訳を書きます。下の小問では、長い文で読み違えやすい 5 つの形を練習します。前置詞と関係詞の組、離れた先行詞、間に入った he knew、what little、前の内容を受ける which です。その後の 5 題には、比べる文や、Not until で始まる、語順の動いた文も出てきます。難しければ、比較や、語順が動く文の単元の後に戻ってきてもかまいません。「会ったことのない前の住人」では、先行詞を戻しながら、だれがだれについて知るのかを読み取ります。",
+    ids: ["snow", "seed", "noon", "juunin", "fuyu"],
     bridge: [
       { type: "choice", q: "文全体の主語の中心と動詞の組はどれですか。 The path by which the villagers once carried salt over the mountains is now a road on which few drivers ever stop.", to: 3, opts: [
         { t: "path と is", ok: true, why: "The path [by which the villagers once carried salt over the mountains] is now a road [on which few drivers ever stop]. と区切ります。「かつて村人たちが塩を運んで山を越えた道は、今では、車を止める人もめったにいない道路だ」という文です。" },
