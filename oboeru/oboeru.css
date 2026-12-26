@@ -7,7 +7,7 @@
 
 /* 答え */
 .ob .mi-q { font-size: 26px; line-height: 1.7; overflow-wrap: anywhere; } .ob .vh { white-space: nowrap; } .ob-back { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 15.5px; }
-.ob .ob-back h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; font-size: 21px; line-height: 1.6; } .ob-back small { font-size: 14px; font-weight: 500; color: var(--sub); } .ob-back h3 .ob-m { color: var(--noki); }
+.ob .ob-back h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; font-size: 21px; line-height: 1.6; } .ob-back small { font-size: 14px; font-weight: 500; color: var(--sub); } .ob-back h3 .ob-m { color: var(--noki); } .ob-kotae h3 .ob-m { flex-basis: 100%; }
 .ob [lang="en"] { font-family: var(--en); } .ob-r { display: inline-block; margin-left: 14px; } .ob-foot .btn { min-width: 10em; }
 
 /* 語と意味の一覧 */
