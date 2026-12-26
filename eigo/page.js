@@ -63,7 +63,8 @@ const eigoPage = (() => {
     return h("div", { class: "eg-copy" }, h("button", { class: "btn", type: "button", onclick: copy }, "添削の依頼文をコピー"), msg, out, h("p", { class: "quiet" }, "AI に渡す文章です。返ってきた判定は、上の確認表に写せます。"));
   }
 
-  /* ── 題の一覧 ── */
+  /* ── 題の一覧。分野の決め方は、化学や国語と同じ ── */
+  const BUNYA = [["動詞と文の形", "bunkei jisei jodoushi tai juntai"], ["構文", "kankei hikaku katei setsuzoku goku"], ["語彙", "tango1 tango2"], ["読解", "yomi1 yomi2"]];
   function home(box) {
     document.title = "英語 下線部和訳の診断" + SITE;
     const s = load(), w = weak(s), at = p => Math.max(0, compared(s, p.id, s.self[p.id]?.r) ? s.self[p.id].t : 0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p.id) && !finished(s, p.id)), fresh = jun("eigo", P).find(p => !at(p)), any = P.some(at);
@@ -73,11 +74,11 @@ const eigoPage = (() => {
     box.append(h("h1", {}, "下線部和訳の診断"), h("p", { class: "lead" }, "京大の英語は、下線部を日本語に訳す問題が中心です。短い英文を骨組みから順に確かめ、訳がどこでずれるかを見つけます。"));
     if (!stored) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と訳は消えます。"));
     box.append(h("div", { class: "row" }, h("a", { class: "btn primary", href: "#eigo-" + next.id }, (going ? "続きから：" : !any ? "はじめの題：" : fresh ? "次の題：" : "もう一度解く：") + next.title)),
-      shindan("和訳", STEPS.map(([k, n]) => { let all = 0, ok = 0; for (const p of P) for (let r = 0; r <= run(s, p.id); r++) { const e = evs(s, p.id, k, r)[0]; if (e) { all++; if (e.ok) ok++; } } return [n, ok, all]; }), w.slice(0, 3).map(([c]) => link(c))) || "", h("section", { "aria-labelledby": "h-eg-list" }, h("h2", { id: "h-eg-list" }, `問題 ${P.length} 題`), h("div", { class: "list" }, P.map(p => {
+      shindan("和訳", STEPS.map(([k, n]) => { let all = 0, ok = 0; for (const p of P) for (let r = 0; r <= run(s, p.id); r++) { const e = evs(s, p.id, k, r)[0]; if (e) { all++; if (e.ok) ok++; } } return [n, ok, all]; }), w.slice(0, 3).map(([c]) => link(c))) || "", ichiran(`問題 ${P.length} 題`, bunya("eigo", P, BUNYA), p => {
         const r = run(s, p.id), rr = !begun(s, p.id) && r > 0 ? r - 1 : r;
-        return h("a", { class: "item", href: "#eigo-" + p.id }, h("span", { class: "no" }, String(p.no)), h("span", { class: "ti" }, p.title), h("span", { class: "me" }, `${p.topic}・${p.min} 分・${LV[p.lv]}`),
-          !begun(s, p.id, rr) ? compared(s, p.id, rr) && h("span", { class: "me eg-seen" }, "見比べた") : h("span", { class: "marks" }, STEPS.map(([k, n]) => { const d = done(s, p.id, k, rr), ok = d && clean(s, p.id, k, rr), t = n + (d ? (ok ? "：一度で正解" : "：つまずきあり") : "：まだ"); return h("span", { class: "mk " + (d ? (ok ? "ok" : "ng") : ""), title: t }, h("span", { "aria-hidden": "true" }, n[0]), h("span", { class: "vh" }, t + "。")); })));
-      }))),
+        return h("a", { class: "item", href: "#eigo-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, `${p.topic}・${p.min} 分・${LV[p.lv]}`),
+          !begun(s, p.id, rr) ? compared(s, p.id, rr) && h("span", { class: "mita eg-seen" }, "見比べた") : h("span", { class: "marks" }, STEPS.map(([k, n]) => { const d = done(s, p.id, k, rr), ok = d && clean(s, p.id, k, rr), t = n + (d ? (ok ? "：一度で正解" : "：つまずきあり") : "：まだ"); return h("span", { class: "mk " + (d ? (ok ? "ok" : "ng") : ""), title: t }, h("span", { "aria-hidden": "true" }, n[0]), h("span", { class: "vh" }, t + "。")); })));
+      }, next),
       h("section", { class: "about" }, h("h2", {}, "この問題について"), h("p", {}, "英文、設問、訳例はすべて自作で、過去問の英文は載せていません。答えが英文だけから 1 つに決まる所を設問にし、訳文の良し悪しは AI への添削の依頼文に回しています。目安の時間と難しさは、この問題集で決めたものです。")));
   }
 
@@ -101,7 +102,7 @@ const eigoPage = (() => {
     const reflect = () => { mirror.hidden = !area.value.trim(); mirror.replaceChildren(h("h3", {}, "自分の訳"), h("p", { class: "eg-mine" }, area.value.trim())); }; area.value = load().text[p.id] || "";
     const name = k => { const n = p[k].name || (k === "bone" ? "骨組み" : "訳のずれ"); return HEAD[n] || n; };
     box.append(back(h("span", {}, `${p.topic}・目安 ${p.min} 分・${LV[p.lv]}`)), say, h("div", { class: "work" },
-      h("div", { class: "left" }, h("article", { class: "sheet exam" }, h("header", {}, h("span", { class: "boxno" }, String(p.no)), h("h1", {}, p.title)), text, h("p", { class: "eg-gloss" }, p.gloss.map(([a, b]) => h("span", {}, en(a), " ", b))))), h("div", { class: "ky-main" }, h("section", { class: "stage eg-write" }, h("h2", {}, h("label", { for: "eg-ans" }, "自分の訳")), area, h("button", { class: "btn", type: "button", onclick: () => { peek.add(p.id); draw(); jumpTo($("#eg-model", stages)); } }, "訳例と見比べる")), stages)));
+      h("div", { class: "left" }, h("article", { class: "sheet exam" }, h("header", {}, h("h1", {}, p.title)), text, h("p", { class: "eg-gloss" }, p.gloss.map(([a, b]) => h("span", {}, en(a), " ", b))))), h("div", { class: "ky-main" }, h("section", { class: "stage eg-write" }, h("h2", {}, h("label", { for: "eg-ans" }, "自分の訳")), area, h("button", { class: "btn", type: "button", onclick: () => { peek.add(p.id); draw(); jumpTo($("#eg-model", stages)); } }, "訳例と見比べる")), stages)));
     reflect();
     const put = (k, e, t) => { add({ p: p.id, r: run(load(), p.id), s: k, ...e }); draw(k); say.textContent = t; };
     const answer = (k, i, ok, c) => put(k, { ok: ok ? 1 : 0, a: i, ...(!ok && c ? { c } : {}) }, said(ok));
@@ -215,35 +216,48 @@ ${Object.keys(C).filter(c => !C[c].ex.ja).map(c => c + "＝" + C[c].name).join("
   const flat = o => Object.entries(o).flatMap(([y, q]) => Object.entries(q).map(([n, t]) => [+y, n, t ? t.split(" ") : []]));
   const tally = (names, rows) => names.map(n => { const hit = rows.filter(r => r[2].includes(n)), late = hit.filter(r => r[0] >= 2015).length; return { n, hit, all: hit.length, old: hit.length - late, late }; });
   function places(hit) { const o = {}; for (const [y, n] of hit) (o[y] ||= []).push(n); return h("p", { class: "eg-where" }, Object.keys(o).sort((a, b) => b - a).map(y => h("span", {}, h("b", {}, y), " ", o[y].join("、")))); }
-  /* 名前を押すと説明の行が開く表 */
+  /* 名前を押すと説明の行が開く表。はじめは多い順に 8 行だけを出す */
+  const more = (rest, open, close) => { const b = h("button", { type: "button", class: "btn eg-rest", "aria-expanded": "false", onclick: () => { rest.hidden = !rest.hidden; b.setAttribute("aria-expanded", String(!rest.hidden)); b.textContent = rest.hidden ? open : close; } }, open); return h("div", { class: "row" }, b); };
   function board(id, cap, heads, rows) {
-    return h("table", { class: "ex-table eg-table eg-board" }, h("caption", {}, cap), h("thead", {}, h("tr", {}, heads.map(t => h("th", { scope: "col" }, t)))), h("tbody", {}, rows.flatMap(({ name, n, of, cells, more }, i) => {
+    const draw = ({ name, n, of, more }, i) => {
       const row = h("tr", { class: "eg-more", id: `${id}-${i}`, hidden: true }, h("td", { colspan: heads.length }, more)), flip = e => { row.hidden = !row.hidden; e.currentTarget.setAttribute("aria-expanded", String(!row.hidden)); };
-      return [h("tr", {}, h("th", { scope: "row" }, h("button", { type: "button", class: "eg-open", "aria-expanded": "false", "aria-controls": row.id, onclick: flip }, h("span", {}, name))), h("td", { class: "eg-bar" }, h("span", { class: "bar", "aria-hidden": "true" }, h("i", { style: "width:" + pct(n, of) })), h("span", { class: "eg-n" }, h("b", {}, String(n)), h("span", {}, pct(n, of)))), cells.map(t => h("td", {}, t))), row];
-    })));
+      return [h("tr", {}, h("th", { scope: "row" }, h("button", { type: "button", class: "eg-open", "aria-expanded": "false", "aria-controls": row.id, onclick: flip }, h("span", {}, name))), h("td", { class: "eg-bar" }, h("span", { class: "bar", "aria-hidden": "true" }, h("i", { style: "width:" + pct(n, of) })), h("span", { class: "eg-n" }, h("b", {}, String(n)), h("span", {}, pct(n, of))))), row];
+    }, R = rows.map(draw), rest = h("tbody", { hidden: true }, R.slice(8).flat());
+    return [h("p", { class: "quiet" }, cap), h("table", { class: "ex-table eg-table eg-board" }, h("thead", {}, h("tr", {}, heads.map(t => h("th", { scope: "col" }, t)))), h("tbody", {}, R.slice(0, 8).flat()), rest), more(rest, `残りの ${R.length - 8} 件も見る`, "多い順の 8 件だけにする")];
   }
+  /* 並べ方は、ほかの教科の出題傾向（keikou/page.js）と同じ：大きな数字、表、どう備えるか、数え方 */
   function keikou(box) {
-    document.title = "京大英語の出題傾向" + SITE;
+    document.title = "京大英語の出題傾向" + SITE; box.classList.add("eg-kk");
     const W = flat(K.wayaku), J = flat(K.waei), late = W.filter(r => r[0] >= 2015).length, old = W.length - late, ys = K.years.map(y => y[0]), lateY = ys.filter(y => y >= 2015).length, words = K.years.map(y => y[4]).sort((a, b) => a - b), n0 = v => v ? String(v) : h("span", { class: "eg-none" }, "0");
-    const m = tally(K.marks.map(x => x[0]), W), ty = tally(K.types.map(x => x[0]), J), rel = W.filter(r => r[2].some(t => t.includes("関係詞"))).length, grow = x => x.late / late - x.old / old;
+    const m = tally(K.marks.map(x => x[0]), W), ty = tally(K.types.map(x => x[0]), J), rel = W.filter(r => r[2].some(t => t.includes("関係詞"))).length, grow = x => x.late / late - x.old / old, of = (l, n) => l.find(x => x.n === n).all, jiyu = K.years.filter(y => y[3]).map(y => y[0]);
     const up = m.filter(x => x.all >= 10).sort((a, b) => grow(b) - grow(a)).slice(0, 2).map(x => `「${x.n}」（${pct(x.old, old)} から ${pct(x.late, late)}）`).join("と");
-    box.append(typeof keikouSwitch === "function" ? keikouSwitch("eigo") || "" : "", h("h1", {}, "京大英語の出題傾向"), h("p", { class: "lead" }, `京大の英語を ${ys.length} 年分（2004〜2019 年度と 2023〜2026 年度）数えました。2020〜2022 年度は資料がなく、入っていません。`),
-      h("section", { class: "eg-note", "aria-labelledby": "h-eg-how" }, h("h2", { id: "h-eg-how" }, "数え方と注意"), h("p", {}, K.how.care), h("ul", { class: "tasks" }, K.how.tag.map(t => h("li", {}, t)))),
+    const nen = h("table", { class: "ex-table eg-table eg-years", hidden: true }, h("caption", {}, "「説明」は日本語で説明する問い、「空所」は語を選んで入れる空所の数です。語数は画像から機械で数えた概数で、7% ほどの誤差があります。2006〜2012 年度には、一部の学部だけの聞き取りもありました。"), h("thead", {}, h("tr", {}, ["年度", "和訳", "説明", "空所", "和英", "語数", "自分で書く英語"].map(t => h("th", { scope: "col" }, t)))),
+      h("tbody", {}, K.years.map(([y, ex, bl, wr, wd, memo]) => h("tr", {}, h("th", { scope: "row" }, String(y)), [W.filter(r => r[0] === y).length, ex, bl, J.filter(r => r[0] === y).length].map(v => h("td", {}, n0(v))), h("td", {}, wd.toLocaleString()), h("td", { class: "eg-w" }, wr || h("span", { class: "eg-none" }, "なし"), memo && h("small", {}, memo))))));
+    const facts = [
+      [new Set(W.map(r => r[0])).size + " 年", ys.length + " 年", `下線部の和訳が出た年です。1 年の平均は、2014 年度までが ${(old / (ys.length - lateY)).toFixed(1)} 問、2015 年度からが ${(late / lateY).toFixed(1)} 問でした。`],
+      [of(m, "語義・比喩") + " 問", W.length + " 問", "やさしい単語の別の意味、熟語、比喩が、訳の成否を決める和訳の問いです。"],
+      [jiyu.length + " 年", ys.length + " 年", `自分で英語を書く問いが出た年です。${Math.min(...jiyu)} 年度からは、資料のある年すべてで出ています。`]];
+    const points = [
+      ["構文と語の意味を、両方で決める", `関係詞の 3 つの印を合わせると、${W.length} 問中 ${rel} 問（${pct(rel, W.length)}）に出ています。骨組みを取ったあと、やさしい単語ほど文脈で意味を選び直します。`, [["#eigo", "二次の和訳"], ["#m-eigo-kankei", "関係詞"], ["#m-eigo-tango2", "語のつながりと言いかえ"]]],
+      ["「それ」の中身を言ってから訳す", `代名詞や this、such の中身を決めないと訳せない問いが ${of(m, "指示内容")} 問あります。前の文に戻って、指す内容を日本語で言います。`, [["#eigo-c-refer", C.refer.name]]],
+      ["日本語を言いかえてから英語にする", `和文英訳 ${J.length} 題のうち、慣用句や比喩は ${of(ty, "慣用句・比喩")} 題、主語のない文は ${of(ty, "主語なし")} 題に出ました。だれが何をするのかを決めてから書きます。`, [["#eigo-kaku", "二次の英作文"], ["#m-eigo-kaku1", "1 文を書く"]]],
+      ["自分の考えを短い英語で書く", "独立した作文のほか、会話文や長文の中で書く年もあります。80〜100 語で、意見と理由をそろえる練習をします。", [["#m-eigo-kaku2", "段落を書く"]]]];
+    box.append(typeof keikouSwitch === "function" ? keikouSwitch("eigo") || "" : "", ph("h1", `京大英語、|${ys.length} 年で|何が出たか`), h("p", { class: "lead" }, "2004〜2019 年度と 2023〜2026 年度の英語を読んで数えました。2020〜2022 年度は資料がなく、入っていません。"),
+      h("ul", { class: "kk-facts" }, facts.map(([a, b, t]) => h("li", {}, h("b", {}, a, h("small", {}, " ／ " + b)), h("p", {}, t)))),
       h("section", { "aria-labelledby": "h-eg-m" }, h("h2", { id: "h-eg-m" }, "下線部和訳に出る構文"),
-        h("ul", { class: "tasks" }, h("li", {}, `関係詞の 3 つの印を合わせると、${W.length} 問中 ${rel} 問（${pct(rel, W.length)}）に出ています。`), h("li", {}, `2014 年度までより割合が大きく増えたのは、${up}です。${K.how.few}`)),
-        board("eg-m", `数は、和訳の設問 ${W.length} 問のうち印が付いた問の数です。棒の右端が 100% です。名前を押すと、説明と出た設問が開きます。`, ["構文", "数と割合", "〜2014", "2015〜"], m.map((x, i) => {
-          const [, def, cs] = K.marks[i], ps = P.filter(p => p.syn.includes(x.n));
-          return { name: x.n, n: x.all, of: W.length, cells: [pct(x.old, old), pct(x.late, late)], more: [h("p", {}, def + "。"), cs.length > 0 && h("p", {}, "崩れる原因：", h("span", { class: "chips" }, cs.map(link))), ps.length > 0 && h("p", {}, "練習できる題：", h("span", { class: "chips" }, ps.map(p => h("a", { href: "#eigo-" + p.id }, p.title)))), h("p", { class: "quiet" }, "出た設問（年度と、大問・小問の番号）"), places(x.hit)] };
-        }))),
-      h("section", { "aria-labelledby": "h-eg-j" }, h("h2", { id: "h-eg-j" }, "和文英訳で、そのまま訳せない日本語"), h("p", { class: "eg-lead" }, `和文英訳 ${J.length} 題を、同じやり方で型に分けました。英語にする前に、日本語を言いかえる必要がある所です。例は自作です。`),
-        board("eg-j", `数は、${J.length} 題のうちその型が出た題の数です。名前を押すと、書き方と例が開きます。`, ["型", "数と割合"], ty.map((x, i) => {
+        board("eg-m", `数は、和訳の設問 ${W.length} 問のうち、印が付いた問の数です。名前を押すと、説明と出た設問が開きます。`, ["構文", "数と割合"], m.map((x, i) => {
+          const [, def, cs] = K.marks[i], ps = jun("eigo", P).filter(p => p.syn.includes(x.n)).slice(0, 6);
+          return { name: x.n, n: x.all, of: W.length, more: [h("p", {}, def + "。"), h("p", {}, `2014 年度まで ${pct(x.old, old)}、2015 年度から ${pct(x.late, late)}。`), cs.length > 0 && h("p", {}, "崩れる原因：", h("span", { class: "chips" }, cs.map(link))), ps.length > 0 && h("p", {}, "練習する題：", h("span", { class: "chips" }, ps.map(p => h("a", { href: "#eigo-" + p.id }, p.title)))), h("p", { class: "quiet" }, "出た設問（年度と、大問・小問の番号）"), places(x.hit)] };
+        })), h("p", { class: "eg-up" }, `2014 年度までより割合が大きく増えたのは、${up}です。${K.how.few}`)),
+      h("section", { "aria-labelledby": "h-eg-j" }, h("h2", { id: "h-eg-j" }, "和文英訳で、そのまま訳せない日本語"),
+        board("eg-j", `数は、和文英訳 ${J.length} 題のうち、その型が出た題の数です。名前を押すと、書き方と自作の例が開きます。`, ["型", "数と割合"], ty.map((x, i) => {
           const [, how, ja, e] = K.types[i];
-          return { name: x.n, n: x.all, of: J.length, cells: [], more: [h("p", {}, how + "。"), h("div", { class: "eg-pair" }, h("p", {}, h("small", {}, "例"), " ", ja), h("p", {}, h("small", {}, "書き方の例"), " ", en(e))), h("p", { class: "quiet" }, "出た題（年度と大問）"), places(x.hit)] };
+          return { name: x.n, n: x.all, of: J.length, more: [h("p", {}, how + "。"), h("div", { class: "eg-pair" }, h("p", {}, h("small", {}, "例"), " ", ja), h("p", {}, h("small", {}, "書き方の例"), " ", en(e))), h("p", { class: "quiet" }, "出た題（年度と大問）"), places(x.hit)] };
         }))),
       h("section", { "aria-labelledby": "h-eg-y" }, h("h2", { id: "h-eg-y" }, "年度別の形式"),
-        h("ul", { class: "tasks" }, h("li", {}, `和訳は、2014 年度までが 1 年平均 ${(old / (ys.length - lateY)).toFixed(1)} 問、2015 年度からが ${(late / lateY).toFixed(1)} 問です。`), h("li", {}, "2016 年度から和文英訳が 1 題に減りました。資料のある年はどれも、自分で英語を書く問題が出ています。"), h("li", {}, `長文の語数の合計は、少ない年で約 ${words[0].toLocaleString()} 語、多い年で約 ${words.at(-1).toLocaleString()} 語です。`)),
-        h("table", { class: "ex-table eg-table eg-years" }, h("caption", {}, "「説明」は日本語で説明する問い、「空所」は語を選んで入れる空所の数です。語数は画像から機械で数えた概数で、7% ほどの誤差があります。2006〜2012 年度には、一部の学部だけの聞き取りもありました。"), h("thead", {}, h("tr", {}, ["年度", "和訳", "説明", "空所", "和英", "語数", "自分で書く英語"].map(t => h("th", { scope: "col" }, t)))),
-          h("tbody", {}, K.years.map(([y, ex, bl, wr, wd, memo]) => h("tr", {}, h("th", { scope: "row" }, String(y)), [W.filter(r => r[0] === y).length, ex, bl, J.filter(r => r[0] === y).length].map(v => h("td", {}, n0(v))), h("td", {}, wd.toLocaleString()), h("td", { class: "eg-w" }, wr || h("span", { class: "eg-none" }, "なし"), memo && h("small", {}, memo))))))));
+        h("p", {}, `2016 年度から、和文英訳は 1 題に減りました。長文の語数の合計は、少ない年で約 ${words[0].toLocaleString()} 語、多い年で約 ${words.at(-1).toLocaleString()} 語です。`), more(nen, "年度ごとの数を見る", "年度ごとの数を閉じる"), nen),
+      h("section", { "aria-labelledby": "h-eg-p" }, h("h2", { id: "h-eg-p" }, "どう備えるか"), h("ol", { class: "kk-points" }, points.map(([t, d, ls]) => h("li", {}, h("h3", {}, t), h("p", {}, d), h("p", { class: "kk-links" }, ls.map(([a, s]) => h("a", { href: a }, s))))))),
+      h("section", { class: "kk-about" }, h("h2", {}, "数え方"), h("p", {}, K.how.tag.join("")), h("p", {}, K.how.care + " 大学の発表ではなく、この問題集で数えた結果です。来年度の出題を約束するものではありません。")));
   }
 
   /* 「書く」の画面（kaku.js）に貸す部品。kaku.js を読んでいないときは、タブも出さない */

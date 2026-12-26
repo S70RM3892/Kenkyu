@@ -24,7 +24,7 @@ EIGO.yomu = (() => {
     box.append(h("div", { class: "row" }, h("a", { class: "btn primary", href: "#eigo-" + next.id }, (going ? "続きから：" : !any ? "はじめの題：" : fresh ? "次の題：" : "もう一度解く：") + next.title)),
       h("section", { "aria-labelledby": "h-eg-yomu" }, h("h2", { id: "h-eg-yomu" }, `問題 ${P.length} 題`), h("div", { class: "list" }, P.map(p => {
         const r0 = run(s, p.id), r = !begun(s, p) && r0 > 0 ? r0 - 1 : r0, mk = (name, short, d, ok) => { const t = name + (d ? (ok ? "：そろった" : "：つまずきあり") : "：まだ"); return h("span", { class: "mk " + (d ? (ok ? "ok" : "ng") : ""), title: t }, h("span", { "aria-hidden": "true" }, short), h("span", { class: "vh" }, t + "。")); };
-        return h("a", { class: "item", href: "#eigo-" + p.id }, h("span", { class: "no" }, String(p.no)), h("span", { class: "ti" }, p.title), h("span", { class: "me" }, `${p.topic}・${p.min} 分・${LV[p.lv]}`),
+        return h("a", { class: "item", href: "#eigo-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, `${p.topic}・${p.min} 分・${LV[p.lv]}`),
           begun(s, p, r) && h("span", { class: "marks" }, mk("空所", "空", blanksDone(s, p, r), blanksClean(s, p, r)), p.qs.map(q => mk(`(${q.k}) ${NAME[q.kind]}`, q.k, full(s, p, q, r), good(s, p, q, r)))));
       }))),
       h("section", { class: "about" }, h("h2", {}, "この問題について"), h("p", {}, "英文、設問、解答例はすべて自作で、過去問の文章は載せていません。文章に出てくる歴史や実験の話は、資料で確かめたものです。目安の時間、字数、難しさは、この問題集で決めたものです。")));
@@ -43,7 +43,7 @@ EIGO.yomu = (() => {
       return [x];
     }).flat()))); };
     box.append(back(h("a", { href: "#eigo-yomu" }, "長文"), h("span", {}, `${p.topic}・目安 ${p.min} 分・${LV[p.lv]}`)), say, h("div", { class: "work" },
-      h("div", { class: "left" }, h("article", { class: "sheet exam" }, h("header", {}, h("span", { class: "boxno" }, String(p.no)), h("h1", {}, p.title)), h("p", { class: "quiet" }, "本文の ( ア ) や (A) を押すと、その設問へ移ります。"), text, h("p", { class: "eg-gloss" }, p.gloss.map(([a, b]) => h("span", {}, en(a), " ", b))))), stages));
+      h("div", { class: "left" }, h("article", { class: "sheet exam" }, h("header", {}, h("h1", {}, p.title)), h("p", { class: "quiet" }, "本文の ( ア ) や (A) を押すと、その設問へ移ります。"), text, h("p", { class: "eg-gloss" }, p.gloss.map(([a, b]) => h("span", {}, en(a), " ", b))))), stages));
 
     const head = (n, name, ax, end) => h("header", {}, h("span", { class: "sn" }, String(n)), h("h2", {}, name), h("span", { class: "ax" }, ax), end);
     function draw(focus) {

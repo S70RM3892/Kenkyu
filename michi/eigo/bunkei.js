@@ -275,7 +275,7 @@ MICHI.add({
       lead: [
         "Your group is going to give a short presentation about small stores. You are reading an article from a town magazine.",
         "**One Nail, Please**",
-        "The big home center outside Easton sells nails in boxes of one hundred. On Station Street, there is a small store with a different idea. Mr. Bell sells his nails one by one, for two cents each. A woman with a loose chair leg needs only one screw, and Mr. Bell finds her the right one in a minute.",
+        "The big home center outside Easton sells nails in boxes of one hundred. On Station Street, there is a small store with a different idea. Mr. Bell sells his nails one by one, for two cents each. A customer with a loose chair leg needs only one small screw, and Mr. Bell finds her the right one in a minute.",
         "The drawers along the back wall of the store hold about four thousand kinds of nails, screws, and other small parts. There are no labels on them. “My father left me the store,” Mr. Bell says, “but he didn't leave me a list.” The location of every part is in Mr. Bell's head.",
         "Customers often bring him broken things from home. He never calls a question silly. Last week, a girl with a small metal ring in her hand walked in and asked, “What is this?” It was a part of her grandmother's lamp. Mr. Bell drew her a picture of the lamp and showed her the place for the ring. She went home and fixed the lamp herself. The store made no money from her visit.",
         "Why do people still come to this store? I asked sixty customers for their main reason. Their answers are in the table. The low prices of the big store do not worry Mr. Bell. “A box of nails never asks you about your chair,” he says. Good advice is the best thing in his store, and you will not find it on any shelf." ],
@@ -307,7 +307,7 @@ MICHI.add({
 
   niji: {
     note: "共テの形では、内容に合う選択肢を選びます。二次の和訳では、訳を自分で書きます。主語と動詞を取り違えると、残りの単語が合っていても文全体の訳がずれます。主語の後ろに長い説明が付いたり、コンマではさんだ説明が割り込んだりする文が多いので、先に骨組みを取り出します。和文英訳では、日本文に書かれていない主語を立ててから、動詞の後ろの並べ方を決めます。",
-    ids: ["seaside", "amy", "toby", "k-shinbun"],
+    ids: ["beans", "seaside", "amy", "toby", "k-shinbun"],
     bridge: [
       { type: "choice", q: "主語の中心と動詞の組はどれですか。 The first light of the morning on the walls of the old castle draws painters from all over the country.", to: 3, opts: [
         { t: "light と draws", ok: true, why: "The first light (of the morning) (on the walls) (of the old castle) draws painters (from all over the country) と区切ります。draw は「引き寄せる」です。「古い城の壁に当たる朝一番の光にひかれて、国中から画家が集まってくる」という文です。" },

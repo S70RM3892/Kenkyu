@@ -278,7 +278,7 @@ const kyokaPage = (() => {
 
     /* ── 題の一覧。題が最後に出てくる単元で、分野を決める ── */
     const BUNYA = { kagaku: [["物質と状態", "kousei ketsugou mol joutai youeki"], ["反応と平衡", "sanenki sankakangen netsu heikou denri denchi"], ["無機物質", "hikinzoku kinzoku"], ["有機化合物", "yuuki1 yuuki2 kouzou"], ["高分子化合物", "tou amino gousei"]], kokugo: [["現代文", "gendai1 gendai2 gendai3 hyougen"], ["古文", "jodoushi joshi keigo kobun ronjiru waka"]] }[S.id] || [];
-    const wake = () => { const nokori = new Set(jun(S.id, P)), out = [...BUNYA].reverse().map(([t, us]) => { const ids = us.split(" ").flatMap(u => MI.find(m => m.sub === S.id && m.id === u)?.niji?.ids || []), l = [...nokori].filter(p => ids.includes(p.id)); l.forEach(p => nokori.delete(p)); return [t, l]; }).reverse(); if (nokori.size) out.push([BUNYA.length ? "そのほか" : "問題", [...nokori]]); return out.filter(x => x[1].length); };
+    const wake = () => bunya(S.id, jun(S.id, P), BUNYA);
     function home(main, box) {
       document.title = S.name + "の診断" + SITE;
       const s = load(), w = weak(s), at = p => Math.max(0, compared(s, p, obj(s.self[p.id]).r) ? s.self[p.id].t : 0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p) && !finished(s, p)), fresh = jun(S.id, P).find(p => !at(p)), any = P.some(at), next = going || fresh || [...P].sort((a, b) => at(a) - at(b))[0];
@@ -289,7 +289,7 @@ const kyokaPage = (() => {
           const r = run(s, p.id), rr = !begun(s, p) && r > 0 ? r - 1 : r;
           return h("a", { class: "item", href: `${root}-${p.id}` }, tx("span", "ti", p.title), h("span", { class: "me" }, `${plain(p.topic).replace(t + "・", "")}・${p.min} 分・${LV[p.lv] || ""}`),
             !begun(s, p, rr) ? compared(s, p, rr) && h("span", { class: "mita" }, "見比べた") : h("span", { class: "marks" }, p.stages.map((g, i) => { const k = "s" + i, d = done(s, p.id, k, rr), ok = d && clean(s, p.id, k, rr), n = S.axes[g.ax] || "段", t = n + (d ? (ok ? "：一度で正解" : "：つまずきあり") : "：まだ"); return h("span", { class: "mk " + (d ? (ok ? "ok" : "ng") : ""), title: t }, h("span", { "aria-hidden": "true" }, n[0]), h("span", { class: "vh" }, t + "。")); })));
-        }),
+        }, next),
         h("section", { class: "about" }, h("h2", {}, "この問題について"), h("p", {}, "設問、答案、解説は自作です。" + (P.some(p => p.text) ? "引用した本文の出典は、本文の終わりに書いてあります。" : "") + "目安の時間と難しさは、この問題集で決めたものです。模範答案は書き方の一例で、言い方が違っても、必要な要素がそろっていれば正しい答案です。")));
     }
 

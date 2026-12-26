@@ -18,7 +18,7 @@ EIGO.wayaku.push(
       { en: "treat", ok: 1, why: "すぐ前の treat your neighbor と同じ形のくり返しなので、treat が省かれています。戻すと as you would treat a shop（店を扱うときのように）です。your neighbor と a shop が、どちらも treat の目的語として並びます。" },
       { en: "be", c: "ellip", why: "「あなたが店であるかのように」となり、店の側に立つのがあなたになってしまいます。as の後ろで省かれるのは、前に出た動詞のくり返しです。" },
       { en: "give back", c: "attach", why: "give back は、前置きのまとまりの中の動詞です。主節の treat のほうが近く、「店を返す」では意味も通りません。" },
-      { en: "borrow from", c: "natural", why: "店では、借りるのではなく、お金を払って買います。後ろの the bread is paid for（パンの代金が払われる）とも合いません。" } ] },
+      { en: "borrow from", c: "ellip", why: "店では、借りるのではなく、お金を払って買います。後ろの the bread is paid for（パンの代金が払われる）とも合いません。" } ] },
     mean: { name: "語義", q: "it is only as long as から下線部の終わりまでは、結局、何を言っていますか。", opts: [
       { t: "少しでも借りが残っている間だけ、貸した人にも借りた人にも、相手の家をたずねるわけがある", ok: 1, why: "It is only … that 〜 は「…だけ、〜」と、間の語句を目立たせる形です。as long as は「〜の間は」、either of you は「二人のどちらにも」です。きっちり返してしまうと、たがいをたずねるわけがなくなる、ということです。" },
       { t: "少しでも借りが残っている間は、借りた人のほうだけに、相手の家をたずねるわけがある", c: "word", why: "either of you は「二人のうちのどちらでも」です。one of you（一方）が借りていれば、貸した側にも、たずねるわけができます。" },

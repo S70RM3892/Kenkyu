@@ -41,7 +41,7 @@ EIGO.kaku = (() => {
     box.append(h("div", { class: "row" }, h("a", { class: "btn primary", href: "#eigo-" + next.id }, (going ? "続きから：" : !any ? "はじめの題：" : fresh ? "次の題：" : "もう一度解く：") + next.title)),
       ...Object.entries(KIND).map(([kind, K]) => h("section", { "aria-labelledby": "h-eg-" + kind }, h("h2", { id: "h-eg-" + kind }, `${K.name} ${P.filter(p => p.kind === kind).length} 題`), h("div", { class: "list" }, P.filter(p => p.kind === kind).map(p => {
         const r = last(s, p), v = marks(s, p, r);
-        return h("a", { class: "item", href: "#eigo-" + p.id }, h("span", { class: "no" }, String(p.no)), h("span", { class: "ti" }, p.title), h("span", { class: "me" }, `${p.topic === K.name ? "" : p.topic + "・"}${p.min} 分・${LV[p.lv]}`),
+        return h("a", { class: "item", href: "#eigo-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, `${p.topic === K.name ? "" : p.topic + "・"}${p.min} 分・${LV[p.lv]}`),
           begun(s, p, r) && h("span", { class: "marks" }, K.steps.map(([k, name]) => { const self = k === "self", d = self ? marked(s, p, r) : doneS(s, p, k, r), ok = d && (self ? p.parts.every(x => v[x[2]] === 0) : cleanS(s, p, k, r)), t = name + (d ? (ok ? (self ? "：すべてそろった" : "：一度で正解") : "：つまずきあり") : "：まだ"); return h("span", { class: "mk " + (d ? (ok ? "ok" : "ng") : ""), title: t }, h("span", { "aria-hidden": "true" }, name[0]), h("span", { class: "vh" }, t + "。")); })));
       })))),
       w.length ? h("section", { "aria-labelledby": "h-eg-why" }, h("h2", { id: "h-eg-why" }, "減点につながる所"), h("ul", { class: "weak eg-weak" }, w.map(([k, x]) => h("li", {}, h("p", {}, h("b", {}, TYPE[k][0]), h("small", {}, `${x} 回`)), h("span", {}, TYPE[k][1])))),
@@ -59,7 +59,7 @@ EIGO.kaku = (() => {
     const reflect = () => { next.textContent = empty() ? "書かずに次へ進む" : "次へ進む"; mirror.replaceChildren(...(empty() ? [h("p", { class: "quiet" }, "自分の英文の欄は空です。紙に書いた人は、紙の英文を見ながら印を付けてください。")] : F.flatMap(f => [F.length > 1 && h("small", {}, f[1]), h("p", { class: "eg-line" }, en(text(f).trim() || "—"))].filter(Boolean)))); };
     const next = h("button", { class: "link", type: "button", onclick: () => { go.add(p.id); draw(G[2][0]); } });
     box.append(back(h("a", { href: "#eigo-kaku" }, "書く"), h("span", {}, `${p.topic}・目安 ${p.min} 分・${LV[p.lv]}`)), say, h("div", { class: "work" },
-      h("div", { class: "left" }, h("article", { class: "sheet exam" }, h("header", {}, h("span", { class: "boxno" }, String(p.no)), h("h1", {}, p.title)), sheet(p))), stages));
+      h("div", { class: "left" }, h("article", { class: "sheet exam" }, h("header", {}, h("h1", {}, p.title)), sheet(p))), stages));
     const write = writer(p, F, reflect, () => { peek.add(p.id); draw(); jumpTo($("#eg-self h2", stages)); });
     const put = (k, x, e, t) => { add({ p: p.id, r: run(load(), p.id), s: x, ...e }); draw(k); say.textContent = t; };
     const answer = (k, x, i, o, ok) => put(k, x, { ok: ok ? 1 : 0, a: i, ...(!ok && o.c ? { c: o.c } : {}), ...(!ok && o.k ? { k: o.k } : {}) }, said(ok));

@@ -391,7 +391,7 @@ MICHI.add({
 
   niji: {
     note: "共テの形では、時制から出来事の順番や今の様子を読み取ります。二次の和訳では、have や had が示す「今まで」「その時まで」を日本語に出します。和文英訳では、日本語の「た」や「ている」が 1 つの形に決まらないので、いつのことか、どの時から見ているかを決めてから書きます。和訳でも、had を見たら、どの時から前を見ているかを決めてから書きます。",
-    ids: ["k-ame", "kido", "k-subako", "k-kabe"],
+    ids: ["k-ame", "coffee", "kido", "k-subako", "k-kabe"],
     bridge: [
       { type: "choice", q: "英文の内容を正しく表した訳はどれですか。have や had が示す時に注意します。 The village had been empty for thirty years when a road finally reached it.", to: 7, opts: [
         { t: "ようやく道が通じたとき、村に人がいなくなってから、すでに 30 年がたっていた。", ok: true, why: "見る時は、道が通じた過去の時です。had been empty for thirty years は、その時までの 30 年を表します。「30 年間無人だった」を「人がいなくなってから 30 年がたっていた」と開いています。" },

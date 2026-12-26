@@ -74,7 +74,7 @@ EIGO.jiyu.push(
 
   { id: "k-hako", title: "箱の中の店番", topic: "場面に合わせて説明する", lv: 2, min: 20,
     task: "次の問いに、80〜100 語の英語で答えましょう。相手に英語は通じ、今のお金も渡してあるものとします。machine と button の 2 語は使わず、ほかの言葉で言いかえること。",
-    ask: "Imagine that a person from Japan 300 years ago has come to our time. This person sees a vending machine in front of a station and asks you, “What is this big box? I can see bottles behind the glass, but nobody is here to sell them. How can I buy one?” Write your answer to this person. Explain what the box is for, how to buy a drink step by step, and one way in which the box is more convenient than a shop with a shopkeeper.",
+    ask: "Imagine that a person from the Japan of 300 years ago has come to our time. This person sees a vending machine in front of a station and asks you, “What is this big box? I can see bottles behind the glass, but nobody is here to sell them. How can I buy one?” Write your answer to this person. Explain what the box is for, how to buy a drink step by step, and one way in which the box is more convenient than a shop with a shopkeeper.",
     fields: [["", "自分の答案", 80, 100]],
     suji: [
       { q: "書き出しに置く説明として、この人に「何をする物か」が伝わるのはどれですか。", opts: [

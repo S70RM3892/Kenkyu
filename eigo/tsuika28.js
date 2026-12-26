@@ -52,8 +52,8 @@ EIGO.wayaku.push(
     link: { name: "省略", q: "find out の後ろに、省かれた語を補うとどうなりますか。", opts: [
       { en: "find out whose the red glove was", ok: 1, why: "find out は「（知らなかったことを）知る」です。同じ文の did not know の後ろに whose it was があり、その中身がここにも当てはまります。" },
       { en: "find out who the man was", c: "refer", why: "the man は、手袋を拾った本人です。he が自分のことを調べる話になってしまいます。" },
-      { en: "find out why the post was empty", c: "attach", why: "前の文の an empty post と結んだ読みです。省かれた語は、同じ文の did not know と並ぶ所からさがします。" },
-      { en: "find out if the glove could be seen", c: "attach", why: "後ろの文の make sure と結んだ読みです。セミコロンの前で話が切れていて、この時にはまだ出ていない内容です。" } ] },
+      { en: "find out why the post was empty", c: "ellip", why: "前の文の an empty post と結んだ読みです。省かれた語は、同じ文の did not know と並ぶ所からさがします。" },
+      { en: "find out if the glove could be seen", c: "ellip", why: "後ろの文の make sure と結んだ読みです。セミコロンの前で話が切れていて、この時にはまだ出ていない内容です。" } ] },
     mean: { name: "語義", q: "late as he was は、ここではどういうことですか。", opts: [
       { t: "電車に遅れそうだったのに", ok: 1, why: "he was の「どんなだ」が空いていて、そこに先頭の late が戻ります。形容詞が前に出た as は、ふつう「〜だけれども」です。急いでいた人が、わざわざ後ろへ下がったという流れにも合います。" },
       { t: "電車に遅れそうだったので", c: "word", why: "As he was late なら、こう読めます。ここは late が as の前に出ています。それに、急いでいることは、後ろへ下がる理由になりません。" },

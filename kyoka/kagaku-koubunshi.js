@@ -99,11 +99,11 @@ KYOKA.more("kagaku", {
         { type: "num", ax: "calc", name: "(2) K₁ の値", q: R`(2) $K_1$ は何 mol/L か。有効数字 2 けたで答える。`, ans: 5.0e-3, tol: .01, sig: 2, unit: "mol/L", c: "keta", traps: [
           [3.0e-3, R`$[\mathrm{H^+}]=1.0\times10^{-2}$ mol/L では、すべてが $\mathrm{A^+}$ だとして、$L$ を 40.0 mm としています。まだ $\mathrm{A^{\pm}}$ が残っているかもしれないので、$L$ も未知数にして、2 つの結果から求めます。`, "kinji"],
           [2.0e-2, R`$\mathrm{A^+}$ と $\mathrm{A^{\pm}}$ の比を逆にしています。$K_1=[\mathrm{H^+}]\times\dfrac{[\mathrm{A^{\pm}}]}{[\mathrm{A^+}]}$ です。`, "hyou"],
-          [3.2e-3, R`表の 1 行目と 2 行目のまん中の pH 2.5 で、$\mathrm{A^+}$ と $\mathrm{A^{\pm}}$ が同じ量になるとしています。同じ量になるのは、距離が $L$ の半分のときです。まず $L$ を求めます。`, "kinji"] ],
+          [3.2e-3, R`表の 1 行目と 2 行目のまん中の pH 2.5 で、$\mathrm{A^+}$ と $\mathrm{A^{\pm}}$ が同じ量になるとしています。同じ量になるのは、距離が $L$ の半分のときです。まず $L$ を求めます。`, "hyou"] ],
           after: R`$40.0=\dfrac{1.0\times10^{-2}L}{1.0\times10^{-2}+K_1}$ と $10.0=\dfrac{1.0\times10^{-3}L}{1.0\times10^{-3}+K_1}$ を連立します。$L$ を消すと $40.0\left(1+\dfrac{K_1}{1.0\times10^{-2}}\right)=10.0\left(1+\dfrac{K_1}{1.0\times10^{-3}}\right)$ で、$K_1=5.0\times10^{-3}$ mol/L、$L=60$ mm です。` },
         { type: "num", ax: "calc", name: "(3) K₂ の値", q: R`(3) $K_2$ は何 mol/L か。有効数字 2 けたで答える。`, ans: 2.0e-10, tol: .01, sig: 2, unit: "mol/L", c: "keta", traps: [
           [1.25e-11, R`(1) の式を、そのまま使っています。塩基性の側で電荷をもつのは $\mathrm{A^-}$ なので、$\mathrm{A^-}$ の割合を $K_2$ と $[\mathrm{H^+}]$ で表し直します。`, "hyou"],
-          [5.0e-11, R`$[\mathrm{H^+}]$ の値をそのまま答えています。$K_2=[\mathrm{H^+}]$ となるのは、$\mathrm{A^{\pm}}$ と $\mathrm{A^-}$ が同じ量のときで、動く距離は 30 mm です。`, "kinji"],
+          [5.0e-11, R`$[\mathrm{H^+}]$ の値をそのまま答えています。$K_2=[\mathrm{H^+}]$ となるのは、$\mathrm{A^{\pm}}$ と $\mathrm{A^-}$ が同じ量のときで、動く距離は 30 mm です。`, "hyou"],
           [4.0e-11, R`$\mathrm{A^-}$ の割合 0.80 に $[\mathrm{H^+}]$ をかけています。かけるのは、$\mathrm{A^{\pm}}$ に対する $\mathrm{A^-}$ の比です。`, "noudo"] ],
           after: R`$\mathrm{A^-}$ の割合は $48.0\div60=0.80$ なので、$[\mathrm{A^-}]:[\mathrm{A^{\pm}}]=0.80:0.20$ です。$K_2=5.0\times10^{-11}\times\dfrac{0.80}{0.20}=2.0\times10^{-10}$ mol/L になります。` },
         { type: "choice", ax: "logic", name: "(4) 動かない理由", q: R`(4) ある $[\mathrm{H^+}]$ のとき、A は動かない。その理由は？`, opts: [

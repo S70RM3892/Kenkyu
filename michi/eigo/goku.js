@@ -329,7 +329,7 @@ MICHI.add({
         "**The Blue Boat**",
         "Every August I visit my grandmother on a small island. Behind her house is an old shed where she keeps her tools, and among the tools lies a little blue boat. “It belongs to Teo,” she told me on my first evening there, “a man who can't swim.” She said nothing more.",
         "Not until the storm came did I hear the rest. On the third night, so loud was the sea that neither of us could sleep. Grandma made tea and began to talk.",
-        "Forty years before, Teo, the baker's son, had spent a whole winter building that boat. He was fifteen. Seldom did he go near the water, and the other boys laughed at him. Then, one evening in May, my grandfather went fishing alone and did not come back. There was a festival on the next island, and every other boat was there. Only Teo's was left, and he pushed it into the sea. Just before dark, he found my grandfather near some rocks, unable to start his engine. He tied the two boats together and turned for home.",
+        "Fifty years before, Teo, the baker's son, had spent a whole winter building that boat. He was fifteen. Seldom did he go near the water, and the other boys laughed at him. Then, one evening in May, my grandfather went fishing alone and did not come back. There was a festival on the next island, and every other boat was there. Only Teo's was left, and he pushed it into the sea. Just before dark, he found my grandfather near some rocks, unable to start his engine. He tied the two boats together and turned for home.",
         "“So Teo saved Grandpa,” I said. “That's what the newspaper wrote,” said Grandma. “But halfway home, a big wave hit them, and one of the two fell into the sea. It was your grandfather who jumped in, and it was Teo that he pulled out.”",
         "In the morning the wind was gone, and at the gate stood an old man with a can of blue paint. Teo comes every summer, paints the boat, has a cup of tea, and goes home. Never since that night has he taken it out to sea. I asked him, “Did you save my grandfather, or did he save you?”",
         "Teo laughed. “Your grandfather asked me the same thing every year,” he said. “As long as we couldn't agree, we had to meet again.”" ],
@@ -338,7 +338,7 @@ MICHI.add({
           { t: "On the third night of the visit", ok: true, why: "Not until the storm came did I hear the rest. は、I did not hear the rest until the storm came. に戻ります。海が荒れた 3 日目の夜に、はじめて残りの話を聞きました。" },
           { t: "On the first evening of the visit", why: "最初の晩に聞いたのは、舟の持ち主が泳げない人だということだけです。She said nothing more. とあります。" },
           { t: "On the morning after the storm", why: "嵐の次の朝は、Teo に会ったときです。5 月の晩の話は、その前の夜に祖母から聞いています。" },
-          { t: "On the day the newspaper came out", why: "新聞が書いたのは、40 年前の出来事のころです。書き手が新聞を読んだとは書かれていません。" } ] },
+          { t: "On the day the newspaper came out", why: "新聞が書いたのは、50 年前の出来事のころです。書き手が新聞を読んだとは書かれていません。" } ] },
         { type: "choice", q: "Choose four of the five events and put them in the order they happened.\n① Someone fell into the sea.\n② The grandfather's engine stopped working.\n③ Teo built a boat.\n④ Teo went out to sea to go fishing.\n⑤ Two boats were tied together.", to: 2, opts: [
           { t: "③ → ② → ⑤ → ①", ok: true, why: "冬に舟を作り、5 月に祖父のエンジンが動かなくなり、見つけた Teo が 2 そうをつなぎ、帰る途中で 1 人が海に落ちました。" },
           { t: "② → ③ → ⑤ → ①", why: "舟ができたのは、祖父が帰らなかった 5 月の晩より前です。had spent a whole winter とあります。" },

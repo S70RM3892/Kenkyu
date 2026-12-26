@@ -65,7 +65,7 @@ const butsuriPage = (() => {
       h("div", { class: "row" }, h("a", { class: "btn primary", href: "#butsuri-" + next.id }, (going ? "続きから：" : !any ? "はじめの題：" : fresh ? "次の題：" : "もう一度解く：") + next.title)), subMenu("butsuri"));
     if (!stored) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と答案は消えます。"));
     const ax = Object.entries(AX).map(([a, [n]]) => { let all = 0, ok = 0; for (const p of P) for (const k of stagesOf(p)) if (axisOf(k) === a) for (let r = 0; r <= run(s, p.id); r++) { const e = evs(s, p.id, k, r)[0]; if (e) { all++; if (e.ok) ok++; } } return [n, ok, all]; });
-    box.append(...[shindan("物理", ax, w.slice(0, 3).map(([c]) => link(c))), ichiran("問題", fields.map(f => [f, P.filter(p => p.field === f)]), p => h("a", { class: "item", href: "#butsuri-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, meta(p)), dots(p))),
+    box.append(...[shindan("物理", ax, w.slice(0, 3).map(([c]) => link(c))), ichiran("問題", fields.map(f => [f, P.filter(p => p.field === f)]), p => h("a", { class: "item", href: "#butsuri-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, meta(p)), dots(p)), next),
       h("section", { class: "about" }, h("h2", {}, "この問題について"), h("p", {}, "問題、解説、図は AI（Claude）で作ったもので、京都大学とは関係がありません。答えは文字式で入力します。書き方が違っても、同じ式なら正解になります。目安の時間と難しさは、この問題集で決めたものです。")) ].filter(Boolean));
   }
 

@@ -326,7 +326,7 @@ MICHI.add({
 
   niji: {
     note: "共テの形では、助動詞から、確かめた事実と推量を分けて読みます。二次の和訳では、その判断を日本語の文の終わりに出し、和文英訳では、日本語の文の終わりから助動詞を選びます。must have been を「〜だった」とだけ訳すと、推量だという情報が消えます。「〜だったに違いない」まで書きます。",
-    ids: ["k-onaka", "hanataba", "bell", "k-kikite"],
+    ids: ["sofa", "k-onaka", "hanataba", "bell", "k-kikite"],
     bridge: [
       { type: "choice", q: "英文の内容を正しく表した訳はどれですか。 These stones must once have been part of a long wall, and the farmer cannot have built it alone.", to: 6, opts: [
         { t: "これらの石は、かつては長い壁の一部だったに違いなく、農夫が 1 人でそれを築いたはずはない。", ok: true, why: "must have been を「だったに違いない」、cannot have built を「築いたはずはない」と訳し、過去のことと今の判断の両方を、文の終わりに出しています。" },

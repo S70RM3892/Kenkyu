@@ -106,7 +106,7 @@ EIGO.setsumei.push(
         no: {
           otherwise: "「ほかのことで」と取ると、手品とは別の仕事をしていたことになります。後ろに on the next one（次の手品に）と、仕事の中身が書いてあります。",
           apart: "apart は「離れて」です。at work on the next one（次の手品に取りかかって）と、意味がつながりません。",
-          almost: ["「もう少しで取りかかるところだった」となり、まだ始めていないことになります。このとき、手はすでに、隠した場所からコインを取っています。", "refer"] } },
+          almost: ["「もう少しで取りかかるところだった」となり、まだ始めていないことになります。このとき、手はすでに、隠した場所からコインを取っています。", "word"] } },
       { k: "エ", line: "Asked about it, they would swear that they had been watching the whole time, and nobody in the row could prove [エ].", ok: "otherwise",
         yes: "この otherwise は「それとはちがうように」です。prove otherwise で「（ずっと見ていたという話が）ちがうと証明する」となります。同じ列の人も、同じ時に目を閉じていたからです。",
         no: {

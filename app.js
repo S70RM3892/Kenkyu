@@ -110,13 +110,21 @@ const SUBJECTS = [
 ].filter(Boolean);
 /* 単元の道（michi/）。まだ単元がないうちは、入口を出さない */
 const MI = typeof MICHI !== "undefined" && typeof michiPage === "function" ? MICHI.list : [], units = id => MI.filter(u => u.sub === id).length;
-/* 一覧の上に出す短い診断。axes は [名前, 一度で正解した数, 答えた数]。ichiran は分野ごとの一覧で、wake は [分野, 題の並び] */
+/* 一覧の上に出す短い診断。axes は [名前, 一度で正解した数, 答えた数]。ichiran は分野を札で切りかえる一覧で、wake は [分野, 題の並び]、next は上のボタンがすすめる題 */
 const shindan = (name, axes, links) => { const on = axes.some(x => x[2]); return (on || links.length > 0) && h("section", { class: "diag mini", "aria-labelledby": "h-mini" }, h("h2", { id: "h-mini" }, name + "の診断"),
   on && h("p", { class: "quiet" }, "一度で正解した割合"), on && h("div", { class: "axes" }, axes.map(([t, ok, n]) => { const v = n ? Math.round(100 * ok / n) : 0; return h("div", {}, h("h3", {}, t), h("p", { class: "axis-v" }, h("b", {}, n ? String(v) : "—"), n ? "%" : ""), h("span", { class: "bar", "aria-hidden": "true" }, h("i", { style: `width:${v}%` }))); })),
   links.length > 0 && h("div", {}, h("h3", {}, "戻るとよい原因"), h("ul", { class: "links yoko" }, links.map(a => h("li", {}, a))))); };
-const ichiran = (title, wake, item) => h("section", { class: "index", "aria-labelledby": "h-ichi" }, h("h2", { id: "h-ichi" }, title),
-  wake.length > 1 && h("nav", { class: "jump", "aria-label": "分野へ移る" }, wake.map(([t, l], i) => h("button", { type: "button", onclick: () => { const e = $("#bu-" + i); e.scrollIntoView({ block: "start" }); e.focus({ preventScroll: true }); } }, t, h("span", {}, String(l.length))))),
-  h("div", { class: "fields" }, wake.map(([t, l], i) => h("section", { class: "field" }, h("h3", { id: "bu-" + i, tabindex: "-1" }, t), h("div", { class: "list" }, l.map(p => item(p, t)))))));
+/* 選んだ分野と、開いた題の位置。題から戻ったときに使う。保存はしないので、開きなおすと最初の決まりに戻る */
+const erabi = {}, modori = {};
+const kirikae = (wake, item, next) => {
+  const key = view.id, name = wake.some(([t]) => t === erabi[key]) ? erabi[key] : (wake.find(([, l]) => l.includes(next)) || wake[0])[0], many = wake.length > 1;
+  const secs = wake.map(([t, l], i) => h("section", { class: "field", "aria-labelledby": "bu-" + i, hidden: t !== name }, h("h3", { id: "bu-" + i, class: many && "vh" }, t), h("div", { class: "list" }, l.map(p => item(p, t)))));
+  const tabs = many && h("div", { class: "jump", role: "group", "aria-label": "分野を選ぶ" }, wake.map(([t, l], i) => h("button", { type: "button", "aria-pressed": String(t === name), onclick: e => { erabi[key] = t; secs.forEach((s, j) => { s.hidden = i !== j; }); tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === e.currentTarget)); } }, t, h("span", {}, String(l.length)))));
+  return [tabs, h("div", { class: "fields" }, secs)].filter(Boolean);
+};
+const ichiran = (title, wake, item, next) => h("section", { class: "index", "aria-labelledby": "h-ichi" }, h("h2", { id: "h-ichi" }, title), kirikae(wake, item, next));
+/* 題が最後に出てくる単元で、分野を決める。B は [分野, 単元の並び]、P は並べたい順の題 */
+const bunya = (sub, P, B) => { const nokori = new Set(P), out = [...B].reverse().map(([t, us]) => { const ids = us.split(" ").flatMap(u => MI.find(m => m.sub === sub && m.id === u)?.niji?.ids || []), l = [...nokori].filter(p => ids.includes(p.id)); l.forEach(p => nokori.delete(p)); return [t, l]; }).reverse(); if (nokori.size) out.push([B.length ? "そのほか" : "問題", [...nokori]]); return out.filter(x => x[1].length); };
 /* 題を習う順（単元の順、単元が並べた順）に並べる。どの単元にもない題は最後。tsugi は p の次の題 */
 const jun = (sub, P) => { const ids = MI.filter(u => u.sub === sub).sort((a, b) => a.order - b.order).flatMap(u => u.niji?.ids || []), at = p => ids.includes(p.id) ? ids.indexOf(p.id) : ids.length; return [...P].sort((a, b) => at(a) - at(b)); }, tsugi = (sub, P, p) => { const l = jun(sub, P); return l[(l.indexOf(p) + 1) % l.length]; };
 /* 覚えるカード（oboeru/） */
@@ -169,15 +177,13 @@ function sugaku() {
   document.title = "数学 — 石段"; const nx = nextUp(), any = Store.S.log.length > 0, done = PROBLEMS.filter(p => finished(p.id) || Store.run(p.id) > 0).length;
   main.append(band("sugaku", [h("h1", { class: "band-name" }, "数学"), h("p", { class: "band-lead" }, h("b", {}, PROBLEMS.length + " 題"), done > 0 && `のうち ${done} 題を解き終えました`), h("div", { class: "row" }, h("a", { class: "btn primary", href: "#p-" + nx.p.id }, (any ? nx.lead : "はじめの問題") + "：" + nx.p.title))], true));
   if (any) main.append(diagnosis(nx.rv));
-  const list = h("div", { class: "fields" }), jump = h("nav", { class: "jump", "aria-label": "分野へ移る" });
-  const drawList = () => { list.replaceChildren(); jump.replaceChildren(); for (const f of FIELDS) { const ps = PROBLEMS.filter(p => p.field === f && !((filter === "both" && p.scope !== "文理共通") || (filter === "past" && !p.src))); if (!ps.length) continue; const id = "f-" + FIELDS.indexOf(f);
-      jump.append(h("button", { type: "button", onclick: () => { const t = $("#" + id); t.scrollIntoView({ block: "start" }); t.focus({ preventScroll: true }); } }, f, h("span", {}, String(ps.length))));
-      list.append(h("section", { class: "field", "aria-labelledby": id }, h("h3", { id, tabindex: "-1" }, f), h("div", { class: "list" }, ps.map(p => {
-        const r = Store.run(p.id), on = stagesOf(p).some(s => evs(p.id, s, r).length), rr = !on && r > 0 ? r - 1 : r;
-        return h("a", { class: "item", href: "#p-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, `${p.src ? `過去問 ${p.src.match(/令和\d+年度/)?.[0] ?? ""}・` : ""}${p.scope}・${p.min} 分・${["", "基本", "標準", "やや難"][p.lv]}`),
-          (on || r > 0) && h("span", { class: "dots" }, [["plan", ["plan"]], ["form", ["key"]], ["calc", p.calc.map((_, i) => "c" + i)], ["logic", ["hole"]]].map(([a, ss]) => { const d = ss.every(s => doneStage(p.id, s, rr)), ok = d && ss.every(s => cleanStage(p.id, s, rr)), t = AXES[a].name + (d ? (ok ? "：一度で正解" : "：つまずきあり") : "：まだ"); return h("i", { class: d ? (ok ? "ok" : "ng") : "", title: t, role: "img", "aria-label": t }); }))); })))); } };
+  const wake = () => FIELDS.map(f => [f, PROBLEMS.filter(p => p.field === f && !((filter === "both" && p.scope !== "文理共通") || (filter === "past" && !p.src)))]).filter(x => x[1].length), item = p => {
+    const r = Store.run(p.id), on = stagesOf(p).some(s => evs(p.id, s, r).length), rr = !on && r > 0 ? r - 1 : r;
+    return h("a", { class: "item", href: "#p-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, `${p.src ? `過去問 ${p.src.match(/令和\d+年度/)?.[0] ?? ""}・` : ""}${p.scope}・${p.min} 分・${["", "基本", "標準", "やや難"][p.lv]}`),
+      (on || r > 0) && h("span", { class: "dots" }, [["plan", ["plan"]], ["form", ["key"]], ["calc", p.calc.map((_, i) => "c" + i)], ["logic", ["hole"]]].map(([a, ss]) => { const d = ss.every(s => doneStage(p.id, s, rr)), ok = d && ss.every(s => cleanStage(p.id, s, rr)), t = AXES[a].name + (d ? (ok ? "：一度で正解" : "：つまずきあり") : "：まだ"); return h("i", { class: d ? (ok ? "ok" : "ng") : "", title: t, role: "img", "aria-label": t }); }))); };
+  const sec = h("section", { class: "index", "aria-labelledby": "h-list" }), drawList = () => { sec.querySelectorAll(".jump, .fields").forEach(e => e.remove()); sec.append(...kirikae(wake(), item, nx.p)); };
   const seg = h("div", { class: "seg", role: "group", "aria-label": "出題範囲" }, [["all", "すべて"], ["both", "文理共通だけ"], ...(PROBLEMS.some(p => p.src) ? [["past", "過去問だけ"]] : [])].map(([v, t]) => h("button", { type: "button", "aria-pressed": String(filter === v), onclick: e => { filter = v; try { localStorage.setItem("kyodai-filter", v); } catch { /* 次回は初期表示になる */ } seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === e.currentTarget)); drawList(); } }, t)));
-  drawList(); main.append(h("section", { class: "index", "aria-labelledby": "h-list" }, h("div", { class: "head" }, h("h2", { id: "h-list" }, "分野から選ぶ"), seg), jump, list), aboutBox());
+  sec.append(h("div", { class: "head" }, h("h2", { id: "h-list" }, "分野から選ぶ"), seg)); drawList(); main.append(sec, aboutBox());
 }
 
 /* ── 問題 ── */
@@ -372,7 +378,12 @@ function route() {
   document.querySelectorAll(".top nav a").forEach(a => a.dataset.kyoka === sub ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
 }
 $(".top nav").append(...SUBJECTS.map(s => h("a", { href: entry(s), "data-kyoka": s.id }, s.name)));
-addEventListener("hashchange", () => { route(); scrollTo(0, 0); });
+/* 一覧から題へ移るときに位置を覚え、一覧へ戻ったら、その題を同じ高さに置く */
+const dai = href => [...main.querySelectorAll(".fields a.item")].find(a => a.offsetParent && a.getAttribute("href") === href);
+addEventListener("hashchange", () => {
+  const from = dai(location.hash); if (from) { erabi[view.id] = $("h3", from.closest(".field")).textContent; modori[view.id] = [location.hash, from.getBoundingClientRect().top]; }
+  route(); const [href, top] = modori[view.id] || [], to = dai(href); delete modori[view.id]; scrollTo(0, to ? to.getBoundingClientRect().top + scrollY - top : 0);
+});
 try { const f = localStorage.getItem("kyodai-filter"); filter = f === "both" || (f === "past" && PROBLEMS.some(p => p.src)) ? f : "all"; } catch { /* 初期表示のまま */ }
 const start = d => { if (d && d.drafts) drafts = { ...drafts, ...d.drafts }; if (d && d.peek) d.peek.forEach(x => peek.add(x)); route(); Store.setStatus(Store.status); Store.connect().catch(() => Store.setStatus("error")); };
 window.claude?.hot?.snapshot?.(() => ({ drafts: { ...drafts }, peek: [...peek] }));
