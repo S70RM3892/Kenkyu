@@ -275,13 +275,13 @@ MICHI.add({
         { type: "choice", q: "What does Mei feel sorry about?", to: 7, opts: [
           { t: "She didn't check her phone's battery.", ok: true, why: "I should have checked it before I left は「確かめておけばよかった」です。it は、すぐ前の the battery を指します。本当は、確かめませんでした。" },
           { t: "She checked her phone too late at night.", why: "should have checked は、しなかったことを言う形です。夜遅くに確かめた話は書かれていません。" },
-          { t: "She left her phone outside the garden.", why: "I left my old phone in the garden とあります。置いた場所を悔やんではいません。" },
-          { t: "She couldn't hear anything in the video.", why: "you can hear very small feet とあります。足音は聞こえました。" } ] },
+          { t: "She left her phone outside the garden.", soto: 1, why: "I left my old phone in the garden とあります。置いた場所を悔やんではいません。" },
+          { t: "She couldn't hear anything in the video.", soto: 1, why: "you can hear very small feet とあります。足音は聞こえました。" } ] },
         { type: "choice", q: "What does Mr. Okada tell the members?", to: 2, opts: [
           { t: "Poison is not allowed, and red strawberries should be picked today.", ok: true, why: "We must not use it は禁止です。had better pick every red strawberry before you go home は、「摘んで帰らないと、また取られる」という注意です。" },
           { t: "Poison is not necessary, but the members can use it if they want to.", why: "must not を「〜しなくてよい」と読んでいます。must not は「使ってはいけない」です。" },
           { t: "The members must not use their phones in the garden any more.", why: "You don't have to take videos … は「撮らなくてもよい」です。禁止ではありません。" },
-          { t: "The night camera has arrived, so the members can use it tonight.", why: "it should be here tomorrow は「明日は届くはずだ」という見込みです。まだ届いていません。" } ] },
+          { t: "The night camera has arrived, so the members can use it tonight.", soto: 1, why: "it should be here tomorrow は「明日は届くはずだ」という見込みです。まだ届いていません。" } ] },
         { type: "choice", q: "On Friday, the new camera shows a mouse coming out of a hole under the net. Whose ideas about the thief were right?", to: 6, opts: [
           { t: "Ivan's and Mei's", ok: true, why: "Ivan は「地面の下から来たに違いない」、Mei は「ねずみかもしれない」と推量しました。カメラの映像は、その両方と合います。" },
           { t: "Nao's and Ivan's", why: "Ivan は合っています。Nao は A bird may have taken them と、鳥を考えていました。" },
@@ -303,24 +303,24 @@ MICHI.add({
       qs: [
         { type: "choice", q: "Choose the best words for [1].", to: 5, opts: [
           { t: "a worker's guess was written as a fact", ok: true, why: "ノートには may have been made と Perhaps があり、推量でした。札を作るときにその 2 語が消えて（“may” and “perhaps” were gone）、本当のことのように書かれました。" },
-          { t: "the farmer's family told the museum a wrong story", why: "They could not remember what it was for とあります。家族は、使い道を話していません。" },
-          { t: "a worker forgot to write about the holes in his notebook", why: "ノートには The holes may have been made for air と、穴のことが書いてあります。" },
-          { t: "the museum believed what a boy said about the box", why: "男の子は How do you know? とたずねただけです。しかも 2 年前のことで、古い札が作られた後です。" } ] },
+          { t: "the farmer's family told the museum a wrong story", soto: 1, why: "They could not remember what it was for とあります。家族は、使い道を話していません。" },
+          { t: "a worker forgot to write about the holes in his notebook", soto: 1, why: "ノートには The holes may have been made for air と、穴のことが書いてあります。" },
+          { t: "the museum believed what a boy said about the box", soto: 1, why: "男の子は How do you know? とたずねただけです。しかも 2 年前のことで、古い札が作られた後です。" } ] },
         { type: "choice", q: "Choose the best sentence for [2].", to: 6, opts: [
           { t: "The box was not used for insects, but its real use is not known.", ok: true, why: "it can't have been a home for insects で虫を打ち消し、they did not agree about its real use で、本当の使い道はわからないままだと言っています。" },
-          { t: "The box was used for salting fish, and all the researchers agree.", why: "魚だと考えているのは One of them だけです。もう 1 人は、漬物だと考えています。" },
+          { t: "The box was used for salting fish, and all the researchers agree.", soto: 1, why: "魚だと考えているのは One of them だけです。もう 1 人は、漬物だと考えています。" },
           { t: "The box may have been used for insects, but the salt was added later.", why: "can't have been は「〜だったはずがない」です。虫の箱だったという考えは、もう残っていません。" },
           { t: "The box must have been used for air, but it is too old to be sure.", why: "must have で言われているのは、塩からいものを入れていたことです。空気の話は、1962 年のノートの推量です。" } ] },
         { type: "choice", q: "Choose the best words for [3].", to: 6, opts: [
           { t: "the box may have been used for making pickles", ok: true, why: "おばあさんが似た箱で漬物を作っていたのは、漬物だと考える研究者と合う話です。ただし、別の箱の話なので、「〜だったかもしれない」までしか言えません。" },
-          { t: "the box must have belonged to the old woman's grandmother", why: "a box like this は「これに似た箱」です。同じ箱だとは言っていません。" },
+          { t: "the box must have belonged to the old woman's grandmother", soto: 1, why: "a box like this は「これに似た箱」です。同じ箱だとは言っていません。" },
           { t: "the box can't have been used for anything salty", why: "漬物は塩を使うので、塩からいものを入れていたという調べの結果と合います。打ち消す話ではありません。" },
-          { t: "the box should have been used for pickles, not for fish", why: "should have been used は「使うべきだったのに、使わなかった」という意味になります。使い方がよかったか悪かったかの話ではありません。" } ] },
+          { t: "the box should have been used for pickles, not for fish", soto: 1, why: "should have been used は「使うべきだったのに、使わなかった」という意味になります。使い方がよかったか悪かったかの話ではありません。" } ] },
         { type: "choice", q: "Choose the best sentence for [4].", to: 0, opts: [
           { t: "A museum should show how sure it is about each thing.", ok: true, why: "最後の段落で、may や perhaps は They show how much we know today と述べています。どれだけ確かなのかを、来た人に見せるべきだという考えです。" },
-          { t: "A museum should not show a thing until it knows its use.", why: "この箱は、使い道がわからないまま展示されています。筆者は、それで来る人が長く足を止めるようになったと書いています。" },
-          { t: "A museum should give clear answers to all its visitors.", why: "これは、心配したほかの職員の考え（A museum should give answers）です。筆者は In fact の後で、別の見方を示しています。" },
-          { t: "A museum should throw away the notebooks of old workers.", why: "筆者は 1962 年のノートを honest とほめ、その言葉を残しておけばよかったと書いています。" } ] }
+          { t: "A museum should not show a thing until it knows its use.", soto: 1, why: "この箱は、使い道がわからないまま展示されています。筆者は、それで来る人が長く足を止めるようになったと書いています。" },
+          { t: "A museum should give clear answers to all its visitors.", soto: 1, why: "これは、心配したほかの職員の考え（A museum should give answers）です。筆者は In fact の後で、別の見方を示しています。" },
+          { t: "A museum should throw away the notebooks of old workers.", soto: 1, why: "筆者は 1962 年のノートを honest とほめ、その言葉を残しておけばよかったと書いています。" } ] }
       ] }
   ],
 

@@ -35,7 +35,7 @@ const jiko = { t: "棒グラフ。1 つの交差点で 1 年に起きた事故�
   draw: z => z.svg(320, 196, z.line(16, 146, 304, 146), [["All accidents", 86, 20, 16], ["Accidents with injuries", 230, 10, 2]].map(([n, x, a, b]) => [[[x - 32, a, "before"], [x + 32, b, "after"]].map(([c, v, s], i) => [i ? z.rect(c - 20, 146 - 6 * v, 40, 6 * v, "area") : "", z.rect(c - 20, 146 - 6 * v, 40, 6 * v), z.text(c, 140 - 6 * v, String(v)), z.text(c, 163, s)]), z.text(x, 186, n)])) };
 const bou = (t, title, B, low) => ({ t, draw: z => z.svg(130, 142, z.text(65, 14, title), z.line(8, 104, 126, 104), B.map(([n, v, s], i) => { const x = 36 + 60 * i; return [z.rect(x - 14, 104 - v, 28, v, "area"), z.rect(x - 14, 104 - v, 28, v), z.text(x, 99 - v, s), z.text(x, 119, n, "middle", 13)]; }), z.text(65, 137, low, "middle", 13)) });
 
-const IRO = ["blue", "green", "orange", "red", "white", "yellow"], iro = (ok, W) => IRO.map(t => t === ok ? { t, ok: true, why: W[t] } : { t, why: W[t] });
+const IRO = ["blue", "green", "orange", "red", "white", "yellow"], iro = (ok, W, S = []) => IRO.map(t => t === ok ? { t, ok: true, why: W[t] } : { t, ...(S.includes(t) ? { soto: 1 } : {}), why: W[t] });
 
 MOSHI.add({
   sub: "eigo", id: "eigoL2", name: "英語リスニング 第 2 回", min: 30, full: 100, order: 2.5,
@@ -64,14 +64,14 @@ MOSHI.add({
             { t: "Cards can't be used in some of the shops.", ok: true, why: "not every は「全部が〜とは限らない」です。カードを使えない店もあるので、現金を持つようにすすめています。" },
             { t: "Cards can't be used in any of the shops.", why: "not every を「1 つもない」と取った読み方です。それなら No shop や None of the shops と言います。" },
             { t: "Cards can be used in all of the shops.", why: "not を聞き落とした読み方です。使えない店があります。" },
-            { t: "Cash can't be used on this street.", why: "carry some cash（現金を持っていく）とすすめているので、現金は使えます。" } ] },
+            { t: "Cash can't be used on this street.", soto: 1, why: "carry some cash（現金を持っていく）とすすめているので、現金は使えます。" } ] },
         { type: "choice", pt: 4, unit: "juntai", to: 7, q: "最もよく合っているものを選べ。",
           fig: { n: 2, koe: [["M", "We had the roof repaired while we were staying with my sister last spring."]] },
           opts: [
             { t: "Someone fixed the roof for the speaker's family.", ok: true, why: "had the roof repaired は「屋根を修理してもらった」です。直したのは、頼まれたほかの人です。" },
             { t: "The speaker fixed the roof of his sister's house.", why: "had と repaired の間に the roof があるので、「修理してもらった」です。姉妹の家は、その間に泊まっていた所です。" },
             { t: "The speaker's sister helped to fix the roof.", why: "姉妹は、家に泊めてくれた人です。屋根の修理をしたとは言っていません。" },
-            { t: "The speaker stayed home while the roof was fixed.", why: "修理の間は、姉妹の所に泊まっていました。家にはいません。" } ] } ] },
+            { t: "The speaker stayed home while the roof was fixed.", soto: 1, why: "修理の間は、姉妹の所に泊まっていました。家にはいません。" } ] } ] },
 
     { id: "b", no: "第 1 問 B", title: "短い発話と絵", pt: 12, min: 2,
       lead: ["第 1 問 B は、問 1 から問 4 までの 4 問である。英語を聞き、それぞれの内容と最もよく合っている絵を 1 つ選べ。音声は 2 回ずつ聞く。"],
@@ -81,13 +81,13 @@ MOSHI.add({
           opts: [
             { ...heya("ソファの左右に電灯が 1 つずつある。上の壁には何もない", true, false), ok: true, why: "at each end は「両方の端に 1 つずつ」です。no picture なので、上の壁には何もありません。" },
             { ...heya("ソファの左右に電灯が 1 つずつある。上の壁に絵がかかっている", true, true), why: "but の後ろが no picture です。絵はかかっていません。" },
-            { ...heya("ソファの左にだけ電灯がある。上の壁には何もない", false, false), why: "a lamp だけを聞いた読み方です。each end なので、電灯は 2 つあります。" },
+            { ...heya("ソファの左にだけ電灯がある。上の壁には何もない", false, false), soto: 1, why: "a lamp だけを聞いた読み方です。each end なので、電灯は 2 つあります。" },
             { ...heya("ソファの左にだけ電灯がある。上の壁に絵がかかっている", false, true), why: "電灯の数も、絵があることも違います。" } ] },
         { type: "choice", pt: 3, unit: "jisei", to: 5, q: "最もよく合っている絵を選べ。",
           fig: { n: 2, koe: [["W", "The vase has fallen to the floor, but luckily it isn't broken."]] },
           opts: [
             { ...tana("花びんが、割れずに床に転がっている", z => z.group("translate(74 93) rotate(90)", kabin(z))), ok: true, why: "has fallen は、もう落ちて、いま床にあることを表します。isn't broken なので、割れていません。" },
-            { ...tana("花びんが、床の上で割れている", z => [["M68 105L72 90L84 97L90 105Z", "M94 105L98 86L110 95L113 105Z"].map(d => [z.path(d, "area"), z.path(d)]), z.poly([[54, 105], [59, 95], [65, 105]]), z.poly([[116, 105], [120, 97], [125, 105]]), z.poly([[84, 88], [89, 79], [95, 87]])]), why: "落ちた所までは合いますが、but luckily の後ろで isn't broken と言っています。" },
+            { ...tana("花びんが、床の上で割れている", z => [["M68 105L72 90L84 97L90 105Z", "M94 105L98 86L110 95L113 105Z"].map(d => [z.path(d, "area"), z.path(d)]), z.poly([[54, 105], [59, 95], [65, 105]]), z.poly([[116, 105], [120, 97], [125, 105]]), z.poly([[84, 88], [89, 79], [95, 87]])]), soto: 1, why: "落ちた所までは合いますが、but luckily の後ろで isn't broken と言っています。" },
             { ...tana("花びんが、壁の棚の上に立っている", z => z.group("translate(40 45)", kabin(z))), why: "落ちる前の様子です。has fallen to the floor と合いません。" },
             { ...tana("花びんが、棚と床の間の空中を落ちている", z => [z.group("translate(76 84) rotate(35)", kabin(z)), z.line(80, 26, 80, 40, "thin"), z.line(92, 22, 92, 38, "thin"), z.line(104, 28, 104, 42, "thin")]), why: "落ちている途中なら is falling です。has fallen to the floor は、もう床に着いています。" } ] },
         { type: "choice", pt: 3, unit: "juntai", to: 5, q: "絵は部屋を上から見たものである。四角はいすで、太い線はその背、丸い物はテーブルを表す。最もよく合っている絵を選べ。",
@@ -95,31 +95,31 @@ MOSHI.add({
           opts: [
             { ...isu("8 つのいすが輪に並び、そのまん中にテーブルがある", true, true), ok: true, why: "in a circle は「輪になって」です。with a small table in the middle は、まん中にテーブルがある様子を足しています。" },
             { ...isu("8 つのいすが輪に並び、テーブルは輪の外の、右上のすみにある", true, false), why: "いすの並びは合いますが、テーブルが輪の外です。in the middle と合いません。" },
-            { ...isu("いすが 4 つずつ 2 列に向かい合い、その間のまん中にテーブルがある", false, true), why: "テーブルの場所は合いますが、いすが 2 列です。輪ではありません。" },
+            { ...isu("いすが 4 つずつ 2 列に向かい合い、その間のまん中にテーブルがある", false, true), soto: 1, why: "テーブルの場所は合いますが、いすが 2 列です。輪ではありません。" },
             { ...isu("いすが 4 つずつ 2 列に向かい合い、テーブルは右上のすみにある", false, false), why: "いすの並びも、テーブルの場所も違います。" } ] },
         { type: "choice", pt: 3, unit: "kiku", to: 4, q: "矢印は、人と自転車の進む向きを表す。最もよく合っている絵を選べ。",
           fig: { n: 2, koe: [["W", "She isn't riding her bicycle. She's pushing it up the hill."]] },
           opts: [
             { ...saka("人が自転車の後ろを歩き、押しながら坂を登っている", false, true), ok: true, why: "isn't riding なので、乗っていません。pushing it up the hill は「押して坂を登っている」です。" },
             { ...saka("人が自転車に乗って、坂を登っている", true, true), why: "isn't の n't を聞き落とした読み方です。乗らずに押しています。" },
-            { ...saka("人が自転車の後ろを歩き、押しながら坂を下りている", false, false), why: "押している所は合いますが、向きが逆です。up the hill は登る向きです。" },
+            { ...saka("人が自転車の後ろを歩き、押しながら坂を下りている", false, false), soto: 1, why: "押している所は合いますが、向きが逆です。up the hill は登る向きです。" },
             { ...saka("人が自転車に乗って、坂を下りている", true, false), why: "乗っている所も、下りている所も違います。" } ] } ] },
 
     { id: "c", no: "第 2 問", title: "対話と絵", pt: 12, min: 3,
       lead: ["第 2 問は、問 1 から問 3 までの 3 問である。それぞれの問について、対話の場面が日本語で書かれている。対話とそれについての問いを聞き、答えとして最も適切なものを 1 つ選べ。音声は 2 回ずつ聞く。"],
       qs: [
-        { type: "choice", pt: 4, unit: "kiku", to: 5, q: "2 人が、男性が海で作った砂の城（sandcastle）の写真を見ている。",
+        { type: "choice", pt: 4, unit: "kiku", to: 3, q: "2 人が、男性が海で作った砂の城（sandcastle）の写真を見ている。",
           fig: { n: 2, koe: [["W", "Is this the sandcastle you made?"], ["M", "Yes. It has three towers and a big gate."], ["W", "But I can see only two flags."], ["M", "The wind blew one away."], ["Q", "Which picture are they looking at?"]] },
           opts: [
             { ...shiro("塔が 3 つ、旗が 2 本。まん中に門がある", [31, 65, 99], [31, 65], true), ok: true, why: "塔は three、旗は only two、門はあります。旗の 1 本は、風で飛ばされました。" },
             { ...shiro("塔が 3 つ、旗が 3 本。まん中に門がある", [31, 65, 99], [31, 65, 99], true), why: "風で 1 本なくなる前の様子です。写真に見える旗は 2 本だけです。" },
             { ...shiro("塔が 2 つ、旗が 2 本。まん中に門がある", [31, 99], [31, 99], true), why: "2 なのは旗の数です。塔は 3 つあります。" },
-            { ...shiro("塔が 3 つ、旗が 2 本。門はない", [31, 65, 99], [31, 65], false), why: "塔と旗の数は合いますが、a big gate（大きな門）がありません。" } ] },
+            { ...shiro("塔が 3 つ、旗が 2 本。門はない", [31, 65, 99], [31, 65], false), soto: 1, why: "塔と旗の数は合いますが、a big gate（大きな門）がありません。" } ] },
         { type: "choice", pt: 4, unit: "kiku", to: 3, q: "2 人が、町の競走を見ている。図は、いまの 4 人の走者を上から見たものである。",
           fig: [{ n: 2, koe: [["W", "Which runner is your brother? The one in front?"], ["M", "No. He was leading at the bridge, but two runners have passed him."], ["W", "The last runner is getting close, too."], ["M", "Run, Ben! Only fifty meters left!"], ["Q", "Which runner is the man's brother?"]] }, kyousou],
           opts: [
             { t: "①", why: "前から 2 番目です。1 人だけに抜かれたなら、ここになります。抜いたのは 2 人です。" },
-            { t: "②", why: "いちばん後ろの走者です。女性は「最後の走者も近づいてきた」と、兄弟とは別の人のこととして話しています。" },
+            { t: "②", soto: 1, why: "いちばん後ろの走者です。女性は「最後の走者も近づいてきた」と、兄弟とは別の人のこととして話しています。" },
             { t: "③", why: "先頭の走者です。先頭だったのは橋の所までで、The one in front? には No と答えています。" },
             { t: "④", ok: true, why: "橋では先頭でしたが、2 人に抜かれたので、いまは 3 番目です。後ろに最後の走者が 1 人います。" } ] },
         { type: "choice", pt: 4, unit: "kiku", to: 5, q: "家の居間で、2 人が、何かの鳴る音を聞いている。",
@@ -146,7 +146,7 @@ MOSHI.add({
             { t: "Her plants may get too much water.", ok: true, why: "毎朝の水やりを Oh, please don't. と断り、週に 1 度で十分だと言っています。前の植物は、兄か弟が世話をしすぎて（too kind）枯れました。" },
             { t: "Her plants may become too dry.", why: "向きが逆です。砂漠の植物なので、水は少なくてよいと言っています。" },
             { t: "The man may forget her plants.", why: "男性は毎朝やると言っています。忘れることでなく、やりすぎることが心配です。" },
-            { t: "The weather may be too hot.", why: "暑いと言ったのは男性です。女性は、砂漠から来た植物だと答えています。" } ] },
+            { t: "The weather may be too hot.", soto: 1, why: "暑いと言ったのは男性です。女性は、砂漠から来た植物だと答えています。" } ] },
         { type: "choice", pt: 3, unit: "kiku", to: 5, q: "チェス（chess）の決勝について、友人同士が話している。\nWhy did the man lose?",
           fig: { n: 1, koe: [["W", "How was the chess final?"], ["M", "I lost, but I was winning until the end."], ["W", "What happened? Did you make a mistake?"], ["M", "No. Each player gets thirty minutes, and I spent twenty of them on one move."], ["W", "So you ran out of time."], ["M", "Right. Next time, I'll trust my first idea."]] },
           opts: [
@@ -191,7 +191,7 @@ MOSHI.add({
       table: { cap: "Charity Sale Tags", head: ["Item", "Color"], rows: [["Table lamp", "（問\u00a01）"], ["Man's shirt", "blue"], ["Cookbook", "（問\u00a02）"], ["Teddy bear", "（問\u00a03）"], ["Teacup", "（問\u00a04）"]] },
       qs: [
         { type: "choice", pt: 1, unit: "kiku", to: 7, q: "Table lamp の色", opts: iro("orange", { orange: "電気を使う物（anything that uses electricity）はオレンジです。電灯は電気を使います。", white: "白は、電気を使う物のほかの（all other）家庭用品です。電灯は電気を使うので、先にオレンジに入ります。", blue: "青は、大人の服です。", green: "緑は、赤の札の代わりに、本に付けます。", red: "赤の札は、もうありません。", yellow: "黄色は、子どもの服とおもちゃです。" }) },
-        { type: "choice", pt: 1, unit: "kiku", to: 4, q: "Cookbook の色", opts: iro("green", { green: "本はいつもは赤ですが、赤の札を使い切ったので、今回は緑です。", red: "いつもの年の色です。but の後で、赤の札は去年使い切ったと言っています。", white: "白は家庭用品です。料理の本は、本として扱います。", blue: "青は、大人の服です。", orange: "オレンジは、電気を使う物です。", yellow: "黄色は、子どもの服とおもちゃです。" }) },
+        { type: "choice", pt: 1, unit: "kiku", to: 4, q: "Cookbook の色", opts: iro("green", { green: "本はいつもは赤ですが、赤の札を使い切ったので、今回は緑です。", red: "いつもの年の色です。but の後で、赤の札は去年使い切ったと言っています。", white: "白は家庭用品です。料理の本は、本として扱います。", blue: "青は、大人の服です。", orange: "オレンジは、電気を使う物です。", yellow: "黄色は、子どもの服とおもちゃです。" }, ["blue", "orange", "white", "yellow"]) },
         { type: "choice", pt: 1, unit: "kiku", to: 7, q: "Teddy bear の色", opts: iro("yellow", { yellow: "おもちゃは子どもの服と同じ色です。子どもの服は黄色なので、くまのぬいぐるみも黄色です。", blue: "青は、大人の服です。おもちゃと同じ色なのは、子どもの服のほうです。", green: "緑は、赤の札の代わりに、本に付けます。", orange: "オレンジは、電気を使う物です。", red: "赤の札は、もうありません。", white: "白は、家庭用品です。" }) },
         { type: "choice", pt: 1, unit: "kiku", to: 7, q: "Teacup の色", opts: iro("white", { white: "ティーカップは、電気を使わない家庭用品なので、all other things for the house に入ります。色は白です。", orange: "オレンジは、電気を使う物です。ティーカップは電気を使いません。", blue: "青は、大人の服です。", green: "緑は、赤の札の代わりに、本に付けます。", red: "赤の札は、もうありません。", yellow: "黄色は、子どもの服とおもちゃです。" }) } ] },
 
@@ -220,7 +220,7 @@ MOSHI.add({
           { t: "don't have to think about what to do", why: "それは、信号が教えてくれる交差点です。環状の交差点では、自分で見て、入れるすき間を待ちます。" },
           { t: "can keep the same speed without stopping", why: "slow down, look, and wait for a space と言っています。道が曲がっているので、速さも落ちます。" },
           { t: "meet fewer cars than at traffic lights", why: "車の数が減るという話はありません。減るのは、けが人の出る事故です。" } ] },
-        { type: "digits", pt: 2, unit: "kiku", to: 7, q: "ワークシートの（問\u00a02\u00a0ア）と（問\u00a02\u00a0イ）に入る語を選べ。2 つとも合って 2 点である。\nア：[ア]\nイ：[イ]", ans: { "ア": 5, "イ": 3 },
+        { type: "digits", pt: 2, unit: "kiku", to: 7, q: "ワークシートの（問\u00a02\u00a0ア）に [ア]、（問\u00a02\u00a0イ）に [イ] を入れよ。2 つとも合って 2 点である。", ans: { "ア": 5, "イ": 3 },
           sets: [ { for: ["ア", "イ"], opts: ["back", "electricity", "front", "land", "money", "side"] } ],
           traps: [["ア", 0, "後ろからぶつかるという話はありません。交わる道から来た車が、横（side）にぶつかります。"], ["ア", 2, "正面の話は出てきません。hit another car in the side と言っています。"], ["イ", 1, "電気が要るのは信号のほうです。嵐で電気が止まっても、環状の交差点はいつもどおり使えます。"], ["イ", 4, "お金の話は出てきません。町のまん中に作りにくいのは、土地が要るからです。"]],
           after: "信号のある交差点では、まちがえた車が、高速で別の車の横（side）にぶつかることがあります。環状の交差点は、信号のある交差点より広い土地（land）が要ることが多いので、町のまん中には作りにくいと言っています。" },
@@ -255,7 +255,7 @@ MOSHI.add({
         { type: "choice", pt: 3, unit: "kiku", to: 4, q: "What did Marcus and Winnie decide to do today?", opts: [
           { t: "See the movie in English", ok: true, why: "妹は字幕を読めないので、Winnie は Then we have no choice today. と言いました。残るのは、みんなが英語を話すほうです。" },
           { t: "See the movie with subtitles", why: "Winnie のはじめの案です。それは、別の日に母と見に行くことにしました。" },
-          { t: "Leave Marcus's sister at home", why: "妹も行きます。Marcus が買うのは 3 人分の券です。" },
+          { t: "Leave Marcus's sister at home", soto: 1, why: "妹も行きます。Marcus が買うのは 3 人分の券です。" },
           { t: "Go to the movie another day", why: "別の日にもう一度行くのは、Winnie と母です。きょうも 3 人で見ます。" } ] } ] },
 
     { id: "j", no: "第 6 問 B", title: "校庭の落ち葉", pt: 8, min: 3,

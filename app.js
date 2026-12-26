@@ -3,8 +3,10 @@ const $ = (s, r = document) => r.querySelector(s);
 const main = $("#main");
 CanvasRenderingContext2D.prototype.roundRect ||= function (x, y, w, h) { this.rect(x, y, w, h); }; // iOS 15 の Safari にない。角が丸くならないだけにする
 const FIELDS = ["整数", "確率", "空間図形", "微分法", "積分法", "平面図形", "数列", "式と論証", "複素数平面", "極限"];
-PROBLEMS.sort((a, b) => FIELDS.indexOf(a.field) - FIELDS.indexOf(b.field)); // more/*.js の問題も分野ごとに並べる
-const PB = Object.fromEntries(PROBLEMS.map((p, i) => [p.id, Object.assign(p, { no: i + 1 })]));
+/* 数学の題を分野ごとに並べ、番号を付ける。題のファイル（more/）を読み終えたときに呼ぶ */
+const PB = {}, naraberu = () => { PROBLEMS.sort((a, b) => FIELDS.indexOf(a.field) - FIELDS.indexOf(b.field)).forEach((p, i) => { PB[p.id] = Object.assign(p, { no: i + 1 }); }); if (filter === "past" && !PROBLEMS.some(p => p.src)) filter = "all"; };
+/* 教科の題を読む（yomu.js） */
+const yomikomu = k => YOMU.load(k).then(() => { if (k === "sugaku") naraberu(); });
 const DAY = 864e5;
 
 /* ── 小道具 ── */
@@ -110,16 +112,10 @@ const fushi = (sub, c) => { const [, a, n] = /^(\w+)-(\d+)$/.exec(c) || [], u = 
 const naranda = (sub, c) => { const f = fushi(sub, c); return f && h("p", { class: "narau" }, "習う節：", h("a", { href: f[1] }, f[0])); };
 const causeLink = c => { const [t, to] = Object.hasOwn(CAUSES, c) ? [CAUSES[c].name, "#c-" + c] : fushi("sugaku", c) || []; return t && h("a", { class: "cause", href: to }, t); };
 
-/* ── 教科。まだ読み込まれていない教科は出さない ── */
-const KY = typeof KYOKA === "undefined" ? [] : KYOKA.list;
-const SUBJECTS = [
-  { id: "sugaku", name: "数学", n: PROBLEMS.length, say: "証明と計算" },
-  typeof EIGO !== "undefined" && { id: "eigo", name: "英語", n: EIGO.wayaku.length + (EIGO.waei?.length || 0) + (EIGO.jiyu?.length || 0) + (EIGO.setsumei?.length || 0), say: EIGO.waei ? "読解と英作文" : "下線部和訳" },
-  typeof PPROBLEMS !== "undefined" && { id: "butsuri", name: "物理", n: PPROBLEMS.length, say: "場面と法則" },
-  ...KY.map(k => ({ id: k.id, name: k.name, n: k.problems.length, say: { kagaku: "理論と計算", kokugo: "読解と記述" }[k.id] || "" }))
-].filter(Boolean);
+/* ── 教科。題と単元の数は mokuroku.js（題を読む前から表紙に出すため） ── */
+const SUBJECTS = [["sugaku", "数学"], ["eigo", "英語"], ["butsuri", "物理"], ["kagaku", "化学"], ["kokugo", "国語"]].map(([id, name]) => ({ id, name, tangen: MOKUROKU[id][0], n: MOKUROKU[id][1] }));
 /* 単元の道（michi/）。まだ単元がないうちは、入口を出さない */
-const MI = typeof MICHI !== "undefined" && typeof michiPage === "function" ? MICHI.list : [], units = id => MI.filter(u => u.sub === id).length;
+const MI = MICHI.list, units = id => SUBJECTS.find(s => s.id === id)?.tangen || 0;
 /* 一覧の上に出す短い診断。axes は [名前, 一度で正解した数, 答えた数]。ichiran は分野を札で切りかえる一覧で、wake は [分野, 題の並び]、next は上のボタンがすすめる題 */
 /* 割合は、答えた数が 3 つ以上の観点が 2 つそろってから出す。1 題だけの 0% や 100% は、何も教えない */
 const tariru = axes => axes.filter(x => x[2] >= 3).length > 1;
@@ -134,7 +130,7 @@ const kirikae = (wake, item, next, dan) => {
   const tabs = many && h("div", { class: "jump", role: "group", "aria-label": "分野を選ぶ" }, wake.map(([t, l], i) => h("button", { type: "button", "aria-pressed": String(t === name), onclick: e => { erabi[key] = t; secs.forEach((s, j) => { s.hidden = i !== j; }); tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === e.currentTarget)); } }, t, h("span", {}, String(l.length)))));
   return [tabs, secs.some(s => $(".marks", s)) && hanrei(dan), h("div", { class: "fields" }, secs)].filter(Boolean);
 };
-/* 解き終えた数の 1 行。mita は、段を解かずに見比べた題か。まだ 1 題もなければ空 */
+/* 解き終えた数の 1 行。mita は、模範答案と見比べた題か。まだ 1 題もなければ空 */
 const kazu = (P, fin, mita = () => false) => { const n = P.filter(fin).length, m = P.filter(p => !fin(p) && mita(p)).length; return n === P.length ? [h("b", {}, P.length + " 題"), "を、すべて解き終えました"] : n + m > 0 ? [h("b", {}, P.length + " 題"), "のうち ", [n && `${n} 題を解き終え`, m && `${m} 題を見比べ`].filter(Boolean).join("、") + "ました"] : null; };
 const ichiran = (title, wake, item, next, dan) => h("section", { class: "index", "aria-labelledby": "h-ichi" }, h("h2", { id: "h-ichi" }, title), kirikae(wake, item, next, dan));
 /* 一覧の題の右に出す、段の頭文字の印。L は [段の名前, 終えたか, つまずかずに終えたか, 頭文字]。hanrei はその読み方で、印が 1 つでも出るときだけ置く */
@@ -144,6 +140,8 @@ const hanrei = (dan, good = "一度で正解") => h("p", { class: "quiet hanrei"
 const bunya = (sub, P, B) => { const nokori = new Set(P), out = [...B].reverse().map(([t, us]) => { const ids = us.split(" ").flatMap(u => MI.find(m => m.sub === sub && m.id === u)?.niji?.ids || []), l = [...nokori].filter(p => ids.includes(p.id)); l.forEach(p => nokori.delete(p)); return [t, l]; }).reverse(); if (nokori.size) out.push([B.length ? "そのほか" : "問題", [...nokori]]); return out.filter(x => x[1].length); };
 /* 題とつながる単元の名。2 つの単元にあるときは、後のほう */
 const tangen = (sub, id) => MI.findLast(u => u.sub === sub && u.niji?.ids?.includes(id))?.name;
+/* 題の頁の上に置く、その単元の二次の頁へのリンク。2 つの単元にあるときは、さっきまでいたほう（ima） */
+const ima = {}, tanmi = (sub, id) => { const L = MI.filter(u => u.sub === sub && u.niji?.ids?.includes(id)), u = L.find(u => u.id === ima[sub]) || L.at(-1); return u && h("a", { href: `#m-${sub}-${u.id}-niji` }, u.name); };
 /* 題を習う順（単元の順、単元が並べた順）に並べる。どの単元にもない題は最後。tsugi は、p の後でまだ解き終えていない（fin でない）最初の題。すべて終えていれば、すぐ次の題 */
 const jun = (sub, P) => { const ids = MI.filter(u => u.sub === sub).sort((a, b) => a.order - b.order).flatMap(u => u.niji?.ids || []), at = p => ids.includes(p.id) ? ids.indexOf(p.id) : ids.length; return [...P].sort((a, b) => at(a) - at(b)); }, tsugi = (sub, P, p, fin) => { const l = jun(sub, P), i = l.indexOf(p), wa = [...l.slice(i + 1), ...l.slice(0, i)]; return wa.find(q => !fin(q)) || wa[0] || p; };
 /* 一覧の上のボタンがすすめる [見出し, 題]。最後に触れた題が途中ならその続き、終えていれば題の頁と同じ「次の題」（michi/page.js の sakini と同じ決め方）。at は最後に触れた時刻、on は途中か */
@@ -161,13 +159,15 @@ const hikidashi = (name, inner, face = inner, mae = () => {}, ato = () => {}) =>
   return { el: pane, open, close, vis };
 };
 /* 問題用紙を、そのまま引き出せるようにする */
+/* 二列のときの左の列。中に表やボタンがあっても、列そのものに焦点を置いて、矢印で送れるようにする */
+const hidari = (...k) => { const e = h("div", { class: "left" }, ...k); new ResizeObserver(() => { const on = e.scrollHeight > e.clientHeight + 1 && getComputedStyle(e).overflowY === "auto"; if (on === e.hasAttribute("tabindex")) return; if (on) { e.tabIndex = 0; e.setAttribute("role", "region"); e.setAttribute("aria-label", "問題文"); } else for (const a of ["tabindex", "role", "aria-label"]) e.removeAttribute(a); }).observe(e); return e; };
 const mondaibun = paper => { const shut = h("button", { type: "button", class: "btn small" }, "閉じる"), H = hikidashi("問題文", h("div", { class: "ky-mon", tabindex: "-1" }, h("div", { class: "ky-bar" }, h("b", {}, "問題文"), shut), paper)); shut.onclick = () => H.close(true); return H.el; };
 /* 原因の頁。題の頁の原因を押して来たときは、その題（yori）を履歴に付けておき、上の入口を題へ戻る道に替える。題は、まだ解いていないものから、やさしい順に 6 つまで */
 const NAN = ["", "基本", "標準", "やや難", "難"];
 const yori = () => history.state?.yori, modoru = (...x) => yori() ? [h("a", { class: "modoru", href: yori().from }, `「${yori().name}」に戻る`)] : x;
 const rokudai = (sub, uses, href, solved) => { const l = jun(sub, uses).filter(p => href(p) !== yori()?.from).sort((a, b) => a.lv - b.lv); return [...l.filter(p => !solved(p)), ...l.filter(solved)].slice(0, 6); };
-/* まだ手を付けていない題では、段を閉じておく。選択肢が、自分で書く前に目に入らないようにする */
-const shutBox = (open, name = "1 段目を開く") => h("section", { class: "stage shut" }, h("h2", {}, "段に分けて考える"), h("p", { class: "quiet" }, "先に自分で書くときは、書いたあとで開いてください。段の選択肢は、答えの手がかりになります。"), h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: open }, name)));
+/* まだ手を付けていない題では、段を閉じておく。選択肢が、自分で書く前に目に入らないようにする。ato は、もう見比べたか（模範答案の後ろに、閉じたまま置く） */
+const shutBox = (open, name = "1 段目を開く", ato = false) => h("section", { class: "stage shut" + (ato ? " ato" : "") }, h("h2", {}, "段に分けて考える"), !ato && h("p", { class: "quiet" }, "先に自分で書くときは、書いたあとで開いてください。段の選択肢は、答えの手がかりになります。"), h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: open }, name)));
 /* 段の右上の、観点の札。段の名前に同じ言葉があれば出さない */
 const fuda = (name, ax) => ax && !name.includes(ax) && h("span", { class: "ax" }, ax);
 /* 覚えるカード（oboeru/） */
@@ -199,8 +199,8 @@ function nextUp() {
   return due && lead !== "続きから" ? { p: due.p, rv, lead: "復習する" } : { p, rv, lead };
 }
 const solved = p => finished(p.id) || Store.run(p.id) > 0;
-/* 「模範答案と見比べる」を押した題。下書きの欄に、押した時刻を "m-<題の id>" で残す（前からある記録では、添削の結果がある題）。段に手をつけた題は、段の印で見せるので入れない */
-const mitaAt = p => +drafts["m-" + p.id] || Math.max(0, ...Store.S.grades.filter(g => g.p === p.id).map(g => g.t)), mita = p => mitaAt(p) > 0 && !stagesOf(p).some(s => evs(p.id, s).length);
+/* 「模範答案と見比べる」を押した題。下書きの欄に、押した時刻を "m-<題の id>" で残す（前からある記録では、添削の結果がある題）。そのあとで段を開いても、見比べた題のまま */
+const mitaAt = p => +drafts["m-" + p.id] || Math.max(0, ...Store.S.grades.filter(g => g.p === p.id).map(g => g.t)), mita = p => mitaAt(p) > 0;
 
 /* ── 表紙。教科を選ぶだけ。段が 1 つずつ上がる ── */
 const entry = s => units(s.id) ? "#m-" + s.id : "#" + s.id;
@@ -239,18 +239,19 @@ function problem(p) {
   document.title = p.title + " — 石段";
   const figBox = h("section", { class: "figbox", "aria-label": "動く図" }), stages = h("div", { class: "stages" });
   const steps = h("ol", { class: "steps", "aria-label": "進み具合" }), opened = new Set(), mkey = "m-" + p.id, timing = () => drafts["time-" + p.id]?.[0] === "s";
-  const mine = grader({ key: "ans-" + p.id, p, compare: () => { peek.add(mkey); hiraku.add(p.id); setDraft(mkey, String(Date.now())); watch.stop(); draw(); const t = $(".model h2", stages); t.focus({ preventScroll: true }); t.scrollIntoView({ block: "start" }); } });
+  const mine = grader({ key: "ans-" + p.id, p, compare: () => { peek.add(mkey); setDraft(mkey, String(Date.now())); watch.stop(); draw(); const t = $(".model h2", stages); t.focus({ preventScroll: true }); t.scrollIntoView({ block: "start" }); } });
   const watch = stopwatch(p, () => { if (timing()) { hiraku.delete(p.id); peek.delete(mkey); } draw(); }, () => peek.has(mkey));
-  main.append(band("sugaku", [h("nav", { class: "crumb" }, h("a", { href: "#sugaku" }, "数学の問題"), h("span", {}, `${p.field}・${p.scope}・目安 ${p.min} 分・${["", "基本", "標準", "やや難"][p.lv]}`)), h("h1", {}, p.title), steps]),
-    h("div", { class: "work" }, h("div", { class: "left" }, h("article", { class: "exam" }, h("h2", { class: "vh" }, "問題"), rich("p", "stmt", p.st), srcLine(p), watch), figBox), h("div", { class: "ky-main" }, mine, stages)));
+  main.append(band("sugaku", [h("nav", { class: "crumb" }, h("a", { href: "#sugaku" }, "数学の問題"), tanmi("sugaku", p.id), h("span", {}, `${p.field}・${p.scope}・目安 ${p.min} 分・${["", "基本", "標準", "やや難"][p.lv]}`)), h("h1", {}, p.title), steps]),
+    h("div", { class: "work" }, hidari(h("article", { class: "exam" }, h("h2", { class: "vh" }, "問題"), rich("p", "stmt", p.st), srcLine(p), watch), figBox), h("div", { class: "ky-main" }, mine, stages)));
   let figOn = false;
   const showFig = () => { if (figOn) return; figOn = true; figBox.replaceChildren(h("h2", {}, "動かして確かめる")); const f = h("div", { class: "fig panel" }); figBox.append(f, h("ul", { class: "tasks" }, FIG_TASKS[p.fig].map(t => h("li", {}, t)))); cleanup.push(FIGS[p.fig](f)); };
   if (doneStage(p.id, "plan") || peek.has(p.id)) showFig(); else figBox.append(h("h2", {}, "動かして確かめる"), h("div", { class: "cover-note" }, h("p", {}, "方針を選ぶと、動く図が開きます。まず頭の中で動かしてみてください。"), h("button", { class: "btn small", type: "button", onclick: () => { peek.add(p.id); showFig(); } }, "先に図を触る")));
 
+  let mae = false; // 段を 1 つも解かずに見比べたときは、模範答案を段より前に置く（この頁を開いているあいだ、解き始めても動かさない）
   const draw = focus => {
     stages.replaceChildren(); steps.replaceChildren(); let open = true; const rest = [], ks = stagesOf(p), begun = ks.some(s => evs(p.id, s).length > 0), seen = peek.has(mkey);
     /* 時間を計り始めたら、解きかけの題でも段を閉じる */
-    const shut = !hiraku.has(p.id) && (timing() || (!begun && !seen));
+    const shut = !hiraku.has(p.id) && (timing() || !begun); mae = seen && (mae || !begun); if (mae) stages.append(mine.model);
     const list = [["plan", "方針を選ぶ", mcBody], ["key", "鍵になる式", mcBody], ...p.calc.map((_, i) => ["c" + i, "計算" + (p.calc.length > 1 ? ` ${i + 1}` : ""), calcBody]), ["hole", "答案の穴を見つける", holeBody]];
     list.forEach(([s, name, body], i) => { const done = doneStage(p.id, s), cur = open && !done, box = h("section", { class: "stage " + (done ? "done" : cur ? "cur" : "lock"), id: "stage-" + s }), clean = cleanStage(p.id, s);
       const inner = h("div", { class: "stage-in", id: "in-stage-" + s, hidden: done && !opened.has(s) }), fold = done && h("button", { class: "fold", type: "button", "aria-expanded": String(opened.has(s)), "aria-controls": inner.id, "aria-label": name + "の説明", onclick: () => { const on = !opened.delete(s); if (on) opened.add(s); inner.hidden = !on; box.classList.toggle("open", on); fold.setAttribute("aria-expanded", String(on)); } });
@@ -259,10 +260,10 @@ function problem(p) {
       box.append(h("header", {}, h("span", { class: "sn" }, String(i + 1)), h("h2", {}, name), fuda(name, AXES[axisOf(s)].name), done && (clean ? mark(true) : h("span", { class: "fixed" }, "直した")), fold));
       if (!done && !cur) { rest.push(name); return; } body(inner, p, s, done, after); box.append(inner);
       stages.append(box); });
-    if (shut) { stages.append(shutBox(() => { hiraku.add(p.id); draw(ks.find(s => !doneStage(p.id, s)) || ks[0]); }, begun ? "段を開く" : undefined)); return; }
+    if (shut) { stages.append(shutBox(() => { hiraku.add(p.id); draw(ks.find(s => !doneStage(p.id, s)) || ks[0]); }, begun ? "段を開く" : undefined, seen)); if (seen) stages.append(onward(p, false)); return; }
     if (rest.length) stages.append(h("p", { class: "rest" }, `このあと、「${rest.join("」「")}」${rest.length > 1 ? "の順に" : "が"}開きます。`));
     /* 模範答案、診断、次の問題の順。模範答案は、「見比べる」を押したときだけ開く */
-    if (seen) stages.append(mine.model); if (open) stages.append(summary(p, !seen && mine.compare)); if (seen || open) stages.append(onward(p, open));
+    if (seen && !mae) stages.append(mine.model); if (open) stages.append(summary(p, !seen && mine.compare)); if (seen || open) stages.append(onward(p, open));
     if (focus) { const t = $("#stage-" + focus, stages); t?.classList.add("fresh"); const n = t && t.classList.contains("done") ? (t.nextElementSibling) : t; if (n) { const b = n.querySelector("h2"); b.tabIndex = -1; b.focus({ preventScroll: true }); } }
   };
   /* 終えた段の説明はその場で読めるように開いておき、前の段はたたむ。たたんだ分だけ画面がずれないようにする */
@@ -440,12 +441,13 @@ function ownPage() {
   main.append(h("h1", {}, "過去問の答案を添削"), lead, safe, grader({ key: "own-a" }), hist);
 }
 
-/* ── 画面の切りかえ ── */
-function route() {
-  const id = decodeURIComponent(location.hash.slice(1)) || "home"; cleanup.splice(0).forEach(f => f()); history_ = () => {}; main.replaceChildren(); let m, sub = "sugaku", run;
+/* ── 画面の切りかえ ── ato は、画面を出したあとにすること（高さを戻すなど） */
+function route(ato) {
+  const id = decodeURIComponent(location.hash.slice(1)) || "home", yk = YOMU.sub(id); cleanup.splice(0).forEach(f => f()); history_ = () => {}; main.replaceChildren(); let m, sub = "sugaku", run;
+  if (yk && !YOMU.ok(yk)) return matsu(yk, ato);
   const go = (name, f, s) => { view = { name, id }; run = f; if (s) sub = s; };
   if ((m = id.match(/^p-(\w+)$/)) && Object.hasOwn(PB, m[1])) go("p", () => problem(PB[m[1]])); else if ((m = id.match(/^c-(\w+)$/)) && Object.hasOwn(CAUSES, m[1])) go("c", () => cause(m[1])); else if (id === "own") go("own", ownPage); else if (id === "basics") go("basics", basics); else if ((m = id.match(/^exam(?:-(\d+))?$/))) go("exam", () => EXAM.page(m[1])); else if ((m = id.match(/^exam-([a-z]+)(?:-(\d+))?$/)) && mock(m[1])) go("exam", () => EXAM2.page(m[1], m[2]), m[1]); else if (id === "sugaku") go("sugaku", sugaku);
-  else if ((m = id.match(/^m-([a-z]+)(?:-([\w-]+))?$/)) && units(m[1])) go("m", () => michiPage(main, m[1], m[2]), m[1]);
+  else if ((m = id.match(/^m-([a-z]+)(?:-([\w-]+))?$/)) && units(m[1])) { go("m", () => michiPage(main, m[1], m[2]), m[1]); if (m[2]) ima[m[1]] = m[2].split("-")[0]; }
   else if ((m = id.match(/^oboeru-([a-z]+)(?:-(\w+))?$/)) && OB?.sub(m[1])) go("oboeru", () => OB(main, m[1], m[2]), OB.sub(m[1]));
   else if ((m = id.match(/^keikou-kyote-([a-z0-9]+)$/)) && Object.hasOwn(KT, m[1])) go("keikou", () => keikouKyotePage(main, m[1]), KT[m[1]].sub);
   else if ((m = id.match(/^keikou-([a-z]+)$/)) && Object.hasOwn(KK, m[1])) go("keikou", () => keikouPage(main, m[1]), m[1]);
@@ -453,7 +455,14 @@ function route() {
   else { view = { name: "home", id: "home" }; run = home; sub = "home"; }
   document.body.dataset.view = view.name; document.body.dataset.kyoka = sub;
   if (!["home", "sugaku", "p"].includes(view.name)) main.append(band(sub, null, id === sub || id === "m-" + sub)); run();
-  document.querySelectorAll(".top nav a").forEach(a => a.dataset.kyoka === sub ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  imaNav(sub); ato?.();
+}
+const imaNav = sub => document.querySelectorAll(".top nav a").forEach(a => a.dataset.kyoka === sub ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+/* 教科の題を読むあいだの画面。読み終えたときも同じ番地にいれば、その画面を出す */
+function matsu(k, ato) {
+  const to = location.hash, name = SUBJECTS.find(s => s.id === k).name, p = h("p", { class: "lead yomu", role: "status" }, "読みこんでいます。"); view = { name: "yomu", id: k }; document.title = name + " — 石段"; Object.assign(document.body.dataset, { view: "yomu", kyoka: k }); imaNav(k);
+  main.append(h("header", { class: "band full" }, h("div", { class: "in" }, h("p", { class: "band-name" }, name))), p);
+  yomikomu(k).then(() => { if (location.hash === to) route(ato); }, () => { p.classList.remove("yomu"); p.replaceChildren("題を読みこめませんでした。電波のよい所で、もう一度読んでください。"); p.after(h("div", { class: "row" }, h("button", { type: "button", class: "btn primary", onclick: () => location.reload() }, "もう一度読む"))); });
 }
 $(".top nav").append(...SUBJECTS.map(s => h("a", { href: entry(s), "data-kyoka": s.id }, s.name)));
 /* 一覧から題へ移るときに位置を覚え、一覧へ戻ったら、その題を同じ高さに置く */
@@ -462,12 +471,15 @@ const dai = href => [...main.querySelectorAll(".fields a.item")].find(a => a.off
 let osu = null, kita = null; const genin = to => [...main.querySelectorAll("a.cause")].filter(a => a.getAttribute("href") === to);
 addEventListener("click", e => { const a = e.target.closest?.("a.cause"), to = a?.getAttribute("href"); osu = a && $(".work .stages", main)?.isConnected ? { to, k: genin(to).indexOf(a), top: a.getBoundingClientRect().top, from: "#" + view.id, name: document.title.replace(/ — 石段$/, "").replace(/「/g, "『").replace(/」/g, "』") } : null; }, true);
 const kaeru = y => { const a = genin(y.to)[y.k], s = a?.closest(".stage-in[hidden]"); if (s) $(`[aria-controls="${s.id}"]`, main)?.click(); if (!a?.offsetParent) return; scrollBy(0, a.getBoundingClientRect().top - y.top); a.focus({ preventScroll: true }); };
+/* 移る前の高さを、その履歴に書いておく。「戻る」で来たときだけ残っている（新しく開いた頁にはない） */
+addEventListener("click", e => { if (e.target.closest?.('a[href^="#"]')) try { history.replaceState({ ...history.state, y: scrollY }, ""); } catch { /* 頁の頭に出す */ } }, true);
 addEventListener("hashchange", () => {
   const moto = kita; if (osu?.to === location.hash) try { history.replaceState({ yori: osu }, ""); } catch { /* 戻る道は出さず、一覧への入口のままにする */ } osu = null; kita = yori();
   const from = dai(location.hash); if (from) { erabi[view.id] = $("h3", from.closest(".field")).textContent; modori[view.id] = [location.hash, from.getBoundingClientRect().top]; }
-  route(); const [href, top] = modori[view.id] || [], to = dai(href); delete modori[view.id]; scrollTo(0, to ? to.getBoundingClientRect().top + scrollY - top : 0); if (moto?.from === location.hash) kaeru(moto);
+  route(() => { const [href, top] = modori[view.id] || [], to = dai(href); delete modori[view.id]; scrollTo(0, to ? to.getBoundingClientRect().top + scrollY - top : history.state?.y ?? 0); if (moto?.from === location.hash) kaeru(moto); });
 });
-try { const f = localStorage.getItem("kyodai-filter"); filter = f === "both" || (f === "past" && PROBLEMS.some(p => p.src)) ? f : "all"; } catch { /* 初期表示のまま */ }
+try { const f = localStorage.getItem("kyodai-filter"); filter = f === "both" || f === "past" ? f : "all"; } catch { /* 初期表示のまま */ }
+if (YOMU.ok("sugaku")) naraberu(); /* 題を先に全部読んであるとき（試験用） */
 const start = d => { if (d && d.drafts) drafts = { ...drafts, ...d.drafts }; if (d && d.peek) d.peek.forEach(x => peek.add(x)); kita = yori(); route(); Store.setStatus(Store.status); Store.connect().catch(() => Store.setStatus("error")); };
 window.claude?.hot?.snapshot?.(() => ({ drafts: { ...drafts }, peek: [...peek] }));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});

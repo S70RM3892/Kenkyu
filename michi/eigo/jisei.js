@@ -337,22 +337,22 @@ MICHI.add({
           { t: "Order 1", why: "Mr. Hill has already picked his up は「もう自分のを受け取った」です。現在完了なので、受け取った結果が今も続いていて、店にはありません。" },
           { t: "Order 2", ok: true, why: "I have finished Orders 1 and 2 とあり、2 つともできています。1 は渡したので、青いバケツの The other one は 2 です。Ms. Oda は仕事の後に来る予定で、まだ来ていません。" },
           { t: "Order 3", why: "ゆりはまだ届かず、白いリボンもありません。Leo が作るのは明日の朝です。" },
-          { t: "Order 4", why: "できあがっていますが、3 時 45 分に Leo がホテルへ持って出ました。4 時には店にありません。" } ] },
+          { t: "Order 4", soto: 1, why: "できあがっていますが、3 時 45 分に Leo がホテルへ持って出ました。4 時には店にありません。" } ] },
         { type: "choice", q: "Why couldn't Leo get any white ribbon today?", to: 7, opts: [
           { t: "The gift shop closed before he got there.", ok: true, why: "when I got there, it had already closed は過去完了です。着いた時に立って見ると、店はもう閉まった後でした。" },
           { t: "The gift shop closed while he was looking for some.", why: "「さがしている途中に閉まった」なら、when it closed, I was looking for some と言います。had already closed なので、着く前に閉まっています。" },
           { t: "The gift shop had sold all of its white ribbon.", why: "売り切れたとは書かれていません。had already の後ろは closed です。" },
-          { t: "He was too busy to go to the gift shop.", why: "I ran to the gift shop と過去形で書いてあり、実際に行っています。" } ] },
+          { t: "He was too busy to go to the gift shop.", soto: 1, why: "I ran to the gift shop と過去形で書いてあり、実際に行っています。" } ] },
         { type: "choice", q: "What did Ms. Oda want to know when she called?", to: 8, opts: [
           { t: "Whether she could come to the shop in the evening", ok: true, why: "She asked if we were open until seven の if は「〜かどうか」です。電話での言葉は Are you open until seven? で、仕事の後でも間に合うかを知りたかったのです。" },
-          { t: "Whether her roses had already arrived", why: "ばらが届いたことは Tess が朝に書いていますが、Ms. Oda がたずねたのは、店が開いている時間です。" },
+          { t: "Whether her roses had already arrived", soto: 1, why: "ばらが届いたことは Tess が朝に書いていますが、Ms. Oda がたずねたのは、店が開いている時間です。" },
           { t: "Where she could buy flowers after seven", why: "asked の後ろは where でなく if です。場所をたずねてはいません。" },
-          { t: "What time Leo was going to finish work", why: "after work は、Ms. Oda の仕事の後です。Leo の仕事の終わりの話ではありません。" } ] },
+          { t: "What time Leo was going to finish work", soto: 1, why: "after work は、Ms. Oda の仕事の後です。Leo の仕事の終わりの話ではありません。" } ] },
         { type: "choice", q: "The lilies arrive at 4:30. What should you do?", to: 4, opts: [
           { t: "Check the number of boxes and keep them in the cold room.", ok: true, why: "If the lilies arrive before I get back の arrive と get は、これからのことを言う現在形です。Leo が戻るのは 5 時ごろなので、4 時 30 分に届いたら、あなたが数えて冷たい部屋に入れます。" },
           { t: "Leave the boxes by the door, because Leo will count them.", why: "I'll be back by five とあり、4 時 30 分には、まだ戻っていないかもしれません。数えるのは、店にいるあなたです。" },
-          { t: "Open the boxes and make the order for Kita School.", why: "Don't open them とあります。学校の花は、Leo が明日の朝、リボンを買ってから作ります。" },
-          { t: "Tell the driver that the mountain road is closed.", why: "the mountain road was closed は、朝に運転手が伝えたことです。4 時 30 分には、もう運転手が着いています。" } ] }
+          { t: "Open the boxes and make the order for Kita School.", soto: 1, why: "Don't open them とあります。学校の花は、Leo が明日の朝、リボンを買ってから作ります。" },
+          { t: "Tell the driver that the mountain road is closed.", soto: 1, why: "the mountain road was closed は、朝に運転手が伝えたことです。4 時 30 分には、もう運転手が着いています。" } ] }
       ] },
 
     { id: "tokei", title: "3 番まであった校歌", min: 10,
@@ -368,24 +368,24 @@ MICHI.add({
         { type: "choice", q: "What did the music club learn about Ms. Hara?", to: 8, opts: [
           { t: "She did not know the third verse.", ok: true, why: "We asked Ms. Hara … if she had ever heard the third verse は「3 番を聞いたことがあるかどうか、たずねた」です。答えの She hadn't は She hadn't heard it で、聞いたことがありませんでした。" },
           { t: "She wanted to hear the third verse.", why: "if she had ever heard は、クラブの人がたずねた中身です。先生が聞きたがったとは書かれていません。" },
-          { t: "She had put the line through the third verse.", why: "Someone had put a line とあるだけで、だれが引いたかは書かれていません。" },
-          { t: "She had sung the third verse as a student.", why: "この学校の初めのころの生徒で、3 番を歌っていたのは Kana の祖母です。" } ] },
+          { t: "She had put the line through the third verse.", soto: 1, why: "Someone had put a line とあるだけで、だれが引いたかは書かれていません。" },
+          { t: "She had sung the third verse as a student.", soto: 1, why: "この学校の初めのころの生徒で、3 番を歌っていたのは Kana の祖母です。" } ] },
         { type: "choice", q: "Why did the students stop singing the third verse?", to: 7, opts: [
           { t: "They felt sad because the tree was gone.", ok: true, why: "3 番は、門のそばの大きな栗の木の歌でした。木が嵐で倒れた次の月曜日に、We just couldn't sing it（どうしても歌えなかった）と言っています。" },
           { t: "Their teachers told them not to sing it.", why: "No teacher had told us to stop とあります。過去完了で、「その時までに、やめるように言った先生はいなかった」と打ち消しています。" },
-          { t: "They had forgotten the words of the verse.", why: "祖母は 60 年以上たっても she remembered every word でした。言葉を忘れたから歌わなかったのではありません。" },
-          { t: "The piano was broken in the storm.", why: "嵐で倒れたのは木です。次の月曜日に、the piano played the third verse とあります。" } ] },
+          { t: "They had forgotten the words of the verse.", soto: 1, why: "祖母は 60 年以上たっても she remembered every word でした。言葉を忘れたから歌わなかったのではありません。" },
+          { t: "The piano was broken in the storm.", soto: 1, why: "嵐で倒れたのは木です。次の月曜日に、the piano played the third verse とあります。" } ] },
         { type: "choice", q: "Choose four of the five events and put them in the order they happened.\n① The music club found the old paper.\n② The students stopped singing the third verse.\n③ All three verses were sung on the school's birthday.\n④ A young tree was planted by the gate.\n⑤ The big tree by the gate fell.", to: 7, opts: [
           { t: "⑤ → ② → ① → ④", ok: true, why: "祖母が生徒だったころに木が倒れ、次の月曜日から 3 番が歌われなくなりました。今年の 5 月に紙が見つかり、先週、若い木を植えました。had stopped や had told の had が、昔のことだと教えてくれます。" },
           { t: "① → ⑤ → ② → ④", why: "ブログに出てくる順です。紙を見つけたのは今年の 5 月で、木が倒れたのは祖母が生徒だったころです。" },
           { t: "② → ⑤ → ① → ④", why: "3 番を歌えなくなったのは、木が倒れた次の月曜日です。⑤ が先になります。" },
-          { t: "⑤ → ② → ① → ③", why: "③ は、まだ起きていません。we are going to sing all three verses は、来月の予定です。" },
-          { t: "⑤ → ① → ④ → ③", why: "③ は、まだ起きていません。来月の誕生日に歌うつもりだと書いてあります。" } ] },
+          { t: "⑤ → ② → ① → ③", soto: 1, why: "③ は、まだ起きていません。we are going to sing all three verses は、来月の予定です。" },
+          { t: "⑤ → ① → ④ → ③", soto: 1, why: "③ は、まだ起きていません。来月の誕生日に歌うつもりだと書いてあります。" } ] },
         { type: "choice", q: "What will Kana's grandmother probably do on the school's birthday?", to: 4, opts: [
           { t: "She will sing two verses and then listen to the students.", ok: true, why: "When you get to the third の get は、時を表す節の中の現在形で、これからのことです。1 番と 2 番はいっしょに歌い、3 番になったら聞くつもりです。" },
           { t: "She will sing the third verse alone for the students.", why: "3 番は I want to listen と言っています。歌うのは生徒たちです。" },
-          { t: "She will listen to all three verses without singing.", why: "I'll sing the first two とあるので、初めの 2 つは歌います。" },
-          { t: "She will teach the third verse to the music teacher.", why: "先生に教えるという話はありません。祖母が答えたのは、いっしょに歌うかどうかという問いです。" } ] }
+          { t: "She will listen to all three verses without singing.", soto: 1, why: "I'll sing the first two とあるので、初めの 2 つは歌います。" },
+          { t: "She will teach the third verse to the music teacher.", soto: 1, why: "先生に教えるという話はありません。祖母が答えたのは、いっしょに歌うかどうかという問いです。" } ] }
       ] }
   ],
 

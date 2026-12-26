@@ -35,7 +35,7 @@ const yachin = { t: "折れ線グラフ。横が 2 階から 6 階、縦が 1 �
   draw: z => z.graph(320, 214, { x: [1.5, 6.6], y: [0, 70], o: false, grid: [1, 10], name: ["Floor", "Rent (dollars)"], xt: [[2, "2"], [3, "3"], [4, "4"], [5, "5"], [6, "6"]], yt: [[20, "20"], [40, "40"], [60, "60"]] }, G => { const A = [[2, 42], [3, 44], [4, 48], [5, 54], [6, 62]], B = [[2, 40], [3, 35], [4, 28], [5, 20], [6, 12]]; return [G.chain(A), A.map(([x, y]) => G.dot(x, y)), G.chain(B, "dash"), B.map(([x, y]) => G.dot(x, y, true)), G.text(3.4, 55, "with an elevator"), G.text(3.2, 13, "without an elevator")]; }) };
 const bou = (t, title, B, low) => ({ t, draw: z => z.svg(130, 142, z.text(65, 14, title), z.line(8, 104, 126, 104), B.map(([n, v, s], i) => { const x = 36 + 60 * i; return [z.rect(x - 14, 104 - v, 28, v, "area"), z.rect(x - 14, 104 - v, 28, v), z.text(x, 99 - v, s), z.text(x, 119, n, "middle", 13)]; }), z.text(65, 137, low, "middle", 13)) });
 
-const SHIMA = ["beach", "farm", "lighthouse", "market", "museum", "temple"], shima = (ok, W) => SHIMA.map(t => t === ok ? { t, ok: true, why: W[t] } : { t, why: W[t] || "この島の説明に、この場所は出てきません。" });
+const SHIMA = ["beach", "farm", "lighthouse", "market", "museum", "temple"], shima = (ok, W, S = []) => SHIMA.map(t => t === ok ? { t, ok: true, why: W[t] } : { t, ...(S.includes(t) ? { soto: 1 } : {}), why: W[t] || "この島の説明に、この場所は出てきません。" });
 
 MOSHI.add({
   sub: "eigo", id: "eigoL", name: "英語リスニング 第 1 回", min: 30, full: 100, order: 2,
@@ -71,7 +71,7 @@ MOSHI.add({
             { t: "Most of the speaker's classmates didn't know the movie.", ok: true, why: "hardly anyone は「ほとんどだれも〜ない」です。映画を見た人がほとんどいなかったので、冗談が通じませんでした。" },
             { t: "Everyone in the class had already seen the movie.", why: "hardly を聞き落とした読み方です。見た人は、ほとんどいません。" },
             { t: "The speaker's classmates laughed at his joke.", why: "nobody laughed なので、1 人も笑っていません。" },
-            { t: "The speaker didn't think the movie was funny.", why: "映画がおもしろかったかどうかは言っていません。笑われなかったのは、話し手の冗談です。" } ] } ] },
+            { t: "The speaker didn't think the movie was funny.", soto: 1, why: "映画がおもしろかったかどうかは言っていません。笑われなかったのは、話し手の冗談です。" } ] } ] },
 
     { id: "b", no: "第 1 問 B", title: "短い発話と絵", pt: 12, min: 2,
       lead: ["第 1 問 B は、問 1 から問 4 までの 4 問である。英語を聞き、それぞれの内容と最もよく合っている絵を 1 つ選べ。音声は 2 回ずつ聞く。"],
@@ -81,28 +81,28 @@ MOSHI.add({
           opts: [
             { ...koppu("高さの違う 3 つのコップ。いちばん高いコップは空で、ほかの 2 つは半分まで水がある", [.5, 0, .5]), ok: true, why: "the tallest は 3 つの中でいちばん高い物、the other two は残りの 2 つです。いちばん高い物が空で、残りは半分です。" },
             { ...koppu("高さの違う 3 つのコップ。いちばん高いコップだけに半分まで水があり、ほかの 2 つは空", [0, .5, 0]), why: "empty と half full が逆です。空なのは、いちばん高いコップのほうです。" },
-            { ...koppu("高さの違う 3 つのコップ。いちばん高いコップは空で、ほかの 2 つは、ふちの近くまで水がある", [.92, 0, .92]), why: "half full は「半分入っている」です。いっぱいではありません。" },
+            { ...koppu("高さの違う 3 つのコップ。いちばん高いコップは空で、ほかの 2 つは、ふちの近くまで水がある", [.92, 0, .92]), soto: 1, why: "half full は「半分入っている」です。いっぱいではありません。" },
             { ...koppu("高さの違う 3 つのコップ。いちばん低いコップは空で、ほかの 2 つは半分まで水がある", [0, .5, .5]), why: "空なのが、いちばん低いコップになっています。tallest は「いちばん高い」です。" } ] },
         { type: "choice", pt: 3, unit: "jisei", to: 5, q: "絵は川を上から見たもので、矢印は舟の進む向きを表す。最もよく合っている絵を選べ。",
           fig: { n: 2, koe: [["W", "The boat has gone under the bridge and is heading for the island."]] },
           opts: [
             { ...kawa("舟は橋と島の間にあり、矢印は島のほうを向いている", 78, 1), ok: true, why: "has gone under は、もう橋の下を通り終えたことを表します。heading for the island なので、向きは島のほうです。" },
             { ...kawa("舟は、島から見て橋の向こう側にあり、矢印は橋と島のほうを向いている", 18, 1), why: "まだ橋の下を通っていません。has gone（もう通った）と合いません。" },
-            { ...kawa("舟は橋と島の間にあり、矢印は橋のほうを向いている", 78, -1), why: "場所は合いますが、向きが逆です。島に背を向けて、橋へ進んでいます。" },
+            { ...kawa("舟は橋と島の間にあり、矢印は橋のほうを向いている", 78, -1), soto: 1, why: "場所は合いますが、向きが逆です。島に背を向けて、橋へ進んでいます。" },
             { ...kawa("舟は橋の真下にあり、矢印は島のほうを向いている", 48, 1), why: "いま通っている途中なら is going under です。has gone は、通り終えた後です。" } ] },
         { type: "choice", pt: 3, unit: "kankei", to: 0, q: "髪の長いほうが女の子、短いほうが男の子である。最もよく合っている絵を選べ。",
           fig: { n: 2, koe: [["M", "The boy is holding the ladder for the girl who is picking apples."]] },
           opts: [
             { ...ringo("髪の長い子がはしごの上でりんごを取り、髪の短い子が下ではしごを持っている", true, true), ok: true, why: "who is picking apples は the girl の説明です。上で取っているのが女の子、下ではしごを押さえているのが男の子です。" },
             { ...ringo("髪の短い子がはしごの上でりんごを取り、髪の長い子が下ではしごを持っている", false, true), why: "2 人が逆です。who の直前の名詞は the girl なので、取っているのは女の子です。" },
-            { ...ringo("髪の長い子がはしごの上でりんごを取り、髪の短い子は離れて、かごを持っている", true, false), why: "男の子が持っている物が違います。holding the ladder なので、はしごを押さえています。" },
+            { ...ringo("髪の長い子がはしごの上でりんごを取り、髪の短い子は離れて、かごを持っている", true, false), soto: 1, why: "男の子が持っている物が違います。holding the ladder なので、はしごを押さえています。" },
             { ...ringo("髪の短い子がはしごの上でりんごを取り、髪の長い子は離れて、かごを持っている", false, false), why: "取っている人も、下の人が持っている物も違います。" } ] },
         { type: "choice", pt: 3, unit: "tai", to: 3, q: "ペンキをぬった所は、濃い色がついている。最もよく合っている絵を選べ。",
           fig: { n: 2, koe: [["W", "The fence has been painted, but nobody has started on the gate yet."]] },
           opts: [
             { ...saku("左右の柵には色がつき、まん中の門には色がついていない", true, false), ok: true, why: "has been painted は「もうぬられた」です。門（gate）は、まだだれも始めていません。" },
-            { ...saku("まん中の門に色がつき、左右の柵には色がついていない", false, true), why: "fence（柵）と gate（門）が逆です。" },
-            { ...saku("左右の柵にも、まん中の門にも色がついている", true, true), why: "but の後ろに nobody … yet（まだだれも〜ない）があります。門は、ぬられていません。" },
+            { ...saku("まん中の門に色がつき、左右の柵には色がついていない", false, true), soto: 1, why: "fence（柵）と gate（門）が逆です。" },
+            { ...saku("左右の柵にも、まん中の門にも色がついている", true, true), soto: 1, why: "but の後ろに nobody … yet（まだだれも〜ない）があります。門は、ぬられていません。" },
             { ...saku("左右の柵にも、まん中の門にも色がついていない", false, false), why: "has been painted は、もう終わったことを表します。柵には色がついています。" } ] } ] },
 
     { id: "c", no: "第 2 問", title: "対話と絵", pt: 12, min: 3,
@@ -114,7 +114,7 @@ MOSHI.add({
             { ...subako("とがった屋根。出入り口は上のほうにあり、棒はない", true, 62, false), ok: true, why: "屋根は pointed（とがった形）、棒はねこが使うのでなし、出入り口は up high（高い所）です。" },
             { ...subako("平らな屋根。出入り口は上のほうにあり、棒はない", false, 62, false), why: "平らな屋根は、はじめの案です。雨がたまるので、とがった形に変わりました。" },
             { ...subako("とがった屋根。出入り口は上のほうにあり、下に棒が付いている", true, 62, true), why: "棒を付ける案は、ねこが使えてしまうという理由で断られました。" },
-            { ...subako("とがった屋根。出入り口は下のほうにあり、棒はない", true, 84, false), why: "出入り口の高さが違います。up high と言っています。" } ] },
+            { ...subako("とがった屋根。出入り口は下のほうにあり、棒はない", true, 84, false), soto: 1, why: "出入り口の高さが違います。up high と言っています。" } ] },
         { type: "choice", pt: 4, unit: "kiku", to: 4, q: "2 人の先生が、教室の図を見ながら、水槽（fish tank）を置く場所について話している。",
           fig: [{ n: 2, koe: [["M", "Let's put the fish tank by the window."], ["W", "It's too sunny there. Near the door?"], ["M", "Children might run into it. Next to your desk?"], ["W", "No, by the sink. It'll need fresh water."], ["Q", "Where will the fish tank probably go?"]] }, kyoushitsu],
           opts: [
@@ -152,14 +152,14 @@ MOSHI.add({
           opts: [
             { t: "The newspaper made a mistake.", ok: true, why: "But の後ろが理由です。新聞が、別の人の名前を付けて写真をのせました。" },
             { t: "He didn't win first prize.", why: "女性の予想です。男性は No, second is great. と答えています。" },
-            { t: "His picture was not printed.", why: "写真はのりました。違っていたのは名前です。" },
-            { t: "His grandfather lost the newspaper.", why: "祖父は、もう 10 部も買っています。なくした話はありません。" } ] },
+            { t: "His picture was not printed.", soto: 1, why: "写真はのりました。違っていたのは名前です。" },
+            { t: "His grandfather lost the newspaper.", soto: 1, why: "祖父は、もう 10 部も買っています。なくした話はありません。" } ] },
         { type: "choice", pt: 3, unit: "kiku", to: 8, q: "市のプールの新しい決まりについて、2 人が話している。\nWhat do the man and the woman agree about?",
           fig: { n: 1, koe: [["M", "Now we have to book a time to use the pool."], ["W", "I like the new rule. It isn't crowded anymore."], ["M", "But sometimes I just feel like swimming on my way home."], ["W", "That's true. They could leave one lane open for people who haven't booked."], ["M", "That would be perfect. Let's write to them."]] },
           opts: [
             { t: "Some space should be kept for people without bookings.", ok: true, why: "女性が「予約のない人に 1 コース空ける」と言い、男性が That would be perfect. と賛成しています。" },
             { t: "The pool should go back to the way it was before.", why: "女性は、すいたので新しい決まりが好きだと言っています。" },
-            { t: "The pool is still too crowded in the evening.", why: "It isn't crowded anymore.（もうこんでいない）と言っています。" },
+            { t: "The pool is still too crowded in the evening.", soto: 1, why: "It isn't crowded anymore.（もうこんでいない）と言っています。" },
             { t: "Everyone should have to book a time before swimming.", why: "いまの決まりのことです。2 人は、予約なしで泳げる所もほしいと考えています。" } ] },
         { type: "choice", pt: 3, unit: "kiku", to: 4, q: "女性が、店に電話をかけている。\nWhat will the shop send to the woman?",
           fig: { n: 1, koe: [["W", "Hello. The lamp I ordered has arrived, but the glass shade is cracked."], ["M", "I'm very sorry. We'll send you a new lamp."], ["W", "The lamp itself works. I only need the shade."], ["M", "We don't usually sell them separately, but I can take one from a lamp in our shop."], ["W", "Thank you. That would be fine."]] },
@@ -167,7 +167,7 @@ MOSHI.add({
             { t: "A shade for her lamp", ok: true, why: "女性は I only need the shade. と言い、店の人は、店のランプからかさを外して送ることにしました。" },
             { t: "A new lamp with a shade", why: "店の人のはじめの案です。女性は、本体は使えると答えました。" },
             { t: "A lamp without a shade", why: "要るのは逆に、かさだけです。本体（the lamp itself）は、こわれていません。" },
-            { t: "The money for her lamp", why: "お金を返すという話は出てきません。" } ] },
+            { t: "The money for her lamp", soto: 1, why: "お金を返すという話は出てきません。" } ] },
         { type: "choice", pt: 3, unit: "kiku", to: 5, q: "テレビ番組について、友人同士が話している。\nWhat is true about the woman?",
           fig: { n: 1, koe: [["M", "I saw you on that quiz show last night!"], ["W", "Thanks for watching. It was recorded in June."], ["M", "June? You never said anything about it."], ["W", "We had to promise not to say who won."], ["M", "So you've known for three months that you lost?"], ["W", "Yes, but the winner and I are good friends now."]] },
           opts: [
@@ -191,7 +191,7 @@ MOSHI.add({
       table: { cap: "Shell Island Tour", head: ["Group", "Morning", "Afternoon"], rows: [["Red", "lighthouse", "（問\u00a01）"], ["Blue", "（問\u00a02）", "lighthouse"], ["Green", "farm", "（問\u00a03）"], ["Yellow", "（問\u00a04）", "farm"]] },
       qs: [
         { type: "choice", pt: 1, unit: "kiku", to: 7, q: "Red の午後", opts: shima("market", { market: "the lighthouse this morning and the market this afternoon と、そのまま言っています。市場は昼に開くので、午後なら行けます。", beach: "海岸へ行くのは、午前に市場へ行けなくなった Blue です。", farm: "農場へ行くのは、Green と Yellow です。", lighthouse: "灯台は、Red の午前の場所です。", temple: "寺へ行くのは、Green と Yellow です。" }) },
-        { type: "choice", pt: 1, unit: "kiku", to: 4, q: "Blue の午前", opts: shima("beach", { beach: "Red と逆の順なので、はじめの予定は市場でした。市場が昼まで開かないと分かり、instead（代わりに）海岸へ変わりました。", market: "変わる前の予定です。Oh, の後で、市場は昼まで開かないと言っています。", farm: "農場へ行くのは、Green と Yellow です。", lighthouse: "灯台は、Blue の午後の場所です。", temple: "寺へ行くのは、Green と Yellow です。" }) },
+        { type: "choice", pt: 1, unit: "kiku", to: 4, q: "Blue の午前", opts: shima("beach", { beach: "Red と逆の順なので、はじめの予定は市場でした。市場が昼まで開かないと分かり、instead（代わりに）海岸へ変わりました。", market: "変わる前の予定です。Oh, の後で、市場は昼まで開かないと言っています。", farm: "農場へ行くのは、Green と Yellow です。", lighthouse: "灯台は、Blue の午後の場所です。", temple: "寺へ行くのは、Green と Yellow です。" }, ["farm", "lighthouse", "museum", "temple"]) },
         { type: "choice", pt: 1, unit: "kiku", to: 7, q: "Green の午後", opts: shima("temple", { temple: "start at the farm and then walk up to the temple なので、農場の後は寺です。", beach: "海岸へ行くのは、Blue の午前だけです。", farm: "農場は、Green の午前の場所です。", lighthouse: "灯台へ行くのは、Red と Blue です。", market: "市場へ行くのは、Red だけです。" }) },
         { type: "choice", pt: 1, unit: "kiku", to: 7, q: "Yellow の午前", opts: shima("temple", { temple: "do that the other way around は「それを逆の順でする」です。Green は農場、寺の順なので、Yellow の午前は寺です。", beach: "海岸へ行くのは、Blue の午前だけです。", farm: "Green と同じ順にした答えです。Yellow は逆の順なので、農場は午後です。", lighthouse: "灯台へ行くのは、Red と Blue です。", market: "市場へ行くのは、Red だけです。" }) } ] },
 
@@ -220,7 +220,7 @@ MOSHI.add({
           { t: "which part of a city rich people moved to", why: "変わったのは、町の中の場所でなく、建物の中の階の値打ちです。" },
           { t: "how builders carried heavy things upstairs", why: "物を持ち上げる機械は、2000 年以上前からありました。講義は、人が乗るようになった後の変化を話しています。" },
           { t: "how servants cleaned the rooms of a building", why: "servants（使用人）は、屋根の下に住んでいた人として出てくるだけです。掃除の話はありません。" } ] },
-        { type: "digits", pt: 2, unit: "kiku", to: 7, q: "ワークシートの（問\u00a02\u00a0ア）と（問\u00a02\u00a0イ）に入る語を選べ。2 つとも合って 2 点である。\nア：[ア]\nイ：[イ]", ans: { "ア": 4, "イ": 3 },
+        { type: "digits", pt: 2, unit: "kiku", to: 7, q: "ワークシートの（問\u00a02\u00a0ア）に [ア]、（問\u00a02\u00a0イ）に [イ] を入れよ。2 つとも合って 2 点である。", ans: { "ア": 4, "イ": 3 },
           sets: [ { for: ["ア", "イ"], opts: ["brake", "guests", "motor", "rope", "servants", "shops"] } ],
           traps: [["ア", 1, "ホテルは、いまの最上階の例です。昔の屋根の下の部屋は、for their servants（使用人のため）でした。"], ["ア", 5, "店が入っていたという話はありません。屋根の下は、使用人の部屋でした。"], ["イ", 0, "brake（ブレーキ）は、台を止めた物です。これがないと落ちてしまいます。"], ["イ", 2, "motor が出てくるのは、重りの説明のときです。オーティスが切らせたのは rope（綱）です。"]],
           after: "お金のある家族は通りに近い階に住み、屋根の下は使用人（servants）の部屋でした。オーティスは綱（rope）を切らせ、それでもブレーキで台が止まることを見せました。" },
@@ -255,7 +255,7 @@ MOSHI.add({
         { type: "choice", pt: 3, unit: "kiku", to: 4, q: "What did Matt and Wanda decide to do at the garden?", opts: [
           { t: "Draw first and take pictures later", ok: true, why: "昼までに花を 1 つずつ描き、その後で写真を撮るという Matt の案に、Wanda が All right. と答えています。" },
           { t: "Take pictures of flowers before lunch", why: "昼の前にするのは、絵を描くことです。写真は After that です。" },
-          { t: "Draw as many flowers as they can", why: "描くのは 1 人 1 つ（each choose one flower）です。" },
+          { t: "Draw as many flowers as they can", soto: 1, why: "描くのは 1 人 1 つ（each choose one flower）です。" },
           { t: "Paint flowers with bright colors", why: "絵の具は持って行けません。Wanda が色を付けるのは、家に帰ってからです。" } ] } ] },
 
     { id: "j", no: "第 6 問 B", title: "曲がったにんじん", pt: 8, min: 3,

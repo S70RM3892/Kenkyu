@@ -331,19 +331,19 @@ MICHI.add({
       qs: [
         { type: "choice", q: "You wrote four notes for the club. Which one is wrong and should be taken out?", to: 4, opts: [
           { t: "We are all 15, so we can join the walk without Ms. Kato.", ok: true, why: "Students under 16 cannot join unless an adult comes with them. は「16 歳未満は、大人がいっしょでない限り参加できない」です。15 歳だけでは参加できません。" },
-          { t: "We must all wear boots, although only part of the path is wet.", why: "not wet everywhere は「どこもぬれているわけではない」という部分否定です。part of it always is とあり、長靴は全員がはくので、正しいメモです。" },
-          { t: "We cannot take pictures with our phones during the walk.", why: "until the walk is over は「歩き終わるまで」です。その間、電話はかばんの中なので、正しいメモです。" },
-          { t: "Most of us will see fireflies for the first time.", why: "Few of us have ever seen fireflies は「見たことのある人は、ほとんどいない」です。はじめて見る人が多いので、正しいメモです。" } ] },
+          { t: "We must all wear boots, although only part of the path is wet.", soto: 1, why: "not wet everywhere は「どこもぬれているわけではない」という部分否定です。part of it always is とあり、長靴は全員がはくので、正しいメモです。" },
+          { t: "We cannot take pictures with our phones during the walk.", soto: 1, why: "until the walk is over は「歩き終わるまで」です。その間、電話はかばんの中なので、正しいメモです。" },
+          { t: "Most of us will see fireflies for the first time.", soto: 1, why: "Few of us have ever seen fireflies は「見たことのある人は、ほとんどいない」です。はじめて見る人が多いので、正しいメモです。" } ] },
         { type: "choice", q: "Which date is the best for the club?", to: 4, opts: [
           { t: "Friday, June 19", ok: true, why: "生徒 7 人と Ms. Kato で 8 人です。12 日は空きが 6、13 日は喫茶店が休み、20 日は Ms. Kato が来られません。どの条件にも合うのは 19 日です。" },
-          { t: "Friday, June 12", why: "喫茶店は開いていて、Ms. Kato も来られますが、空きが 6 人分しかありません。Ms. Kato を入れて 8 人です。" },
-          { t: "Saturday, June 13", why: "人数は足りています。喫茶店が closed なので、全員がお茶を飲みたいという希望に合いません。" },
-          { t: "Saturday, June 20", why: "空きも喫茶店も合います。any of the dates except June 20 とあり、Ms. Kato が来られないのがこの日です。" } ] },
+          { t: "Friday, June 12", soto: 1, why: "喫茶店は開いていて、Ms. Kato も来られますが、空きが 6 人分しかありません。Ms. Kato を入れて 8 人です。" },
+          { t: "Saturday, June 13", soto: 1, why: "人数は足りています。喫茶店が closed なので、全員がお茶を飲みたいという希望に合いません。" },
+          { t: "Saturday, June 20", soto: 1, why: "空きも喫茶店も合います。any of the dates except June 20 とあり、Ms. Kato が来られないのがこの日です。" } ] },
         { type: "choice", q: "On the day of your walk, the website says at 4 p.m. that the walk will be held. At six, light rain begins. There is little wind, and the river is low. What will probably happen?", to: 7, opts: [
           { t: "The walk will be held, as rain alone is not a reason to cancel it.", ok: true, why: "do not cancel a walk just because it is raining は「雨が降っているというだけでは、中止しない」です。中止になるのは、風が強いときか、川の水が多いときだけです。" },
           { t: "The walk will be canceled, as the guides never walk in the rain.", why: "案内と逆です。not が just because の節まで届くので、雨だけでは中止になりません。" },
           { t: "The walk will be held, but only if the rain stops by the start time.", why: "雨がやむことは条件になっていません。light rain の川もきれいだと書いてあります。" },
-          { t: "The walk will be moved to another date, as the whole path will be wet.", why: "道がぬれることは、中止や延期の理由に入っていません。長靴をはくように書いてあるだけです。" } ] },
+          { t: "The walk will be moved to another date, as the whole path will be wet.", soto: 1, why: "道がぬれることは、中止や延期の理由に入っていません。長靴をはくように書いてあるだけです。" } ] },
         { type: "choice", q: "What is the best thing to do about Sota?", to: 2, opts: [
           { t: "Book for everyone now, and tell the guides before noon on the day if Sota can't come.", ok: true, why: "申し込みの期限は、その前の月曜日です。人数は、当日の正午まで変えられます。Sota の返事は当日の朝なので、間に合います。" },
           { t: "Wait for Sota's answer, and send the form on the morning of the walk.", why: "Send us the form by the Monday before your walk とあります。当日の朝では、申し込みの期限を過ぎています。" },
@@ -364,25 +364,25 @@ MICHI.add({
       qs: [
         { type: "choice", q: "When Nina first read the card, how did she understand it?", to: 7, opts: [
           { t: "Mr. Bell would stay, because the hotel would be good for his shop.", ok: true, why: "Two hundred hungry people every morning! と Of course he wants to stay. から分かります。not を because の前で止め、「ホテルが開くので、店を移さない」と読みました。" },
-          { t: "Mr. Bell would stay, although the hotel would be bad for his shop.", why: "「移らない」と読んだことは合っています。Nina は、ホテルの客がパンを買いに来ると考えたので、店に良いことだと思っています。" },
+          { t: "Mr. Bell would stay, although the hotel would be bad for his shop.", soto: 1, why: "「移らない」と読んだことは合っています。Nina は、ホテルの客がパンを買いに来ると考えたので、店に良いことだと思っています。" },
           { t: "Mr. Bell would leave, because the hotel would take his customers.", why: "これは、町の人たちの言っていたことに近い考えです。Nina は、店が残ると思って喜びました。" },
           { t: "Mr. Bell would leave, but the hotel was not the reason for it.", why: "これは、カードを書いた Mr. Bell の言いたかったことです。Nina がそれを知ったのは、2 週間後です。" } ] },
         { type: "choice", q: "Why did Mr. Bell put up the first card?", to: 5, opts: [
           { t: "He wanted people to stop blaming the hotel.", ok: true, why: "町の人が、ホテルのせいで Mr. Bell が追い出されると言い、怒りの手紙まで書きました。That wasn't fair, so I put up the card. とあるので、ホテルが悪く言われるのを止めたかったのです。" },
-          { t: "He wanted the hotel to buy his bread every morning.", why: "ホテルの客がパンを買うと考えたのは Nina です。Mr. Bell は、そのようなことを言っていません。" },
-          { t: "He wanted people to know when he was going to move.", why: "カードに日は書かれていません。月末に移ることは、Nina が直接聞きました。" },
-          { t: "He wanted young people to come and bake with him.", why: "湖のそばでいっしょに焼こうと誘っているのは、Nina が書いた 2 枚目のカードです。" } ] },
+          { t: "He wanted the hotel to buy his bread every morning.", soto: 1, why: "ホテルの客がパンを買うと考えたのは Nina です。Mr. Bell は、そのようなことを言っていません。" },
+          { t: "He wanted people to know when he was going to move.", soto: 1, why: "カードに日は書かれていません。月末に移ることは、Nina が直接聞きました。" },
+          { t: "He wanted young people to come and bake with him.", soto: 1, why: "湖のそばでいっしょに焼こうと誘っているのは、Nina が書いた 2 枚目のカードです。" } ] },
         { type: "choice", q: "Choose four of the five events and put them in the order they happened.\n① Mr. Bell signed the papers for the school kitchen.\n② Nina told her friends about the card.\n③ Mr. Bell's daughter found a place near the lake.\n④ The hotel across the street opened.\n⑤ The plan for the hotel appeared in the newspaper.", to: 2, opts: [
           { t: "③ → ① → ⑤ → ②", ok: true, why: "春に娘が場所を見つけ、6 月に書類に署名し、7 月にホテルの計画が新聞に出て、9 月に Nina がカードを見ました。did not appear … until July は「7 月になって、はじめて出た」です。ホテルは、まだ開いていません。" },
-          { t: "② → ③ → ① → ⑤", why: "話に書かれた順に並べています。Mr. Bell の打ち明け話は、Nina がカードを見るより前の出来事です。" },
+          { t: "② → ③ → ① → ⑤", soto: 1, why: "話に書かれた順に並べています。Mr. Bell の打ち明け話は、Nina がカードを見るより前の出来事です。" },
           { t: "⑤ → ③ → ① → ②", why: "ホテルの計画が出たので場所をさがした、という順です。計画が新聞に出たのは 7 月で、6 月の署名より後です。" },
-          { t: "③ → ① → ② → ④", why: "④ は起きていません。It was not finished yet とあり、話の終わりまでに、開いたとは書かれていません。" },
+          { t: "③ → ① → ② → ④", soto: 1, why: "④ は起きていません。It was not finished yet とあり、話の終わりまでに、開いたとは書かれていません。" },
           { t: "③ → ⑤ → ① → ②", why: "⑤ と ① が逆です。署名は 6 月、新聞に計画が出たのは 7 月です。" } ] },
         { type: "choice", q: "Which sentence is the best ending for your talk?", to: 7, opts: [
           { t: "We sometimes read not what is written but what we hope to find.", ok: true, why: "最後の段落で、Nina は全部の語を読んだのに、店が好きなので、望んだ結末を先に選んでいたと気づきました。書いてあることでなく、望むことを読んでいたのです。" },
-          { t: "We always understand a message if we read every word of it.", why: "最後の段落と逆です。Nina は every word を読みましたが、正しくわかっていませんでした。" },
-          { t: "We should not believe good news unless a friend tells us about it.", why: "Nina の友人たちは、カードに何と書いてあるかをたずねずに信じました。友人から聞けば確かだという話ではありません。" },
-          { t: "We should write long messages, because short ones are never clear.", why: "Nina の書いた 2 枚目のカードは、短くてもはっきりしています。never は言いすぎです。" } ] }
+          { t: "We always understand a message if we read every word of it.", soto: 1, why: "最後の段落と逆です。Nina は every word を読みましたが、正しくわかっていませんでした。" },
+          { t: "We should not believe good news unless a friend tells us about it.", soto: 1, why: "Nina の友人たちは、カードに何と書いてあるかをたずねずに信じました。友人から聞けば確かだという話ではありません。" },
+          { t: "We should write long messages, because short ones are never clear.", soto: 1, why: "Nina の書いた 2 枚目のカードは、短くてもはっきりしています。never は言いすぎです。" } ] }
       ] }
   ],
 

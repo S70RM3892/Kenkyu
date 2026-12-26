@@ -381,7 +381,7 @@ MICHI.add({
           { t: "clothes repaired by hand do not look good", ok: true, why: "Dan の a patch sewn by hand looks childish です。childish は悪く言う語なので、見た目についての意見だと分かります。" },
           { t: "the library has only one sewing machine", why: "Ben が言っていますが、数えれば分かる事実です。意見ではありません。" },
           { t: "more books are borrowed on Thursdays", why: "Ms. Endo が言っていますが、記録で確かめられる事実です。" },
-          { t: "the club members do not teach very well", why: "Ben は good teachers と言っています。逆の内容です。" } ] },
+          { t: "the club members do not teach very well", soto: 1, why: "Ben は good teachers と言っています。逆の内容です。" } ] },
         { type: "choice", q: "Why does Aiko say, “I prefer ‘thrifty’”?", to: 5, opts: [
           { t: "She thinks that taking good care of cheap things is a good habit.", ok: true, why: "stingy は悪く言う語、thrifty はよく言う語です。2 ドルの靴下を直したという同じ行いを、よいことだと見ています。" },
           { t: "She thinks that her family should spend less money on clothes.", why: "家族のお金の使い方には触れていません。言葉を選んでいるのは、自分の行いについてです。" },
@@ -407,9 +407,9 @@ MICHI.add({
       qs: [
         { type: "choice", q: "Both Ms. Ruiz and Mr. Bell mention that ＿＿.", to: 6, opts: [
           { t: "trays are useful when food or drink is spilled", ok: true, why: "Ms. Ruiz は A tray catches the soup that I spill、Mr. Bell は What falls on a tray does not fall on the floor と言っています。言葉は違いますが、「こぼれた物をお盆が受け止める」という点が同じです。" },
-          { t: "carrying lunch without a tray would take several trips", why: "何度も往復する話をするのは、Ms. Ruiz だけです。" },
-          { t: "the machine in the kitchen washes trays quickly", why: "お盆を洗う機械の話をするのは、Mr. Bell だけです。" },
-          { t: "people at the school do not like to help others", why: "Ms. Ruiz は People here are kind, and nobody would refuse. と言っています。逆の内容です。" } ] },
+          { t: "carrying lunch without a tray would take several trips", soto: 1, why: "何度も往復する話をするのは、Ms. Ruiz だけです。" },
+          { t: "the machine in the kitchen washes trays quickly", soto: 1, why: "お盆を洗う機械の話をするのは、Mr. Bell だけです。" },
+          { t: "people at the school do not like to help others", soto: 1, why: "Ms. Ruiz は People here are kind, and nobody would refuse. と言っています。逆の内容です。" } ] },
         { type: "choice", q: "Mr. Bell says, “I doubt it.” What does he doubt?", to: 4, opts: [
           { t: "Without trays, students would carry their food more carefully.", ok: true, why: "it は、前の文の students will be more careful if they have no trays を受けます。それを「そうではないだろう」と言っています。" },
           { t: "Without trays, students would drop more food on the floor.", why: "Mr. Bell 自身の考えに近い内容です。doubt は「そうではないと思う」なので、向きが逆です。" },
@@ -418,21 +418,21 @@ MICHI.add({
         { type: "choice", q: "For Reason 1, you want to use an argument that two people share. [ア] both support your position, and they share argument [イ].\n① Students would take only as much food as they can eat.\n② Students would not have to wait so long in line.\n③ The kitchen would need less hot water.\n④ More friends could eat together at one table.\nChoose the best combination for [ア] and [イ].", cols: ["ア", "イ"], to: 6,
           opts: [
             { t: ["Mr. Grant and Kota", "①"], ok: true, why: "2 人とも賛成です。Mr. Grant は「本当に要るかを考えるようになる」、Kota は「1 皿を全部食べ、果物だけを取りに戻った」と言っています。どちらも「食べられる分だけを取る」とまとめられます。" },
-            { t: ["Mr. Grant and Kota", "②"] },
-            { t: ["Mr. Grant and Kota", "③"] },
-            { t: ["Kota and Sara", "①"] },
-            { t: ["Kota and Sara", "②"] },
-            { t: ["Kota and Sara", "④"] } ],
+            { t: ["Mr. Grant and Kota", "②"], soto: 1 },
+            { t: ["Mr. Grant and Kota", "③"], soto: 1 },
+            { t: ["Kota and Sara", "①"], soto: 1 },
+            { t: ["Kota and Sara", "②"], soto: 1 },
+            { t: ["Kota and Sara", "④"], soto: 1 } ],
           traps: [["ア", "Kota and Sara", "Sara は I have not made up my mind と言っています。大勢で座りたいけれど、昼休みの短い生徒を心配していて、賛成とは決めていません。"], ["イ", "②", "列が短かったと言うのは、Kota だけです。"], ["イ", "③", "お湯の話をするのは、Mr. Grant だけです。"], ["イ", "④", "1 つの机に大勢で座る話をするのは、Sara だけです。"]] },
         { type: "choice", q: "Based on Source A, which is the best sentence for Reason 2?", to: 8, opts: [
           { t: "In one study, people without trays used only about three-quarters as many dishes as people with trays.", ok: true, why: "27% fewer を about three-quarters as many と言いかえています。100 から 27 を引くと 73 で、4 分の 3 に近い数です。洗う食器が減る、という理由を直に支えます。" },
-          { t: "In one study, people without trays left about one-third less food on their plates than people with trays.", why: "111 g から 76 g なので、数の読みは合っています。しかし、残した食べ物の話で、洗う食器の数を言っていません。" },
+          { t: "In one study, people without trays left about one-third less food on their plates than people with trays.", soto: 1, why: "111 g から 76 g なので、数の読みは合っています。しかし、残した食べ物の話で、洗う食器の数を言っていません。" },
           { t: "In one study, people without trays made more trips to get food, so they used more dishes than people with trays.", why: "向きのずれです。食器は 27% 減りました。もう 1 度取りに行くのをやめる人が多いことが、考えられる理由として書いてあります。" },
           { t: "One study shows that people keep using fewer dishes for many years after a dining hall stops using trays.", why: "足しすぎです。調べたのは 6 日間だけで、その後どうなるかは分からない、と書いてあります。" } ] },
         { type: "choice", q: "Based on Source B, which is the best sentence for Reason 3?", to: 8, opts: [
           { t: "More than half of the students had only one or two dishes, so two hands would have been enough.", ok: true, why: "1 つと 2 つを合わせると 48＋187＝235 人で、400 人の半分の 200 人を超えます。両手で持てる数なので、「お盆がなくても運べる」という理由を支えます。" },
           { t: "About half of the students had only one dish, so one hand would have been enough.", why: "1 つだけの人は 48 人で、400 人の 8 分の 1 より少ない数です。" },
-          { t: "About forty percent of the students had three dishes or more, which is too many for two hands.", why: "121＋32＋12＝165 人なので、数の読みは合っています。しかし、お盆が要る人の話で、理由 3 とは反対の向きです。" },
+          { t: "About forty percent of the students had three dishes or more, which is too many for two hands.", soto: 1, why: "121＋32＋12＝165 人なので、数の読みは合っています。しかし、お盆が要る人の話で、理由 3 とは反対の向きです。" },
           { t: "Most of the students had three dishes or more, but few of them had more than four.", why: "3 つ以上の人は 165 人で、400 人の半分に届きません。強さのずれです。" } ] }
       ] }
   ],

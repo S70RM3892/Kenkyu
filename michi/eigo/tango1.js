@@ -385,24 +385,24 @@ MICHI.add({
         { type: "choice", q: "Choose the best words for (A).", to: 4, opts: [
           { t: "stops working and waits for water", ok: true, why: "[3] の The lichen simply stops. と this state is temporary です。temporary は「一時的な」で、すぐ後ろに「雨が来ると、また働きだす」という説明があります。" },
           { t: "dies and leaves its place to new ones", why: "Most plants would die. は、ふつうの植物の話です。地衣類（lichen）は止まるだけです。" },
-          { t: "takes water out of the rock below it", why: "岩から水を取るとは書かれていません。水が入るのは、雨が来たときです。" },
-          { t: "turns soft so that it does not break", why: "向きが逆です。乾くと固くなって壊れやすくなり、やわらかくなるのは雨の後です。" } ] },
+          { t: "takes water out of the rock below it", soto: 1, why: "岩から水を取るとは書かれていません。水が入るのは、雨が来たときです。" },
+          { t: "turns soft so that it does not break", soto: 1, why: "向きが逆です。乾くと固くなって壊れやすくなり、やわらかくなるのは雨の後です。" } ] },
         { type: "multi", q: "Choose two of the following for (B) and (C).", to: 6, opts: [
           { t: "Two lichens may be mistaken for one very old lichen.", ok: true, why: "[5] の when two lichens grow into each other, they can look like a single one of great age と同じ内容です。" },
           { t: "A lichen may start to grow years after a rock has fallen.", ok: true, why: "[5] の does not always settle on a new rock at once; ten years or more may pass first を言いかえています。" },
-          { t: "The dates on old gravestones are often impossible to read.", why: "gravestones は、日付が分かる石の例として出ています。読めないとは書かれていません。" },
+          { t: "The dates on old gravestones are often impossible to read.", soto: 1, why: "gravestones は、日付が分かる石の例として出ています。読めないとは書かれていません。" },
           { t: "The weather may move the largest lichen to another rock.", why: "subject to the weather は「天気に左右される」です。変わるのは育つ速さで、場所ではありません。" },
-          { t: "Lichens stop growing when they are as large as a coin.", why: "coin は、小さくても年を取っていることの例です。そこで止まるとは書かれていません。" } ] },
+          { t: "Lichens stop growing when they are as large as a coin.", soto: 1, why: "coin は、小さくても年を取っていることの例です。そこで止まるとは書かれていません。" } ] },
         { type: "choice", q: "What do the researchers who “dismiss the method” think?", to: 7, opts: [
           { t: "The ages it gives cannot be trusted.", ok: true, why: "[5] の dismiss … as unreliable です。un（〜でない）＋rely（頼る）＋able（できる）で、「当てにならない」と退けています。" },
           { t: "It can show which of two rocks is older.", why: "次の文の Others（ほかの研究者）の考えです。退けた人たちとは別の人です。" },
-          { t: "It takes too long to measure a lichen.", why: "時間がかかるのは地衣類の成長です。測る手間の話は出てきません。" },
+          { t: "It takes too long to measure a lichen.", soto: 1, why: "時間がかかるのは地衣類の成長です。測る手間の話は出てきません。" },
           { t: "It has done its job and is no longer needed.", why: "dismiss の「仕事をやめさせる」から考えた読みです。相手は方法で、理由は unreliable です。" } ] },
         { type: "choice", q: "You wrote four facts for Slide 4. Which one should you remove because it does NOT agree with the article?", to: 7, opts: [
           { t: "Flat kinds are usually the first to go when the air gets dirty.", ok: true, why: "[6] では、先に消えるのは bushy kinds です。while some flat kinds can bear it の bear は「耐える」で、平たい種類には残るものがあります。" },
-          { t: "Some kinds come back after the air gets better.", why: "本文と合います。When the air becomes cleaner, many of the lost kinds slowly return とあります。" },
-          { t: "Lichens take in harmful things together with useful ones.", why: "本文と合います。they cannot keep out the things that harm them とあります。" },
-          { t: "People who are not scientists have helped to study them.", why: "本文と合います。ordinary people have joined scientists とあります。" } ] }
+          { t: "Some kinds come back after the air gets better.", soto: 1, why: "本文と合います。When the air becomes cleaner, many of the lost kinds slowly return とあります。" },
+          { t: "Lichens take in harmful things together with useful ones.", soto: 1, why: "本文と合います。they cannot keep out the things that harm them とあります。" },
+          { t: "People who are not scientists have helped to study them.", soto: 1, why: "本文と合います。ordinary people have joined scientists とあります。" } ] }
       ] },
 
     { id: "kakioki", title: "知っている語ばかりの書き置き", min: 10,
@@ -429,13 +429,13 @@ MICHI.add({
           { t: "deal with the problem in a quiet way", ok: true, why: "it は、Mrs. Finch の苦情を受けています。相手が問題なので、address は「取り組む、対応する」です。" },
           { t: "ask Mrs. Finch where she lives", why: "Haru が実際にしたことです。[5] に、封筒に書く address しか知らなかったとあります。" },
           { t: "write a letter to Mrs. Finch", why: "address の「宛名を書く」から考えた読みです。相手は手紙でなく、it（苦情）です。" },
-          { t: "tell Mrs. Finch to come back at two", why: "二時は、店の番が終わる時刻です。出直してもらうようにとは書かれていません。" } ] },
+          { t: "tell Mrs. Finch to come back at two", soto: 1, why: "二時は、店の番が終わる時刻です。出直してもらうようにとは書かれていません。" } ] },
         { type: "choice", q: "Choose four of the five events and put them in the order in which they happened.\n① Haru gave a customer more than he had come for.\n② Haru learned another meaning of a word.\n③ Haru called the owner of a hotel.\n④ Haru carried a cake through the rain.\n⑤ Haru learned where a customer lived.", to: 4, opts: [
           { t: "① → ⑤ → ② → ④", ok: true, why: "十時にパイを足し（①）、十一時に住所を聞き（⑤）、昼に辞書を引き（②）、二時の後にケーキを届けました（④）。③は、電話をした人が逆です。" },
-          { t: "① → ② → ⑤ → ④", why: "辞書を引いたのは昼です。住所を聞いた十一時には、まだ別の意味を知りませんでした。" },
-          { t: "⑤ → ① → ② → ④", why: "Mr. Cole が来たのは十時、Mrs. Finch が来たのは十一時です。" },
-          { t: "① → ⑤ → ④ → ②", why: "ケーキを届けたのは、辞書で意味を知り、自分の間違いに気づいた後です。" },
-          { t: "① → ⑤ → ② → ③", why: "[8] の He called me は、Mr. Cole が Mrs. Bell に電話をしたという意味です。Haru は電話をしていません。" } ] },
+          { t: "① → ② → ⑤ → ④", soto: 1, why: "辞書を引いたのは昼です。住所を聞いた十一時には、まだ別の意味を知りませんでした。" },
+          { t: "⑤ → ① → ② → ④", soto: 1, why: "Mr. Cole が来たのは十時、Mrs. Finch が来たのは十一時です。" },
+          { t: "① → ⑤ → ④ → ②", soto: 1, why: "ケーキを届けたのは、辞書で意味を知り、自分の間違いに気づいた後です。" },
+          { t: "① → ⑤ → ② → ③", soto: 1, why: "[8] の He called me は、Mr. Cole が Mrs. Bell に電話をしたという意味です。Haru は電話をしていません。" } ] },
         { type: "choice", q: "In paragraph [7], “She was touched” means that Mrs. Finch ＿＿.", to: 5, opts: [
           { t: "was moved by Haru's kindness", ok: true, why: "すぐ後ろの because が手がかりです。家に入れてくれたのは、雨の中を来たことに心を動かされたからです。touch（触れる）が、心に触れる意味に広がっています。" },
           { t: "was still angry about the mistake", why: "[5] の店での様子です。[7] では、Haru を家に招いています。" },
@@ -443,9 +443,9 @@ MICHI.add({
           { t: "was a little afraid of Haru", why: "こわがっていれば、家には入れません。because の後ろと合いません。" } ] },
         { type: "choice", q: "Why does the writer say, “That was the trouble,” in paragraph [3]?", to: 0, opts: [
           { t: "Haru felt sure of the words and did not check them.", ok: true, why: "[6] の the words I had been so sure of と、[9] の「知っている語に出会ったら、書き置きを見る」を合わせます。知っているつもりだったので、別の意味を疑いませんでした。" },
-          { t: "Haru found too many new words to read the note.", why: "I knew almost every word と逆です。" },
-          { t: "Haru understood the note but did not want to work.", why: "店の番も届け物もしています。いやがったとは書かれていません。" },
-          { t: "Haru was looking up words when the customers came.", why: "辞書を引いたのは、昼に店が静かになってからです。客が来たときは、引いていませんでした。" } ] }
+          { t: "Haru found too many new words to read the note.", soto: 1, why: "I knew almost every word と逆です。" },
+          { t: "Haru understood the note but did not want to work.", soto: 1, why: "店の番も届け物もしています。いやがったとは書かれていません。" },
+          { t: "Haru was looking up words when the customers came.", soto: 1, why: "辞書を引いたのは、昼に店が静かになってからです。客が来たときは、引いていませんでした。" } ] }
       ] }
   ],
 

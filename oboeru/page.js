@@ -7,13 +7,14 @@
    app.js の $, h, tex, cleanup を使う（呼ばれるのは app.js を読んだ後）。部品の見た目は michi.css のもの。
    記録は localStorage の kyodai-oboeru だけに書く：
    { v: 1, <組の id>: { <見出し>: [次に出す日, 段, 言えた回数, まだの回数, カードのファイルの番号] } }
-   日は 1970-01-01 からの日数で、その端末の夜中の 4 時に変わる。段は続けて言えた回数（0〜6）。0 は「まだ」。
+   日は 1970-01-01 からの日数で、その端末の夜中の 4 時に変わる。段（0〜6）は、言えると 1 つ上がり、言えないと 0 に戻る。0 は「まだ」。
+   言えなかったカードを、その回の終わりで言えたときは、前の段の半分から出し直す（一度長く覚えていた物を、はじめから数え直さない）。
    ファイルの番号 0 は、いまのファイルにない語。記録は残し、出さない */
 const OBOERU = { cards: {}, add(id, n, list) { (this.cards[id] ||= {})[n] = list.filter(c => c && c.w && c.m && c.e).map(c => ({ ...c, f: n })); } };
 const oboeruPage = (() => {
-  /* 組。カードを足したら mai（全部の枚数）を直す。ファイルの数と、最後のファイルの枚数は、ここから決まる。tan は、はじめのほうのカードがその単元で習う語になっている単元（そこにだけ入口を出す）。tex は $数式$ を使う組だけ true。tani は、カードの p が単元の名前になっている組。一覧を単元で分け、新しいカードは、手をつけた単元の物から出す */
+  /* 組。カードを足したら mai（全部の枚数）を直す。ファイルの数と、最後のファイルの枚数は、ここから決まる。hi は 1 日の枚数（なければ 10 枚。1,500 語を 1 日 10 枚で出し直しながら進むと、1 年で 300 語ほどしか出会えない）。tan は、はじめのほうのカードがその単元で習う語になっている単元（そこにだけ入口を出す）。tex は $数式$ を使う組だけ true。tani は、カードの p が単元の名前になっている組。一覧を単元で分け、新しいカードは、手をつけた単元の物から出す */
   const KUMI = {
-    eigo: { name: "英単語", sub: "eigo", subName: "英語", mai: 1500, lang: "en", how: "線の語の意味を、頭の中で言ってみましょう。", k: ["京大の 20 年のうち", "年", "共通テストの 6 回のうち", "回"] },
+    eigo: { name: "英単語", sub: "eigo", subName: "英語", mai: 1500, hi: 30, lang: "en", how: "線の語の意味を、頭の中で言ってみましょう。", k: ["京大の 20 年のうち", "年", "共通テストの 6 回のうち", "回"] },
     jukugo: { name: "英熟語", sub: "eigo", subName: "英語", mai: 300, lang: "en", how: "線の熟語の意味を、頭の中で言ってみましょう。", k: ["京大の 20 年のうち", "年", "共通テストの 6 回のうち", "回"], go: "熟語", r: "似た言い方" },
     kobun: { name: "古文単語", sub: "kokugo", subName: "国語", mai: 300, tan: "kogo", how: "線の語の意味を、頭の中で言ってみましょう。" },
     kanbun: { name: "漢文の句と字", sub: "kokugo", subName: "国語", mai: 100, how: "線の所の読みと意味を、頭の中で言ってみましょう。", go: "句や字" },
@@ -40,10 +41,10 @@ const oboeruPage = (() => {
   const rec = (R, w, d = today()) => own(R, w) && good(R[w]) ? [R[w][0] > d + 90 ? d : R[w][0], ...R[w].slice(1)] : null;
   const recs = id => obj(read()[id]);
   /* 答えを記録する。毎回読み直してから、その語だけを書きかえる（別のタブの記録を消さない）。
-     はじめの「まだ」は今日のまま残し、回の終わりの 2 度目で、あしたにする。別のタブで先に答えて、まだ番が来ていない語は、段を進めない */
-  const answer = (id, { w, f }, ok, again) => edit(id, R => {
+     はじめの「まだ」は今日のまま残し、回の終わりの 2 度目で、あしたにする。別のタブで先に答えて、まだ番が来ていない語は、段を進めない。mae は、はじめの「まだ」の前の段 */
+  const answer = (id, { w, f }, ok, again, mae) => edit(id, R => {
     const d = today(); let [due, s, a, b] = rec(R, w, d) || [0, 0, 0, 0];
-    if (!ok) { b++; s = 0; due = again ? d + 1 : d; } else { a++; if (due <= d) { s = Math.min(s + 1, MA.length); due = d + MA[s - 1]; } }
+    if (!ok) { b++; s = 0; due = again ? d + 1 : d; } else { a++; if (due <= d) { s = again && mae > 1 ? mae >> 1 : Math.min(s + 1, MA.length); due = d + MA[s - 1]; } }
     R[w] = [due, s, a, b, f];
   });
   /* 入口に要る数。カードを読まずに、記録と枚数だけから出す。due は番が来た語 [見出し, 記録]。古い日、同じ日ならファイルの順（読むファイルが少なくて済む） */
@@ -51,9 +52,9 @@ const oboeruPage = (() => {
   function tally(id) {
     const R = recs(id), d = today(), last = nums(id).length, all = Object.keys(R).map(w => [w, rec(R, w, d)]).filter(([, r]) => r && r[4] >= 1 && r[4] <= last), due = all.filter(([, r]) => r[0] <= d).sort(([, a], [, b]) => a[0] - b[0] || a[4] - b[4] || a[1] - b[1]);
     const box = nums(id).map(n => { const L = all.filter(([, r]) => r[4] === n), ok = L.filter(([, r]) => r[1]).length; return { n, ok, yet: L.length - ok, rest: Math.max(0, size(id, n) - L.length) }; });
-    /* did は今日済んだ枚数。10 枚に届くまでは、残りだけを出す（途中でやめた人が、また 10 枚のはじめに戻らないように） */
-    const did = all.filter(([, r]) => r[1] ? r[0] - MA[r[1] - 1] === d : r[0] === d + 1).length, max = did < MAI ? MAI - did : MAI, old = Math.min(max, due.length), fresh = Math.min(max - old, box.reduce((a, b) => a + b.rest, 0));
-    return { due, box, max, old, fresh, n: old + fresh, any: all.length > 0, next: Math.min(...all.map(([, r]) => r[0])) - d, call: did >= MAI ? "もう" : did ? "今日の残り" : "今日の", sumi: did >= MAI, fin: did >= MAI && !due.length };
+    /* did は今日済んだ枚数、H は 1 日の枚数。届くまでは、残りだけを出す（途中でやめた人が、また 10 枚のはじめに戻らないように）。n は今日の残り、max は次の回の枚数 */
+    const did = all.filter(([, r]) => r[1] ? r[0] - MA[r[1] - 1] === d : r[0] === d + 1).length, H = KUMI[id].hi || MAI, max = did < H ? MAI - did % MAI : MAI, nokori = did < H ? H - did : MAI, old = Math.min(nokori, due.length), fresh = Math.min(nokori - old, box.reduce((a, b) => a + b.rest, 0));
+    return { due, box, did, max, old, fresh, n: old + fresh, any: all.length > 0, next: Math.min(...all.map(([, r]) => r[0])) - d, call: did >= H ? "もう" : did ? "今日の残り" : "今日の", sumi: did >= H, fin: did >= H && !due.length };
   }
 
   /* ── カード ── */
@@ -111,7 +112,7 @@ const oboeruPage = (() => {
 
   /* ── 入口 ── */
   function home(main, box, id) {
-    const K = KUMI[id], t = tally(id), tana = h("div"), lead = t.fin ? "今日は済みました。" : !t.n ? `いま出すカードはありません。${when(t.next)}です。` : !t.any ? "忘れたころに、もう一度出します。" : [t.old && `出し直すカード ${t.old} 枚`, t.fresh && `新しいカード ${t.fresh} 枚`].filter(Boolean).join("、"); document.title = K.name + SITE;
+    const K = KUMI[id], t = tally(id), tana = h("div"), lead = t.fin ? "今日は済みました。" : !t.n ? `いま出すカードはありません。${when(t.next)}です。` : !t.any ? (t.n > MAI ? `1 日 ${t.n} 枚を、${MAI} 枚ずつ。` : "") + "忘れたころに、もう一度出します。" : [t.old && `出し直すカード ${t.old} 枚`, t.fresh && `新しいカード ${t.fresh} 枚`].filter(Boolean).join("、"); document.title = K.name + SITE;
     band(main, "mi-door ob-door", crumb(id), h("h1", { class: "xl", tabindex: "-1" }, K.name), h("p", { class: "band-lead" }, lead), t.n > 0 && h("div", { class: "row" }, h("a", { class: t.fin ? "link" : "btn primary", href: at(id, "kai") }, `${t.call} ${t.n} 枚`)));
     box.append(...[noStore(), K.tani ? tana : sec("100 枚ごと", tsugiMade(t.box).map(({ n, ...x }) => gyo(at(id, n), range(id, n), x)))].filter(Boolean));
     if (K.tani) ready(main, tana, () => load(id, nums(id)), bad => { if (bad.length) return false; const R = recs(id), C = zenbu(id); tana.append(sec("単元ごと", tsugiMade(tan(id).flatMap(u => { const L = C.filter(c => c.p === u.name).map(c => rec(R, c.w)), ok = L.filter(r => r?.[1]).length, yet = L.filter(Boolean).length - ok; return L.length ? [{ u, ok, yet, rest: L.length - ok - yet }] : []; }), te(id)).map(({ u, ...x }) => gyo(at(id, u.id), u.name, x)))); });
@@ -142,7 +143,7 @@ const oboeruPage = (() => {
     const f = e => { if (key && !e.ctrlKey && !e.altKey && !e.metaKey && !e.repeat && (e.key === "1" || e.key === "2")) { e.preventDefault(); key(e.key === "1"); } }; document.addEventListener("keydown", f); later(() => document.removeEventListener("keydown", f));
     const start = () => { key = null; ready(main, box, () => pick(id), begin); };
     const begin = ({ cards, bad }, held) => {
-      const t = tally(id), Q = cards.map(c => ({ c })), L = [...Q]; let i = 0; if (!Q.length && bad.length) return false; h1.textContent = `${t.call} ${Q.length} 枚`;
+      const t = tally(id), Q = cards.map(c => ({ c })), L = [...Q]; let i = 0; if (!Q.length && bad.length) return false; const zen = t.did + t.n; h1.textContent = !t.sumi && zen > MAI ? `今日の ${zen} 枚：${t.did + 1}〜${t.did + Q.length} 枚目` : `${t.call} ${Q.length} 枚`;
       if (!Q.length) { h1.textContent = K.name; steps.replaceWith(steps = h("ol", { hidden: true })); box.replaceChildren(h("p", { class: "lead" }, `いま出すカードはありません。${when(t.next)}です。`), h("div", { class: "row" }, h("a", { class: "btn primary", href: at(id) }, K.name + "へ戻る"))); return; }
       const dots = () => { const t = h("ol", { class: "steps mi-steps", "aria-label": "進み具合" }, Q.map((x, j) => { const c = L[i] === x ? "cur" : x.ok == null ? "" : x.ok ? "ok" : "ng"; return h("li", { class: c || null, "aria-current": c === "cur" ? "step" : null }, String(j + 1), h("span", { class: "vh" }, `枚目：${{ cur: "いまここ", ok: "言えた", ng: "まだ" }[c] || "これから"}`)); })); steps.replaceWith(t); steps = t; };
       /* 見出しに焦点を移す。カードの頭が画面の外か、下のほうにあるときだけ送る */
@@ -151,7 +152,7 @@ const oboeruPage = (() => {
         key = null; dots(); if (i === L.length) return end(); const x = L[i], c = x.c, again = i >= Q.length;
         const head = h("h2", { class: "vh", tabindex: "-1" }, again ? `もう一度 ${i - Q.length + 1} / ${L.length - Q.length}` : `カード ${i + 1} / ${Q.length}`);
         const word = [...c.e.matchAll(/\*([^*]+)\*/g)].map(m => m[1]).join(" … "), q = T(id, h("p", { class: "mi-q", lang: lang(id) }, line(id, c.e))), panel = h("div", { class: "mi-panel" }, (again || (!i && !t.any)) && h("p", { class: "mi-how" }, again ? "もう一度" : K.how), q, word && !K.q && h("p", { class: "vh" }, `線の${K.go || "語"}は `, h("span", { lang: lang(id) }, word))), foot = h("div", { class: "row mi-foot ob-foot" });
-        const say = ok => { key = null; answer(id, c, ok, again); if (!again) { x.ok = ok; if (!ok) L.push(x); } i++; draw(true); };
+        const say = ok => { key = null; if (!again) x.mae = rec(recs(id), c.w)?.[1] || 0; answer(id, c, ok, again, x.mae); if (!again) { x.ok = ok; if (!ok) L.push(x); } i++; draw(true); };
         foot.append(btn("答えを見る", () => { const a = back(c); panel.append(a); foot.replaceChildren(btn("言えた", () => say(true)), btn("まだ", () => say(false))); key = say; $("h3", a).focus({ preventScroll: true }); show(foot, panel); }, " primary"));
         box.replaceChildren(...[noStore(), h("section", { class: "mi-main" }, head, panel, foot)].filter(Boolean)); if (focus) top(head);
       };
@@ -162,9 +163,10 @@ const oboeruPage = (() => {
       /* 答えが画面の下にはみ出すときだけ、押す所が見える所まで送る。例文は画面の上に残す */
       const show = (foot, panel) => { const d = foot.getBoundingClientRect().bottom - innerHeight + 16, m = panel.getBoundingClientRect().top - 8; if (d > 0 && m > 0) scrollBy({ top: Math.min(d, m), behavior: calm.matches ? "auto" : "smooth" }); };
       const end = () => {
-        const R = recs(id), d = today(), days = Q.map(x => rec(R, x.c.w)[0] - d), one = Q.length > 1 && days.every(n => n === days[0]), row = x => [x.c, one ? "" : when(rec(R, x.c.w)[0] - d)], /* 次の日がどれも同じなら、1 行で言う */ yet = Q.filter(x => !x.ok), ok = Q.filter(x => x.ok), nx = tally(id), head = h("h2", { tabindex: "-1" }, `${Q.length} 枚終わり・言えた ${ok.length} 枚`);
-        const sec = (t, X) => X.length > 0 && h("div", {}, h("h3", {}, t), table(id, X.map(row)));
-        box.replaceChildren(...[noStore(), part("mi-end", head, h("div", { class: "row mi-foot" }, h("a", { class: "btn primary", href: at(id) }, "終わる"), nx.n > 0 && h("button", { type: "button", class: "link", onclick: start }, `${nx.call} ${nx.n} 枚`)), one && h("p", {}, `どれも${when(days[0])}。`), sec("まだ", yet), sec("言えた", ok))].filter(Boolean)); top(head);
+        const R = recs(id), d = today(), days = Q.map(x => rec(R, x.c.w)[0] - d), one = days.every(n => n === days[0]), row = x => [x.c, one ? "" : when(rec(R, x.c.w)[0] - d)], /* 次の日がどれも同じなら、1 行で言う */ yet = Q.filter(x => !x.ok), ok = Q.filter(x => x.ok), nx = tally(id), head = h("h2", { tabindex: "-1" }, `${Q.length} 枚終わり・言えた ${ok.length} 枚`);
+        /* 並べるのは、まだの語だけ。言えた語は、一覧にある */
+        box.replaceChildren(...[noStore(), part("mi-end", head, /* 今日の分が残っているときは、続きを濃くする */ nx.n > 0 && !nx.sumi ? h("div", { class: "row mi-foot" }, btn(`${nx.call} ${nx.n} 枚`, start, " primary"), h("a", { class: "link", href: at(id) }, "終わる"))
+          : h("div", { class: "row mi-foot" }, h("a", { class: "btn primary", href: at(id) }, "終わる"), nx.n > 0 && h("button", { type: "button", class: "link", onclick: start }, `${nx.call} ${nx.n} 枚`)), one && h("p", {}, `${Q.length > 1 ? "どれも" : ""}${when(days[0])}。`), yet.length > 0 && h("div", {}, h("h3", {}, "まだ"), table(id, yet.map(row))))].filter(Boolean)); top(head);
       };
       draw(held);
     };

@@ -365,7 +365,7 @@ MICHI.add({
         { type: "choice", q: "Choose the best sentence for (B).", to: 1, opts: [
           { t: "Both records pointed the same way: the lake was freezing later, and the river ice was breaking up earlier.", ok: true, why: "[4] の the same story の中身です。凍るのが遅くなることと、割れるのが早くなることは、どちらも、寒い時期が短くなる向きの変化です。" },
           { t: "The two records told opposite stories: winters were getting colder at the lake and warmer on the river.", why: "found the same story in both とあります。湖の凍る日が遅くなるのも、冬が暖かくなる向きの変化です。" },
-          { t: "The same change was found in both records, but it became slower after people began to use coal in large factories.", why: "both changes had become faster（速くなった）と、向きが逆です。前半は合っているので、終わりまで照らします。" },
+          { t: "The same change was found in both records, but it became slower after people began to use coal in large factories.", soto: 1, why: "both changes had become faster（速くなった）と、向きが逆です。前半は合っているので、終わりまで照らします。" },
           { t: "Both records pointed the same way: the lake was freezing earlier, and the river ice was breaking up later.", why: "later と earlier が入れかわっています。the lake was freezing later です。" } ] },
         { type: "choice", q: "Choose the best sentence for (C).", to: 7, opts: [
           { t: "Before 1700, a winter without freezing was very rare, but from 2005 to 2014 it happened in half of the winters.", ok: true, why: "約 255 年で 3 回と、10 年で 5 回です。期間の長さが違うので、回数でなく割合で比べます。" },
@@ -375,7 +375,7 @@ MICHI.add({
         { type: "choice", q: "After hearing about Slide 4, a classmate says, “So the writer thinks that we should not use these records.” What is the best answer?", to: 4, opts: [
           { t: "No. The writer admits that they have weak points, but still thinks that they are worth using.", ok: true, why: "Of course, … の後ろで弱い点を認め、But a record with a hole in it is still far better than no record at all で、筆者の考えを言っています。譲歩の形です。" },
           { t: "Yes. The writer says that the date of a ceremony was sometimes written in place of the date of the ice.", why: "儀式の日付のことは本文にありますが、筆者が先に認めた部分です。But の後ろを読むと、筆者は使えると考えています。" },
-          { t: "No. The writer says that the scientists were able to use every date in the two records.", why: "二百年より長い期間の日付は使わないと決めた、とあります。No という答えは合っていても、理由が本文と逆です。" },
+          { t: "No. The writer says that the scientists were able to use every date in the two records.", soto: 1, why: "二百年より長い期間の日付は使わないと決めた、とあります。No という答えは合っていても、理由が本文と逆です。" },
           { t: "Yes. The writer thinks that the rings inside a tree tell us more about the lake than people do.", why: "The tree, however, was not watching the lake. と続きます。木の年輪は、直接見た人の記録と比べるために出しています。" } ] },
         { type: "choice", q: "Choose the best sentence for (D).", to: 6, opts: [
           { t: "Something written for one reason today may answer a very different question in the future.", ok: true, why: "[1] の終わりの文と、[6] の nobody knows today what will be needed を合わせた、文章全体の主張です。湖と川の話は、その例です。" },
@@ -405,14 +405,14 @@ MICHI.add({
         { type: "choice", q: "What does Mr. Sato want to say about his work?", to: 5, opts: [
           { t: "The trash cans give him more work, not less.", ok: true, why: "It is the other way around（その逆だ）が、Mr. Sato の考えです。ごみ箱を空にするのに 3 時間、芝生のごみを拾うのは 20 分です。" },
           { t: "More trash cans would make his work easier.", why: "引用符の中は、People often say to me とある、ほかの人の考えです。Mr. Sato は、その逆だと言っています。" },
-          { t: "Picking up trash from the grass takes most of his morning.", why: "芝生は twenty minutes です。three hours かかるのは、ごみ箱を空にする仕事です。" },
-          { t: "He finds more trash on the grass than in the cans.", why: "ごみ箱の中と芝生の上の量は、比べられていません。比べているのは、かかる時間です。" } ] },
-        { type: "choice", q: "Both Ms. Brandt and Emma say that ＿＿.", to: 6, opts: [
+          { t: "Picking up trash from the grass takes most of his morning.", soto: 1, why: "芝生は twenty minutes です。three hours かかるのは、ごみ箱を空にする仕事です。" },
+          { t: "He finds more trash on the grass than in the cans.", soto: 1, why: "ごみ箱の中と芝生の上の量は、比べられていません。比べているのは、かかる時間です。" } ] },
+        { type: "choice", q: "Both Ms. Brandt and Emma say that ＿＿.", to: 5, opts: [
           { t: "taking trash home is harder for some people than for others", ok: true, why: "ホテルまで 1 時間ある旅行者と、おむつを持ち歩く親です。どちらも、「持ち帰るのが大変な人がいる」という考えの例になっています。" },
           { t: "some people will stop coming to the park without trash cans", why: "公園に来なくなると言っているのは、Emma の友人だけです。" },
           { t: "visitors will think that the city does not welcome them", why: "旅行者の気持ちの話をしているのは、Ms. Brandt だけです。" },
           { t: "most people do not want to carry even an empty bottle", why: "Ms. Brandt は most of them do（たいていの人は持ち歩く）と認めています。Emma は、空のびんの話をしていません。" } ] },
-        { type: "choice", q: "Which two people support your position, and what idea do they share? Choose the best one for Reason 1.", to: 6, opts: [
+        { type: "choice", q: "Which two people support your position, and what idea do they share? Choose the best one for Reason 1.", to: 5, opts: [
           { t: "Haru and Mr. Sato: trash cans make people leave trash that they should take care of themselves.", ok: true, why: "Haru は Somebody else will take care of this、Mr. Sato は People bring it from home because the cans are there です。例は違いますが、「ごみ箱があると、自分で始末しなくなる」という考えが同じです。" },
           { t: "Haru and Mr. Sato: people bring trash from home and put it in the trash cans in the park.", why: "2 人の組は合っています。しかし、家から持ってくる話は Mr. Sato だけです。Haru は、いっぱいのごみ箱のまわりに袋が置かれていた話をしています。" },
           { t: "Haru and Dr. Ito: a city always becomes cleaner when its trash cans are taken away.", why: "Dr. Ito は others became dirtier（汚くなった町もある）と言っています。always が合いません。" },
@@ -420,8 +420,8 @@ MICHI.add({
         { type: "choice", q: "Which sentence, based on Source A, best supports Reason 2?", to: 4, opts: [
           { t: "In the park where students explained the change, most visitors said that they took their trash home.", ok: true, why: "理由を話した West Park では 5 人のうち 4 人、知らせなかった East Park では半分より少ない、という対比です。「先に話せば協力する」という理由 2 に合います。" },
           { t: "In both of the parks, most visitors said that they took their trash home after the change.", why: "East Park は fewer than half（半分より少ない）です。most とは言えません。" },
-          { t: "In West Park, students stood at the gate and picked up the trash that visitors had left.", why: "生徒がしたのは explained（説明した）ことです。拾ったとは書かれていません。" },
-          { t: "In East Park, one man thought that the trash cans had been stolen from the park.", why: "本文に合いますが、1 人の思い違いの話です。話せば協力してくれることを、直に示していません。" } ] },
+          { t: "In West Park, students stood at the gate and picked up the trash that visitors had left.", soto: 1, why: "生徒がしたのは explained（説明した）ことです。拾ったとは書かれていません。" },
+          { t: "In East Park, one man thought that the trash cans had been stolen from the park.", soto: 1, why: "本文に合いますが、1 人の思い違いの話です。話せば協力してくれることを、直に示していません。" } ] },
         { type: "choice", q: "Which sentence, based on Source B, best supports Reason 3?", to: 7, opts: [
           { t: "In West Park, there was less than half as much trash after six months as before the change.", ok: true, why: "20 から 8 です。20 の半分は 10 なので、半分より少なくなっています。「今よりきれいになりうる」という理由 3 に合います。" },
           { t: "In East Park, the amount of trash fell by eighteen pieces between the first month and the sixth.", why: "46 から 28 なので、数は合っています。しかし、28 は前の 20 より多く、今よりきれいになったとは言えません。" },

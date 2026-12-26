@@ -336,24 +336,24 @@ MICHI.add({
       qs: [
         { type: "choice", q: "Based on comment (1), which sentence should you add at (1)?", to: 7, opts: [
           { t: "Without a place to rest, they often decide to stay home.", ok: true, why: "「20 分は歩けない」の次に、「休む所がないので、家にいることになる」と、今の様子をつないでいます。後ろの If there is a place to sit halfway（途中に座る所があれば）にもつながります。" },
-          { t: "Most people can walk one kilometer in twenty minutes.", why: "ふつうの人が歩ける長さの話です。長く歩けないお年寄りに何が起きているかを答えていません。" },
+          { t: "Most people can walk one kilometer in twenty minutes.", soto: 1, why: "ふつうの人が歩ける長さの話です。長く歩けないお年寄りに何が起きているかを答えていません。" },
           { t: "However, they enjoy talking with people on the bus.", why: "however で向きを変えていますが、バスの話は、歩くことと関係がありません。" },
           { t: "For this reason, they walk for twenty minutes every day.", why: "直前の「20 分は歩けない」と逆のことを言っています。" } ] },
         { type: "choice", q: "Based on comment (2), which is the best way to rewrite (2)?", to: 0, opts: [
           { t: "her house", ok: true, why: "10 年間、mine のすぐ後ろにあったものです。mine は my house で、近くに住んでいたのに話したことがなかったから驚いた、とつながります。" },
-          { t: "her dog", why: "it を、近くに出てくる dog と読んでいます。犬が 10 年間、私の犬の後ろにいたことになります。" },
-          { t: "the bench", why: "mine は my bench になりますが、私はベンチを持っていません。" },
-          { t: "the river", why: "mine は my river になり、意味が通りません。話したことがなかったから驚いた、ともつながりません。" } ] },
+          { t: "her dog", soto: 1, why: "it を、近くに出てくる dog と読んでいます。犬が 10 年間、私の犬の後ろにいたことになります。" },
+          { t: "the bench", soto: 1, why: "mine は my bench になりますが、私はベンチを持っていません。" },
+          { t: "the river", soto: 1, why: "mine は my river になり、意味が通りません。話したことがなかったから驚いた、ともつながりません。" } ] },
         { type: "choice", q: "Based on comment (3), which sentence should you add at (3)?", to: 6, opts: [
           { t: "A bakery on Station Street got 20 percent more customers after a bench was put near it.", ok: true, why: "ベンチを置いた後に客が増えたという事実です。「ベンチは店のためになる」という理由を、直に支えています。" },
-          { t: "The benches on Station Street were made by high school students.", why: "ベンチの話ですが、だれが作ったかは、店の客が増えることと関係がありません。" },
-          { t: "A bakery on Station Street sells over thirty kinds of bread.", why: "店の紹介です。ベンチがどう役立つのかが出ていません。" },
-          { t: "The owner of a bakery on Station Street is too busy to sit on a bench.", why: "店の人が座るかどうかの話です。客のことを言っていません。" } ] },
+          { t: "The benches on Station Street were made by high school students.", soto: 1, why: "ベンチの話ですが、だれが作ったかは、店の客が増えることと関係がありません。" },
+          { t: "A bakery on Station Street sells over thirty kinds of bread.", soto: 1, why: "店の紹介です。ベンチがどう役立つのかが出ていません。" },
+          { t: "The owner of a bakery on Station Street is too busy to sit on a bench.", soto: 1, why: "店の人が座るかどうかの話です。客のことを言っていません。" } ] },
         { type: "choice", q: "Based on comment (4), which is the best sentence to replace (4)?", to: 6, opts: [
           { t: "They help us walk farther, make new friends, and support small shops.", ok: true, why: "very good の中身を、遠くまで歩ける、新しい友達ができる、小さな店を助ける、という 3 つの動詞にほどいています。" },
-          { t: "They help older people walk farther and stay healthy.", why: "1 つ目の理由だけです。コメントは 3 つをまとめるように言っています。" },
-          { t: "They help us walk, talk, and shop, but parks need them more.", why: "3 つに触れていますが、終わりで「道より公園のほうが必要だ」と言い、作文の意見と合いません。" },
-          { t: "They are cheap, strong, and easy to clean.", why: "3 つ並んでいますが、どれも作文に書いていないことです。" } ] }
+          { t: "They help older people walk farther and stay healthy.", soto: 1, why: "1 つ目の理由だけです。コメントは 3 つをまとめるように言っています。" },
+          { t: "They help us walk, talk, and shop, but parks need them more.", soto: 1, why: "3 つに触れていますが、終わりで「道より公園のほうが必要だ」と言い、作文の意見と合いません。" },
+          { t: "They are cheap, strong, and easy to clean.", soto: 1, why: "3 つ並んでいますが、どれも作文に書いていないことです。" } ] }
       ] },
 
     { id: "yasai", title: "野菜の箱の案内を直す", min: 10,
@@ -375,23 +375,23 @@ MICHI.add({
       qs: [
         { type: "choice", q: "Based on comment (1), which sentence should you add at (1)?", to: 2, opts: [
           { t: "Please come between three and five on Tuesday or Friday.", ok: true, why: "旗が上がるのは火曜と金曜の 3 時、下ろすのは 5 時です。その間だけ箱が開いています。" },
-          { t: "Please come on any day from Tuesday to Friday.", why: "from Tuesday to Friday は「火曜から金曜まで」で、水曜と木曜も入ります。旗が上がるのは、火曜と金曜の 2 日だけです。" },
-          { t: "Please come before our club meets at three.", why: "旗を上げるのは、部活が始まる 3 時です。その前は、箱が開いていません。" },
-          { t: "Please come after five and look for the box inside.", why: "5 時は、旗を下ろして箱をしまう時です。その後は、箱が開いていません。" } ] },
+          { t: "Please come on any day from Tuesday to Friday.", soto: 1, why: "from Tuesday to Friday は「火曜から金曜まで」で、水曜と木曜も入ります。旗が上がるのは、火曜と金曜の 2 日だけです。" },
+          { t: "Please come before our club meets at three.", soto: 1, why: "旗を上げるのは、部活が始まる 3 時です。その前は、箱が開いていません。" },
+          { t: "Please come after five and look for the box inside.", soto: 1, why: "5 時は、旗を下ろして箱をしまう時です。その後は、箱が開いていません。" } ] },
         { type: "choice", q: "Based on comment (2), which is the best way to rewrite (2)?", to: 0, opts: [
           { t: "each family can take up to three vegetables", ok: true, why: "次の文に、6 人の家族も 2 人の家族も同じ数までだとあります。トマト 2 個とキュウリ 1 本で 3 個なので、「1 つの家族が 3 個まで」です。" },
           { t: "each person can take up to three vegetables", why: "1 人 3 個だと、6 人の家族は 18 個まで取れます。次の文の「6 人の家族も 2 人の家族も同じ」と合いません。" },
-          { t: "each family can take three kinds of vegetables", why: "3 種類になっています。例のトマト 2 個とキュウリ 1 本は 2 種類で、数えると 3 個です。" },
-          { t: "each family must take at least three vegetables", why: "at least three は「少なくとも 3 個」です。limit（これより多くは取れない数）と、向きが逆です。" } ] },
+          { t: "each family can take three kinds of vegetables", soto: 1, why: "3 種類になっています。例のトマト 2 個とキュウリ 1 本は 2 種類で、数えると 3 個です。" },
+          { t: "each family must take at least three vegetables", soto: 1, why: "at least three は「少なくとも 3 個」です。limit（これより多くは取れない数）と、向きが逆です。" } ] },
         { type: "choice", q: "Based on comment (3), which is the best way to rewrite (3)?", to: 3, opts: [
           { t: "which vegetables you took and how many", ok: true, why: "どの野菜がいくつ持ち帰られたかが分かれば、来年、それぞれを何本育てるかを決められます。" },
-          { t: "the names of your family members", why: "次の文に、名前は書かなくてよいとあります。" },
-          { t: "how many people live in your house", why: "家族の人数からは、どの野菜を多く育てればよいかが分かりません。" },
-          { t: "how you cooked the vegetables at home", why: "書くのは、野菜を取る時です。まだ料理をしていません。" } ] },
+          { t: "the names of your family members", soto: 1, why: "次の文に、名前は書かなくてよいとあります。" },
+          { t: "how many people live in your house", soto: 1, why: "家族の人数からは、どの野菜を多く育てればよいかが分かりません。" },
+          { t: "how you cooked the vegetables at home", soto: 1, why: "書くのは、野菜を取る時です。まだ料理をしていません。" } ] },
         { type: "choice", q: "Based on comment (4), which is the best way to rewrite (4)?", to: 7, opts: [
           { t: "shops. If you find a hole, please cut that part off", ok: true, why: "「形は変だが、味は同じ」と「穴があったら切る」の 2 つに分けています。意味も変わっていません。" },
           { t: "shops if you find a hole. Please cut that part off", why: "if の節が前の文に付いて、「穴があれば、おいしい」という意味になっています。" },
-          { t: "shops. If you find a hole, please put the vegetable back", why: "もとの文は、穴の所だけを切り取るように頼んでいます。箱に戻すのではありません。" },
+          { t: "shops. If you find a hole, please put the vegetable back", soto: 1, why: "もとの文は、穴の所だけを切り取るように頼んでいます。箱に戻すのではありません。" },
           { t: "shops, if you find a hole, please cut that part off", why: "コンマでつないだだけで、まだ 1 つの文です。" } ] }
       ] }
   ],

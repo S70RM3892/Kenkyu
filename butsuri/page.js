@@ -25,8 +25,8 @@ const butsuriPage = (() => {
   const run = (s, p) => +s.runs[p] || 0, evs = (s, p, k, r = run(s, p)) => s.log.filter(e => e.p === p && e.s === k && e.r === r), cs = e => uniq([].concat(e.c ?? []));
   const done = (s, p, k, r) => evs(s, p, k, r).some(e => e.ok || e.a === "skip"), clean = (s, p, k, r) => !!evs(s, p, k, r)[0]?.ok;
   const finished = (s, p, r) => stagesOf(p).every(k => done(s, p.id, k, r)), solved = (s, p) => run(s, p.id) > 0 || finished(s, p), begun = (s, p, r) => stagesOf(p).some(k => evs(s, p.id, k, r).length > 0);
-  /* 「模範答案と見比べる」を押した時刻（入力途中の欄に "m-<題の id>" で残す）と、段を解かずに見比べた題か */
-  const mitaAt = (s, p) => +s.draft["m-" + p.id] || 0, mita = (s, p) => mitaAt(s, p) > 0 && !begun(s, p);
+  /* 「模範答案と見比べる」を押した時刻（入力途中の欄に "m-<題の id>" で残す）と、見比べた題か */
+  const mitaAt = (s, p) => +s.draft["m-" + p.id] || 0, mita = (s, p) => mitaAt(s, p) > 0;
   /* 原因ごとの弱点の重さ（数え方は app.js の omosa） */
   const weak = s => omosa(s.log.filter(shurui).flatMap(e => cs(e).filter(c => own(C, c)).map(c => [c, e.t, shurui(e)])));
 
@@ -71,8 +71,8 @@ const butsuriPage = (() => {
   function problem(box, p) {
     document.title = p.title + SITE;
     const figBox = h("section", { class: "figbox", "aria-label": "動く図" }), stages = h("div", { class: "stages" }), steps = h("ol", { class: "steps", "aria-label": "進み具合" }), say = h("p", { class: "vh", role: "status" }), mine = writer(p, () => { peek.add("m-" + p.id); edit(s => { s.draft["m-" + p.id] = String(Date.now()); }); draw(); const t = $("#bt-model", stages); t.focus({ preventScroll: true }); t.scrollIntoView({ block: "start" }); }), opened = new Set();
-    top(box, back(h("span", {}, `${p.field}・${meta(p)}`)), h("h1", {}, p.title), steps);
-    box.append(say, h("div", { class: "work" }, h("div", { class: "left" }, mondaibun(h("article", { class: "exam" }, h("h2", { class: "vh" }, "問題"), paper(p))), own(FIGS, p.fig) && figBox), h("div", { class: "ky-main" }, mine, stages)));
+    top(box, back(tanmi("butsuri", p.id), h("span", {}, `${p.field}・${meta(p)}`)), h("h1", {}, p.title), steps);
+    box.append(say, h("div", { class: "work" }, hidari(mondaibun(h("article", { class: "exam" }, h("h2", { class: "vh" }, "問題"), paper(p))), own(FIGS, p.fig) && figBox), h("div", { class: "ky-main" }, mine, stages)));
 
     /* 図。表を終えるか、ボタンを押すと開く */
     const toFig = () => { const t = $("h2", figBox); t.tabIndex = -1; t.focus({ preventScroll: true }); figBox.scrollIntoView({ block: innerWidth > 900 ? "nearest" : "start" }); };
@@ -89,11 +89,13 @@ const butsuriPage = (() => {
       if (done(load(), p.id, k)) { opened.clear(); opened.add(k); if (k === "plan") figure(true); } draw(k); const d = y() - y0; if (Math.abs(d) > 1) scrollBy(0, d); say.textContent = t || said(e.ok);
     };
     const BODY = { plan: planBody, force: forceBody, key: keyBody, hole: holeBody };
+    let mae = false; // 段を 1 つも解かずに見比べたときは、模範答案を段より前に置く（この頁を開いているあいだ、解き始めても動かさない）
     function draw(focus) {
       const s = load(), all = finished(s, p), ks = stagesOf(p), now = ks.findIndex(k => !done(s, p.id, k)), seen = peek.has("m-" + p.id); stages.replaceChildren();
       steps.replaceChildren(...STEP.flatMap(([k, name]) => { const on = ks.filter(x => k === "c" ? axisOf(x) === "calc" : x === k), n = on.filter(x => done(s, p.id, x)).length, d = n === on.length, ok = d && on.every(x => clean(s, p.id, x)), cur = on.includes(ks[now]); if (!on.length) return [];
         return h("li", { class: d ? (ok ? "ok" : "ng") : cur ? "cur" : "", "aria-current": cur ? "step" : null }, name, h("span", { class: "vh" }, d ? (ok ? "：一度で正解" : "：直した") : cur ? "：いまここ" + (on.length > 1 ? `、${on.length} つのうち ${n} つを終えました` : "") : "：まだ")); }));
-      if (!begun(s, p) && !seen && !hiraku.has(p.id)) { stages.append(shutBox(() => { hiraku.add(p.id); draw(ks[0]); })); return; }
+      mae = seen && (mae || !begun(s, p)); if (mae) stages.append(mine.model);
+      if (!begun(s, p) && !hiraku.has(p.id)) { stages.append(shutBox(() => { hiraku.add(p.id); draw(ks[0]); }, undefined, seen)); if (seen) stages.append(onward(false)); return; }
       ks.forEach((k, i) => {
         const d = done(s, p.id, k), cur = i === now, es = evs(s, p.id, k), name = HEAD[k] || "計算" + (p.calc.length > 1 ? " " + (+k.slice(1) + 1) : ""), box = h("section", { class: "stage " + (d ? "done" : cur ? "cur" : "lock") + (d && opened.has(k) ? " open" : ""), id: "bt-" + k }), sec = h("div", { class: "stage-in", id: "in-bt-" + k, hidden: d && !opened.has(k) });
         const fold = d && h("button", { class: "fold", type: "button", "aria-expanded": String(opened.has(k)), "aria-controls": sec.id, "aria-label": name + "の説明", onclick: () => { const on = !opened.delete(k); if (on) opened.add(k); sec.hidden = !on; box.classList.toggle("open", on); fold.setAttribute("aria-expanded", String(on)); } });
@@ -104,7 +106,7 @@ const butsuriPage = (() => {
         stages.append(box);
       });
       /* 模範答案、診断、次の題の順。模範答案は、「見比べる」を押したときだけ開く */
-      if (seen) stages.append(mine.model); if (all) stages.append(result(s, seen)); if (seen || all) stages.append(onward(all));
+      if (seen && !mae) stages.append(mine.model); if (all) stages.append(result(s, seen)); if (seen || all) stages.append(onward(all));
       if (focus) { const t = $("#bt-" + focus, stages), b = $("h2", done(s, p.id, focus) ? t.nextElementSibling : t); t.classList.add("fresh"); b.tabIndex = -1; b.focus({ preventScroll: true }); }
     }
     function result(s, seen) {

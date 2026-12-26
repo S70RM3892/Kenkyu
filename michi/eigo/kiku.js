@@ -351,7 +351,7 @@ MICHI.add({
   kyote: [
     { id: "mijikai", title: "短い発話と絵", min: 6,
       lead: [
-        "実物の第 1 問と第 2 問の形である。音声は 2 回ずつ読まれる。1 回目で答えを決め、2 回目は残った違いだけを聞くこと。",
+        "実物の第 1 問と第 2 問の形である。音声は 2 回ずつ聞く。1 回目で答えを決め、2 回目は残った違いだけを聞くこと。",
         "問 1〜4 は短い発話、問 5 と問 6 は対話である。対話の後に問い（Q）も読まれる。" ],
       qs: [
         { type: "choice", q: "発話の内容に最も合う文を 1 つ選べ。", to: 4,
@@ -359,13 +359,13 @@ MICHI.add({
           opts: [
             { t: "There are still some cookies.", ok: true, why: "haven't eaten all は「全部は食べていない」です。2 枚残してあります。" },
             { t: "The speaker hasn't had any cookies.", why: "not … all は「全部は〜ない」です。1 枚も食べていないという意味にはなりません。" },
-            { t: "The speaker wants two more cookies.", why: "2 枚は、聞き手のために残した数です。" },
-            { t: "The listener ate two cookies.", why: "聞き手の分は、これから食べる物です。" } ] },
+            { t: "The speaker wants two more cookies.", soto: 1, why: "2 枚は、聞き手のために残した数です。" },
+            { t: "The listener ate two cookies.", soto: 1, why: "聞き手の分は、これから食べる物です。" } ] },
         { type: "choice", q: "発話の内容に最も合う文を 1 つ選べ。", to: 5,
           fig: { n: 2, koe: [["M", "I thought this coat would be too big for me, but it fits perfectly. My brother can't have it back."]] },
           opts: [
             { t: "The speaker is going to keep the coat.", ok: true, why: "「兄（弟）には返せない」は、自分の物にするということです。" },
-            { t: "The coat is too large for the speaker.", why: "大きすぎると思った（I thought）のは、着る前です。but の後で、ぴったりだと言っています。" },
+            { t: "The coat is too large for the speaker.", soto: 1, why: "大きすぎると思った（I thought）のは、着る前です。but の後で、ぴったりだと言っています。" },
             { t: "The speaker's brother will wear the coat.", why: "can't have it back なので、兄（弟）の手には戻りません。" },
             { t: "The speaker has to give the coat back soon.", why: "back は聞こえますが、can't が付いています。返す気はありません。" } ] },
         { type: "choice", q: "発話の内容に合う絵を 1 つ選べ。", to: 4,
@@ -373,7 +373,7 @@ MICHI.add({
           opts: [
             { ...cake("4 本のろうそくのうち、左から 3 本目だけに火がついている", [2]), ok: true, why: "all but one は「1 つを除いて全部」、go out は「消える」です。4 本のうち 1 本だけに火が残っています。" },
             { ...cake("4 本のろうそくのうち、左から 2 本目だけ火が消えている", [0, 2, 3]), why: "1 本だけ消えた絵です。消えたのは「1 本を除いた全部」なので、逆です。" },
-            { ...cake("4 本のろうそくの全部に火がついている", [0, 1, 2, 3]), why: "have gone out（消えてしまった）と合いません。" },
+            { ...cake("4 本のろうそくの全部に火がついている", [0, 1, 2, 3]), soto: 1, why: "have gone out（消えてしまった）と合いません。" },
             { ...cake("4 本のろうそくの、どれにも火がついていない", []), why: "all だけを聞いた答えです。but one（1 本を除いて）が付いています。" } ] },
         { type: "choice", q: "発話の内容に合う絵を 1 つ選べ。", to: 4,
           fig: { n: 2, koe: [["M", "She's moved her hat from the chair to the table, but the ball is still under the chair."]] },
@@ -414,8 +414,8 @@ MICHI.add({
           opts: [
             { t: "He may lose his pictures.", ok: true, why: "カードがほとんどいっぱいなので、カレンが新しく撮るうちに、男性の写真がうっかり消えることを心配しています。" },
             { t: "His camera may get broken.", why: "女性がたずねたことです。男性は No と答え、カレンはていねいに扱う人だと言っています。" },
-            { t: "Karen may forget to call him.", why: "電話するのは男性のほうで、それも女性の助言です。" },
-            { t: "Karen may miss her trip to Italy.", why: "イタリアは、男性の写真の場所です。カレンの行き先は言っていません。" } ] },
+            { t: "Karen may forget to call him.", soto: 1, why: "電話するのは男性のほうで、それも女性の助言です。" },
+            { t: "Karen may miss her trip to Italy.", soto: 1, why: "イタリアは、男性の写真の場所です。カレンの行き先は言っていません。" } ] },
         { type: "digits", q: "夏の手作り教室の説明を聞き、作品を持ち帰れる日の表を完成させよ。\nCandles: [ア]\nPaper: [イ]\nPottery: [ウ]\nColored bags: [エ]", ans: { "ア": 0, "イ": 1, "ウ": 4, "エ": 2 }, to: 4,
           fig: { n: 1, koe: [["W", "Welcome to our summer craft classes. Candles get hard quickly, so you can carry yours home right after class. Handmade paper has to dry overnight. Please come back for it in the morning. Pottery takes the longest. The cups dry for a week, and then they need one more week in our workshop. The bags you color are usually ready at the same time as the paper. But this week our dryer is broken, so please give us three days for the bags."]] },
           sets: [ { for: ["ア", "イ", "ウ", "エ"], rep: true, opts: ["the same day", "the next day", "three days later", "one week later", "two weeks later", "one month later"] } ],
@@ -447,7 +447,7 @@ MICHI.add({
 
     { id: "kougi", title: "街灯の講義とレジの話", min: 10,
       lead: [
-        "実物の第 5 問と第 6 問 B の形である。音声は 1 回だけ読まれる。問 1〜4 は講義、問 5 と問 6 は 3 人の会話についての問である。3 人の会話は、実物（約 210 語）より短く、約 160 語にしてある。",
+        "実物の第 5 問と第 6 問 B の形である。音声は 1 回だけ読まれる。問 1〜4 は講義、問 5 と問 6 は 3 人の会話についての問である。",
         "人名、町の名、グラフの数は、この問題のために作ったものである。",
         "**講義**　大学で、街灯についての講義を聞く。先に問 1 と問 2 のワークシートを読むこと。",
         { n: 1, koe: [["", "What makes good street lights? For a long time, many people had a simple answer: the more light, the better. Today, some towns are asking a different question. Where, and when, do people really need light? Let's begin with the problem. Imagine an old lamp shaped like a glass ball. Some of its light reaches the sidewalk, but much of it goes sideways or up into the sky. That light helps nobody. It wastes electricity, and it hides the stars. Light that shines straight into your eyes can even make it harder to see a step or a person in the shadows. Insects have trouble, too. Moths, for example, visit flowers at night. When they come near a bright lamp, many of them fly around it again and again until they are tired. The flowers lose their visitors. So, what can a town do? There are three steps. The first is direction. A cover over the lamp stops light from going up, so more of it falls on the street. The second is color. White light with a lot of blue in it attracts more insects and makes the night sky brighter. For this reason, some towns choose a warmer color, like the light of a candle. The third is timing. When a street is empty, sensors can turn the lamps down. When somebody comes near, the lamps become bright again. Notice that none of these steps means giving up light. Someone walking home can still see the road, perhaps better than before. The goal is not a dark town. It is a town where light does its job and then takes a rest."]] } ],
@@ -473,8 +473,8 @@ MICHI.add({
           opts: [
             { t: "New lamps can give most people in the graph what they want and help insects, too.", ok: true, why: "いちばん多い願いは「道が見えること」です。講義では、おおいを付けると光が通りに多く落ち、道は前よりよく見えるかもしれないと言っていました。青みを減らした色は、虫も集めにくくなります。" },
             { t: "Most people want to see the road, so towns need lamps that shine in every direction.", why: "前半はグラフと合いますが、後半が講義と逆です。横や上へ行く光は、だれの役にも立ちません。" },
-            { t: "Helping insects matters to more people than saving electricity, so the color should change.", why: "グラフの読み取りが逆です。虫は 7%、電気の節約は 24% です。" },
-            { t: "More people have wanted to see the stars since their town put covers on its lamps.", why: "このグラフは 1 回の調査で、前と後の比べはありません。" } ] },
+            { t: "Helping insects matters to more people than saving electricity, so the color should change.", soto: 1, why: "グラフの読み取りが逆です。虫は 7%、電気の節約は 24% です。" },
+            { t: "More people have wanted to see the stars since their town put covers on its lamps.", soto: 1, why: "このグラフは 1 回の調査で、前と後の比べはありません。" } ] },
         { type: "choice", q: "スーパーでの Mark、Wendy、Whitney の会話を聞き、この問と次の問に答えよ。会話の終わりで、機械のレジ（self-checkout machine）で払うことにしているのは、だれか。", to: 8,
           fig: { n: 1, koe: [["Mark", "Look at that long line. Let's use the self-checkout machines, Wendy."], ["Wendy", "I don't like them, Mark. I always press the wrong button, and then someone has to come and help me."], ["Whitney", "I'm with Wendy. Besides, I like talking with the staff. For some older people, that may be their only conversation of the day."], ["Mark", "That's a nice point, Whitney. But each of us has only four or five things. I heard that the machines are quicker when you don't buy much. With a full basket, the staff are faster."], ["Wendy", "Really? So it depends on how much you buy?"], ["Mark", "Right. After about fifteen items, the line with a person wins."], ["Wendy", "Our bus leaves at four. All right, I'll try a machine if you stand next to me."], ["Mark", "No problem. How about you, Whitney?"], ["Whitney", "You two go ahead. I'm taking a later bus, and I want to ask Mr. Ross at the register about his new baby."], ["Mark", "OK. See you tomorrow, then."]] },
           opts: [
@@ -486,7 +486,7 @@ MICHI.add({
           opts: [
             { ...kaikei, ok: true, why: "Mark は「品物が少なければ機械が速く、15 個ほどをこえると店員のほうが速い」と言っています。15 で上下が入れかわる図です。" },
             { ...bars("棒グラフ。年齢ごとの、機械を使う人の割合。20 代、40 代、60 代の順に低くなる", "Users (%)", [["20s", 66], ["40s", 48], ["60s", 26]], "age"), why: "年配の人のことを言ったのは Whitney で、それも会話の話です。Mark は、使う人の割合を言っていません。" },
-            { ...bars("棒グラフ。店にある機械の数。2015 年より 2025 年が多い", "Machines", [["2015", 20], ["2025", 64]], "year"), why: "機械の数が増えたという話は、だれもしていません。" },
+            { ...bars("棒グラフ。店にある機械の数。2015 年より 2025 年が多い", "Machines", [["2015", 20], ["2025", 64]], "year"), soto: 1, why: "機械の数が増えたという話は、だれもしていません。" },
             { ...bars("棒グラフ。レジで話す分の数。店員のほうが、機械よりずっと長い", "Minutes of talk", [["staff", 62], ["machine", 8]], "checkout"), why: "店員と話すのが好きだと言ったのは Whitney です。" } ] } ] } ],
 
   miss: [

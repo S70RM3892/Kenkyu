@@ -37,8 +37,8 @@ MOSHI.add({
         { type: "choice", q: "Which statement is true about the camp?", pt: 2, unit: "jodoushi", to: 2, opts: [
           { t: "A raincoat is necessary only when rain is expected.", why: "Everyone must carry a raincoat … even if the weather forecast promises sunshine とあります。晴れの予報でも要ります。" },
           { t: "Participants do not have to bring their own lights.", ok: true, why: "The camp lends flashlights … for free, so you can leave yours at home です。懐中電灯は借りられるので、持っていかなくてもかまいません。" },
-          { t: "Students should weigh their backpacks at home the night before.", why: "前の晩にするのは荷造りです。重さは、班のリーダーが学校で確かめます。" },
-          { t: "Wet clothes can be hung on the outside of the backpack.", why: "Do not hang anything on the outside of your backpack とあります。枝に引っかかるからです。" } ] },
+          { t: "Students should weigh their backpacks at home the night before.", soto: 1, why: "前の晩にするのは荷造りです。重さは、班のリーダーが学校で確かめます。" },
+          { t: "Wet clothes can be hung on the outside of the backpack.", soto: 1, why: "Do not hang anything on the outside of your backpack とあります。枝に引っかかるからです。" } ] },
         { type: "choice", q: "Which picture shows a backpack packed as the page suggests? (The thick line on the left is the back of the person.)", pt: 2, unit: "yomi2", to: 7, opts: [
           { ...ryukku("raincoat", "clothes", "bottle", "sleeping bag", "上がレインコート、中の段は背中側が服で外側が水筒、下が寝袋のリュック"), why: "重い水筒が外側にあります。手順 2 は、重い物を背中の近くに置くように言っています。" },
           { ...ryukku("clothes", "bottle", "raincoat", "sleeping bag", "上が服、中の段は背中側が水筒で外側がレインコート、下が寝袋のリュック"), why: "レインコートと服が入れかわっています。急に要る物は、いちばん上です。" },
@@ -58,23 +58,23 @@ MOSHI.add({
         { type: "choice", q: "One **opinion** of the school nurse is that ＿＿.", pt: 3, unit: "yomi2", to: 5, opts: [
           { t: "tall desks were placed in four different classrooms", why: "本当のことですが、起きた事実で、養護教諭の考えではありません。意見には believes のような目印が付きます。" },
           { t: "students can protect their health simply by becoming more active", ok: true, why: "who believes that increasing daily movement is the easiest way for busy students to stay healthy の言いかえです。believes があるので、養護教諭の意見だとわかります。" },
-          { t: "busy students should get additional sleep at night", why: "busy students は出てきますが、夜の睡眠についての助言は書かれていません。眠気は、調査の結果の話です。" },
-          { t: "soft mats would help students remain standing for an entire lesson", why: "マットを敷く計画はありますが、授業の間ずっと立っていられるようになる、とは書かれていません。" } ] },
+          { t: "busy students should get additional sleep at night", soto: 1, why: "busy students は出てきますが、夜の睡眠についての助言は書かれていません。眠気は、調査の結果の話です。" },
+          { t: "soft mats would help students remain standing for an entire lesson", soto: 1, why: "マットを敷く計画はありますが、授業の間ずっと立っていられるようになる、とは書かれていません。" } ] },
         { type: "choice", q: "What does the report say about students who used the tall desks?", pt: 3, unit: "hikaku", to: 2, opts: [
-          { t: "Most of them remained standing throughout entire lessons.", why: "few users remained standing for an entire lesson と逆です。たいていは 20 分ほどで、いすに戻りました。" },
-          { t: "Their most frequent complaint was about taking notes.", why: "いちばん多い不満は tired feet です。ノートの話は、よくなったと答えた割合です。" },
-          { t: "Only about one in five of them used the desks every week.", why: "one in five は、ノートがよくなったと答えた人の割合です。週に 1 度以上使った人は、120 人の 65 % です。" },
+          { t: "Most of them remained standing throughout entire lessons.", soto: 1, why: "few users remained standing for an entire lesson と逆です。たいていは 20 分ほどで、いすに戻りました。" },
+          { t: "Their most frequent complaint was about taking notes.", soto: 1, why: "いちばん多い不満は tired feet です。ノートの話は、よくなったと答えた割合です。" },
+          { t: "Only about one in five of them used the desks every week.", soto: 1, why: "one in five は、ノートがよくなったと答えた人の割合です。週に 1 度以上使った人は、120 人の 65 % です。" },
           { t: "More of them noticed a difference in their sleepiness than in their notes.", ok: true, why: "眠気が減ったのは使った人の半分より多く、ノートがよくなったのは 5 人に 1 人ほどです。どちらも同じ「使った人」の中の割合なので、そのまま比べられます。" } ] },
         { type: "choice", q: "Why did Dana not use a tall desk at first?", pt: 3, unit: "tango2", to: 7, opts: [
           { t: "Dana did not want to attract attention.", ok: true, why: "I was worried that everyone would look at me の言いかえです。attract attention は「人の目を引く」です。" },
-          { t: "Dana's friend was unwilling to move to the back.", why: "友人とは、いっしょに試しています。これは、使い始めたきっかけの話です。" },
-          { t: "Dana did not feel sleepy during the first week.", why: "眠いときに後ろへ行くのは、使い始めてからの話です。最初の週の眠気については書かれていません。" },
+          { t: "Dana's friend was unwilling to move to the back.", soto: 1, why: "友人とは、いっしょに試しています。これは、使い始めたきっかけの話です。" },
+          { t: "Dana did not feel sleepy during the first week.", soto: 1, why: "眠いときに後ろへ行くのは、使い始めてからの話です。最初の週の眠気については書かれていません。" },
           { t: "Dana's eyes were too tired to read at the back.", why: "my eyes closing は、眠くなることです。目の疲れで読めないという話ではありません。" } ] },
         { type: "choice", q: "Which statement would Luis probably agree with?", pt: 3, unit: "yomi2", to: 5, opts: [
           { t: "The desks encourage students to chat during lessons.", why: "おしゃべりの話は Some teachers complain … で、先生たちの声です。Luis は、自分の組では見たことがないと答えています。" },
           { t: "Working at a tall desk is physically exhausting.", why: "I enjoy working on my feet とあります。疲れるという不満は、調査に出てきた声です。" },
           { t: "The desks would be more convenient in a different part of the classroom.", ok: true, why: "後ろからは黒板が見えないので、窓ぎわにも置けないかと言っています。Couldn't we …? は提案の形です。" },
-          { t: "The desks should be reserved for taller students.", why: "I'm not particularly tall は、後ろから黒板が見えないわけです。背の低い人にも使える場所に置いてほしい、という話です。" } ] } ] },
+          { t: "The desks should be reserved for taller students.", soto: 1, why: "I'm not particularly tall は、後ろから黒板が見えないわけです。背の低い人にも使える場所に置いてほしい、という話です。" } ] } ] },
 
     { id: "c", no: "第 3 問", title: "ひものもう一方の端", pt: 9, min: 7,
       lead: [
@@ -88,17 +88,17 @@ MOSHI.add({
       qs: [
         { type: "choice", q: "Kai became Mr. Oda's guide because ＿＿.", pt: 3, unit: "setsuzoku", to: 2, opts: [
           { t: "Kai's uncle had nobody else to ask", ok: true, why: "断りたかったのですが、おじはもう知り合い全員に頼んでいて（had already asked everyone else he knew）、大会も近いので引き受けました。" },
-          { t: "Kai wanted to return to the track team", why: "部は春にやめています。戻るのは大会の後で、この時の目的ではありません。" },
-          { t: "Mr. Oda requested a talkative guide", why: "話すことの大切さは、最初の練習の後で Kai が気づいたことです。Mr. Oda が案内役の条件を出した話はありません。" },
-          { t: "Mr. Oda had injured his knee", why: "ひざを痛めているのは、おじです（his own knee）。人が入れかわっています。" } ] },
+          { t: "Kai wanted to return to the track team", soto: 1, why: "部は春にやめています。戻るのは大会の後で、この時の目的ではありません。" },
+          { t: "Mr. Oda requested a talkative guide", soto: 1, why: "話すことの大切さは、最初の練習の後で Kai が気づいたことです。Mr. Oda が案内役の条件を出した話はありません。" },
+          { t: "Mr. Oda had injured his knee", soto: 1, why: "ひざを痛めているのは、おじです（his own knee）。人が入れかわっています。" } ] },
         { type: "digits", q: "Four of the five events happened in the story. Put them in the order in which they **happened**.\n[ア] → [イ] → [ウ] → [エ]", pt: 3, unit: "jisei", to: 7, ans: { ア: 4, イ: 2, ウ: 3, エ: 1 },
           sets: [{ for: ["ア", "イ", "ウ", "エ"], opts: ["Kai led a family member around.", "Kai described things along the street.", "Kai failed to warn Mr. Oda.", "Kai walked without seeing anything.", "Kai gave up a school activity."] }],
           traps: [["ア", 2, "部をやめたことは、had left と過去完了で書かれています。最初の練習より前の、春の出来事です。"], ["ア", 0, "asked my sister to lead me です。手を引かれたのが Kai なので、この文は人が逆で、余りになります。"], ["イ", 0, "asked my sister to lead me です。手を引かれたのが Kai なので、この文は人が逆で、余りになります。"], ["ウ", 0, "asked my sister to lead me です。手を引かれたのが Kai なので、この文は人が逆で、余りになります。"], ["エ", 0, "asked my sister to lead me です。手を引かれたのが Kai なので、この文は人が逆で、余りになります。"], ["イ", 3, "目かくしは That night のことです。その日の練習で、段差のことを言わずに転びかけたのが先です。"], ["エ", 4, "部をやめた話は 1 段落目の途中に出ますが、had left とあり、いちばん前の出来事です。"]],
           after: "4 → 2 → 3 → 1 です。春に部をやめ、最初の練習で段差を知らせず、その夜にタオルで目をかくして歩き、次の日から道の様子を話しました。語られる順では、部をやめた話が、おじの頼みの後に出てきます。had left が「それより前」の印です。" },
         { type: "choice", q: "At the end of the story, Kai ＿＿.", pt: 3, unit: "yomi2", to: 8, opts: [
-          { t: "has become a faster runner", why: "My times are still nothing to talk about とあります。記録は、今も自慢できるものではありません。" },
-          { t: "is still embarrassed about being slow", why: "抜かれた数を数えず、最後だと言われて大笑いしています。最下位を気にしていたのは、春のことです。" },
-          { t: "has chosen guiding instead of the track team", why: "I returned to the track team とあり、部に戻っています。" },
+          { t: "has become a faster runner", soto: 1, why: "My times are still nothing to talk about とあります。記録は、今も自慢できるものではありません。" },
+          { t: "is still embarrassed about being slow", soto: 1, why: "抜かれた数を数えず、最後だと言われて大笑いしています。最下位を気にしていたのは、春のことです。" },
+          { t: "has chosen guiding instead of the track team", soto: 1, why: "I returned to the track team とあり、部に戻っています。" },
           { t: "has discovered that there is more to running than winning", ok: true, why: "いつも最後なのが恥ずかしくて部をやめた Kai が、記録は変わらないまま部に戻りました。走りながら話せることが増えたという結びの文から、順位のほかの楽しみを見つけたとわかります。" } ] } ] },
 
     { id: "d", no: "第 4 問", title: "声に出して読む作文の下書き", pt: 12, min: 8,
@@ -159,35 +159,35 @@ MOSHI.add({
         "Your group is large enough to use our bus, which meets every train arriving before noon. You will enjoy the magnificent views along the way.\nWe look forward to welcoming you in August.\nTomas Berg" ],
       qs: [
         { type: "choice", q: "What does Ms. Hayashi want to change from last year's camp?", pt: 3, unit: "yomi2", to: 5, opts: [
-          { t: "The number of teachers participating", why: "今年は先生が 2 人とありますが、去年の人数は書かれていません。" },
+          { t: "The number of teachers participating", soto: 1, why: "今年は先生が 2 人とありますが、去年の人数は書かれていません。" },
           { t: "The hours available for practice", ok: true, why: "去年は、近所から音の苦情があって 5 時に終わり、みんながっかりしたとあります。今年は夕食の後も続けたい、と書いています。" },
-          { t: "The season of the camp", why: "last summer とあり、去年も夏です。8 月 5 日から 7 日は、決まった日取りを伝えているだけです。" },
-          { t: "The method of choosing a play", why: "文化祭のために仕上げるのは、舞台の背景です。劇の選び方の話はありません。" } ] },
+          { t: "The season of the camp", soto: 1, why: "last summer とあり、去年も夏です。8 月 5 日から 7 日は、決まった日取りを伝えているだけです。" },
+          { t: "The method of choosing a play", soto: 1, why: "文化祭のために仕上げるのは、舞台の背景です。劇の選び方の話はありません。" } ] },
         { type: "choice", q: "Which **two** statements are true of **all four** places on the web page?\n(1) Your entire group can stay there.\n(2) Painting is permitted.\n(3) Practice is possible after dinner.\n(4) Transportation from the station is free.", pt: 3, unit: "setsuzoku", to: 6, opts: [
-          { t: "(1) and (2)", why: "(1) は合っています。(2) は、Birch House が新しいじゅうたんのために絵の具を断っているので、4 つ全部には当てはまりません。" },
-          { t: "(1) and (3)", why: "(1) は合っています。(3) は、Riverside Inn では午後 5 時より後に練習できないので外れます。" },
+          { t: "(1) and (2)", soto: 1, why: "(1) は合っています。(2) は、Birch House が新しいじゅうたんのために絵の具を断っているので、4 つ全部には当てはまりません。" },
+          { t: "(1) and (3)", soto: 1, why: "(1) は合っています。(3) は、Riverside Inn では午後 5 時より後に練習できないので外れます。" },
           { t: "(1) and (4)", ok: true, why: "24 人は、いちばん小さい Riverside Inn（28 人まで）にも入れます。無料のバスは Notes for all groups にあり、15 人以上なら、どの宿でも使えます。" },
-          { t: "(2) and (3)", why: "(2) は Birch House、(3) は Riverside Inn に当てはまりません。" },
-          { t: "(2) and (4)", why: "(4) は合っています。(2) は、Birch House に当てはまりません。" },
-          { t: "(3) and (4)", why: "(4) は合っています。(3) は、Riverside Inn に当てはまりません。" } ] },
+          { t: "(2) and (3)", soto: 1, why: "(2) は Birch House、(3) は Riverside Inn に当てはまりません。" },
+          { t: "(2) and (4)", soto: 1, why: "(4) は合っています。(2) は、Birch House に当てはまりません。" },
+          { t: "(3) and (4)", soto: 1, why: "(4) は合っています。(3) は、Riverside Inn に当てはまりません。" } ] },
         { type: "choice", q: "Why is Hilltop Cabins **not** suitable for your club?", pt: 3, unit: "yomi2", to: 7, opts: [
-          { t: "Guests always have to cook for themselves.", why: "自分で作る団体が多いだけで、dinner and breakfast can be ordered とあります。always が合いません。" },
-          { t: "Its halls close early in the evening.", why: "two practice halls that never close とあり、一晩中使えます。" },
-          { t: "It has no space for painting.", why: "a workshop for constructing and painting things（物を作ったり塗ったりする部屋）があります。" },
+          { t: "Guests always have to cook for themselves.", soto: 1, why: "自分で作る団体が多いだけで、dinner and breakfast can be ordered とあります。always が合いません。" },
+          { t: "Its halls close early in the evening.", soto: 1, why: "two practice halls that never close とあり、一晩中使えます。" },
+          { t: "It has no space for painting.", soto: 1, why: "a workshop for constructing and painting things（物を作ったり塗ったりする部屋）があります。" },
           { t: "It exceeds the club's budget.", ok: true, why: "3,500 円に、夕食と朝食の 2,800 円を足すと 6,300 円です。先生のメールの、食事こみで 6,000 円までという条件を超えます。" } ] },
         { type: "choice", q: "You are planning the first day at Old School Lodge. Choose the best combination.\n2:00 p.m.: Paint the stage scenery in the [ア].\n7:00 p.m.: Practice the play in the [イ].", pt: 3, unit: "yomi2", to: 4, cols: ["ア", "イ"], opts: [
-          { t: ["art room", "gym"] },
+          { t: ["art room", "gym"], soto: 1 },
           { t: ["art room", "music room"], ok: true, why: "絵の具は、床に色が付いている art room です。体育館は、明かりの工事で 5 時に閉まります。返信の In the evening, you can use the music room … instead から、夜は music room です。" },
-          { t: ["gym", "art room"] },
-          { t: ["gym", "music room"] },
-          { t: ["music room", "gym"] },
-          { t: ["music room", "art room"] } ],
+          { t: ["gym", "art room"], soto: 1 },
+          { t: ["gym", "music room"], soto: 1 },
+          { t: ["music room", "gym"], soto: 1 },
+          { t: ["music room", "art room"], soto: 1 } ],
           traps: [["ア", "gym", "ウェブのページで、色を付けてよいと言っているのは art room です。体育館で塗ってよいとは書かれていません。"], ["ア", "music room", "music room は、夜の練習の場所として出てきます。絵の具の話は art room だけです。"], ["イ", "gym", "ウェブのページでは 9 時までですが、返信に it will close at 5 p.m. during your stay とあります。新しいほうの知らせに従います。"], ["イ", "art room", "art room は、夕食の前に絵の具を使う所です。夜の練習に返信がすすめているのは、壁の厚い music room です。"]] },
         { type: "multi", q: "What does Mr. Berg ask your group to do before the camp? (Choose two.)", pt: 4, unit: "tango2", to: 8, opts: [
           { t: "Bring sheets to protect the furniture", why: "you don't need to bring any とあります。宿にたくさんあります。" },
           { t: "Tell him which members need special meals", ok: true, why: "卵を食べられない 2 人の名前を、7 月の終わりまでに送ってほしいと書いています。" },
-          { t: "Send payment for the bus service", why: "バスは無料です。返信にも、乗れると書いてあるだけです。" },
-          { t: "Help install the gym lighting", why: "明かりを替えるのは、宿の工事です。手伝いは頼まれていません。" },
+          { t: "Send payment for the bus service", soto: 1, why: "バスは無料です。返信にも、乗れると書いてあるだけです。" },
+          { t: "Help install the gym lighting", soto: 1, why: "明かりを替えるのは、宿の工事です。手伝いは頼まれていません。" },
           { t: "Ask Ms. Hayashi to contact the lodge", ok: true, why: "please have your teacher call us です。生徒からは予約を受けられないので、先生の電話が要ります。" },
           { t: "Reserve rooms yourself by Saturday", why: "土曜日までは合っていますが、we cannot accept reservations directly from students とあります。予約するのは先生です。" } ] } ] },
 
@@ -219,7 +219,7 @@ MOSHI.add({
           { t: "had lost her hearing because of a serious illness", why: "病気で失ったのは、言葉を話す力です。She understood everything that people said とあり、耳は聞こえています。" },
           { t: "could follow what the people around her said", ok: true, why: "She understood everything that people said の言いかえです。この follow は「話についていく、わかる」です。" },
           { t: "had been laughed at by the village doctor", why: "笑ったのは Some of the villagers（村の人の何人か）です。医者は、わけを教えてくれた人です。" },
-          { t: "wanted the steps to be cleared more carefully", why: "雪かきへの不満は書かれていません。毎朝のじゃがいもは、不満とは反対の気持ちの印です。" } ] },
+          { t: "wanted the steps to be cleared more carefully", soto: 1, why: "雪かきへの不満は書かれていません。毎朝のじゃがいもは、不満とは反対の気持ちの印です。" } ] },
         { type: "digits", q: "Choose **four** of the five events for **(B)** and arrange them in the order in which they **happened**.\n[ア] → [イ] → [ウ] → [エ]", pt: 3, unit: "jisei", to: 7, ans: { ア: 1, イ: 4, ウ: 3, エ: 0 },
           sets: [{ for: ["ア", "イ", "ウ", "エ"], opts: ["The storyteller discovered a picture on Ms. Voss's wall.", "Some villagers made fun of the way Ms. Voss spoke.", "Ms. Voss explained her silence to the storyteller.", "The storyteller turned back on the way to school.", "The storyteller was annoyed by something on the steps."] }],
           traps: [["ア", 4, "じゃがいもの話が先に語られますが、村の人に笑われたことは、もっと前の出来事です（had laughed）。起きた順では、こちらが先です。"], ["ア", 2, "わけを話したのは医者です（It was the doctor who explained everything）。Ms. Voss は話していないので、この文は余りです。"], ["イ", 2, "わけを話したのは医者です（It was the doctor who explained everything）。Ms. Voss は話していないので、この文は余りです。"], ["ウ", 2, "わけを話したのは医者です（It was the doctor who explained everything）。Ms. Voss は話していないので、この文は余りです。"], ["エ", 2, "わけを話したのは医者です（It was the doctor who explained everything）。Ms. Voss は話していないので、この文は余りです。"], ["イ", 1, "笑われたことは過去完了で書かれています。語り手が雪かきを始めるより前です。"], ["ウ", 1, "笑われたことは過去完了で書かれています。語り手が雪かきを始めるより前です。"], ["エ", 1, "語られるのは後のほうですが、had laughed とあり、起きたのはいちばん前です。"]],
@@ -227,7 +227,7 @@ MOSHI.add({
         { type: "choice", q: "Choose the best option for **(C)**.", pt: 3, unit: "yomi2", to: 3, opts: [
           { t: "that morning was the coldest of the entire winter", why: "手が冷たいのは、いつものじゃがいもがなかったからです。その朝がいちばん寒かったとは書かれていません。" },
           { t: "something might be wrong at Ms. Voss's house", ok: true, why: "いつも手が温かかったのは、毎朝のじゃがいものおかげです。それがないことの意味に気づき、すぐに走って戻りました。" },
-          { t: "it was time to stop working for Ms. Voss", why: "その後も the steps that I would clear in the morning とあり、雪かきを続けています。" },
+          { t: "it was time to stop working for Ms. Voss", soto: 1, why: "その後も the steps that I would clear in the morning とあり、雪かきを続けています。" },
           { t: "Ms. Voss had disliked the presents on the step", why: "手が冷たいことは、じゃがいもがないことを知らせています。贈り物が気に入られたかどうかとは、つながりません。" } ] },
         { type: "choice", q: "Choose the best option for **(D)**.", pt: 3, unit: "yomi2", to: 6, opts: [
           { t: "Good neighbors should make time for conversation every day.", why: "語り手と Ms. Voss は、言葉を交わしていません。いちばん覚えているのも、だまって食べた時間です。" },
@@ -256,8 +256,8 @@ MOSHI.add({
       qs: [
         { type: "choice", q: "Choose the best option for **(A)**.", pt: 3, unit: "tango1", to: 4, opts: [
           { t: "gives trees their hardness but causes paper to change color", ok: true, why: "木を立っていられる硬さにする一方で、光と空気中の酸素に触れると、黄色や茶色の物質に変わります。どちらも 2 段落目にあります。" },
-          { t: "keeps paper white by blocking sunlight and oxygen", why: "光と酸素に触れて色が変わるのがリグニンです。防ぐという話は逆です。" },
-          { t: "forms the long, thin fibers that strengthen paper", why: "これは cellulose（セルロース）の説明です。2 つの材料が入れかわっています。" },
+          { t: "keeps paper white by blocking sunlight and oxygen", soto: 1, why: "光と酸素に触れて色が変わるのがリグニンです。防ぐという話は逆です。" },
+          { t: "forms the long, thin fibers that strengthen paper", soto: 1, why: "これは cellulose（セルロース）の説明です。2 つの材料が入れかわっています。" },
           { t: "is a type of glue that factories add during paper production", why: "functions like glue は、のりのような働きをするというたとえです。もともと木の中にあり、工場で足すものではありません。" } ] },
         { type: "choice", q: "Which picture is the best for **(B)**? (The colored parts have turned yellow. If there is no change, a broken line shows the position of the coin.)", pt: 3, unit: "yomi2", to: 7, opts: [
           { ...kami("naka", "nashi", "新聞紙は硬貨のあった丸の中だけに色が付いている。オフィス用紙は変わらない"), why: "硬貨の下は、日光が当たらない所です。黄色くなるのは、光の当たった外側です。" },
@@ -265,23 +265,23 @@ MOSHI.add({
           { ...kami("soto", "nashi", "新聞紙は硬貨のあった丸の外側に色が付いている。オフィス用紙は変わらない"), ok: true, why: "新聞紙にはリグニンの大部分が残っていて、光の当たった所が黄色くなります。硬貨の下は光が当たらず、丸く残ります。オフィス用紙は、リグニンの大部分を薬品で除いてあります。" },
           { ...kami("soto", "soto", "新聞紙もオフィス用紙も、硬貨のあった丸の外側に色が付いている"), why: "オフィス用紙からは、リグニンの大部分が除かれています。You can observe the difference とあるので、2 枚の結果は同じになりません。" } ] },
         { type: "choice", q: "Choose the best option for **(C)**.", pt: 3, unit: "setsuzoku", to: 2, opts: [
-          { t: "paper produced from cloth turned yellow too quickly", why: "布の紙はリグニンが少なく、五百年たっても白に近いままのことがあります。" },
+          { t: "paper produced from cloth turned yellow too quickly", soto: 1, why: "布の紙はリグニンが少なく、五百年たっても白に近いままのことがあります。" },
           { t: "the supply of cloth could not satisfy the demand for paper", ok: true, why: "読む人と新聞が増えて、紙が多く要るようになりました。not enough old clothing（古着が足りない）なので、森の木に移りました。supply は「供給」、demand は「需要」です。" },
-          { t: "people wanted books that would last considerably longer", why: "長くもつことを目ざして木に変えたとは書かれていません。むしろ 19 世紀の紙には、もろくなった本があります。" },
-          { t: "the clothing of that period contained too much acid", why: "酸は、19 世紀に工場が加えた薬品から出たものです。布に酸が多いという話はありません。" } ] },
+          { t: "people wanted books that would last considerably longer", soto: 1, why: "長くもつことを目ざして木に変えたとは書かれていません。むしろ 19 世紀の紙には、もろくなった本があります。" },
+          { t: "the clothing of that period contained too much acid", soto: 1, why: "酸は、19 世紀に工場が加えた薬品から出たものです。布に酸が多いという話はありません。" } ] },
         { type: "multi", q: "Choose the best options for **(D)**. (Choose two.)", pt: 4, unit: "yomi2", to: 4, opts: [
-          { t: "Acid entered the paper from the ink of that period.", why: "酸のもとは、インクのにじみを止めるために紙に加えた薬品です。インクから入ったとは書かれていません。" },
-          { t: "The treatment repairs the broken fibers in old books.", why: "cannot join the broken fibers together again とあります。切れた繊維は元に戻りません。" },
+          { t: "Acid entered the paper from the ink of that period.", soto: 1, why: "酸のもとは、インクのにじみを止めるために紙に加えた薬品です。インクから入ったとは書かれていません。" },
+          { t: "The treatment repairs the broken fibers in old books.", soto: 1, why: "cannot join the broken fibers together again とあります。切れた繊維は元に戻りません。" },
           { t: "A book can be easily damaged even if it does not look old.", ok: true, why: "even when their color has hardly changed（色はあまり変わっていなくても）、めくると枯れ葉のように割れる本があります。色と強さは別の問題です。" },
           { t: "Books should receive treatment while they are still relatively strong.", ok: true, why: "it must be completed before a book becomes too weak を言いかえています。切れた繊維は元に戻らないので、早いうちに処理します。" },
-          { t: "Manufacturers are still unable to produce paper without acid.", why: "Much of the paper used for books today contains no acid とあります。" } ] },
+          { t: "Manufacturers are still unable to produce paper without acid.", soto: 1, why: "Much of the paper used for books today contains no acid とあります。" } ] },
         { type: "choice", q: "After your presentation, four classmates describe how they keep things. Which **two** should change what they are doing?\n**Aki**: I store my grandfather's letters in a box in a cool, dry closet.\n**Ben**: I keep a newspaper article about my team between my photographs.\n**Chie**: I copied a newspaper recipe onto high-quality paper for my cookbook.\n**Dan**: I display my old comic books by the window, where they get the morning sunshine.", pt: 3, unit: "yomi2", to: 6, opts: [
-          { t: "Aki and Ben", why: "Ben は合っています。Aki のしまい方は、すすめられている A box in a cool, dry closet と同じです。" },
-          { t: "Aki and Chie", why: "2 人とも、最後の段落の助言のとおりにしています。" },
-          { t: "Aki and Dan", why: "Dan は合っています。Aki は、涼しく乾いた所の箱に入れているので、変えなくてかまいません。" },
-          { t: "Ben and Chie", why: "Ben は合っています。Chie は、よい紙に写したものをしまっているので、助言のとおりです。" },
+          { t: "Aki and Ben", soto: 1, why: "Ben は合っています。Aki のしまい方は、すすめられている A box in a cool, dry closet と同じです。" },
+          { t: "Aki and Chie", soto: 1, why: "2 人とも、最後の段落の助言のとおりにしています。" },
+          { t: "Aki and Dan", soto: 1, why: "Dan は合っています。Aki は、涼しく乾いた所の箱に入れているので、変えなくてかまいません。" },
+          { t: "Ben and Chie", soto: 1, why: "Ben は合っています。Chie は、よい紙に写したものをしまっているので、助言のとおりです。" },
           { t: "Ben and Dan", ok: true, why: "Ben の新聞は、写真に触れて酸が移ります。Dan の漫画は、日の当たる窓ぎわにあります。どちらも、最後の段落が避けるように言っていることです。" },
-          { t: "Chie and Dan", why: "Dan は合っています。Chie は、よい紙に写したものをしまっているので、助言のとおりです。" } ] } ] },
+          { t: "Chie and Dan", soto: 1, why: "Dan は合っています。Chie は、よい紙に写したものをしまっているので、助言のとおりです。" } ] } ] },
 
     { id: "h", no: "第 8 問", title: "元日に店を閉めるか", pt: 17, min: 14,
       lead: [
@@ -311,7 +311,7 @@ MOSHI.add({
           { t: "People should purchase enough food before the holiday season begins, just as Priya's neighbors did.", why: "クラッカーで済ませた話から思いつきますが、買い置きをすすめてはいません。開いた店の役目を言っています。" },
           { t: "Neighbors should invite people who live alone to share their traditional holiday meals.", why: "近所の人には食べ物と家族があった、と自分と比べているだけです。招いてほしいとは言っていません。" },
           { t: "An open store can support people who have nobody nearby to depend on, especially during holidays.", ok: true, why: "1 人で暮らす人や町に来たばかりの人にとって、店は more than a convenient place to buy things だと言っています。明るくて、あいさつをする人がいる場所です。" } ] },
-        { type: "choice", q: "**Step 1** Both Mr. Kwon and Dr. Lind mention that ＿＿.", pt: 3, unit: "tango2", to: 7, opts: [
+        { type: "choice", q: "**Step 1** Both Mr. Kwon and Dr. Lind mention that ＿＿.", pt: 3, unit: "yomi2", to: 5, opts: [
           { t: "customers will simply do their shopping on a different day if stores are closed", why: "これは Dr. Lind だけです。Mr. Kwon は、その日に来る寺の客で稼いでいます。" },
           { t: "the same rule may not be appropriate for every type of store", ok: true, why: "Mr. Kwon は「大きいスーパーに合う決まりが、うちには合わないかもしれない」、Dr. Lind は「店の種類ごとに見るべきだ」と言っています。" },
           { t: "business owners should be free to choose their own holidays", why: "自分で決めたいと言うのは Mr. Kwon だけです。Dr. Lind は、町が決まりを作る前にすることを話しています。" },
@@ -321,7 +321,7 @@ MOSHI.add({
             { for: ["ウ"], opts: ["people who work at stores need more holidays than they have at present", "store employees would give up something else in exchange for this holiday", "closing stores would allow people in other occupations to rest, too", "free time becomes more valuable when it can be shared with others"] }],
           traps: [["ア", 1, "Goro は支える 2 人の 1 人ですが、Step 1 では最後に出てきます。先に出てくる人を [ア] に入れます。"], ["ア", 3, "Mr. Kwon は、元日の稼ぎが大事で、休みは自分で決めたいと言っています。"], ["ア", 0, "Dr. Lind は、店の種類ごとに見るべきだと言っていて、閉めることに賛成とは言っていません。"], ["ア", 4, "Priya は、開いている店が要ると言っています。"], ["イ", 0, "Dr. Lind は、店の種類ごとに見るべきだと言っていて、閉めることに賛成とは言っていません。"], ["イ", 3, "Mr. Kwon は、元日の稼ぎが大事で、休みは自分で決めたいと言っています。"], ["イ", 4, "Priya は、開いている店が要ると言っています。"], ["イ", 2, "Marta は合っていますが、Step 1 でいちばん先に出てくるので [ア] です。"], ["ウ", 0, "Marta は週に 2 日休みがあり、Goro の友人にも休みはあります。2 人が言うのは、休みがほかの人とそろわないことです。"], ["ウ", 1, "火曜日を 2 日あげてもよいと言うのは、Marta だけです。Goro は、引きかえにするものの話をしていません。"], ["ウ", 2, "店が閉まれば運転手も休める、という話が読み取れるのは Goro だけです。Marta は自分の家族の話をしています。"]],
           after: "Marta（2）、Goro（1）、3 です。Marta は、家族がそろう元日の 1 日を、1 人で過ごす火曜日の 2 日より大切にしています。Goro は、みんなの休みがそろわず試合ができないと言います。例は家族と友人でちがいますが、「いっしょに過ごせてこそ、休みの値打ちが大きい」という考えが同じです。" },
-        { type: "choice", q: "**Step 3** Based on Source A, which is the best sentence to support Reason 2?", pt: 3, unit: "yomi2", to: 6, opts: [
+        { type: "choice", q: "**Step 3** Based on Source A, which is the best sentence to support Reason 2?", pt: 3, unit: "tango2", to: 8, opts: [
           { t: "If stores inform their customers in advance, people shop before or after the holiday, and total sales hardly change.", ok: true, why: "12 月の半ばに知らせた店では、前後の日に売り上げが増え、週の全体では約 1 % 減っただけでした。1 % が hardly change に当たります。" },
           { t: "If stores close on January 1, their sales for the entire week become about a third higher than those of the previous year.", why: "約 3 分の 1 増えたのは、12 月の最後の 2 日です。週の全体では、少し減っています。" },
           { t: "If stores close without displaying posters, their customers are pleasantly surprised and return the following day.", why: "ポスターのなかった店の客は、多くが隣の町へ行きました。売り上げは 12 % 減っています。" },

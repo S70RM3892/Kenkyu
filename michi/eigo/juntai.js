@@ -268,28 +268,28 @@ MICHI.add({
         { type: "choice", q: "Why did Tom not put Mina's dough into the oven right away?", to: 1, opts: [
           { t: "The oven was still too hot for it.", ok: true, why: "still hot enough to burn it は「まだ、それを焦がすほど熱い」です。すぐに入れると、黒い石のようになってしまいます。" },
           { t: "The oven was not hot enough to bake it.", why: "enough to だけを見て、向きを逆に取っています。石窯は熱すぎました。" },
-          { t: "He had to take the fire out of the oven first.", why: "had already taken the fire out of the oven とあります。火は、2 人が着く前にもう出してありました。" },
-          { t: "He wanted Mina to take pictures of the oven first.", why: "Tom がしてくれたのは、中を見せることです。写真は、Mina が自分から撮っていました。" } ] },
+          { t: "He had to take the fire out of the oven first.", soto: 1, why: "had already taken the fire out of the oven とあります。火は、2 人が着く前にもう出してありました。" },
+          { t: "He wanted Mina to take pictures of the oven first.", soto: 1, why: "Tom がしてくれたのは、中を見せることです。写真は、Mina が自分から撮っていました。" } ] },
         { type: "choice", q: "What was Mina's problem when the bread was put on the table?", to: 1, opts: [
           { t: "She had not cut a mark in her dough.", ok: true, why: "too busy with my camera to cut one は「写真に忙しすぎて、印を付けられなかった」です。one は a mark を指します。not がなくても「しなかった」という意味になります。" },
           { t: "She had forgotten which mark she had cut in her dough.", why: "印を付けたのに忘れた、と読んでいます。there was none to find（見つけるはずの印が 1 つもなかった）なので、付けていません。" },
-          { t: "Her dough had the same mark as Joan's.", why: "star を付けたのは Joan だけです。Joan はすぐに自分の星を見つけています。" },
-          { t: "Her bread was burned because the oven was too hot.", why: "burn が出てくるのは、すぐに入れたらどうなるかという Tom の話です。パンは、石窯が冷めるのを待ってから焼きました。" } ] },
+          { t: "Her dough had the same mark as Joan's.", soto: 1, why: "star を付けたのは Joan だけです。Joan はすぐに自分の星を見つけています。" },
+          { t: "Her bread was burned because the oven was too hot.", soto: 1, why: "burn が出てくるのは、すぐに入れたらどうなるかという Tom の話です。パンは、石窯が冷めるのを待ってから焼きました。" } ] },
         { type: "choice", q: "What did the old man do when he was ten?", to: 3, opts: [
           { t: "He ate bread that was made by another family.", ok: true, why: "another family's mark の付いたパンを持ち帰り、remember eating it（食べたのを覚えている）と言っています。remember doing は、もうしたことを覚えているという意味です。" },
           { t: "He stopped playing football to get the bread on time.", why: "stopped to play は「サッカーをするために寄り道した」です。やめたのなら stopped playing となります。着いたときには、1 つしか残っていませんでした。" },
           { t: "He remembered to take home the bread his mother made.", why: "remember to do は「忘れずに〜する」です。本文は remember eating で、持ち帰ったのも、よその家のパンでした。" },
-          { t: "He told his mother that her bread was not the best.", why: "I never told her とあります。母には話していません。" } ] },
-        { type: "choice", q: "Choose four of the five events and put them in the order they happened.\n① Joan cut a star in her dough.\n② Joan found Mina's bread.\n③ Mina cut a mark in her dough.\n④ Mina looked inside the oven.\n⑤ The old man took home the last loaf.", to: 5, opts: [
+          { t: "He told his mother that her bread was not the best.", soto: 1, why: "I never told her とあります。母には話していません。" } ] },
+        { type: "choice", q: "Choose four of the five events and put them in the order they happened.\n① Joan cut a star in her dough.\n② Joan found Mina's bread.\n③ Mina cut a mark in her dough.\n④ Mina looked inside the oven.\n⑤ The old man took home the last loaf.", to: 1, opts: [
           { t: "⑤ → ④ → ① → ②", ok: true, why: "⑤ は、老人が 10 歳のときの出来事なので、いちばん前です。その後は、石窯の中を見る、Joan が印を付ける、靴の形のパンが見つかる、と進みます。③ は起きていません。" },
-          { t: "④ → ① → ⑤ → ②", why: "話に書かれた順に並べています。老人の話は後のほうに出てきますが、I was ten とあり、何十年も前の出来事です。" },
-          { t: "⑤ → ① → ④ → ②", why: "① と ④ が逆です。Joan が印を付けたのは While we were waiting、つまり Tom に中を見せてもらった後です。" },
+          { t: "④ → ① → ⑤ → ②", soto: 1, why: "話に書かれた順に並べています。老人の話は後のほうに出てきますが、I was ten とあり、何十年も前の出来事です。" },
+          { t: "⑤ → ① → ④ → ②", soto: 1, why: "① と ④ が逆です。Joan が印を付けたのは While we were waiting、つまり Tom に中を見せてもらった後です。" },
           { t: "④ → ① → ③ → ②", why: "③ は起きていません。印を付けるように言われましたが、too busy … to cut one とあります。" } ] },
         { type: "choice", q: "Which sentence is the best ending for your talk?", to: 6, opts: [
           { t: "A small mistake can start a conversation that we never forget.", ok: true, why: "印を付け忘れて立っていたので、老人が昔の失敗を話してくれました。最後は asked the old man to join us と、パンをいっしょに食べています。話の全体に合います。" },
-          { t: "We should not laugh at the mistakes that other people make.", why: "Joan の笑いは、Mina をせめるものではありません。Mina も couldn't help laughing と、いっしょに笑っています。" },
-          { t: "Bread is always best when it is made by our own mothers.", why: "老人の話と逆です。よその家のパンのほうが、母のパンよりおいしかったと言っています。" },
-          { t: "Taking pictures is the best way to remember a trip.", why: "写真に夢中になったことは、印を付け忘れた原因です。写真をすすめる話ではありません。" } ] }
+          { t: "We should not laugh at the mistakes that other people make.", soto: 1, why: "Joan の笑いは、Mina をせめるものではありません。Mina も couldn't help laughing と、いっしょに笑っています。" },
+          { t: "Bread is always best when it is made by our own mothers.", soto: 1, why: "老人の話と逆です。よその家のパンのほうが、母のパンよりおいしかったと言っています。" },
+          { t: "Taking pictures is the best way to remember a trip.", soto: 1, why: "写真に夢中になったことは、印を付け忘れた原因です。写真をすすめる話ではありません。" } ] }
       ] },
 
     { id: "mado", title: "手伝いをたのむ鳥", min: 11,
@@ -303,31 +303,31 @@ MICHI.add({
       table: { cap: "Your slides（作りかけのスライド）", head: ["Slide", "Notes"],
         rows: [["1 Why the bird needs people", "The bird [1]."], ["2 Who does what", "The bird's job: [2]"], ["3 The experiment", "[3]"], ["4 Different places", "Some hunters in Tanzania hide the wax [4]."], ["5 What I learned", "(four sentences)"]] },
       qs: [
-        { type: "choice", q: "Choose the best words for [1].", to: 1, opts: [
+        { type: "choice", q: "Choose the best words for [1].", to: 6, opts: [
           { t: "can find nests but cannot easily get the wax in them", ok: true, why: "good at finding nests と、needs someone to open it を合わせます。to open の動作をするのは、鳥でなく someone（人）です。" },
           { t: "can open nests but is not good at finding them", why: "できることと、できないことが逆です。見つけるのは鳥、開けるのは人です。" },
-          { t: "wants to eat honey but does not like the wax", why: "鳥が食べるのは wax（ハチが巣を作る材料）です。はちみつは、人が家に持ち帰ります。" },
-          { t: "wants to build its nest inside a tall tree guarded by bees", why: "木の中に隠れ、ハチに守られているのは、ハチの巣です。鳥が自分の巣を作る話ではありません。" } ] },
+          { t: "wants to eat honey but does not like the wax", soto: 1, why: "鳥が食べるのは wax（ハチが巣を作る材料）です。はちみつは、人が家に持ち帰ります。" },
+          { t: "wants to build its nest inside a tall tree guarded by bees", soto: 1, why: "木の中に隠れ、ハチに守られているのは、ハチの巣です。鳥が自分の巣を作る話ではありません。" } ] },
         { type: "choice", q: "Choose the best words for [2].", to: 5, opts: [
           { t: "making a sound to be noticed", ok: true, why: "Wanting to be noticed の隠れた主語は、本体の主語の the bird です。「気づいてもらいたくて」、特別な声を出します。" },
           { t: "following its partner from tree to tree", why: "with the people following it は「人々がその後を追って」です。追うのは人で、鳥は先を飛びます。" },
-          { t: "using smoke to keep the bees quiet", why: "use smoke の主語は the people です。keep the bees quiet は「ハチをおとなしくさせておく」です。" },
+          { t: "using smoke to keep the bees quiet", soto: 1, why: "use smoke の主語は the people です。keep the bees quiet は「ハチをおとなしくさせておく」です。" },
           { t: "leaving the wax for its partner", why: "leaving の隠れた主語は They、つまり人々です。鳥は、残してもらう側です。" } ] },
         { type: "choice", q: "Choose the best sentence for [3].", to: 8, opts: [
           { t: "With the hunters' call, people were about twice as likely to be led by a bird.", ok: true, why: "約 33 % が約 66 % になったので、およそ 2 倍です。to be led は「案内される」という受け身で、案内するのは鳥です。" },
-          { t: "The birds led people only when they heard the hunters' call.", why: "ほかの 2 つの音でも、約 33 % は案内しています。only は言いすぎです。" },
-          { t: "Birds trained by the hunters led people twice as often as wild birds.", why: "比べたのは 3 つの音です。[4] に nobody trains them とあり、訓練された鳥は出てきません。" },
-          { t: "The song of a different bird worked as well as the hunters' call.", why: "別の鳥の声は、other two sounds の 1 つで、約 33 % です。約 66 % の呼び声には及びません。" } ] },
+          { t: "The birds led people only when they heard the hunters' call.", soto: 1, why: "ほかの 2 つの音でも、約 33 % は案内しています。only は言いすぎです。" },
+          { t: "Birds trained by the hunters led people twice as often as wild birds.", soto: 1, why: "比べたのは 3 つの音です。[4] に nobody trains them とあり、訓練された鳥は出てきません。" },
+          { t: "The song of a different bird worked as well as the hunters' call.", soto: 1, why: "別の鳥の声は、other two sounds の 1 つで、約 33 % です。約 66 % の呼び声には及びません。" } ] },
         { type: "choice", q: "Choose the best words for [4].", to: 6, opts: [
           { t: "to make the bird want to lead them again", ok: true, why: "They want the bird to stay hungry and look for another nest with them. の言いかえです。おなかをすかせたままにして、また案内させようとしています。" },
           { t: "to stop the bird from leading them to other nests", why: "向きが逆です。look for another nest with them とあり、次の巣にも案内してほしいのです。" },
-          { t: "to thank the bird for finding the nest for them", why: "隠したり燃やしたりすると、鳥は食べられません。お礼に当たるのは、[2] の leaving the wax for the bird です。" },
-          { t: "to teach the bird that eating wax is bad for it", why: "鳥の体を心配しているとは書かれていません。stay hungry が、そのねらいです。" } ] },
+          { t: "to thank the bird for finding the nest for them", soto: 1, why: "隠したり燃やしたりすると、鳥は食べられません。お礼に当たるのは、[2] の leaving the wax for the bird です。" },
+          { t: "to teach the bird that eating wax is bad for it", soto: 1, why: "鳥の体を心配しているとは書かれていません。stay hungry が、そのねらいです。" } ] },
         { type: "choice", q: "You wrote four sentences for Slide 5. Which one is wrong and should be removed?", to: 8, opts: [
           { t: "People caught the birds and taught them how to find honey.", ok: true, why: "[4] に Honeyguides are wild birds, and nobody trains them to do this. とあります。人が教えたのではないので、この文を外します。" },
           { t: "The partnership probably began before the 1500s.", why: "seems to have begun long before that は「1500 年代よりずっと前に始まったらしい」です。to have begun が seems より前のことを表します。正しい文です。" },
-          { t: "Some hunters learned how to call the bird from their fathers.", why: "[3] の learned from their fathers が、直前の a special call を説明しています。「父親から習った呼び声」なので、正しい文です。" },
-          { t: "In some places, many people do not look for wild honey any more.", why: "[4] の have stopped looking for wild honey は「天然のはちみつを探すのをやめた」です。stop doing の形なので、正しい文です。" } ] }
+          { t: "Some hunters learned how to call the bird from their fathers.", soto: 1, why: "[3] の learned from their fathers が、直前の a special call を説明しています。「父親から習った呼び声」なので、正しい文です。" },
+          { t: "In some places, many people do not look for wild honey any more.", soto: 1, why: "[4] の have stopped looking for wild honey は「天然のはちみつを探すのをやめた」です。stop doing の形なので、正しい文です。" } ] }
       ] }
   ],
 

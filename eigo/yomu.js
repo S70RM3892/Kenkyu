@@ -42,8 +42,8 @@ EIGO.yomu = (() => {
       if (x[0] === "{") return [h("span", { style: "white-space:nowrap" }, jump(x[1], `(${x[1]})`, `下線部 ${x[1]}。設問へ`), " "), h("u", { class: "eg-u" }, x.slice(3, -1))];
       return [x];
     }).flat()))); };
-    box.append(back(h("a", { href: "#eigo-yomu" }, "長文"), h("span", {}, `${p.topic}・目安 ${p.min} 分・${LV[p.lv]}`)), say, h("div", { class: "work" },
-      h("div", { class: "left" }, h("article", { class: "sheet exam" }, h("header", {}, h("h1", {}, p.title)), h("p", { class: "quiet" }, "本文の ( ア ) や (A) を押すと、その設問へ移ります。"), text, h("p", { class: "eg-gloss" }, p.gloss.map(([a, b]) => h("span", {}, en(a), " ", b))))), stages));
+    box.append(back(h("a", { href: "#eigo-yomu" }, "長文"), tanmi("eigo", p.id), h("span", {}, `${p.topic}・目安 ${p.min} 分・${LV[p.lv]}`)), say, h("div", { class: "work" },
+      hidari(h("article", { class: "sheet exam" }, h("header", {}, h("h1", {}, p.title)), h("p", { class: "quiet" }, "本文の ( ア ) や (A) を押すと、その設問へ移ります。"), text, h("p", { class: "eg-gloss" }, p.gloss.map(([a, b]) => h("span", {}, en(a), " ", b))))), stages));
 
     const head = (n, name, ax, end) => h("header", {}, h("span", { class: "sn" }, String(n)), h("h2", {}, name), fuda(name, ax), end);
     function draw(focus) {
@@ -68,24 +68,24 @@ EIGO.yomu = (() => {
 
     /* 書いて答える問い。答案の欄 → 解答例、よくある答案、確認表 */
     function ask(s, q, i) {
-      const k = keyQ(p, i), key = id(p, q), d = done(s, p.id, k), n = h("p", { class: "quiet", id: "eg-n-" + q.k }), open = h("button", { class: "btn", type: "button", onclick: () => put(k, area.value.trim() ? { ok: 1, a: "open" } : { ok: 0, a: "skip" }, "解答例を開きました。", q.k) }, "解答例と見比べる");
-      const area = h("textarea", { id: "eg-ans-" + q.k, rows: 6, "aria-describedby": n.id, oninput: () => { edit(s => { if (area.value) s.text[key] = area.value; else delete s.text[key]; }); count(); } });
-      const count = () => { const c = area.value.replace(/\s/g, "").length; n.textContent = (c ? `いま ${c} 字。` : "") + (q.len ? `目安は ${q.len[0]}〜${q.len[1]} 字です。` : ""); };
+      const k = keyQ(p, i), key = id(p, q), d = done(s, p.id, k), n = q.len && h("p", { class: "quiet", id: "eg-n-" + q.k }), open = h("button", { class: "btn", type: "button", onclick: () => put(k, area.value.trim() ? { ok: 1, a: "open" } : { ok: 0, a: "skip" }, "解答例を開きました。", q.k) }, "解答例と見比べる");
+      const area = h("textarea", { id: "eg-ans-" + q.k, rows: 6, "aria-describedby": n && n.id, oninput: () => { edit(s => { if (area.value) s.text[key] = area.value; else delete s.text[key]; }); count(); } });
+      const count = () => { if (!n) return; const c = area.value.replace(/\s/g, "").length; n.textContent = (c ? `いま ${c} 字。` : "") + `目安は ${q.len[0]}〜${q.len[1]} 字です。`; };
       area.value = s.text[key] || ""; count();
-      const sec = h("section", { class: "stage" + (d ? " done" : ""), id: "eg-" + q.k }, head(i + 2, `下線部 (${q.k})`, NAME[q.kind]), h("p", { class: "q" }, q.q), h("p", { class: "eg-line" }, en(p.paras.join("\n").match(new RegExp(`\\{${q.k}\\|([^}]+)\\}`))[1])), see(q.k, `(${q.k})`), h("h3", {}, h("label", { for: area.id }, "自分の答案")), area, n, !d && h("div", { class: "row" }, open));
+      const sec = h("section", { class: "stage" + (d ? " done" : ""), id: "eg-" + q.k }, head(i + 2, `下線部 (${q.k})`, NAME[q.kind]), h("p", { class: "q" }, q.q), h("p", { class: "eg-line" }, en(p.paras.join("\n").match(new RegExp(`\\{${q.k}\\|([^}]+)\\}`))[1])), see(q.k, `(${q.k})`), h("h3", {}, h("label", { for: area.id }, "自分の答案")), area, n || "", !d && h("div", { class: "row" }, open));
       if (d) sec.append(...answer(s, q, area));
       return sec;
     }
     function answer(s, q, area) {
-      const r = run(s, p.id), mine = { ...marks(s, p, q) }, sum = h("p", { class: "eg-sum", role: "status" });
-      const tally = () => { const v = q.parts.map((x, i) => mine[cid(x, i)]), n = k => v.filter(x => x === k).length, bad = q.parts.filter((x, i) => mine[cid(x, i)] > 0), cs = bad.filter(x => own(EIGO.causes, x[2] ?? ""));
+      const r = run(s, p.id), mine = { ...marks(s, p, q) }, sum = h("p", { class: "eg-sum", role: "status" }), gen = q.parts.map(x => x[2] && h("small", {}, "原因：", link(x[2]))); // 原因は、「合っている」以外の印を付けた行にだけ出す
+      const tally = () => { gen.forEach((e, i) => { if (e) e.hidden = !(mine[cid(q.parts[i], i)] > 0); }); const v = q.parts.map((x, i) => mine[cid(x, i)]), n = k => v.filter(x => x === k).length, bad = q.parts.filter((x, i) => mine[cid(x, i)] > 0), cs = bad.filter(x => own(EIGO.causes, x[2] ?? ""));
         sum.replaceChildren(v.every(x => x == null) ? "自分の答案と見比べて、要素ごとに印を付けてください。" : `${STATE.map((t, k) => `${t} ${n(k)}`).join("・")}（全 ${v.length} 要素）`, ...(cs.length ? [h("span", { class: "chips" }, "戻る原因：", cs.map(x => link(x[2])))] : [])); };
       const set = (c, v) => { mine[c] = v; edit(s => { s.self[id(p, q)] = { r, t: Date.now(), v: { ...mine } }; }); tally(); $(".result", stages)?.replaceWith(result(load())); }; tally();
       return [h("h3", { id: "eg-model-" + q.k }, "解答例"), h("p", { class: "eg-ja" }, q.model),
         h("h3", {}, "よくある答案"), ...q.bad.map(([a, why]) => h("div", {}, h("p", { class: "ex-bad" }, a), h("p", {}, why))),
         h("h3", {}, "確認表"), h("p", { class: "quiet" }, "言い方が違っても、次の要素がそろっていれば伝わります。"),
-        h("ol", { class: "eg-parts" }, q.parts.map((x, i) => { const [e, t, c] = x, key = cid(x, i); return h("li", {}, h("fieldset", {}, h("legend", {}, q.kind === "wayaku" ? en(e) : e), h("p", {}, t, c && h("small", {}, "原因：", link(c))),
-          h("div", { class: "eg-pick" }, STATE.map((n, v) => h("label", {}, h("input", { type: "radio", name: `eg-${q.k}-${i}`, value: v, checked: mine[key] === v, onchange: () => set(key, v) }), h("span", {}, n)))))); })), sum, copier(a => request(p, q, a), () => area.value.trim())];
+        h("ol", { class: "eg-parts" }, q.parts.map((x, i) => { const [e, t] = x, key = cid(x, i); return h("li", {}, h("fieldset", {}, h("legend", {}, q.kind === "wayaku" ? en(e) : e), h("p", {}, t),
+          h("div", { class: "eg-pick" }, STATE.map((n, v) => h("label", {}, h("input", { type: "radio", name: `eg-${q.k}-${i}`, value: v, checked: mine[key] === v, onchange: () => set(key, v) }), h("span", {}, n)))), gen[i])); })), sum, copier(a => request(p, q, a), () => area.value.trim())];
     }
     function result(s) {
       const r = run(s, p.id), nx = tsugi("eigo", P, p, q => solved(s, q)), left = p.qs.filter(q => !full(s, p, q)), bad = p.qs.filter(q => full(s, p, q) && !good(s, p, q)), fin = blanksDone(s, p), miss = [...(!fin || blanksClean(s, p) ? [] : ["空所補充"]), ...bad.map(q => `(${q.k}) の${NAME[q.kind]}`)];

@@ -41,9 +41,9 @@ MOSHI.add({
           { t: "need two official forms", why: "用紙が 2 枚要るのは、図案を 2 つ出す人です。1 つだけなら 1 枚で足ります。" } ] },
         { type: "choice", q: "The winning designs will be chosen by ＿＿.", pt: 2, unit: "tango2", to: 7, opts: [
           { t: "people who use the trains in October", ok: true, why: "図案は 10 月の間、電車の中に飾られ、passengers will vote（乗客が投票する）とあります。乗客を「電車を使う人」と言いかえています。" },
-          { t: "people who buy the tickets in November", why: "切符を売るのは、選ばれた図案ができてからです。買う人は、選ぶことには関わりません。" },
-          { t: "employees who collect the forms", why: "駅の人は、用紙を受け取るだけです。選ぶ人としては出てきません。" },
-          { t: "local students submitting their designs", why: "生徒は図案を出す人です。投票するのは乗客で、応募したかどうかは関係ありません。" } ] },
+          { t: "people who buy the tickets in November", soto: 1, why: "切符を売るのは、選ばれた図案ができてからです。買う人は、選ぶことには関わりません。" },
+          { t: "employees who collect the forms", soto: 1, why: "駅の人は、用紙を受け取るだけです。選ぶ人としては出てきません。" },
+          { t: "local students submitting their designs", soto: 1, why: "生徒は図案を出す人です。投票するのは乗客で、応募したかどうかは関係ありません。" } ] },
         { type: "choice", q: "Which of the following designs follows all the rules in the notice?", pt: 2, unit: "yomi2", to: 7, opts: [
           { ...kippu("densha", "", "Blue Bay Line", "", "縦長の切符。中央に電車の絵、下に Blue Bay Line の字、上は空いている"), why: "字の場所は合っていますが、絵が電車です。Please do not draw a train とあります。" },
           { ...kippu("todai", "", "Blue Bay Line", "", "縦長の切符。中央に灯台の絵、下に Blue Bay Line の字、上は空いている"), ok: true, why: "窓から見える物（灯台）が 1 つだけ中央にあり、下に路線の名前、上は空いています。決まりの全部に合います。" },
@@ -71,11 +71,11 @@ MOSHI.add({
           { t: "about 80 passengers had learned something useful", why: "80 人は、黄色い席を使った人の数です。役に立つことを知ったのは、その半分ほどの約 40 人です。" },
           { t: "about 100 passengers had learned something useful", why: "100 人は、200 人の半分です。about half は、使った 80 人の中の半分です。" } ] },
         { type: "choice", q: "The yellow seats will be moved because ＿＿.", pt: 3, unit: "yomi2", to: 4, opts: [
-          { t: "drivers are disturbed by the conversations", why: "席は前のほうにありますが、運転手のじゃまになるという話は書かれていません。" },
+          { t: "drivers are disturbed by the conversations", soto: 1, why: "席は前のほうにありますが、運転手のじゃまになるという話は書かれていません。" },
           { t: "passengers in the blue seats complain about the noise", why: "騒音は、会社が予想していた苦情です。実際にいちばん多かったのは、場所のことでした。" },
-          { t: "few passengers notice the small sign above them", why: "小さい表示があることは書かれていますが、気づかれないという話はありません。" },
+          { t: "few passengers notice the small sign above them", soto: 1, why: "小さい表示があることは書かれていますが、気づかれないという話はありません。" },
           { t: "boarding passengers disturb those who are talking", ok: true, why: "席が入り口のそばにあるため、乗ってくる人で話がとぎれます。前の文の the location（場所）の中身が、Because の文で説明されています。" } ] },
-        { type: "choice", q: "Both Victor and Hana say that ＿＿.", pt: 3, unit: "tango2", to: 7, opts: [
+        { type: "choice", q: "Both Victor and Hana say that ＿＿.", pt: 3, unit: "yomi2", to: 5, opts: [
           { t: "they have used a yellow seat at least once", why: "使ったことがあるのは Victor だけです。Hana は I've never tried it と言っています。" },
           { t: "they sometimes want to travel without talking", ok: true, why: "Victor は出勤の前は静かにしたく、Hana は音楽を聞いていたいときがあります。わけは別々ですが、話さずに乗りたいときがある点は同じです。" },
           { t: "they received helpful advice from another passenger", why: "歯医者をすすめられたのは Victor だけです。" },
@@ -91,19 +91,19 @@ MOSHI.add({
         "Now Grandma has teammates in nine countries, and they call her “the Tower.” Yesterday, I telephoned to say that I would arrive at two o'clock. “Two is difficult,” she said. “Could you come at four? We have a match.” So I have two extra hours to bake a cake and prepare my own notebook. It contains a long list of questions for her, and only the first one is about the game." ],
       qs: [
         { type: "choice", q: "On the second Saturday, the team succeeded because ＿＿.", pt: 3, unit: "yomi2", to: 3, opts: [
-          { t: "Noah had prepared a map of the storm", why: "地図をかいたのは Grandma です（she had drawn a detailed map）。人が入れかわっています。" },
-          { t: "Grandma had practiced using the buttons", why: "ボタンの練習の話はありません。2 度目の土曜日にしたのは、声で指示を出すことです。" },
-          { t: "Noah persuaded his teammates to stop arguing", why: "言い争いがやんだのは、Grandma の落ち着いた指示を聞いたからです。Noah は何も言っていません。" },
+          { t: "Noah had prepared a map of the storm", soto: 1, why: "地図をかいたのは Grandma です（she had drawn a detailed map）。人が入れかわっています。" },
+          { t: "Grandma had practiced using the buttons", soto: 1, why: "ボタンの練習の話はありません。2 度目の土曜日にしたのは、声で指示を出すことです。" },
+          { t: "Noah persuaded his teammates to stop arguing", soto: 1, why: "言い争いがやんだのは、Grandma の落ち着いた指示を聞いたからです。Noah は何も言っていません。" },
           { t: "Grandma told the players exactly what to do", ok: true, why: "だれが何をするかを順に言い（Player Four, slow down.）、仲間は文句を言わずにその指示に従いました。その後に、初めて嵐をぬけたとあります。" } ] },
         { type: "digits", q: "Four of the five events happened in the story. Put them in the order in which they **happened**.\n[ア] → [イ] → [ウ] → [エ]", pt: 3, unit: "jisei", to: 7, ans: { ア: 2, イ: 0, ウ: 4, エ: 1 },
           sets: [{ for: ["ア", "イ", "ウ", "エ"], opts: ["Noah's brother moved away.", "Noah saw an old photograph.", "Grandma worked at an airport.", "Noah drew a map in a notebook.", "Grandma made the spaceship crash."] }],
           traps: [["ア", 0, "兄が家を出たのは去年の秋です。Grandma が空港で働いていたのは、Noah の母が生まれる前なので、もっと前です。"], ["ア", 3, "ノートに地図をかいたのは Grandma です。この文は人が逆で、余りになります。"], ["イ", 3, "ノートに地図をかいたのは Grandma です。この文は人が逆で、余りになります。"], ["ウ", 3, "ノートに地図をかいたのは Grandma です。この文は人が逆で、余りになります。"], ["エ", 3, "ノートに地図をかいたのは Grandma です。この文は人が逆で、余りになります。"], ["ウ", 2, "空港の仕事は 3 段落目で語られますが、Before your mother was born とあり、いちばん前の出来事です。"], ["エ", 2, "空港の仕事は 3 段落目で語られますが、Before your mother was born とあり、いちばん前の出来事です。"], ["イ", 4, "宇宙船が岩に当たったのは、Noah が兄の代わりに通い始めた日です。兄が家を出たのが先です。"]],
           after: "2 → 0 → 4 → 1 です。Grandma が空港で飛行機を導いていたのは、Noah の母が生まれる前です。去年の秋に兄が家を出て、1 度目の訪問で宇宙船が岩に当たり、2 度目の訪問で古い写真を見せてもらいました。語られる順では、空港の仕事が終わりのほうに出てきます。" },
         { type: "choice", q: "At the end of the story, Noah ＿＿.", pt: 3, unit: "yomi2", to: 8, opts: [
-          { t: "feels hurt about Grandma's new friendships", why: "4 時に来てほしいと言われても、空いた 2 時間でケーキを焼こうとしています。傷ついた様子はありません。" },
+          { t: "feels hurt about Grandma's new friendships", soto: 1, why: "4 時に来てほしいと言われても、空いた 2 時間でケーキを焼こうとしています。傷ついた様子はありません。" },
           { t: "is eager to learn more about Grandma herself", ok: true, why: "質問のうち、ゲームのことは最初の 1 つだけ（only the first one is about the game）です。仕事も聞いたことがなかった Noah が、祖母のことをもっと知ろうとしているとわかります。" },
-          { t: "plans to take Grandma's place in the next match", why: "試合に出るのは Grandma です。Noah は、試合の後の 4 時に行きます。" },
-          { t: "would rather spend Saturdays alone", why: "はじめは退屈だろうと思っていましたが、今はケーキと質問を用意して、訪ねるのを楽しみにしています。" } ] } ] },
+          { t: "plans to take Grandma's place in the next match", soto: 1, why: "試合に出るのは Grandma です。Noah は、試合の後の 4 時に行きます。" },
+          { t: "would rather spend Saturdays alone", soto: 1, why: "はじめは退屈だろうと思っていましたが、今はケーキと質問を用意して、訪ねるのを楽しみにしています。" } ] } ] },
 
     { id: "d", no: "第 4 問", title: "木の名前を 10 覚えよう", pt: 12, min: 8,
       lead: [
@@ -167,35 +167,35 @@ MOSHI.add({
         "I look forward to meeting you all.\nJudith Carter, Librarian" ],
       qs: [
         { type: "choice", q: "Based on the notice and the messages, which job is suitable for Emma?", pt: 3, unit: "yomi2", to: 7, opts: [
-          { t: "Job A", why: "2 時間立ったままの仕事です（You will remain standing for two hours）。長く立つことは、医者に止められています。" },
-          { t: "Job B", why: "ほとんどの時間をはしごの上で過ごします。4 時間のほとんどを立って過ごすことになり、足のけがに合いません。" },
-          { t: "Job C", why: "約 12 kg の箱を運ぶ仕事です。重い物を運ぶことは、医者に止められています。" },
+          { t: "Job A", soto: 1, why: "2 時間立ったままの仕事です（You will remain standing for two hours）。長く立つことは、医者に止められています。" },
+          { t: "Job B", soto: 1, why: "ほとんどの時間をはしごの上で過ごします。4 時間のほとんどを立って過ごすことになり、足のけがに合いません。" },
+          { t: "Job C", soto: 1, why: "約 12 kg の箱を運ぶ仕事です。重い物を運ぶことは、医者に止められています。" },
           { t: "Job D", ok: true, why: "子どもに絵本を読む仕事なら、長く立つことも、重い物を運ぶこともありません。Emma は 1 日中空いているので、時間も合います。" } ] },
         { type: "choice", q: "After reading the email, you decide on jobs for Ryo and Sota. Choose the best combination.\nRyo: [ア]\nSota: [イ]", pt: 3, unit: "yomi2", to: 7, cols: ["ア", "イ"], opts: [
           { t: ["Book chain (10:00–12:00)", "Book chain (1:00–3:00)"], ok: true, why: "Ryo は正午までしかいられず、箱を運ぶ仕事はもうありません。音読も苦手なので、午前の列に入ります。Sota は午後だけ来られて、高い所がだめなので、はしごを使う棚の仕事でなく、午後の列に入ります。" },
-          { t: ["Book chain (10:00–12:00)", "Shelves"] },
-          { t: ["Boxes", "Book chain (1:00–3:00)"] },
-          { t: ["Boxes", "Shelves"] },
-          { t: ["Story corner", "Book chain (1:00–3:00)"] },
-          { t: ["Story corner", "Shelves"] } ],
+          { t: ["Book chain (10:00–12:00)", "Shelves"], soto: 1 },
+          { t: ["Boxes", "Book chain (1:00–3:00)"], soto: 1 },
+          { t: ["Boxes", "Shelves"], soto: 1 },
+          { t: ["Story corner", "Book chain (1:00–3:00)"], soto: 1 },
+          { t: ["Story corner", "Shelves"], soto: 1 } ],
           traps: [["ア", "Boxes", "腕の力が要る仕事ですが、メールに Job C is no longer necessary とあります。雑誌は、消防士がもう運びました。"], ["ア", "Story corner", "Ryo は、声に出して読むととても緊張すると書いています。"], ["イ", "Shelves", "時間は合いますが、ほとんどの時間をはしごの上で過ごします。Sota は高い所が苦手です。"]] },
         { type: "choice", q: "While working in the book chain, you receive a book without a sticker. What should you do?", pt: 3, unit: "jodoushi", to: 2, opts: [
           { t: "Pass it to the next person in the line", why: "そのまま渡してよいのは、赤か青のシールがある本です。シールのない本は、新しい建物に入れてはいけません。" },
-          { t: "Attach a red or blue sticker to it", why: "シールは行き先の階を示すものです。自分で付けるようには書かれていません。" },
+          { t: "Attach a red or blue sticker to it", soto: 1, why: "シールは行き先の階を示すものです。自分で付けるようには書かれていません。" },
           { t: "Give it to someone wearing a green jacket", ok: true, why: "Please hand them to a staff member in a green jacket とあります。来月売る本なので、新しい建物には入れません。" },
-          { t: "Carry it upstairs to the second floor yourself", why: "2 階へ行くのは、青いシールの本です。シールのない本は、どの階にも行きません。" } ] },
+          { t: "Carry it upstairs to the second floor yourself", soto: 1, why: "2 階へ行くのは、青いシールの本です。シールのない本は、どの階にも行きません。" } ] },
         { type: "choice", q: "Why did the library decide to form a book chain?", pt: 3, unit: "yomi2", to: 4, opts: [
           { t: "It is considerably quicker than a moving company.", why: "To be honest, that would be considerably faster の that は、引っ越しの会社に頼むことです。速いのは会社のほうです。" },
           { t: "It allows local residents to participate in the move.", ok: true, why: "図書館を守った町の人たちに、「自分の手で運んだ」と言えるようになってほしい、とあります。however の付いた文から後ろに、本当のわけが来ています。" },
-          { t: "The library did not have enough money for a moving company.", why: "the town had offered to pay とあり、費用は町が出すと言っていました。お金が足りなかったからではありません。" },
-          { t: "Trucks are unnecessary for such a short distance.", why: "新しい建物は通りの向かいですが、近いからトラックが要らないとは書かれていません。メールで説明しているのは、町の人の気持ちです。" } ] },
+          { t: "The library did not have enough money for a moving company.", soto: 1, why: "the town had offered to pay とあり、費用は町が出すと言っていました。お金が足りなかったからではありません。" },
+          { t: "Trucks are unnecessary for such a short distance.", soto: 1, why: "新しい建物は通りの向かいですが、近いからトラックが要らないとは書かれていません。メールで説明しているのは、町の人の気持ちです。" } ] },
         { type: "multi", q: "What should your group do **before** October 17? (Choose two.)", pt: 4, unit: "tango2", to: 7, opts: [
-          { t: "Collect permission letters from your parents", why: "You don't need permission letters とあります。全員が 15 歳を超えているので要りません。" },
+          { t: "Collect permission letters from your parents", soto: 1, why: "You don't need permission letters とあります。全員が 15 歳を超えているので要りません。" },
           { t: "Divide the jobs among your members", ok: true, why: "4 人それぞれの受け持ち（individual responsibilities）の一覧を送ってほしい、と頼まれています。送るには、先に分担を決めなければなりません。" },
-          { t: "Prepare name cards for the volunteers", why: "名札を用意するのは図書館の人です（so that I can prepare name cards）。" },
-          { t: "Purchase gloves for your members", why: "お知らせに Gloves will be provided とあり、手袋は図書館が用意します。" },
+          { t: "Prepare name cards for the volunteers", soto: 1, why: "名札を用意するのは図書館の人です（so that I can prepare name cards）。" },
+          { t: "Purchase gloves for your members", soto: 1, why: "お知らせに Gloves will be provided とあり、手袋は図書館が用意します。" },
           { t: "Have one member select some picture books", ok: true, why: "2 つ目の頼みは、読み聞かせをする人（your storyteller）に絵本を 3 冊選んでもらうことです。" },
-          { t: "Borrow three picture books from the library", why: "本はウェブサイトで選ぶだけで、当日は図書館が用意してくれます。借りる必要はありません。" } ] } ] },
+          { t: "Borrow three picture books from the library", soto: 1, why: "本はウェブサイトで選ぶだけで、当日は図書館が用意してくれます。借りる必要はありません。" } ] } ] },
 
     { id: "f", no: "第 6 問", title: "バイオリンの中の名前", pt: 12, min: 12,
       lead: [
@@ -229,21 +229,21 @@ MOSHI.add({
           traps: [["ア", 3, "先生が見つけたのは an hour after you quit（やめた 1 時間後）です。語り手がバイオリンを隠してやめると言ったのが、それより先です。"], ["エ", 3, "先生が見つけたことは終わりのほうで語られますが、起きたのは語り手がやめた 1 時間後です。修理の前になります。"], ["ウ", 3, "先生が見つけたのは、語り手がやめた 1 時間後です。氷で転んだと打ち明けたのは、2 週間あまり後の修理の店です。"], ["イ", 0, "打ち明けたのは、修理の店へ行ってからです。その 2 週間あまり前に、先生がもう見つけていました。"], ["ア", 2, "Mr. Adler refused to accept any money とあり、お金を受け取っていません。この文は余りです。"], ["イ", 2, "Mr. Adler refused to accept any money とあり、お金を受け取っていません。この文は余りです。"], ["ウ", 2, "Mr. Adler refused to accept any money とあり、お金を受け取っていません。この文は余りです。"], ["エ", 2, "Mr. Adler refused to accept any money とあり、お金を受け取っていません。この文は余りです。"]],
           after: "1 → 3 → 0 → 4 です。月曜日に音楽をやめ、その 1 時間後に先生が戸棚のバイオリンを見つけました。2 週間後に修理の店で「氷で転んだ」と打ち明け、1 か月の修理の終わりに、中に名前とわけを書きました。先生が知っていたことは、返しに行った朝になって、初めて語られます。" },
         { type: "multi", q: "Choose the best options for **(B)**. (Choose two.)", pt: 3, unit: "tango2", to: 7, opts: [
-          { t: "had belonged to the storyteller's father", why: "父は、曲を聞かせて驚かせたかった相手です。バイオリンは学校の物でした。" },
+          { t: "had belonged to the storyteller's father", soto: 1, why: "父は、曲を聞かせて驚かせたかった相手です。バイオリンは学校の物でした。" },
           { t: "had been repaired by several different people", ok: true, why: "1911 年、1938 年、1962 年と、別々の字で 3 つの書きこみがありました。語り手が借りる前に、何人もの人が直しています。" },
-          { t: "had been broken during a concert", why: "1938 年に落とされたのは、初めての演奏会の 1 時間前（an hour before his first concert）です。演奏の最中ではありません。" },
-          { t: "is on sale at the storyteller's shop", why: "It is not for sale とあります。店にありますが、売り物ではありません。" },
+          { t: "had been broken during a concert", soto: 1, why: "1938 年に落とされたのは、初めての演奏会の 1 時間前（an hour before his first concert）です。演奏の最中ではありません。" },
+          { t: "is on sale at the storyteller's shop", soto: 1, why: "It is not for sale とあります。店にありますが、売り物ではありません。" },
           { t: "is now kept in the storyteller's shop", ok: true, why: "店を開いた日に学校からもらい、仕事の机の上にかけてあります。中に自分の書いた言葉があるので、同じバイオリンだとわかります。" } ] },
         { type: "choice", q: "Choose the best option for **(C)**.", pt: 3, unit: "yomi2", to: 8, opts: [
           { t: "he needed to know the truth before starting", ok: true, why: "前の文に「だれかが何があったかを正直に話した」とあり、語り手が転んだと言うと Now we can begin と始めています。mystery は、わけを隠したままのことです。" },
           { t: "he was unable to identify the names in pencil", why: "書きこみは、語り手に読ませるために見せたものです。だれの名前かを調べる話ではありません。" },
-          { t: "the crack was too serious for him to repair", why: "I can repair a crack とあります。割れ目は直せると言っています。" },
+          { t: "the crack was too serious for him to repair", soto: 1, why: "I can repair a crack とあります。割れ目は直せると言っています。" },
           { t: "old violins had secrets that nobody understood", why: "secret という語は出てきますが、中の言葉には、壊れたわけが書いてありました。わからないものだという話ではありません。" } ] },
         { type: "choice", q: "Choose the best option for **(D)**.", pt: 3, unit: "yomi2", to: 3, opts: [
-          { t: "wanted to ask his music teacher about it first", why: "先生が出てくるのは、語り手の昔の話です。Theo の先生に聞こうとしたとは書かれていません。" },
-          { t: "believed that somebody else had broken the violin", why: "語り手は、閉じたケースの中では壊れないと知っています。Theo の話を信じてはいません。" },
+          { t: "wanted to ask his music teacher about it first", soto: 1, why: "先生が出てくるのは、語り手の昔の話です。Theo の先生に聞こうとしたとは書かれていません。" },
+          { t: "believed that somebody else had broken the violin", soto: 1, why: "語り手は、閉じたケースの中では壊れないと知っています。Theo の話を信じてはいません。" },
           { t: "had once hidden the truth in the same way", ok: true, why: "The first time, I was the one who said it とあり、12 歳のとき、ほとんど同じ言葉で Mr. Adler にうそをつきました。だから責めずに、古いバイオリンを見せました。" },
-          { t: "thought that the damage was not very serious", why: "The violin was in two pieces とあり、ひどく壊れています。軽いと思ったとは書かれていません。" } ] } ] },
+          { t: "thought that the damage was not very serious", soto: 1, why: "The violin was in two pieces とあり、ひどく壊れています。軽いと思ったとは書かれていません。" } ] } ] },
 
     { id: "g", no: "第 7 問", title: "ポップコーンがはじけるまで", pt: 16, min: 13,
       lead: [
@@ -265,16 +265,16 @@ MOSHI.add({
         "**6. Butterfly and mushroom popcorn**　・＿**(D)**＿" ],
       qs: [
         { type: "choice", q: "Choose the best option for **(A)**.", pt: 3, unit: "tango1", to: 4, opts: [
-          { t: "becomes soft and expands like foam", why: "やわらかくなってふくらむのは starch（でんぷん）です。殻は、ふくらむ前に割れます。" },
-          { t: "provides the moisture that turns into steam", why: "水は殻の内側にあります。殻が水を出すとは書かれていません。" },
-          { t: "protects the starch from extremely high temperatures", why: "でんぷんは熱でやわらかくなるので、熱から守られてはいません。" },
+          { t: "becomes soft and expands like foam", soto: 1, why: "やわらかくなってふくらむのは starch（でんぷん）です。殻は、ふくらむ前に割れます。" },
+          { t: "provides the moisture that turns into steam", soto: 1, why: "水は殻の内側にあります。殻が水を出すとは書かれていません。" },
+          { t: "protects the starch from extremely high temperatures", soto: 1, why: "でんぷんは熱でやわらかくなるので、熱から守られてはいません。" },
           { t: "prevents the steam from escaping immediately", ok: true, why: "殻は丈夫でしっかり閉じているので、蒸気が逃げられず、圧力が上がり続けます（the pressure inside continues to rise）。約 180 ℃ で割れるまで、閉じこめています。" } ] },
         { type: "multi", q: "Choose the best options for **(B)**. (Choose two.)", pt: 4, unit: "yomi2", to: 4, opts: [
           { t: "The hull breaks before the popping sound is produced.", ok: true, why: "it comes slightly later とあり、音は殻が割れた少し後です。音のもとは、殻が割れることでなく、蒸気が中のすき間から飛び出すことだと考えられています。" },
-          { t: "The sound is produced when the kernel hits the pan.", why: "音は、蒸気がすき間から急に出るときのものだと考えられています。鍋に当たる音の話はありません。" },
+          { t: "The sound is produced when the kernel hits the pan.", soto: 1, why: "音は、蒸気がすき間から急に出るときのものだと考えられています。鍋に当たる音の話はありません。" },
           { t: "The escaping steam throws the kernel into the air.", why: "Many people suppose の後ろにある、多くの人の思いこみです。In fact の後ろが、映像でわかったことです。" },
           { t: "The starch pushes the kernel upward from the surface.", ok: true, why: "ふくらんだでんぷんの一部が足（a kind of leg）のようになり、熱い面を押して跳びます。" },
-          { t: "The kernel forms a leg after it lands in the pan.", why: "足のような形は、跳ぶ前にできます。その足で面を押すから跳び上がります。順序が逆です。" } ] },
+          { t: "The kernel forms a leg after it lands in the pan.", soto: 1, why: "足のような形は、跳ぶ前にできます。その足で面を押すから跳び上がります。順序が逆です。" } ] },
         { type: "choice", q: "Which graph is the best for **(C)**? (Each graph shows the water in the kernels and the average size of the popcorn.)", pt: 3, unit: "yomi2", to: 7, opts: [
           { ...mizu("水が増えるほど大きくなり、14 % を過ぎるとほぼ一定になる曲線", x => 1.5 + 7 / (1 + Math.exp(-(x - 9) / 1.8))), why: "14 % より多いときも大きいままになっています。With considerably more の文に、弱くなって again the popcorn is disappointingly small とあります。" },
           { ...mizu("14 % でいちばん大きくなり、それより少なくても多くても小さくなる、山の形の曲線", x => 1.5 + 7 * Math.exp(-((x - 14) ** 2) / 32)), ok: true, why: "14 % のとき最も大きく、それよりずっと少なくても、ずっと多くても小さくなります。2 つの With considerably … の文が、山の両側に当たります。" },
@@ -286,12 +286,12 @@ MOSHI.add({
           { t: "Each type is appropriate for a different purpose.", ok: true, why: "蝶の形は口当たりが軽く、きのこの形はカラメルと混ぜても壊れません。どちらが良いかは使い道によるという、段落の全体をまとめています。" },
           { t: "Supermarkets should sell both types to customers.", why: "スーパーでよく売られているのが蝶の形だ、とあるだけです。売り方への意見は書かれていません。" } ] },
         { type: "choice", q: "After your presentation, a classmate tells you this:\n“I found some popcorn in our kitchen. The bag had been open for a year. I heated the kernels to 200°C, but hardly any of them popped. I couldn't find any cracks.”\nThe kernels probably had [ア], so your classmate should [イ].", pt: 3, unit: "yomi2", to: 6, cols: ["ア", "イ"], opts: [
-          { t: ["too little water", "heat them longer"] },
+          { t: ["too little water", "heat them longer"], soto: 1 },
           { t: ["too little water", "store them with a little water"], ok: true, why: "袋が 1 年開いていて、割れ目はなく、温度も 180 ℃ を超えています。残る原因は乾きすぎです。びんに少しの水と入れて閉じ、1 週間ほどおけば、助けられることが多いとあります。" },
-          { t: ["too much water", "leave the bag open"] },
-          { t: ["too much water", "heat them longer"] },
-          { t: ["weak hulls", "store them with a little water"] },
-          { t: ["weak hulls", "leave the bag open"] } ],
+          { t: ["too much water", "leave the bag open"], soto: 1 },
+          { t: ["too much water", "heat them longer"], soto: 1 },
+          { t: ["weak hulls", "store them with a little water"], soto: 1 },
+          { t: ["weak hulls", "leave the bag open"], soto: 1 } ],
           traps: [["ア", "too much water", "袋を開けたままにすると、水は減ります。本文も、開けた袋を乾きすぎの原因に挙げています。"], ["ア", "weak hulls", "割れ目は見つかりませんでした。袋が開いていたという手がかりが示すのは、乾きすぎのほうです。"], ["イ", "heat them longer", "200 ℃ は、はじける温度の約 180 ℃ を超えています。熱が足りないのではなく、蒸気になる水が足りません。"], ["イ", "leave the bag open", "開けたままの袋は、粒が乾く原因です。もっと悪くなります。"]] } ] },
 
     { id: "h", no: "第 8 問", title: "町の博物館を無料にするか", pt: 17, min: 14,
@@ -322,7 +322,7 @@ MOSHI.add({
           { t: "Even a small charge may prevent someone from having an experience that could change a life.", ok: true, why: "Even three dollars is a locked door to somebody が中心です。無料だったから入れて、地図に出会い、歴史の教師になりました。その機会が、わずかな料金で失われると言っています。" },
           { t: "Museums should display more old maps because local history is the most attractive subject for children.", why: "地図は Grace が偶然出会った物です。展示を増やしてほしいという話ではありません。" },
           { t: "Public buildings should be kept comfortable in winter for people who have nowhere else to go.", why: "暖まるために入ったのは、子どもの頃のきっかけです。建物の温度への意見ではありません。" } ] },
-        { type: "choice", q: "**Step 1** Both Olivia and Ms. Brandt mention that ＿＿.", pt: 3, unit: "tango2", to: 7, opts: [
+        { type: "choice", q: "**Step 1** Both Olivia and Ms. Brandt mention that ＿＿.", pt: 3, unit: "yomi2", to: 5, opts: [
           { t: "the museum would probably receive more visits if people did not have to purchase tickets", ok: true, why: "Olivia は「無料なら毎月でも寄る」、Ms. Brandt は「無料にすれば、もっと人が来る」と言っています。賛成かどうかは違いますが、訪れる回数が増えるという見方は同じです。" },
           { t: "the museum would have difficulty paying for repairs if it lost its income from tickets", why: "修理の費用を心配しているのは、Ms. Brandt だけです。" },
           { t: "the current price of a ticket is too high for families with more than one child", why: "家族で 18 ドルかかると言うのは Olivia だけです。Ms. Brandt は、料金が高いとは言っていません。" },

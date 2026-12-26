@@ -290,23 +290,23 @@ MICHI.add({
         { type: "choice", q: "What do we know about the owl before it came to the center?", to: 1, opts: [
           { t: "It was found by a person who did not leave his name.", ok: true, why: "記録の was found … by a truck driver と、Emi の he left before he was asked his name を重ねます。名前をきかれる前に帰ったので、だれなのかわかりません。" },
           { t: "It was hit by the same truck driver who found it.", why: "had probably been hit by a car とあるだけで、ぶつけた人は書かれていません。運転手がしたのは、見つけて運んだことです。" },
-          { t: "It was checked by Dr. Sato on the side of Route 8.", why: "Dr. Sato が翼を調べたのは、センターに来た次の日の水曜日です。Route 8 は、見つかった場所です。" },
-          { t: "It was shown to a TV reporter by the truck driver.", why: "She was shown Bird 27 は、金曜日にセンターで見せてもらったという話です。運転手はもう帰っています。" } ] },
+          { t: "It was checked by Dr. Sato on the side of Route 8.", soto: 1, why: "Dr. Sato が翼を調べたのは、センターに来た次の日の水曜日です。Route 8 は、見つかった場所です。" },
+          { t: "It was shown to a TV reporter by the truck driver.", soto: 1, why: "She was shown Bird 27 は、金曜日にセンターで見せてもらったという話です。運転手はもう帰っています。" } ] },
         { type: "choice", q: "Which is true about the owl now?", to: 3, opts: [
           { t: "It is in a blue room, and it will stay there until three.", ok: true, why: "記録では移すのは正午の予定でしたが、Emi の新しい知らせに will not be moved until three o'clock とあります。10 時の今は Blue Room 2 にいます。" },
           { t: "It is in a blue room, and it will stay there until noon.", why: "記録の will be moved … at noon だけを見ています。かぎが is being repaired（修理の途中）なので、3 時に変わりました。" },
           { t: "It is in a green room, and its lock is being repaired.", why: "かぎの修理は今していますが、フクロウはまだ移されていません。will be moved は、これからのことです。" },
-          { t: "It is in a green room, and it has begun to fly well.", why: "If it can fly well there は、移した後の話です。もう飛べるようになったとは書かれていません。" } ] },
+          { t: "It is in a green room, and it has begun to fly well.", soto: 1, why: "If it can fly well there は、移した後の話です。もう飛べるようになったとは書かれていません。" } ] },
         { type: "choice", q: "Which job can you do with another student at four o'clock today?", to: 3, opts: [
           { t: "clean the room that the owl has been moved to", ok: true, why: "3 時に移った先は Green Room 1 です。緑の部屋は can be cleaned by helpers で、2 人なら掃除できます。" },
-          { t: "clean the room that the owl was in this morning", why: "午前中にいたのは Blue Room 2 です。青い部屋は are cleaned only by the staff で、手伝いの人は掃除できません。" },
-          { t: "prepare the owl's food without asking the staff", why: "All food is prepared by the staff とあります。食べ物の用意は、職員の仕事です。" },
+          { t: "clean the room that the owl was in this morning", soto: 1, why: "午前中にいたのは Blue Room 2 です。青い部屋は are cleaned only by the staff で、手伝いの人は掃除できません。" },
+          { t: "prepare the owl's food without asking the staff", soto: 1, why: "All food is prepared by the staff とあります。食べ物の用意は、職員の仕事です。" },
           { t: "feed the owl before a staff member checks its number", why: "No animal may be fed until its number has been checked とあります。職員が番号を確かめるまで、食べ物をやれません。" } ] },
         { type: "choice", q: "You are writing about Bird 27 for your school website. Which sentence does NOT match what you have read?", to: 4, opts: [
           { t: "When a reporter came, she was told who had saved it.", ok: true, why: "Emi は I couldn't tell her と書いています。運転手の名前がわからないので、記者は教えてもらえませんでした。見せてもらった（was shown）のは、フクロウです。" },
-          { t: "At first, it was fed by hand, but now it can eat without help.", why: "水曜日の was fed by hand と、金曜日の ate by itself に合います。" },
-          { t: "A car probably hit it, and one of its wings was hurt.", why: "火曜日の had probably been hit by a car と、水曜日の The wing was badly hurt に合います。" },
-          { t: "It may be taken back to the woods if it can fly well.", why: "土曜日の If it can fly well there, it will be taken back … に合います。" } ] }
+          { t: "At first, it was fed by hand, but now it can eat without help.", soto: 1, why: "水曜日の was fed by hand と、金曜日の ate by itself に合います。" },
+          { t: "A car probably hit it, and one of its wings was hurt.", soto: 1, why: "火曜日の had probably been hit by a car と、水曜日の The wing was badly hurt に合います。" },
+          { t: "It may be taken back to the woods if it can fly well.", soto: 1, why: "土曜日の If it can fly well there, it will be taken back … に合います。" } ] }
       ] },
 
     { id: "yagi", title: "キャベツ 40 個のお知らせ", min: 10,
@@ -323,19 +323,19 @@ MICHI.add({
       qs: [
         { type: "choice", q: "Choose the best words for [1].", to: 1, opts: [
           { t: "each reader felt that it was meant for others", ok: true, why: "祖父の Every reader thought, ‘That's not me.’ の言いかえです。must be closed とだけ書いてあり、だれが閉めるのかがありませんでした。" },
-          { t: "only a few students stopped and read it", why: "It was read by the whole school とあります。全員が読んだのに、効き目がありませんでした。" },
-          { t: "the students did not think that it was true", why: "みんなが言ったのは how funny it was（とてもおもしろい）です。うそだと思ったとは書かれていません。" },
+          { t: "only a few students stopped and read it", soto: 1, why: "It was read by the whole school とあります。全員が読んだのに、効き目がありませんでした。" },
+          { t: "the students did not think that it was true", soto: 1, why: "みんなが言ったのは how funny it was（とてもおもしろい）です。うそだと思ったとは書かれていません。" },
           { t: "it blamed the nine students who used the gate", why: "9 人だとわかったのは、祖父と話した後です。はじめのお知らせには、だれのことも書かれていません。" } ] },
         { type: "choice", q: "Choose the best words for [2].", to: 1, opts: [
           { t: "readers knew who did it without being told", ok: true, why: "The goats, of course に、祖父は you didn't need to と答えています。書かなくてもわかるので、だれがしたかを省いてよい所です。" },
           { t: "nobody could find out who really did it", why: "だれかわからなかったのは、門を開けたままにした人のほうです。食べたのはヤギだと、だれにもわかります。" },
-          { t: "the goats' owner had already said sorry", why: "農家の人が出てくるのは、10 年前にヤギをくれた話だけです。謝ったとは書かれていません。" },
-          { t: "the carrots were more important to readers", why: "ニンジンは、次の月曜日に食べられたものです。どちらが大事かという話はありません。" } ] },
+          { t: "the goats' owner had already said sorry", soto: 1, why: "農家の人が出てくるのは、10 年前にヤギをくれた話だけです。謝ったとは書かれていません。" },
+          { t: "the carrots were more important to readers", soto: 1, why: "ニンジンは、次の月曜日に食べられたものです。どちらが大事かという話はありません。" } ] },
         { type: "choice", q: "Choose the best sentence for [3].", to: 1, opts: [
           { t: "Start with your topic, but start with a person if you want that person to act.", ok: true, why: "begin with the goats（話していることから始める）と、when you want something done, begin with the person who must do it の 2 つを、どちらも入れています。" },
           { t: "Start every sentence with a person, because readers want to know who did it.", why: "全部の文を直そうとした Rina を、祖父は止めています。ヤギの話では、農家の人から始めなくてよいと言っています。" },
           { t: "Start with the goats in every notice, because funny notices are remembered.", why: "ヤギから始めるのは、ヤギの話をするときです。おもしろいと言われたお知らせは、効き目がありませんでした。" },
-          { t: "Start with the name of the person who made the mistake, and then say sorry.", why: "祖父が書くように言ったのは、これからする人です。間違えた人の名前を出すことや、謝ることは、すすめていません。" } ] },
+          { t: "Start with the name of the person who made the mistake, and then say sorry.", soto: 1, why: "祖父が書くように言ったのは、これからする人です。間違えた人の名前を出すことや、謝ることは、すすめていません。" } ] },
         { type: "choice", q: "You want the kitchen to be cleaned. Which sentence follows the grandfather's advice best for [4]?", to: 1, opts: [
           { t: "The last club to cook washes the pans and the floor.", ok: true, why: "してほしいことがあるので、する人（最後に料理をした部）で始めています。新しいお知らせの The last person in the field closes the gate. と同じ作りです。" },
           { t: "The kitchen must be cleaned after it has been used.", why: "だれが掃除するのかが書かれていません。The gate must be closed after use. と同じで、読む人は自分のことだと思いません。" },

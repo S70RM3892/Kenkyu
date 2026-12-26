@@ -349,30 +349,30 @@ MICHI.add({
       qs: [
         { type: "choice", q: "Choose the best words for (A).", to: 6, opts: [
           { t: "something on the ground before the rain", ok: true, why: "[1] の What we notice is something that was already on the ground です。What we notice が主語、文全体の動詞は is です。waiting for the water to arrive は「水が来るのを待って」と足しています。" },
-          { t: "something that clean rain brings down", why: "rain is only water, and clean water has no smell とあります。雨そのものには、においがありません。" },
+          { t: "something that clean rain brings down", soto: 1, why: "rain is only water, and clean water has no smell とあります。雨そのものには、においがありません。" },
           { t: "something few people have ever noticed", why: "almost everyone knows but few can describe は「ほとんどの人が知っているが、言い表せる人は少ない」です。少ないのは、言い表せる人です。" },
           { t: "something that comes only from old leaves", why: "others like stone or old leaves は、others (say it is) like … と補います。何に似ているかの話で、もとが葉だけだとは書かれていません。" } ] },
         { type: "choice", q: "Choose the best words for (B).", to: 3, opts: [
           { t: "oil from plants stays in rocks and soil until it gets wet", ok: true, why: "[2] の Some of this oil, they explained, had first come from plants. と、その次の文です。they explained は割り込みです。it is taken in by rocks and soil, where it stays … の it は、oil です。" },
-          { t: "plants take in oil from rocks and soil in dry weather", why: "向きが逆です。it is taken in by rocks and soil なので、油を取りこむのは岩と土です。" },
-          { t: "rocks begin to make oil when the air becomes wet", why: "until the air becomes wet は「空気が湿るまで」岩や土にとどまるという話です。そこで作られ始めるのではありません。" },
-          { t: "the blood of animals in stones has a smell like oil", why: "the other (meaning) the blood of the gods は、名前のもとになった語の意味です。岩に血が入っていたのではありません。" } ] },
+          { t: "plants take in oil from rocks and soil in dry weather", soto: 1, why: "向きが逆です。it is taken in by rocks and soil なので、油を取りこむのは岩と土です。" },
+          { t: "rocks begin to make oil when the air becomes wet", soto: 1, why: "until the air becomes wet は「空気が湿るまで」岩や土にとどまるという話です。そこで作られ始めるのではありません。" },
+          { t: "the blood of animals in stones has a smell like oil", soto: 1, why: "the other (meaning) the blood of the gods は、名前のもとになった語の意味です。岩に血が入っていたのではありません。" } ] },
         { type: "choice", q: "Choose four of the five events and put them in the right order for (C).\n① The bubbles break at the top of the drop.\n② The drop dries in the air before it lands.\n③ Air is caught under the drop.\n④ Smaller drops fly up with things from the ground.\n⑤ Bubbles go up through the drop.", to: 5, opts: [
           { t: "③ → ⑤ → ① → ④", ok: true, why: "[4] の順です。it catches air → bubbles rise → break → throwing into the air … と進みます。throwing の後ろは into the air が先に来て、長い目的語 a great number of much smaller drops … が後ろに移っています。" },
-          { t: "③ → ① → ⑤ → ④", why: "which rise through the drop and break at the top とあります。and は rise と break を結び、上がってから割れます。" },
-          { t: "⑤ → ③ → ① → ④", why: "泡は、しずくの下につかまった空気からできます。空気をつかまえるのが先です。" },
-          { t: "② → ③ → ⑤ → ④", why: "しずくが空中で乾くとは書かれていません。泡が割れる段も抜けています。" },
+          { t: "③ → ① → ⑤ → ④", soto: 1, why: "which rise through the drop and break at the top とあります。and は rise と break を結び、上がってから割れます。" },
+          { t: "⑤ → ③ → ① → ④", soto: 1, why: "泡は、しずくの下につかまった空気からできます。空気をつかまえるのが先です。" },
+          { t: "② → ③ → ⑤ → ④", soto: 1, why: "しずくが空中で乾くとは書かれていません。泡が割れる段も抜けています。" },
           { t: "③ → ⑤ → ④ → ①", why: "小さいしずくが飛び出すのは、泡が割れたときです。順番が逆です。" } ] },
         { type: "choice", q: "Choose the best words for (D).", to: 4, opts: [
           { t: "when light rain begins after many dry days", ok: true, why: "2 か所を合わせます。[2] から、油は乾いた天気の間に岩や土にたまります。[4] の It is not a heavy storm but light or moderate rain, … , that … は強調構文で、小さいしずくをいちばん多く飛ばすのは弱めの雨です。" },
           { t: "when a heavy storm comes after many dry days", why: "not A but B の A と B を取り違えています。強い雨では、しずくが速すぎて泡ができません。" },
-          { t: "when light rain begins after many wet days", why: "雨の強さは合っていますが、油がとどまるのは空気が湿るまでです。乾いた日が続いた後のほうが、においのもとがたまっています。" },
-          { t: "when the ground has been dry for many days", why: "乾いているだけでは、においを飛ばすしずくがありません。においが上がるのは、水が落ちてからです。" } ] },
+          { t: "when light rain begins after many wet days", soto: 1, why: "雨の強さは合っていますが、油がとどまるのは空気が湿るまでです。乾いた日が続いた後のほうが、においのもとがたまっています。" },
+          { t: "when the ground has been dry for many days", soto: 1, why: "乾いているだけでは、においを飛ばすしずくがありません。においが上がるのは、水が落ちてからです。" } ] },
         { type: "choice", q: "You wrote four facts for Slide 5. Which one should you remove because it does NOT agree with the article?", to: 5, opts: [
           { t: "Springtails make geosmin when they are looking for food.", ok: true, why: "[5] の So attractive is geosmin to springtails … that … は、Geosmin is so attractive to springtails that … がもとの順です。引き寄せられるのが springtails で、geosmin を作るのは、食べられるほうの生き物です。" },
-          { t: "Springtails help the makers of geosmin move to new places.", why: "本文と合います。the springtails carry the spores to new places とあります。spores は、作り手が出す、種のようなものです。" },
-          { t: "Beets and wet earth share something that gives them their smell.", why: "本文と合います。the substance that gives wet earth, and also some vegetables such as beets, its special smell とあります。and also … beets は割り込みです。" },
-          { t: "In Kannauj, the smell of rain is bottled without using rain.", why: "本文と合います。[6] の What they sell as the smell of the first rain までが主語で、is made without a single drop of rain と続きます。" } ] }
+          { t: "Springtails help the makers of geosmin move to new places.", soto: 1, why: "本文と合います。the springtails carry the spores to new places とあります。spores は、作り手が出す、種のようなものです。" },
+          { t: "Beets and wet earth share something that gives them their smell.", soto: 1, why: "本文と合います。the substance that gives wet earth, and also some vegetables such as beets, its special smell とあります。and also … beets は割り込みです。" },
+          { t: "In Kannauj, the smell of rain is bottled without using rain.", soto: 1, why: "本文と合います。[6] の What they sell as the smell of the first rain までが主語で、is made without a single drop of rain と続きます。" } ] }
       ] },
 
     { id: "chaimu", title: "チャイムをやめるか", min: 14,
@@ -395,29 +395,29 @@ MICHI.add({
       qs: [
         { type: "choice", q: "What did Aoi learn at the school without bells?", to: 1, opts: [
           { t: "to check the time and decide what to do with it", ok: true, why: "What the silence taught me was to look at the clock and plan … です。What the silence taught me が主語、was が文全体の動詞です。and は look と plan を結んでいます。" },
-          { t: "to wait until someone said it was time to move", why: "had stopped waiting for someone to tell me とあります。待つのをやめた、という話です。" },
+          { t: "to wait until someone said it was time to move", soto: 1, why: "had stopped waiting for someone to tell me とあります。待つのをやめた、という話です。" },
           { t: "to finish every class five minutes early", why: "plan the last five minutes of every class は「最後の 5 分の使い方を考える」です。早く終えるのではありません。" },
-          { t: "to use a machine to plan the whole day", why: "if a machine always does it in our place は、機械に任せていては時間の使い方が身につかない、という話です。" } ] },
+          { t: "to use a machine to plan the whole day", soto: 1, why: "if a machine always does it in our place は、機械に任せていては時間の使い方が身につかない、という話です。" } ] },
         { type: "choice", q: "Both Ms. Rivera and Ken say that, without bells, ＿＿.", to: 8, opts: [
           { t: "some students would have trouble that is not their fault", ok: true, why: "Ms. Rivera は the ones who have done nothing wrong、Ken は angry with me, not with the one who forgot と書いています。言葉は違いますが、「悪くない生徒が困る」という考えが同じです。" },
-          { t: "some students would not be able to see the clock", why: "時計が見えない生徒の話をしているのは、Ms. Rivera だけです。" },
-          { t: "some teachers would forget the time and end class late", why: "先生が時間を忘れる話をしているのは、Ken だけです。" },
-          { t: "some students would have to ask teachers for the time", why: "What time is it? とたずねる話は、Ms. Rivera だけです。" } ] },
+          { t: "some students would not be able to see the clock", soto: 1, why: "時計が見えない生徒の話をしているのは、Ms. Rivera だけです。" },
+          { t: "some teachers would forget the time and end class late", soto: 1, why: "先生が時間を忘れる話をしているのは、Ken だけです。" },
+          { t: "some students would have to ask teachers for the time", soto: 1, why: "What time is it? とたずねる話は、Ms. Rivera だけです。" } ] },
         { type: "choice", q: "Which two people support your position, and what idea do they share? Choose the best one for Reason 1.", to: 2, opts: [
           { t: "Aoi and Mr. Kondo: people should learn to watch the time themselves.", ok: true, why: "Aoi は We will never learn … if a machine always does it、Mr. Kondo は watching the clock is a skill, and one that teachers, as well as students, can learn only by doing it です。as well as students は割り込みで、one は a skill の代わりです。" },
-          { t: "Aoi and Mr. Kondo: a class should not end before the work is finished.", why: "2 人の組は合っています。しかし、実験の途中で終わる話は Mr. Kondo だけのものです。" },
-          { t: "Aoi and Mrs. Oda: the bells are too noisy for people around the school.", why: "うるさいと言ったのは Visitors です。Mrs. Oda は it is the school bell … that tells me … と、頼りにしています。Aoi も、うるさいとは言っていません。" },
-          { t: "Mr. Kondo and Mrs. Oda: the school should think about its neighbors first.", why: "the school is not there to look after me とあります。Mrs. Oda の考えは逆です。" } ] },
+          { t: "Aoi and Mr. Kondo: a class should not end before the work is finished.", soto: 1, why: "2 人の組は合っています。しかし、実験の途中で終わる話は Mr. Kondo だけのものです。" },
+          { t: "Aoi and Mrs. Oda: the bells are too noisy for people around the school.", soto: 1, why: "うるさいと言ったのは Visitors です。Mrs. Oda は it is the school bell … that tells me … と、頼りにしています。Aoi も、うるさいとは言っていません。" },
+          { t: "Mr. Kondo and Mrs. Oda: the school should think about its neighbors first.", soto: 1, why: "the school is not there to look after me とあります。Mrs. Oda の考えは逆です。" } ] },
         { type: "choice", q: "Which sentence, based on Source A, best supports Reason 2?", to: 5, opts: [
           { t: "After the first month, most students were sitting down before the teacher arrived.", ok: true, why: "Now most students were already in their seats … when the teacher came in と、Not until the second month, however, did this happen を合わせます。否定の語が先頭に出た倒置で、「2 か月目になってはじめて、こうなった」です。" },
           { t: "From the first week, most students were sitting down before the teacher arrived.", why: "Not until the second month を読み落としています。はじめの数週間は、先生が廊下に立っていました。" },
-          { t: "Teachers stood in the halls and pointed at the clocks to keep students quiet.", why: "はじめの数週間に困ったことの話です。授業が静かに始まる理由にはなりません。" },
-          { t: "The bell was a sign for students to sit down and talk in low voices.", why: "the sign to start walking back to the classroom とあります。低い声で話していたのは、チャイムをやめた後です。" } ] },
+          { t: "Teachers stood in the halls and pointed at the clocks to keep students quiet.", soto: 1, why: "はじめの数週間に困ったことの話です。授業が静かに始まる理由にはなりません。" },
+          { t: "The bell was a sign for students to sit down and talk in low voices.", soto: 1, why: "the sign to start walking back to the classroom とあります。低い声で話していたのは、チャイムをやめた後です。" } ] },
         { type: "choice", q: "Which sentence, based on Source B, best supports Reason 3?", to: 8, opts: [
           { t: "More students were late at first, but after six months fewer were late than before.", ok: true, why: "遅刻は 12 → 33 → 14 → 8 人です。はじめに増え、6 か月目には、やめる前の 12 人を下回っています。「困ったことは続かない」という理由に合います。" },
-          { t: "In the first month, almost three times as many students were late as before.", why: "12 人から 33 人なので、数は合っています。しかし、困ったことが起きたと言うだけで、続かないことを示していません。" },
-          { t: "After six months, more classes were still ending late than before the bells were stopped.", why: "3 から 7 なので、数は合っています。しかし、困ったことが残っている話で、理由 3 とは反対の向きです。" },
-          { t: "The number of students who were late went down every month from the start.", why: "はじめの月は 12 人から 33 人に増えています。表と合いません。" } ] }
+          { t: "In the first month, almost three times as many students were late as before.", soto: 1, why: "12 人から 33 人なので、数は合っています。しかし、困ったことが起きたと言うだけで、続かないことを示していません。" },
+          { t: "After six months, more classes were still ending late than before the bells were stopped.", soto: 1, why: "3 から 7 なので、数は合っています。しかし、困ったことが残っている話で、理由 3 とは反対の向きです。" },
+          { t: "The number of students who were late went down every month from the start.", soto: 1, why: "はじめの月は 12 人から 33 人に増えています。表と合いません。" } ] }
       ] }
   ],
 

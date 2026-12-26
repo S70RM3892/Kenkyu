@@ -311,24 +311,24 @@ MICHI.add({
       qs: [
         { type: "choice", q: "According to Ryo and the table, which is true about the shoes at midnight?", to: 4, opts: [
           { t: "The pair with newspaper had the least water in it.", ok: true, why: "no other way took out as much water は「これほど多くの水を取った方法は、ほかになかった」で、新聞紙がいちばんです。表の Midnight でも、110 g がいちばん少ない数です。" },
-          { t: "The pair in front of the fan had the least water in it.", why: "扇風機がいちばん少なくなるのは、朝 7 時です。Hana は slower at first と書いています。" },
+          { t: "The pair in front of the fan had the least water in it.", soto: 1, why: "扇風機がいちばん少なくなるのは、朝 7 時です。Hana は slower at first と書いています。" },
           { t: "The pair in the rice had more water in it than any other pair.", why: "米は 140 g です。いちばん多いのは、何もしなかった靴の 170 g です。" },
-          { t: "The pair with newspaper was as wet as the pair in the rice.", why: "110 g と 140 g なので、同じではありません。" } ] },
+          { t: "The pair with newspaper was as wet as the pair in the rice.", soto: 1, why: "110 g と 140 g なので、同じではありません。" } ] },
         { type: "choice", q: "In the morning, the pair that the club did nothing to had ＿＿ the pair with newspaper in it.", to: 1, opts: [
           { t: "twice as much water as", ok: true, why: "7:00 a.m. の列は 120 g と 60 g です。120 は 60 の 2 倍なので、twice as much water as となります。" },
           { t: "half as much water as", why: "向きが逆です。主語は、何もしなかった靴です。半分なのは、新聞紙の靴のほうです。" },
-          { t: "four times as much water as", why: "4 倍なのは、扇風機の靴の 30 g と比べたときです。" },
-          { t: "no more water than", why: "no more than なら、差がないことになります。実際は 60 g も多く残っています。" } ] },
+          { t: "four times as much water as", soto: 1, why: "4 倍なのは、扇風機の靴の 30 g と比べたときです。" },
+          { t: "no more water than", soto: 1, why: "no more than なら、差がないことになります。実際は 60 g も多く残っています。" } ] },
         { type: "choice", q: "What does Ms. Lund want to tell the members?", to: 5, opts: [
           { t: "They cannot be very sure after only one test.", ok: true, why: "The more often you test something, the more you can trust the result. は「何度も試すほど、結果を信用できる」です。1 度だけでは、まだ足りないと言っています。" },
           { t: "The more often they test shoes, the drier the shoes get.", why: "the more の文は本文にありますが、後ろは the more you can trust the result です。増えるのは、結果を信用できる度合いです。" },
-          { t: "Shoes dry more quickly in June than in May.", why: "6 月の雨の夜には、数が大きく変わるかもしれないと言っています。速く乾くとは書かれていません。" },
-          { t: "The numbers will be the same next month.", why: "the numbers may be very different とあります。逆です。" } ] },
+          { t: "Shoes dry more quickly in June than in May.", soto: 1, why: "6 月の雨の夜には、数が大きく変わるかもしれないと言っています。速く乾くとは書かれていません。" },
+          { t: "The numbers will be the same next month.", soto: 1, why: "the numbers may be very different とあります。逆です。" } ] },
         { type: "choice", q: "Your shoes got wet at practice this evening. You share a small room with your brother, who wakes up easily. Which is the best plan for tonight?", to: 2, opts: [
           { t: "Use newspaper, because it is quiet and leaves less water than rice.", ok: true, why: "弟（兄）を起こさないという条件で、扇風機が外れます。残りの中では、朝の水が新聞紙 60 g、米 100 g、何もしない 120 g なので、新聞紙がいちばん合います。" },
-          { t: "Use a fan, because it leaves less water than any other way.", why: "理由は表と合っています。しかし、Hana の妹（姉）が she had never slept worse と言うほど音がするので、起きやすい人がいる部屋には合いません。" },
+          { t: "Use a fan, because it leaves less water than any other way.", soto: 1, why: "理由は表と合っています。しかし、Hana の妹（姉）が she had never slept worse と言うほど音がするので、起きやすい人がいる部屋には合いません。" },
           { t: "Use rice, because it is quiet and leaves less water than newspaper.", why: "朝の水は、米が 100 g、新聞紙が 60 g です。少ないのは新聞紙です。" },
-          { t: "Do nothing, because newspaper is no better than doing nothing.", why: "120 g と 60 g なので、新聞紙には大きな効果があります。Ken が「あまり変わらない」と言ったのは、米の話です。" } ] }
+          { t: "Do nothing, because newspaper is no better than doing nothing.", soto: 1, why: "120 g と 60 g なので、新聞紙には大きな効果があります。Ken が「あまり変わらない」と言ったのは、米の話です。" } ] }
       ] },
 
     { id: "speech", title: "短いスピーチの下書き", min: 10,
@@ -350,30 +350,30 @@ MICHI.add({
       qs: [
         { type: "choice", q: "Based on comment (1), which is the best way to rewrite (1)?", to: 1, opts: [
           { t: "twice as many points", ok: true, why: "覚えていた数は、短いほうが 4、長いほうが 2 です。4 は 2 の 2 倍です。文の終わりに as from the longer one（長いほうから覚えた数と比べて）が消えています。前に The longer speech があるので、言わなくてもわかります。" },
-          { t: "four times as many points", why: "4 倍になるのは、話の長さ（12 分と 3 分）です。覚えていた数の比ではありません。" },
+          { t: "four times as many points", soto: 1, why: "4 倍になるのは、話の長さ（12 分と 3 分）です。覚えていた数の比ではありません。" },
           { t: "half as many points", why: "半分なのは、話の中にあった数（5 と 10）です。覚えていた数なら、短いほうが多くなります。" },
-          { t: "no more points", why: "no more は「差がゼロ」です。4 と 2 で差があるので、表とも、短い話のほうがよく覚えられるという理由とも合いません。" } ] },
+          { t: "no more points", soto: 1, why: "no more は「差がゼロ」です。4 と 2 で差があるので、表とも、短い話のほうがよく覚えられるという理由とも合いません。" } ] },
         { type: "choice", q: "Based on comment (2), which sentence should you add at (2)?", to: 4, opts: [
           { t: "For tired listeners, nothing is more welcome than a short speech.", ok: true, why: "「疲れた聞き手にとって、短い話ほどありがたいものはない」です。短い話は聞き手にやさしい、という段落の話をまとめています。" },
-          { t: "For this reason, Sports Day should be held in a cooler month.", why: "暑い、寒いは、聞き手のつらさを示す例です。運動会の時期は、この段落の話題ではありません。" },
-          { t: "However, most students enjoy Sports Day more than any other day.", why: "話の長さと関係がありません。However で向きが変わり、段落がまとまりません。" },
-          { t: "That is why good speakers spend more time preparing than others.", why: "準備にかける時間は、次の段落の話題です。前の「長いほど聞かなくなる」ともつながりません。" } ] },
+          { t: "For this reason, Sports Day should be held in a cooler month.", soto: 1, why: "暑い、寒いは、聞き手のつらさを示す例です。運動会の時期は、この段落の話題ではありません。" },
+          { t: "However, most students enjoy Sports Day more than any other day.", soto: 1, why: "話の長さと関係がありません。However で向きが変わり、段落がまとまりません。" },
+          { t: "That is why good speakers spend more time preparing than others.", soto: 1, why: "準備にかける時間は、次の段落の話題です。前の「長いほど聞かなくなる」ともつながりません。" } ] },
         { type: "choice", q: "Based on comment (3), which sentence should you add at (3)?", to: 8, opts: [
           { t: "Some people call a short speech lazy, but nothing could be further from the truth.", ok: true, why: "反対の考え（短い話は手抜きだ）を先に示し、but で答えています。nothing could be further from the truth は「これ以上、本当のことから遠いものはない」、つまり「まったく違う」です。" },
-          { t: "Some people think weddings matter more than school events, and I agree.", why: "Some people think で始まりますが、短い話に反対する考えではありません。and I agree では、答えにもなりません。" },
-          { t: "In the same way, students are never happier than during a short speech.", why: "聞き手の気持ちは、前の段落の話です。反対する読み手の考えも、示していません。" },
-          { t: "For example, a long speech needs more paper than a short one.", why: "紙の量は、ていねいに準備するという話と関係がありません。反対の考えへの答えにもなりません。" } ] },
+          { t: "Some people think weddings matter more than school events, and I agree.", soto: 1, why: "Some people think で始まりますが、短い話に反対する考えではありません。and I agree では、答えにもなりません。" },
+          { t: "In the same way, students are never happier than during a short speech.", soto: 1, why: "聞き手の気持ちは、前の段落の話です。反対する読み手の考えも、示していません。" },
+          { t: "For example, a long speech needs more paper than a short one.", soto: 1, why: "紙の量は、ていねいに準備するという話と関係がありません。反対の考えへの答えにもなりません。" } ] },
         { type: "choice", q: "Based on comment (4), which is the best sentence to replace (4)?", to: 7, opts: [
           { t: "Short speeches are easier to remember, easier to listen to, and prepared with more care.", ok: true, why: "覚えやすい、聞き手にやさしい、ていねいに準備されている、という 3 つの理由を全部入れています。than long ones は、言わなくてもわかるので消えています。" },
-          { t: "Short speeches are better than long ones, because listeners remember more.", why: "1 つ目の理由だけです。コメントの it does not cover your three reasons に答えていません。" },
-          { t: "Long speeches can be as good as short ones, if they are prepared with care.", why: "長い話でもよい、という話になり、作文の意見と合いません。" },
+          { t: "Short speeches are better than long ones, because listeners remember more.", soto: 1, why: "1 つ目の理由だけです。コメントの it does not cover your three reasons に答えていません。" },
+          { t: "Long speeches can be as good as short ones, if they are prepared with care.", soto: 1, why: "長い話でもよい、という話になり、作文の意見と合いません。" },
           { t: "Short speeches are no more interesting than long ones, so length does not matter.", why: "no more interesting than は「長い話より、おもしろいわけではない」です。長さは関係ないとなり、意見と逆です。" } ] }
       ] }
   ],
 
   niji: {
     note: "共テの形では、比べた結果を表と照らして選びます。二次の和訳では、than や as の後ろで消えた語を自分で戻し、何と何を比べているかを訳に出します。否定と比較が重なった文は、肯定の最上級に一度言いかえると、向きを間違えません。下線部の和訳のほかに、比べる文を自分で書く和文英訳もあります。関係詞のほかに、まだ習っていない同格や割り込みなども出てくるので、難しければ「骨組み」の段だけを解いてもかまいません。",
-    ids: ["snow", "seed", "k-asa", "shibafu", "gold", "tsubame"],
+    ids: ["seed", "snow", "k-asa", "shibafu", "gold", "tsubame"],
     bridge: [
       { type: "choice", q: "than の後ろに消えた語を戻して、正しい訳を選びなさい。 Children notice far more than the adults around them suppose, and forget less of it than those adults would like.", to: 0, opts: [
         { t: "子どもは、まわりの大人が思っているよりもはるかに多くのことに気づいていて、しかも、大人が望むほどには忘れてくれない。", ok: true, why: "than the adults suppose (they notice)、than those adults would like (them to forget) と戻します。1 つ目は「気づいていると大人が思う量」、2 つ目は「忘れてほしいと大人が望む量」と比べています。" },

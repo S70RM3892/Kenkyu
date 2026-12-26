@@ -338,11 +338,11 @@ MICHI.add({
           { t: "On the third night of the visit", ok: true, why: "Not until the storm came did I hear the rest. は、I did not hear the rest until the storm came. に戻ります。海が荒れた 3 日目の夜に、はじめて残りの話を聞きました。" },
           { t: "On the first evening of the visit", why: "最初の晩に聞いたのは、舟の持ち主が泳げない人だということだけです。She said nothing more. とあります。" },
           { t: "On the morning after the storm", why: "嵐の次の朝は、Teo に会ったときです。5 月の晩の話は、その前の夜に祖母から聞いています。" },
-          { t: "On the day the newspaper came out", why: "新聞が書いたのは、50 年前の出来事のころです。書き手が新聞を読んだとは書かれていません。" } ] },
+          { t: "On the day the newspaper came out", soto: 1, why: "新聞が書いたのは、50 年前の出来事のころです。書き手が新聞を読んだとは書かれていません。" } ] },
         { type: "choice", q: "Choose four of the five events and put them in the order they happened.\n① Someone fell into the sea.\n② The grandfather's engine stopped working.\n③ Teo built a boat.\n④ Teo went out to sea to go fishing.\n⑤ Two boats were tied together.", to: 2, opts: [
           { t: "③ → ② → ⑤ → ①", ok: true, why: "冬に舟を作り、5 月に祖父のエンジンが動かなくなり、見つけた Teo が 2 そうをつなぎ、帰る途中で 1 人が海に落ちました。" },
-          { t: "② → ③ → ⑤ → ①", why: "舟ができたのは、祖父が帰らなかった 5 月の晩より前です。had spent a whole winter とあります。" },
-          { t: "③ → ② → ① → ⑤", why: "halfway home（帰る途中）に波が来ました。舟をつないだのは、帰り始める前です。" },
+          { t: "② → ③ → ⑤ → ①", soto: 1, why: "舟ができたのは、祖父が帰らなかった 5 月の晩より前です。had spent a whole winter とあります。" },
+          { t: "③ → ② → ① → ⑤", soto: 1, why: "halfway home（帰る途中）に波が来ました。舟をつないだのは、帰り始める前です。" },
           { t: "③ → ② → ⑤ → ④", why: "④ は起きていません。Teo が海に出たのは祖父をさがすためです。Never since that night has he taken it out to sea. なので、その後も出ていません。" },
           { t: "④ → ③ → ② → ⑤", why: "④ は起きていません。Seldom did he go near the water. は「水のそばには、めったに行かなかった」です。" } ] },
         { type: "choice", q: "What happened on the way home?", to: 1, opts: [
@@ -352,9 +352,9 @@ MICHI.add({
           { t: "The writer's grandfather jumped into the sea to save the blue boat.", why: "飛びこんだ人は合っています。助けたのは、舟でなく Teo です。" } ] },
         { type: "choice", q: "What does Teo mean by his last words?", to: 4, opts: [
           { t: "The question gave the two men a reason to see each other every year.", ok: true, why: "「意見が合わないうちは、また会わなければならなかった」と言っています。同じことを毎年きき合うのが、会う理由になっていました。" },
-          { t: "The two men stopped being friends because they could not agree about it.", why: "逆です。we had to meet again とあり、毎年会っていました。" },
-          { t: "The writer's grandfather could not remember what had happened.", why: "忘れたとは書かれていません。asked me the same thing every year は、答えを決めないまま会い続けたという話です。" },
-          { t: "The newspaper was right, so there was nothing to talk about.", why: "新聞は Teo が救ったと書きましたが、2 人は、どちらが救ったのかを毎年話していました。" } ] }
+          { t: "The two men stopped being friends because they could not agree about it.", soto: 1, why: "逆です。we had to meet again とあり、毎年会っていました。" },
+          { t: "The writer's grandfather could not remember what had happened.", soto: 1, why: "忘れたとは書かれていません。asked me the same thing every year は、答えを決めないまま会い続けたという話です。" },
+          { t: "The newspaper was right, so there was nothing to talk about.", soto: 1, why: "新聞は Teo が救ったと書きましたが、2 人は、どちらが救ったのかを毎年話していました。" } ] }
       ] },
 
     { id: "kaimono", title: "人が足を止める展示", min: 10,
@@ -377,23 +377,23 @@ MICHI.add({
         { type: "choice", q: "According to the report and the table, which is true about the gold cup?", to: 2, opts: [
           { t: "Many people stopped at it, but they soon walked away.", ok: true, why: "Rarely, however, did anyone stay for long. は「しかし、長くいる人は、めったにいなかった」です。表でも、94 人が止まり、平均は 12 秒だけです。" },
           { t: "Few people stopped at it, but they stayed for a long time.", why: "人数も時間も逆です。94 人は 4 つの中でいちばん多く、12 秒はいちばん短い時間です。" },
-          { t: "People stayed at it longer than at the map.", why: "金の杯は 12 秒、地図は 40 秒です。止まった人の数と取り違えています。" },
-          { t: "People often came back with their friends.", why: "友人を呼んで読み直したのは、買い物のメモの話です。" } ] },
+          { t: "People stayed at it longer than at the map.", soto: 1, why: "金の杯は 12 秒、地図は 40 秒です。止まった人の数と取り違えています。" },
+          { t: "People often came back with their friends.", soto: 1, why: "友人を呼んで読み直したのは、買い物のメモの話です。" } ] },
         { type: "choice", q: "One opinion in the students' report is that ＿＿.", to: 7, opts: [
           { t: "people stay when they can picture someone behind an object", ok: true, why: "What makes people stay, we believe, is … とあります。we believe は挿入で、生徒たちの考えだという印です。" },
           { t: "a woman with five children wrote the shopping list", why: "本文にありますが、だれが書いたかという事実です。考えを述べた文ではありません。" },
           { t: "one hundred people visited the museum on a Saturday", why: "本文にありますが、数えた結果なので、事実です。" },
-          { t: "a museum should buy more expensive objects", why: "そのような意見はありません。人を引き止めるのは、値段ではないと言っています。" } ] },
+          { t: "a museum should buy more expensive objects", soto: 1, why: "そのような意見はありません。人を引き止めるのは、値段ではないと言っています。" } ] },
         { type: "choice", q: "A classmate wrote four notes about the report. Which one is wrong?", to: 6, opts: [
           { t: "The mother wanted eggs even if they cost a lot.", ok: true, why: "Eggs, if cheap は Eggs, if (they are) cheap です。「安ければ、卵」なので、高ければ買わないつもりでした。" },
-          { t: "No object kept people longer than the shopping list.", why: "本文と合います。It was と that を外すと、紙切れ（買い物のメモ）が人をいちばん長く引き止めた、という文に戻ります。表でも、95 秒がいちばん長い時間です。" },
+          { t: "No object kept people longer than the shopping list.", soto: 1, why: "本文と合います。It was と that を外すと、紙切れ（買い物のメモ）が人をいちばん長く引き止めた、という文に戻ります。表でも、95 秒がいちばん長い時間です。" },
           { t: "The mother planned to buy nothing for herself.", why: "本文と合います。Nothing for me. は「私の物は、なし」です。" },
-          { t: "Children could reach the wheels of the bicycle.", why: "本文と合います。The rope around it was so low that … に戻ります。" } ] },
+          { t: "Children could reach the wheels of the bicycle.", soto: 1, why: "本文と合います。The rope around it was so low that … に戻ります。" } ] },
         { type: "choice", q: "Which is the best thing to put by your classroom door?", to: 2, opts: [
           { t: "A metal lunch box with a picture that a schoolgirl cut into its lid", ok: true, why: "持ち主の女の子を思いえがけます。金属なので古い紙のように光で弱くならず、そばに立つ人も要りません。" },
           { t: "A letter that a boy wrote to his sister on thin paper in 1950", why: "書いた人は思いえがけます。しかし、ドアのそばは 1 日じゅう日が当たります。in no other part of the room is it so dark は「部屋の中で、これほど暗い所はほかにない」です。古い紙は強い光で弱くなるので、博物館はメモをいちばん暗い所に置いています。" },
           { t: "A large map of every house in the town in 1920", why: "Only when a guide stood next to it … did people stop. は「案内の人がそばに立ったときだけ、人は止まった」です。ドアのそばには、だれも立てません。" },
-          { t: "The most expensive silver cup in the town", why: "値段の高い杯は、すぐに通りすぎられました。人を引き止めるのは値段ではない、というのが報告の考えです。" } ] }
+          { t: "The most expensive silver cup in the town", soto: 1, why: "値段の高い杯は、すぐに通りすぎられました。人を引き止めるのは値段ではない、というのが報告の考えです。" } ] }
       ] }
   ],
 

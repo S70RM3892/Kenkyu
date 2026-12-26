@@ -34,14 +34,14 @@ MOSHI.add({
         "・If you need additional time, you may continue in Room 3 on the following Monday evening. Knives must not leave the building." ],
       qs: [
         { type: "choice", q: "Before the workshop, participants should ＿＿.", pt: 2, unit: "yomi2", to: 0, opts: [
-          { t: "obtain a knife and a block of rubber", why: "ナイフ、ゴム、インクは、会場で用意されます（will be provided）。買っておく必要はありません。" },
+          { t: "obtain a knife and a block of rubber", soto: 1, why: "ナイフ、ゴム、インクは、会場で用意されます（will be provided）。買っておく必要はありません。" },
           { t: "prepare a small drawing in pencil", ok: true, why: "Before the workshop の所に、図案を選んで、紙にやわらかい鉛筆でかくようにとあります。1 辺が 4 cm までなので、小さい絵です。" },
-          { t: "draw their design as if in a mirror", why: "左右が逆になるのは、当日の Step 1 で、紙をふせてこすったときです。家では、ふつうの向きでかきます。" },
-          { t: "practice cutting away white areas", why: "白い所を切り取るのは、当日の Step 2 です。練習してくるようには書かれていません。" } ] },
+          { t: "draw their design as if in a mirror", soto: 1, why: "左右が逆になるのは、当日の Step 1 で、紙をふせてこすったときです。家では、ふつうの向きでかきます。" },
+          { t: "practice cutting away white areas", soto: 1, why: "白い所を切り取るのは、当日の Step 2 です。練習してくるようには書かれていません。" } ] },
         { type: "choice", q: "Which of the following is permitted?", pt: 2, unit: "jodoushi", to: 1, opts: [
-          { t: "A beginner borrows a knife and finishes the stamp at home.", why: "Knives must not leave the building とあります。続きは、月曜の夜に Room 3 でします。" },
-          { t: "A participant takes home a second rubber block for free.", why: "持ち帰ってよいのは、スタンプと、印刷したカード 3 枚です。追加のゴムは 1 つ 200 円かかります。" },
-          { t: "A student prints a design ten centimeters wide.", why: "図案は、1 辺が 4 cm までです（no larger than four centimeters）。" },
+          { t: "A beginner borrows a knife and finishes the stamp at home.", soto: 1, why: "Knives must not leave the building とあります。続きは、月曜の夜に Room 3 でします。" },
+          { t: "A participant takes home a second rubber block for free.", soto: 1, why: "持ち帰ってよいのは、スタンプと、印刷したカード 3 枚です。追加のゴムは 1 つ 200 円かかります。" },
+          { t: "A student prints a design ten centimeters wide.", soto: 1, why: "図案は、1 辺が 4 cm までです（no larger than four centimeters）。" },
           { t: "An eleven-year-old uses a knife next to her father.", ok: true, why: "12 歳より下の子は、大人がとなりにすわっていれば、ナイフを使えます。11 歳で、父親がとなりにいるので、条件に合います。" } ] },
         { type: "choice", q: "You want to print the card below. Which picture shows what your stamp should look like after Step 2? (The black areas are the parts that remain standing.)", fig: { draw: kaado, t: "白いカードに、黒い F の字が、ふつうの向きで印刷されている", cap: "The card" }, pt: 2, unit: "yomi2", to: 7, opts: [
           { ...hanko(false, false, "四角いゴム。ふつうの向きの F の字が黒く、まわりは白い"), why: "ふつうの向きの F を押すと、カードでは左右が逆になります。スタンプの上では、鏡に映したような（as if in a mirror）向きになっているはずです。" },
@@ -67,17 +67,17 @@ MOSHI.add({
         { type: "choice", q: "One **opinion** reported in the article is that ＿＿.", pt: 3, unit: "yomi2", to: 5, opts: [
           { t: "older people are the largest group of customers at the screenings", why: "65 歳を超える人が約半分で、いちばん多いのは本当です。ただし、数えればわかる事実なので、意見ではありません。" },
           { t: "Bright Screenings will soon take place more frequently", why: "来月から月 2 回になるという、決まった予定です。意見ではありません。" },
-          { t: "parents should sit near the wall with their babies", why: "Rosa が壁のそばを歩いた話はありますが、そうするべきだとは、だれも言っていません。" },
+          { t: "parents should sit near the wall with their babies", soto: 1, why: "Rosa が壁のそばを歩いた話はありますが、そうするべきだとは、だれも言っていません。" },
           { t: "other cinemas ought to introduce the same type of screening", ok: true, why: "Nolan believes の後ろの every cinema should offer similar screenings を言いかえています。should は、するべきだという意見の目印です。" } ] },
         { type: "choice", q: "What does Rosa say about her experience last week?", pt: 3, unit: "katei", to: 6, opts: [
           { t: "She left the cinema soon after her son began to cry.", why: "I would have left は「出ていただろう」で、ふつうの上映だったら、という仮定の話です。実際には出ていません。" },
           { t: "She remained in the theater until the film finished.", ok: true, why: "At an ordinary screening が仮定の代わりで、実際にしたことは Instead の後ろです。壁のそばを歩いて子を寝かせ、終わりまで見ました。" },
-          { t: "She missed the ending because her son needed her.", why: "I saw the ending とあります。1 年ぶりに、映画の終わりを見ることができました。" },
+          { t: "She missed the ending because her son needed her.", soto: 1, why: "I saw the ending とあります。1 年ぶりに、映画の終わりを見ることができました。" },
           { t: "She had already seen the film at an ordinary screening.", why: "ordinary screening は、もしふつうの上映だったら、という話に出てくるだけです。前に見たとは言っていません。" } ] },
         { type: "choice", q: "Mr. Feld suggests that the reactions of other people in the theater ＿＿.", pt: 3, unit: "yomi2", to: 4, opts: [
           { t: "make some films more enjoyable but spoil others", ok: true, why: "まじめな劇では、まわりの話し声で気が散ります。喜劇では、顔が見えると人がのびのびと笑うので、ぴったりだと言っています。though の前と後で、向きが変わります。" },
           { t: "are more noticeable when the lights are off", why: "人がよく笑うのは、おたがいが見えるとき（when they can see one another）です。明かりがついているときの話です。" },
-          { t: "make it difficult for him to find his seat", why: "席が見つけにくかったのは、暗かったからです。まわりの人の声とは関係がありません。" },
+          { t: "make it difficult for him to find his seat", soto: 1, why: "席が見つけにくかったのは、暗かったからです。まわりの人の声とは関係がありません。" },
           { t: "distract him no matter what he is watching", why: "気が散るのは、まじめな劇のときです。喜劇のときは perfect と言っています。" } ] } ] },
 
     { id: "c", no: "第 3 問", title: "島は待ってくれる", pt: 9, min: 7,
@@ -90,19 +90,19 @@ MOSHI.add({
         "On Monday, my classmates asked to see the photograph. I showed them the only one I had: six kayaks lying on a wet beach. “Where's the island?” somebody asked. “Exactly where it was,” I answered. “It can wait.” Next summer, I will finally be old enough to lead a group myself. I have borrowed three books from the library, and every one of them is about the wind." ],
       qs: [
         { type: "choice", q: "Nao's question, “And how long do we need to get back?” suggests that ＿＿.", pt: 3, unit: "yomi2", to: 3, opts: [
-          { t: "Jun was paddling too slowly", why: "進む速さの話ではありません。Jun が言った 20 分を、Nao は Perhaps と受けていて、争ってはいません。" },
+          { t: "Jun was paddling too slowly", soto: 1, why: "進む速さの話ではありません。Jun が言った 20 分を、Nao は Perhaps と受けていて、争ってはいません。" },
           { t: "reaching the island was only half of the trip", ok: true, why: "20 分で島に着けても、旅は半分です。帰りの海には強い風が来ます。着くことだけを考えている Jun に、帰る時間も要ると気づかせています。" },
-          { t: "Nao had forgotten the exact distance", why: "6 年も続けている指導役で、道のりを忘れたという話はありません。答えを知りたくて聞いたのではなく、考えさせるための問いです。" },
-          { t: "the group should rest on the island", why: "We're going back と言って、すぐ引き返しています。島で休むという案は出ていません。" } ] },
+          { t: "Nao had forgotten the exact distance", soto: 1, why: "6 年も続けている指導役で、道のりを忘れたという話はありません。答えを知りたくて聞いたのではなく、考えさせるための問いです。" },
+          { t: "the group should rest on the island", soto: 1, why: "We're going back と言って、すぐ引き返しています。島で休むという案は出ていません。" } ] },
         { type: "digits", q: "Four of the five events happened in the story. Put them in the order in which they **happened**.\n[ア] → [イ] → [ウ] → [エ]", pt: 3, unit: "jisei", to: 7, ans: { ア: 3, イ: 4, ウ: 1, エ: 0 },
           sets: [{ for: ["ア", "イ", "ウ", "エ"], opts: ["Jun heard about Nao's first summer.", "Nao noticed a change in the weather.", "Jun photographed Kettle Island.", "Nao stayed away from practice.", "Jun announced a plan to the class."] }],
           traps: [["ア", 4, "Jun が級友に写真をとる計画を話したのは、今年の旅の前です。Nao が練習を休んだのは、クラブに入った最初の夏で、もっと前のことです。"], ["ア", 2, "Jun が見せた写真に写っているのは、ぬれた浜のカヤックだけです。島の写真は撮っていないので、この文は余ります。"], ["イ", 2, "Jun が見せた写真に写っているのは、ぬれた浜のカヤックだけです。島の写真は撮っていないので、この文は余ります。"], ["ウ", 2, "Jun が見せた写真に写っているのは、ぬれた浜のカヤックだけです。島の写真は撮っていないので、この文は余ります。"], ["エ", 2, "Jun が見せた写真に写っているのは、ぬれた浜のカヤックだけです。島の写真は撮っていないので、この文は余ります。"], ["エ", 3, "Nao が練習を休んだ話は、浜にもどってから語られます。起きたのは Nao の最初の夏なので、いちばん前です。"], ["ウ", 3, "Nao が練習を休んだ話は、浜にもどってから語られます。起きたのは Nao の最初の夏なので、いちばん前です。"], ["ア", 1, "風のしるしに気づいたのは、今年の旅の途中です。Nao の最初の夏と、Jun が級友に話したことが、それより前にあります。"], ["ウ", 4, "I had already described とあり、級友に写真の話をしたのは、海に出るより前です。"], ["イ", 1, "I had already described とあり、級友に話したのは、海に出るより前です。白い線に気づいたのは、海の上です。"]],
           after: "3 → 4 → 1 → 0 です。いちばん前は、何年も前の Nao の最初の夏で、怒って 1 か月練習を休みました。今年、Jun は出発の前に、とるつもりの写真のことを級友に話し（had already described）、海の上で Nao が風のしるしに気づき、浜にもどってから、Jun は Nao の昔の話を聞きました。" },
         { type: "choice", q: "At the end of the story, Jun ＿＿.", pt: 3, unit: "yomi2", to: 8, opts: [
           { t: "considers good judgment more important than arriving", ok: true, why: "It can wait（島は待ってくれる）と言い、急いで着こうとはしていません。来年は自分が指導役になれる年で、借りた本はどれも風の本です。着くことより、Nao のように風を見て決める力のほうを、大事に思うようになりました。" },
-          { t: "wants the classmates to visit the island", why: "級友に行くようにすすめてはいません。見せてと頼まれて、写真を見せただけです。" },
-          { t: "is ashamed of the photograph of the kayaks", why: "写真は、級友に見せています。島のことを聞かれても、落ち着いて答えていて、恥じている様子はありません。" },
-          { t: "has completely lost interest in kayaking", why: "本は風の本で、来年は自分で組を率いるつもりです。やめようとはしていません。" } ] } ] },
+          { t: "wants the classmates to visit the island", soto: 1, why: "級友に行くようにすすめてはいません。見せてと頼まれて、写真を見せただけです。" },
+          { t: "is ashamed of the photograph of the kayaks", soto: 1, why: "写真は、級友に見せています。島のことを聞かれても、落ち着いて答えていて、恥じている様子はありません。" },
+          { t: "has completely lost interest in kayaking", soto: 1, why: "本は風の本で、来年は自分で組を率いるつもりです。やめようとはしていません。" } ] } ] },
 
     { id: "d", no: "第 4 問", title: "「わかりません」と言おう", pt: 12, min: 8,
       lead: [
@@ -137,7 +137,7 @@ MOSHI.add({
           { t: "Some students are afraid of making mistakes. However, our teacher waits patiently for them.", why: "However で返す形ですが、取り上げているのは、生徒が間違いをこわがるという別の見方です。先生は答えを知っているはずだ、という反対に触れていません。" } ] },
         { type: "choice", q: "Based on comment (4), which is the best replacement for (4)?", pt: 3, unit: "setsuzoku", to: 6, opts: [
           { t: "saying “I don't know” is never as useful as giving a quick answer.", why: "強すぎる言い方が残っているうえに、作文の主張と逆です。" },
-          { t: "saying “I don't know” may occasionally improve our mathematics scores.", why: "言い方は弱めてありますが、数学の話は 1 つ目の理由の例だけです。事故と、教室の空気の話が入っていません。" },
+          { t: "saying “I don't know” may occasionally improve our mathematics scores.", soto: 1, why: "言い方は弱めてありますが、数学の話は 1 つ目の理由の例だけです。事故と、教室の空気の話が入っていません。" },
           { t: "saying “I don't know” guarantees that we will gain knowledge, stay safe, and make lasting friends.", why: "3 つ並んでいますが、guarantees（必ずもたらす）は always と同じくらい強い言い方です。友情の話も、作文の理由にはありません。" },
           { t: "saying “I don't know” can help us gain knowledge, avoid accidents, and feel relaxed.", ok: true, why: "always solves を can help に弱めて、知識が得られる、事故を防ぐ、気楽になる、という 3 つの理由に合わせています。" } ] } ] },
 
@@ -166,10 +166,10 @@ MOSHI.add({
         ["Music room", "face the sports ground", "brass band, 1:00–5:00", "brass band, 1:00–5:00"] ] },
       qs: [
         { type: "choice", q: "Ms. Reyes selected your school because of ＿＿.", pt: 3, unit: "tango2", to: 7, opts: [
-          { t: "its modern, spacious classrooms", why: "larger classrooms と more modern facilities は、ほかの学校の説明です。" },
-          { t: "its convenient location", why: "同じ地域の 11 校を見て回っていて、場所のよさには触れていません。" },
+          { t: "its modern, spacious classrooms", soto: 1, why: "larger classrooms と more modern facilities は、ほかの学校の説明です。" },
+          { t: "its convenient location", soto: 1, why: "同じ地域の 11 校を見て回っていて、場所のよさには触れていません。" },
           { t: "the sound of its old floors", ok: true, why: "木の床が、歩くと音を立てるのは、この学校だけでした。その足音を観客に聞かせたい、と書いています。" },
-          { t: "the experience of its student actors", why: "生徒の演技の経験は unnecessary とあり、演技で選んだわけではありません。" } ] },
+          { t: "the experience of its student actors", soto: 1, why: "生徒の演技の経験は unnecessary とあり、演技で選んだわけではありません。" } ] },
         { type: "choice", q: "Where and when should Scene 1 be filmed?\nClassroom [ア] on [イ] morning", pt: 3, unit: "yomi2", to: 7, cols: ["ア", "イ"], opts: [
           { t: ["1A", "Saturday"], ok: true, why: "朝の早い光が机にまっすぐ当たるのは、窓が東を向いた 1A です。日曜の午前は英語の試験で使われているので、土曜の朝になります。野球の音は、この場面では条件に入っていません。" },
           { t: ["1A", "Sunday"] },
@@ -178,23 +178,23 @@ MOSHI.add({
           { t: ["3B", "Saturday"] },
           { t: ["3B", "Sunday"] } ],
           traps: [["ア", "2C", "窓が西を向いているので、日が差しこむのは午後です。朝の光は机に当たりません。"], ["ア", "3B", "窓が北を向いた教室には、朝の光がまっすぐ差しこみません。"], ["イ", "Sunday", "1A は、日曜の 8 時から 12 時まで英語の試験で使われています。建物が開く 7 時に始めても、3 時間の撮影は終わりません。"]] },
-        { type: "choice", q: "When should Scene 2 be filmed in the music room?", pt: 3, unit: "yomi2", to: 6, opts: [
-          { t: "On Saturday morning", why: "音楽室の窓は運動場に向いていて、8 時から正午まで野球部の声が入ります。complete silence is essential とあり、少しの音も入ってはいけない場面です。" },
+        { type: "choice", q: "When should Scene 2 be filmed in the music room?", pt: 3, unit: "yomi2", to: 7, opts: [
+          { t: "On Saturday morning", soto: 1, why: "音楽室の窓は運動場に向いていて、8 時から正午まで野球部の声が入ります。complete silence is essential とあり、少しの音も入ってはいけない場面です。" },
           { t: "On Saturday afternoon", why: "土曜の午後は、表のとおり、吹奏楽部が 1 時から 5 時まで使います。中止になったのは日曜の練習です。" },
-          { t: "On Sunday morning", why: "野球部の練習は on both days なので、日曜の午前も音が入ります。" },
+          { t: "On Sunday morning", soto: 1, why: "野球部の練習は on both days なので、日曜の午前も音が入ります。" },
           { t: "On Sunday afternoon", ok: true, why: "表では吹奏楽部が使うことになっていますが、先生の伝言に、日曜の午後の練習は中止とあります。野球部の練習も正午に終わるので、静かに録音できます。" } ] },
         { type: "choice", q: "You have prepared some notes for the next council meeting. Which note should you **remove** because it is incorrect?", pt: 3, unit: "tango2", to: 8, opts: [
-          { t: "Students without acting experience may participate in Scene 3.", why: "Acting experience is unnecessary とあり、合っています。要るのは制服と、保護者の許可です。" },
+          { t: "Students without acting experience may participate in Scene 3.", soto: 1, why: "Acting experience is unnecessary とあり、合っています。要るのは制服と、保護者の許可です。" },
           { t: "The company has already completed filming at several other schools.", ok: true, why: "監督は 11 の学校を見て回りました（visited eleven schools）が、撮影したとは書いていません。見て回っただけなのに、撮り終えたことになっているので、消すのはこのメモです。" },
-          { t: "The filming will take approximately nine hours altogether.", why: "3 つの場面が、それぞれ約 3 時間なので、合わせて約 9 時間です。合っています。" },
-          { t: "No scene can be filmed after the building closes at five.", why: "建物は 5 時に閉まり、それまでに全部を終えます。合っています。" } ] },
+          { t: "The filming will take approximately nine hours altogether.", soto: 1, why: "3 つの場面が、それぞれ約 3 時間なので、合わせて約 9 時間です。合っています。" },
+          { t: "No scene can be filmed after the building closes at five.", soto: 1, why: "建物は 5 時に閉まり、それまでに全部を終えます。合っています。" } ] },
         { type: "multi", q: "What should you include in your response to Ms. Reyes? (Choose two.)", pt: 4, unit: "yomi2", to: 6, opts: [
-          { t: "A list of the students whose parents have given permission", why: "署名のある用紙を渡す相手は K. Ishida 先生です（bring them to me）。監督に送るようには言われていません。" },
+          { t: "A list of the students whose parents have given permission", soto: 1, why: "署名のある用紙を渡す相手は K. Ishida 先生です（bring them to me）。監督に送るようには言われていません。" },
           { t: "A question about the number of vehicles", ok: true, why: "駐車場の半分が工事中なので、何台で来るかを監督に聞いてほしい、と頼まれています。" },
-          { t: "A request to reduce the noise of the footsteps", why: "足音は、監督が観客に聞かせたいものです。減らすように頼むのは逆です。" },
-          { t: "An explanation of how the payment will be used", why: "校長も先生も、お金でなく講座を選びました。使い道を伝える必要はありません。" },
+          { t: "A request to reduce the noise of the footsteps", soto: 1, why: "足音は、監督が観客に聞かせたいものです。減らすように頼むのは逆です。" },
+          { t: "An explanation of how the payment will be used", soto: 1, why: "校長も先生も、お金でなく講座を選びました。使い道を伝える必要はありません。" },
           { t: "The school's decision to accept the one-day class", ok: true, why: "監督は、お金と講座のどちらがよいかを教えてほしいと書いています。先生は let's accept the class と言っているので、それを伝えます。" },
-          { t: "An apology for the size of the school building", why: "監督は、ほかの学校のほうが教室が大きいと書いていますが、困ってはいません。謝る理由がありません。" } ] } ] },
+          { t: "An apology for the size of the school building", soto: 1, why: "監督は、ほかの学校のほうが教室が大きいと書いていますが、困ってはいません。謝る理由がありません。" } ] } ] },
 
     { id: "f", no: "第 6 問", title: "40 ページの湖", pt: 12, min: 12,
       lead: [
@@ -221,11 +221,11 @@ MOSHI.add({
         "**A question for discussion**: Why did the storyteller add something to the map at the end?　**My answer**: Because ＿**(D)**＿." ],
       qs: [
         { type: "multi", q: "Choose the best options for **(A)**. (Choose two.)", pt: 3, unit: "tango2", to: 7, opts: [
-          { t: "selected a location that was popular with travelers", why: "Mr. Haas に、だれも行かない所を選ぶように言われ、農場の間の何もない土地を選びました。" },
+          { t: "selected a location that was popular with travelers", soto: 1, why: "Mr. Haas に、だれも行かない所を選ぶように言われ、農場の間の何もない土地を選びました。" },
           { t: "expected it to reveal whether competing companies were copying the map", ok: true, why: "ほかの会社の地図にも同じ湖があれば、写した証拠になります。小さなうそを入れるわけを、Mr. Haas が説明しています。" },
-          { t: "had repeatedly visited the area before drawing it", why: "行ったとは書かれていません。語り手が Orsby へ行く場面は、6 年後に手紙が来てからです。" },
+          { t: "had repeatedly visited the area before drawing it", soto: 1, why: "行ったとは書かれていません。語り手が Orsby へ行く場面は、6 年後に手紙が来てからです。" },
           { t: "named it after a relative", ok: true, why: "I called it Lake Alma, after my grandmother とあります。水辺に住みたかった祖母の名前です。" },
-          { t: "wanted to surprise the residents of the village", why: "だれにも言わないように、と言われた秘密でした。村の人を驚かせるつもりだったとは書かれていません。" } ] },
+          { t: "wanted to surprise the residents of the village", soto: 1, why: "だれにも言わないように、と言われた秘密でした。村の人を驚かせるつもりだったとは書かれていません。" } ] },
         { type: "digits", q: "Choose **four** of the five events for **(B)** and arrange them in the order in which they **happened**.\n[ア] → [イ] → [ウ] → [エ]", pt: 3, unit: "jisei", to: 7, ans: { ア: 4, イ: 1, ウ: 0, エ: 3 },
           sets: [{ for: ["ア", "イ", "ウ", "エ"], opts: ["The storyteller told Ines the truth.", "Ines began searching for the lake.", "The storyteller mailed a reply to Ines.", "Ines showed her notebook to a farmer.", "A café was named after the lake."] }],
           traps: [["ア", 1, "Ines が越してきたのは、手紙を書く少し前の 9 月です。喫茶店の看板は、語り手が村へ行った時の 4 年前にかかれたので、もっと前です。"], ["イ", 4, "喫茶店の話は、語り手が村に着いてから出てきます。けれども、Four years ago とあるので、Ines が越してくるより前の出来事です。"], ["ウ", 4, "喫茶店の話は、語り手が村に着いてから出てきます。けれども、Four years ago とあるので、Ines が越してくるより前の出来事です。"], ["ア", 2, "返事は 3 つ書きかけて、全部捨てました（I threw them all away）。送っていないので、この文は余ります。"], ["イ", 2, "返事は 3 つ書きかけて、全部捨てました（I threw them all away）。送っていないので、この文は余ります。"], ["ウ", 2, "返事は 3 つ書きかけて、全部捨てました（I threw them all away）。送っていないので、この文は余ります。"], ["エ", 2, "返事は 3 つ書きかけて、全部捨てました（I threw them all away）。送っていないので、この文は余ります。"], ["ウ", 3, "農場の人が見たノートは、語り手が本当のことを言った日に、Ines が湖の様子を書きとめたものです。打ち明けたのが先です。"], ["イ", 0, "語り手が村へ行ったのは、Ines が 9 月から毎週さがして、手紙を書いた後です。"]],
@@ -237,9 +237,9 @@ MOSHI.add({
           { t: "the storyteller could decide what the lake was like", ok: true, why: "作った人なら、どんな湖かを決められる、という考えです。語り手は、深さや島を思いうかべて答え、終わりには自分にも湖が見えるようになりました。" } ] },
         { type: "choice", q: "Choose the best option for **(D)**.", pt: 3, unit: "yomi2", to: 3, opts: [
           { t: "the lake now existed, and the map could describe it correctly", ok: true, why: "It used to be（前はうそだった）と言った後に、島をかき足しています。写真のとおりの池と島ができたので、うそのしるしが、本当の場所の記録に変わりました。" },
-          { t: "Ines had requested a correction to the name on the map", why: "Ines が写真に書いたのは Please don't change your map です。直してほしいとは頼んでいません。" },
-          { t: "the company needed a new lie that was harder to discover", why: "新しい社員が湖を言い当てましたが、語り手は、もううそではないと答えています。新しいうそを作ったのではありません。" },
-          { t: "the island had been accidentally left out of the first edition", why: "初めの地図の湖は、頭の中で作ったもので、島の話が出るのは Ines に会ってからです。かき忘れたのではありません。" } ] } ] },
+          { t: "Ines had requested a correction to the name on the map", soto: 1, why: "Ines が写真に書いたのは Please don't change your map です。直してほしいとは頼んでいません。" },
+          { t: "the company needed a new lie that was harder to discover", soto: 1, why: "新しい社員が湖を言い当てましたが、語り手は、もううそではないと答えています。新しいうそを作ったのではありません。" },
+          { t: "the island had been accidentally left out of the first edition", soto: 1, why: "初めの地図の湖は、頭の中で作ったもので、島の話が出るのは Ines に会ってからです。かき忘れたのではありません。" } ] } ] },
 
     { id: "g", no: "第 7 問", title: "音で音を消すヘッドホン", pt: 16, min: 13,
       lead: [
@@ -260,9 +260,9 @@ MOSHI.add({
         "**5. The limits of the technology**　・It cannot make a street silent because ＿**(D)**＿." ],
       qs: [
         { type: "choice", q: "Choose the best option for **(A)**.", pt: 3, unit: "yomi2", to: 5, opts: [
-          { t: "hide the noise behind louder music", why: "音楽を大きくするのは、うるさい所で人がしがちなことです。このヘッドホンなら、音を小さくしても楽しめます。" },
+          { t: "hide the noise behind louder music", soto: 1, why: "音楽を大きくするのは、うるさい所で人がしがちなことです。このヘッドホンなら、音を小さくしても楽しめます。" },
           { t: "reduce the noise by producing another sound", ok: true, why: "In fact の後ろに、They have added more sound とあります。音を足して音を減らすという、意外な事実です。" },
-          { t: "prevent the engines from vibrating the air", why: "エンジンは、空気をゆらし続けています。変わるのは、耳の所の空気の動きです。" },
+          { t: "prevent the engines from vibrating the air", soto: 1, why: "エンジンは、空気をゆらし続けています。変わるのは、耳の所の空気の動きです。" },
           { t: "eliminate every sound around the passenger", why: "Many passengers assume の後ろにある思いこみに近い内容です。泣き声などは残るので、every も言いすぎです。" } ] },
         { type: "choice", q: "You are going to draw two waves for **(B)**. The graph below represents the noise. Which graph represents the most effective anti-noise? (In each graph, the line goes up when the air is pushed and goes down when it is pulled.)", fig: { draw: nami(zatsu), t: "雑音の波。はじめに高く上がり、いったん平らに近くなってから深く沈み、また上がる形を 2 回くり返す", cap: "The noise" }, pt: 3, unit: "yomi2", to: 7, opts: [
           { ...oto("雑音の波と同じ形、同じ大きさで、上がる所も下がる所も同じ波", zatsu), why: "雑音と同じ波です。押すときにいっしょに押すので、音は大きくなります。" },
@@ -274,16 +274,16 @@ MOSHI.add({
           { t: "Steady sounds are easier to cancel because they are predictable.", ok: true, why: "repeat the same pattern なので、回路が次に来る波を予想できます（can easily predict what will come next）。" },
           { t: "The cushions around the ears work mainly against high sounds.", ok: true, why: "Against high sounds の文に、耳をおおう厚いクッションに頼るとあります。高い音は、さえぎる方法で減らします。" },
           { t: "The electronic circuit responds most effectively to sudden sounds.", why: "急な音は、回路が応じる前に終わってしまうことが多く、苦手な音です。" },
-          { t: "Voices become louder when the headphones are switched on.", why: "声が目立つのは、声を隠していた低い音が消えたからです。声そのものが大きくなるとは書かれていません。" } ] },
+          { t: "Voices become louder when the headphones are switched on.", soto: 1, why: "声が目立つのは、声を隠していた低い音が消えたからです。声そのものが大きくなるとは書かれていません。" } ] },
         { type: "choice", q: "Choose the best option for **(D)**.", pt: 3, unit: "setsuzoku", to: 2, opts: [
-          { t: "the noise of traffic is too low for anti-noise to be effective", why: "低い音は、むしろ消しやすい音です。車の中では、道路の低い音を減らすのに使われています。" },
-          { t: "headphones cannot get enough electricity outdoors", why: "電気が要るのは本当ですが、通りで使えないわけとしては書かれていません。" },
-          { t: "pedestrians need to be able to hear approaching vehicles", why: "車の音が聞こえないと危ない、という話は、終わりの段落の、使う人への注意です。技術としてできない理由ではありません。" },
+          { t: "the noise of traffic is too low for anti-noise to be effective", soto: 1, why: "低い音は、むしろ消しやすい音です。車の中では、道路の低い音を減らすのに使われています。" },
+          { t: "headphones cannot get enough electricity outdoors", soto: 1, why: "電気が要るのは本当ですが、通りで使えないわけとしては書かれていません。" },
+          { t: "pedestrians need to be able to hear approaching vehicles", soto: 1, why: "車の音が聞こえないと危ない、という話は、終わりの段落の、使う人への注意です。技術としてできない理由ではありません。" },
           { t: "the two waves must meet within a limited space", ok: true, why: "2 つの波がちょうどよく重なるのは、only within a limited space です。数メートル離れた人には、ずれて届き、かえって大きくなることもあります。" } ] },
         { type: "choice", q: "After your presentation, four classmates tell you why they want noise-canceling headphones. Who is most likely to be **disappointed**?", pt: 3, unit: "yomi2", to: 6, opts: [
-          { t: "**Aki**: The air conditioner in my bedroom hums all night.", why: "エアコンの低く続く音は、本文に出てくる、よく消せる音です。" },
-          { t: "**Ben**: I travel for two hours on a train every weekend.", why: "列車の低く続く音も、よく消せる音の例に入っています。" },
-          { t: "**Cara**: I spend my lunch break beside a noisy engine.", why: "エンジンの低く続く音は、初めの利用者のパイロットが悩んでいた音で、よく消せます。" },
+          { t: "**Aki**: The air conditioner in my bedroom hums all night.", soto: 1, why: "エアコンの低く続く音は、本文に出てくる、よく消せる音です。" },
+          { t: "**Ben**: I travel for two hours on a train every weekend.", soto: 1, why: "列車の低く続く音も、よく消せる音の例に入っています。" },
+          { t: "**Cara**: I spend my lunch break beside a noisy engine.", soto: 1, why: "エンジンの低く続く音は、初めの利用者のパイロットが悩んでいた音で、よく消せます。" },
           { t: "**Dan**: My brother often shouts while he is playing computer games.", ok: true, why: "ときどき急に上がる叫び声は、波の形を予想できず、回路が応じる前に終わることもあります。声は完全には消えない（voices are not completely removed）ともあります。" } ] } ] },
 
     { id: "h", no: "第 8 問", title: "島に橋をかけるか", pt: 17, min: 14,
@@ -314,7 +314,7 @@ MOSHI.add({
           { t: "The bridge should be constructed immediately because operating a ferry in bad weather is exhausting.", why: "天気の心配をする夜が多すぎたとは言っていますが、賛成するとは決めていません。" },
           { t: "The needs of residents who cannot drive should be considered before a decision is made about the bridge.", ok: true, why: "乗客のおよそ 3 分の 1 は、年を取りすぎているか若すぎて、運転できません。その人たちがどう移動するかの説明を聞いてから、賛成か反対かを決めると言っています。" },
           { t: "The bridge should be designed so that both residents and visitors can enjoy the beautiful scenery from a bus.", why: "scenery は、バスがなければ橋はながめるだけの物になる、という皮肉です。景色を楽しむ話ではありません。" } ] },
-        { type: "choice", q: "**Step 1** Both Mr. Lund and Aya suggest that ＿＿.", pt: 3, unit: "tango2", to: 7, opts: [
+        { type: "choice", q: "**Step 1** Both Mr. Lund and Aya suggest that ＿＿.", pt: 3, unit: "yomi2", to: 5, opts: [
           { t: "being difficult to reach has a positive influence on life on the island", ok: true, why: "Mr. Lund は、船で離れることが休みの始まりになり、客が泊まると言います。Aya は、買い物に行きにくいので、近所で助け合うと言います。例は違いますが、行き来の不便さがよいものを生んでいる、という点が同じです。" },
           { t: "a bridge would reduce the number of visitors to the island", why: "Mr. Lund は、訪れる人はたぶん増えると言っています。減るのは泊まる客です。Aya は、訪れる人の話をしていません。" },
           { t: "the residents of the island depend on one another in their everyday lives", why: "近所で貸し借りをする話は、Aya だけのものです。" },

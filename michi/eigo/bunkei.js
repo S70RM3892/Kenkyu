@@ -252,21 +252,21 @@ MICHI.add({
         { type: "choice", q: "What does the head teacher do?", to: 6, opts: [
           { t: "She fixes a haircut when the two sides are different.", ok: true, why: "finds one side longer than the other は、one side＝longer の関係の S V O C です。「片側がもう片側より長いとわかったら」、先生が自分で仕上げます。" },
           { t: "She looks for models with one long side and one short side.", why: "find を「さがす」と読んでいます。longer は one side の様子を表す補語なので、この find は「〜だとわかる」です。" },
-          { t: "She cuts the model's hair first, and then a student finishes it.", why: "順番が逆です。A student cuts the model's hair とあり、先生が見るのは at the end（最後）です。" },
-          { t: "She teaches the models how to cut their own hair.", why: "models は、いすに座って切ってもらう人です。習っているのは students です。" } ] },
+          { t: "She cuts the model's hair first, and then a student finishes it.", soto: 1, why: "順番が逆です。A student cuts the model's hair とあり、先生が見るのは at the end（最後）です。" },
+          { t: "She teaches the models how to cut their own hair.", soto: 1, why: "models は、いすに座って切ってもらう人です。習っているのは students です。" } ] },
         { type: "choice", q: "What should models do?", to: 7, opts: [
           { t: "Come to the school with clean hair.", ok: true, why: "There are no sinks in the classroom は「教室には流しが 1 つもない」です。髪を洗えないので、家で洗ってから来るように頼んでいます。" },
           { t: "Wash their hair in the classroom.", why: "There are no sinks の no を見落としています。主語の sinks が「1 つもない」と言っている文です。" },
-          { t: "Keep looking at the student's hands.", why: "keep your head still は、your head＝still（動かない）の関係で、「頭を動かさないで」です。どこを見るかは書かれていません。" },
-          { t: "Call the school two days before the class.", why: "by noon on that day とあります。電話をするのは、選んだ日の正午までです。two は、散髪にかかる時間の数です。" } ] },
+          { t: "Keep looking at the student's hands.", soto: 1, why: "keep your head still は、your head＝still（動かない）の関係で、「頭を動かさないで」です。どこを見るかは書かれていません。" },
+          { t: "Call the school two days before the class.", soto: 1, why: "by noon on that day とあります。電話をするのは、選んだ日の正午までです。two は、散髪にかかる時間の数です。" } ] },
         { type: "choice", q: "What does Nina say about her visit to the school?", to: 3, opts: [
           { t: "The student was not calm when he cut her hair.", ok: true, why: "The boy (with the scissors) was more nervous と区切ります。主語は The boy で、はさみを持った男の子が、Nina よりも緊張していました。" },
           { t: "The scissors made her very nervous.", why: "was のすぐ前の scissors を主語にした読みです。scissors は with のかたまりの中の名詞です。複数なので、主語なら were になります。" },
-          { t: "The teacher showed her the same step three times.", why: "showed him の him は、The boy です。S V O O の「だれに」は、Nina でなく男の子です。" },
-          { t: "Her mother liked her new hair better than she did.", why: "My mother found my new hair a little short は、my new hair＝a little short の関係です。母は「少し短い」と思い、Nina は気に入っています。" } ] },
+          { t: "The teacher showed her the same step three times.", soto: 1, why: "showed him の him は、The boy です。S V O O の「だれに」は、Nina でなく男の子です。" },
+          { t: "Her mother liked her new hair better than she did.", soto: 1, why: "My mother found my new hair a little short は、my new hair＝a little short の関係です。母は「少し短い」と思い、Nina は気に入っています。" } ] },
         { type: "choice", q: "Which is the best day for you?", to: 6, opts: [
           { t: "Monday", why: "表では、耳より上まで切る短い髪の日です。you want to keep your hair long とあり、あなたは髪を長いままにしておきたいのです。" },
-          { t: "Tuesday", why: "切り方は合いますが、バンドの練習があります。It never ends before eight なので、6 時からの授業には出られません。" },
+          { t: "Tuesday", soto: 1, why: "切り方は合いますが、バンドの練習があります。It never ends before eight なので、6 時からの授業には出られません。" },
           { t: "Wednesday", ok: true, why: "keep your hair long は your hair＝long の関係で、「髪を長いままにしておく」です。毛先だけを切る火曜日と水曜日のうち、火曜日はバンドの練習と重なるので、水曜日が残ります。" },
           { t: "Thursday", why: "金曜日の写真には間に合いますが、短く切る日です。髪を長いままにしておくことができません。" } ] }
       ] },
@@ -284,24 +284,24 @@ MICHI.add({
       qs: [
         { type: "choice", q: "How does Mr. Bell find the right part for a customer?", to: 2, opts: [
           { t: "He remembers where each part is.", ok: true, why: "The location（場所）が主語の中心で、The location (of every part) is (in Mr. Bell's head) と区切ります。「どの部品の場所も、Mr. Bell の頭の中にある」、つまり全部覚えています。" },
-          { t: "He reads the labels on the drawers.", why: "There are no labels on them とあります。them は The drawers で、札は 1 枚も付いていません。" },
-          { t: "He looks at a list from his father.", why: "he didn't leave me a list とあります。父が残したのは店で、一覧は残していません。" },
-          { t: "He asks the big store about it.", why: "大きな店は、くぎを箱で売る店として比べられているだけです。たずねる話はありません。" } ] },
+          { t: "He reads the labels on the drawers.", soto: 1, why: "There are no labels on them とあります。them は The drawers で、札は 1 枚も付いていません。" },
+          { t: "He looks at a list from his father.", soto: 1, why: "he didn't leave me a list とあります。父が残したのは店で、一覧は残していません。" },
+          { t: "He asks the big store about it.", soto: 1, why: "大きな店は、くぎを箱で売る店として比べられているだけです。たずねる話はありません。" } ] },
         { type: "choice", q: "What did Mr. Bell do for the girl with the ring?", to: 6, opts: [
           { t: "He helped her understand where the ring should go.", ok: true, why: "drew her a picture of the lamp も showed her the place for the ring も S V O O です。ランプの絵をかいて、輪の入る場所を教えました。" },
           { t: "He drew a picture of the girl with her lamp.", why: "drew her だけで切ると「彼女をかいた」になります。後ろに a picture of the lamp が続くので、「彼女に、ランプの絵をかいてあげた」です。" },
-          { t: "He fixed the lamp for her grandmother.", why: "fixed the lamp の主語は She、つまり女の子です。herself は「自分で」です。" },
-          { t: "He sold her a new part for the lamp.", why: "輪は、女の子が手に持ってきた物です。The store made no money とあるので、何も売っていません。" } ] },
+          { t: "He fixed the lamp for her grandmother.", soto: 1, why: "fixed the lamp の主語は She、つまり女の子です。herself は「自分で」です。" },
+          { t: "He sold her a new part for the lamp.", soto: 1, why: "輪は、女の子が手に持ってきた物です。The store made no money とあるので、何も売っていません。" } ] },
         { type: "choice", q: "Which is the writer's opinion, not a fact?", to: 5, opts: [
           { t: "Good advice is the best thing in Mr. Bell's store.", ok: true, why: "the best は、よいか悪いかの判断を表す語です。Good advice＝the best thing だというのは、書き手の考えです。" },
-          { t: "Mr. Bell sells his nails for two cents each.", why: "いくらで売っているかは、店に行けば確かめられる事実です。" },
-          { t: "The big store sells nails in boxes of one hundred.", why: "売り方を述べた事実です。よいか悪いかは言っていません。" },
-          { t: "More than half of the sixty customers come for advice.", why: "表では 60 人のうち 33 人です。数えた結果なので、事実です。" } ] },
+          { t: "Mr. Bell sells his nails for two cents each.", soto: 1, why: "いくらで売っているかは、店に行けば確かめられる事実です。" },
+          { t: "The big store sells nails in boxes of one hundred.", soto: 1, why: "売り方を述べた事実です。よいか悪いかは言っていません。" },
+          { t: "More than half of the sixty customers come for advice.", soto: 1, why: "表では 60 人のうち 33 人です。数えた結果なので、事実です。" } ] },
         { type: "choice", q: "Your group made four notes for the presentation. Which one is wrong and should be removed?", to: 3, opts: [
           { t: "Mr. Bell worries about the big store's low prices.", ok: true, why: "The low prices (of the big store) do not worry Mr. Bell の動詞は worry で、ここでは「〜を心配させる」という他動詞です。安い値段は、Mr. Bell を心配させていません。このメモは本文と逆です。" },
-          { t: "Mr. Bell never tells customers that their questions are silly.", why: "本文と合います。He never calls a question silly は a question＝silly の関係で、「質問をばかげていると言うことは、決してない」です。" },
-          { t: "Only a few customers come mainly for low prices.", why: "本文の表と合います。The prices are low. と答えたのは、60 人のうち 3 人です。" },
-          { t: "Mr. Bell got the store from his father.", why: "本文と合います。My father left me the store は S V O O で、「父は私に店を残した」です。" } ] }
+          { t: "Mr. Bell never tells customers that their questions are silly.", soto: 1, why: "本文と合います。He never calls a question silly は a question＝silly の関係で、「質問をばかげていると言うことは、決してない」です。" },
+          { t: "Only a few customers come mainly for low prices.", soto: 1, why: "本文の表と合います。The prices are low. と答えたのは、60 人のうち 3 人です。" },
+          { t: "Mr. Bell got the store from his father.", soto: 1, why: "本文と合います。My father left me the store は S V O O で、「父は私に店を残した」です。" } ] }
       ] }
   ],
 

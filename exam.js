@@ -66,7 +66,7 @@ const EXAM = (() => {
   /* 取り消せない操作の前に、その場で確かめる */
   function askBox(opener, text, acts) {
     const shut = () => { box.hidden = true; opener.setAttribute("aria-expanded", "false"); opener.focus(); };
-    const box = h("div", { class: "ex-ask", hidden: true, role: "group", "aria-label": "確認", onkeydown: e => { if (e.key === "Escape") shut(); } }, h("p", {}, text), h("div", { class: "row" }, acts, h("button", { class: "btn small", type: "button", onclick: shut }, "続ける")));
+    const box = h("div", { class: "ex-ask", hidden: true, role: "group", "aria-label": "確認", onkeydown: e => { if (e.key === "Escape") shut(); else if (e.repeat && e.key !== "Tab") e.preventDefault(); } }, h("p", {}, text), h("div", { class: "row" }, h("button", { class: "btn small", type: "button", onclick: shut }, "続ける"), acts));
     opener.setAttribute("aria-expanded", "false"); box.open = () => { box.hidden = false; opener.setAttribute("aria-expanded", "true"); $("button", box).focus(); }; return box;
   }
 

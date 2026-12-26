@@ -315,18 +315,18 @@ MICHI.add({
       qs: [
         { type: "choice", q: "What do we learn about Aya's grandfather?", to: 6, opts: [
           { t: "Repairing umbrellas was once his job.", ok: true, why: "コンマではさまれた who used to repair umbrellas for a living が、祖父の情報を足しています。for a living は「仕事として」、used to は「以前は〜していた」です。" },
-          { t: "He repairs umbrellas at North Pier now.", why: "used to repair は昔のことです。働いていた場所も書かれていません。" },
+          { t: "He repairs umbrellas at North Pier now.", soto: 1, why: "used to repair は昔のことです。働いていた場所も書かれていません。" },
           { t: "He bought the umbrella for Aya in a shop.", why: "骨組みは My grandfather made the handle for me. です。持ち手を作ってくれた人で、買ったとは書かれていません。" },
-          { t: "He lost the umbrella that he had made.", why: "傘をなくしたのは Aya です。an umbrella that I lost とあります。" } ] },
+          { t: "He lost the umbrella that he had made.", soto: 1, why: "傘をなくしたのは Aya です。an umbrella that I lost とあります。" } ] },
         { type: "choice", q: "What did Aya find out on the ferry?", to: 5, opts: [
           { t: "The umbrella she was holding was not hers.", ok: true, why: "持ち手がプラスチックなのを見て気づきました。What I had picked up … was someone else's umbrella は「私が手に取ったのは、ほかの人の傘だった」です。" },
-          { t: "The umbrella she had left in the café was broken.", why: "I had my umbrella in the café [where we had tea] とあります。喫茶店では自分の傘を持っていて、こわれた話もありません。" },
+          { t: "The umbrella she had left in the café was broken.", soto: 1, why: "I had my umbrella in the café [where we had tea] とあります。喫茶店では自分の傘を持っていて、こわれた話もありません。" },
           { t: "The friend who was with her had taken her umbrella.", why: "傘を取りちがえたのは Aya です。What I had picked up の主語は I です。" },
-          { t: "The handle that her grandfather made had changed color.", why: "持ち手は、色が変わったのではありません。木とプラスチックなので、別の傘です。" } ] },
+          { t: "The handle that her grandfather made had changed color.", soto: 1, why: "持ち手は、色が変わったのではありません。木とプラスチックなので、別の傘です。" } ] },
         { type: "choice", q: "Which umbrella on the list is most likely Aya's?", to: 2, opts: [
           { t: "Umbrella 2", ok: true, why: "whose handle is made of wood から、持ち手は木です。What I had picked up in the waiting room から、待合室で取りちがえ、自分の傘をそこに置いてきたとわかります。両方に合うのは 2 番です。" },
-          { t: "Umbrella 1", why: "喫茶店を出た後、待合室で座ったときにも、自分の傘を持っていました。喫茶店に忘れたのではありません。" },
-          { t: "Umbrella 3", why: "色と持ち手は合いますが、Aya が乗ったのは 4:30 の船です。" },
+          { t: "Umbrella 1", soto: 1, why: "喫茶店を出た後、待合室で座ったときにも、自分の傘を持っていました。喫茶店に忘れたのではありません。" },
+          { t: "Umbrella 3", soto: 1, why: "色と持ち手は合いますが、Aya が乗ったのは 4:30 の船です。" },
           { t: "Umbrella 4", why: "乗った船は合いますが、持ち手がプラスチックです。" } ] },
         { type: "choice", q: "Which information in the email will help you most to make sure that the umbrella is Aya's?", to: 0, opts: [
           { t: "the star that is cut into its handle", ok: true, why: "規則 (1) は something about it [that is not on the list] で、「一覧にのっていないこと」です。表にないのは、星の印だけです。" },
@@ -354,29 +354,29 @@ MICHI.add({
       qs: [
         { type: "choice", q: "Why can you read words from two ads on some walls?", to: 8, opts: [
           { t: "The older ad can be seen through the newer one that was painted over it.", ok: true, why: "a new ad was often painted over the old one と、The two layers of paint are now disappearing at different speeds を合わせます。上の新しい広告が薄くなると、下の古い字が見えてきます。" },
-          { t: "Two shops that shared a wall painted their ads next to each other.", why: "over the old one は「古い広告の上に重ねて」です。横に並べたとは書かれていません。" },
-          { t: "Painters wrote the same words twice so that they would last longer.", why: "重ねて書かれたのは、別の新しい広告です。同じ言葉を 2 度書いたとは書かれていません。" },
-          { t: "A building that hid one of the ads was pulled down.", why: "建物に隠れていたのは Other signs、つまり別の看板の話です。2 つの広告が重なって見える理由ではありません。" } ] },
+          { t: "Two shops that shared a wall painted their ads next to each other.", soto: 1, why: "over the old one は「古い広告の上に重ねて」です。横に並べたとは書かれていません。" },
+          { t: "Painters wrote the same words twice so that they would last longer.", soto: 1, why: "重ねて書かれたのは、別の新しい広告です。同じ言葉を 2 度書いたとは書かれていません。" },
+          { t: "A building that hid one of the ads was pulled down.", soto: 1, why: "建物に隠れていたのは Other signs、つまり別の看板の話です。2 つの広告が重なって見える理由ではありません。" } ] },
         { type: "choice", q: "According to the article, which sign may be clear even today?", to: 0, opts: [
           { t: "one that another building hid for many years", ok: true, why: "the sign [that it was hiding] can be surprisingly clear とあります。it は取り壊された建物で、hiding の「何を」が空いています。日光が当たらなかったので、文字がよく残ります。" },
-          { t: "one that has always been in the sun", why: "向きが逆です。the building kept the sunlight away from it が、よく残った理由です。" },
-          { t: "one that had a new ad painted over it", why: "重ねて書かれた看板は、2 つの広告の字がいっしょに見えると書かれています。はっきり残るという話ではありません。" },
-          { t: "one that was made for a shop that no longer exists", why: "Many are for shops and products that no longer exist は、多くの看板に当てはまることです。はっきり残る理由になりません。" } ] },
+          { t: "one that has always been in the sun", soto: 1, why: "向きが逆です。the building kept the sunlight away from it が、よく残った理由です。" },
+          { t: "one that had a new ad painted over it", soto: 1, why: "重ねて書かれた看板は、2 つの広告の字がいっしょに見えると書かれています。はっきり残るという話ではありません。" },
+          { t: "one that was made for a shop that no longer exists", soto: 1, why: "Many are for shops and products that no longer exist は、多くの看板に当てはまることです。はっきり残る理由になりません。" } ] },
         { type: "choice", q: "One opinion in Kumi's comment is that the wall ＿＿.", to: 1, opts: [
           { t: "is the most beautiful one in the town", ok: true, why: "beautiful は、見る人によって変わる評価です。ほかの人は、別の壁を選ぶかもしれません。opinion（意見）に当たります。" },
-          { t: "is in the town where her grandmother lives", why: "本文と合っていますが、確かめられる事実です。聞かれているのは、意見のほうです。" },
-          { t: "has a soap ad that was painted again last year", why: "本文と合っていますが、いつ何をしたかという事実です。意見ではありません。" },
+          { t: "is in the town where her grandmother lives", soto: 1, why: "本文と合っていますが、確かめられる事実です。聞かれているのは、意見のほうです。" },
+          { t: "has a soap ad that was painted again last year", soto: 1, why: "本文と合っていますが、いつ何をしたかという事実です。意見ではありません。" },
           { t: "is one that children used to stop and look at", why: "向きが逆です。Children [who used to walk past it] now stop なので、以前は通り過ぎていました。事実としても合いません。" } ] },
         { type: "choice", q: "Both Olga and Ben think that ＿＿.", to: 5, opts: [
           { t: "photographs of old signs should be taken", ok: true, why: "Olga は Every town should take photographs of its signs now、Ben は First, take a photograph と言っています。塗り直すかどうかでは反対ですが、写真を残すことは同じです。" },
-          { t: "a sign that nobody can read is not doing its job", why: "Ben だけの考えです。Olga は、文字が消えることも that is part of their story と受け入れています。" },
+          { t: "a sign that nobody can read is not doing its job", soto: 1, why: "Ben だけの考えです。Olga は、文字が消えることも that is part of their story と受け入れています。" },
           { t: "what makes a sign good is the marks left by sun and rain", why: "What I love is the marks … と言うのは Olga だけです。Ben は、新しかったときの色に塗り直そうと言っています。" },
-          { t: "a sign that has been painted again is just a new sign", why: "Olga だけの考えです。Ben は、塗り直すことをすすめています。" } ] },
+          { t: "a sign that has been painted again is just a new sign", soto: 1, why: "Olga だけの考えです。Ben は、塗り直すことをすすめています。" } ] },
         { type: "choice", q: "Which is the best reason why Olga might like the designer's way?", to: 5, opts: [
           { t: "It does not change what is on the wall.", ok: true, why: "Olga が大切にするのは、日光と雨が残した跡です。the wall is just as it was before とあり、光なら跡が残ります。what is on the wall は「壁にあるもの」です。" },
-          { t: "It gives the wall new paint that looks old.", why: "デザイナーが使うのは光で、ペンキは塗りません。新しいペンキは、Olga がいやがるものです。" },
-          { t: "It keeps the words from disappearing.", why: "光が消えれば、壁は元のままです。文字が消えていくのは止まりません。Olga は、消えることも話の一部だと言っています。" },
-          { t: "It lets people see signs that photographs cannot show.", why: "He studies old photographs とあり、もとになるのは写真です。写真に写らないものを見せるのではありません。" } ] }
+          { t: "It gives the wall new paint that looks old.", soto: 1, why: "デザイナーが使うのは光で、ペンキは塗りません。新しいペンキは、Olga がいやがるものです。" },
+          { t: "It keeps the words from disappearing.", soto: 1, why: "光が消えれば、壁は元のままです。文字が消えていくのは止まりません。Olga は、消えることも話の一部だと言っています。" },
+          { t: "It lets people see signs that photographs cannot show.", soto: 1, why: "He studies old photographs とあり、もとになるのは写真です。写真に写らないものを見せるのではありません。" } ] }
       ] }
   ],
 

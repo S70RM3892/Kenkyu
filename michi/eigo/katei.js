@@ -324,19 +324,19 @@ MICHI.add({
           { t: "Sota's and Emi's", why: "Sota は合っています。Emi は、Sota に水をあげた側です。Emi の記録は、バスに間に合ったという話です。" } ] },
         { type: "choice", q: "One opinion written in the notes is that ＿＿.", to: 2, opts: [
           { t: "the sign at the first fork should be moved", ok: true, why: "I think the sign should be in a better place とあります。Riku の考えなので、意見です。" },
-          { t: "the sign at the first fork was behind some branches", why: "本文にありますが、見たとおりの事実です。考えを述べた文ではありません。" },
+          { t: "the sign at the first fork was behind some branches", soto: 1, why: "本文にありますが、見たとおりの事実です。考えを述べた文ではありません。" },
           { t: "the club did not take a break at the lake", why: "これは事実です。If we had taken our break at the lake の逆が本当のことで、表にも no break とあります。" },
-          { t: "the club should stop climbing this mountain", why: "Should we climb this mountain again は「もしまた登るなら」です。登るのをやめようという意見は、だれも書いていません。" } ] },
+          { t: "the club should stop climbing this mountain", soto: 1, why: "Should we climb this mountain again は「もしまた登るなら」です。登るのをやめようという意見は、だれも書いていません。" } ] },
         { type: "choice", q: "Look at Emi's note and the table. What would have happened if they had taken the full break at the lake, as they had planned?", to: 2, opts: [
           { t: "They would have reached the bus stop five minutes after the last bus.", ok: true, why: "表から、休憩の予定は 20 分です。2:50 に 20 分を足すと 3:10 です。最後のバスは 2:50 の 15 分後の 3:05 なので、5 分遅れます。" },
-          { t: "They would have reached the bus stop twenty minutes after the last bus.", why: "20 分は休憩の長さです。実際には 15 分の余裕があったので、遅れは 20 − 15 = 5 分です。" },
+          { t: "They would have reached the bus stop twenty minutes after the last bus.", soto: 1, why: "20 分は休憩の長さです。実際には 15 分の余裕があったので、遅れは 20 − 15 = 5 分です。" },
           { t: "They would have reached the bus stop fifteen minutes before the last bus.", why: "これは、休まずに歩いて実際に着いた時刻です。仮定のほうではありません。" },
-          { t: "They would have reached the bus stop at 2:30, as they had planned.", why: "2:30 は、8:30 に出発したときの計画です。湖に着いたのは 2:00 で、もう計画より 40 分遅れていました。" } ] },
+          { t: "They would have reached the bus stop at 2:30, as they had planned.", soto: 1, why: "2:30 は、8:30 に出発したときの計画です。湖に着いたのは 2:00 で、もう計画より 40 分遅れていました。" } ] },
         { type: "choice", q: "You want to put a new note on your poster as a good example. Which one has all three things that Mr. Ellis asks for?", to: 1, opts: [
           { t: "My phone slipped out of my hand on the bridge. The strap saved it. If I crossed that bridge again, I would keep the phone in my bag.", ok: true, why: "起きたこと、それ以上ひどくならなかった理由、またそこへ行ったらどうするか、の 3 つがそろっています。最後の文は、仮に考えた話です。" },
-          { t: "My phone slipped out of my hand on the bridge. I was careless, and I felt very bad about it. I will be more careful with everything next time.", why: "起きたことは書いてあります。何が防いだのかがなく、次にどうするかも具体的ではありません。I was careless とだけ書かないように頼まれています。" },
+          { t: "My phone slipped out of my hand on the bridge. I was careless, and I felt very bad about it. I will be more careful with everything next time.", soto: 1, why: "起きたことは書いてあります。何が防いだのかがなく、次にどうするかも具体的ではありません。I was careless とだけ書かないように頼まれています。" },
           { t: "I fell on the bridge because it was wet. If I had not been wearing thick gloves, I would have hurt my hands badly.", why: "起きたことと、それ以上ひどくならなかった理由（手袋）はあります。またそこへ行ったらどうするかがありません。" },
-          { t: "I saw a rare bird from the bridge. If I had had my camera, I could have taken a good picture. Next time, I will bring it.", why: "仮定の文も、次にすることも書いてありますが、起きそうだった事故の話ではありません。" } ] }
+          { t: "I saw a rare bird from the bridge. If I had had my camera, I could have taken a good picture. Next time, I will bring it.", soto: 1, why: "仮定の文も、次にすることも書いてありますが、起きそうだった事故の話ではありません。" } ] }
       ] },
 
     { id: "eki", title: "駅ができなかった町", min: 10,
@@ -354,24 +354,24 @@ MICHI.add({
         { type: "choice", q: "Choose the best words for [1].", to: 6, opts: [
           { t: "nobody made a plan to save the street", ok: true, why: "We didn't save it と We were just unlucky が祖母の答えです。第 4 段落でも、賢い町なら計画を立てただろうが、Minoki にはお金がなかっただけだと言っています。" },
           { t: "the street was saved by a wise plan", why: "A wiser town would have made a plan は「もっと賢い町なら、計画を立てていただろう」という仮定です。Minoki は計画を立てていません。" },
-          { t: "the street was built by the railway company", why: "鉄道の会社が作ろうとしたのは線路と駅です。通りを作った話はありません。" },
-          { t: "the street was closed after the hotels were built", why: "閉まったのは、新しいホテルです。古い店の通りは残りました。" } ] },
+          { t: "the street was built by the railway company", soto: 1, why: "鉄道の会社が作ろうとしたのは線路と駅です。通りを作った話はありません。" },
+          { t: "the street was closed after the hotels were built", soto: 1, why: "閉まったのは、新しいホテルです。古い店の通りは残りました。" } ] },
         { type: "choice", q: "Choose four of the five events and put them in the right order for [2].\n① The railway company found that a tunnel would cost too much.\n② New hotels were built in Minoki.\n③ The station opened in Ogawa.\n④ Minoki's old shops were replaced by new ones.\n⑤ A photographer visited Minoki.", to: 2, opts: [
           { t: "② → ① → ③ → ⑤", ok: true, why: "計画を喜んでホテルを建てた後（Then）、会社がトンネルの値段を知り、1916 年に Ogawa に駅が開きました。写真家が来たのは、約 30 年前です。④ は would have built a whole new street という仮定で、起きていません。" },
-          { t: "① → ② → ③ → ⑤", why: "ホテルが建ったのは、会社がトンネルの値段を知る前です。Then the company learned … の Then が順を示しています。" },
+          { t: "① → ② → ③ → ⑤", soto: 1, why: "ホテルが建ったのは、会社がトンネルの値段を知る前です。Then the company learned … の Then が順を示しています。" },
           { t: "② → ① → ③ → ④", why: "④ は起きていません。would have built は「建てていただろう」で、お金がなかったので、古い店が残りました。" },
           { t: "② → ③ → ④ → ⑤", why: "④ は起きていません。Ogawa の古い家がなくなったことと、Minoki の話を取り違えています。" },
-          { t: "③ → ② → ① → ⑤", why: "Ogawa の駅が開いたのは、会社が計画を変えた後です。ホテルは、Minoki に駅ができると思って建てられました。" } ] },
+          { t: "③ → ② → ① → ⑤", soto: 1, why: "Ogawa の駅が開いたのは、会社が計画を変えた後です。ホテルは、Minoki に駅ができると思って建てられました。" } ] },
         { type: "choice", q: "Choose the best sentence for [3].", to: 5, opts: [
           { t: "Both wanted a street like the one in the other town.", ok: true, why: "祖母の親たちは、Ogawa のような新しい通りをほしがりました（wanted the same thing）。Ogawa の客は、Minoki のような古い通りをほしがっています（I wish our town had …）。どちらも、となりの町にあるものを望んでいます。" },
-          { t: "Both thought that old houses should be kept.", why: "そう思っているのは、Ogawa から来る客のほうだけです。祖母の親たちは、お金があれば新しい通りを作っていました。" },
-          { t: "Both had too little money to build a new street.", why: "お金がなかったのは、祖母の親たちだけです。Ogawa には、銀行や広い道ができました。" },
-          { t: "Both were glad that the station opened in Ogawa.", why: "Minoki の人は、駅が来なかったことを不運だと思っていました。Ogawa の客が駅をどう思っているかは、書かれていません。" } ] },
+          { t: "Both thought that old houses should be kept.", soto: 1, why: "そう思っているのは、Ogawa から来る客のほうだけです。祖母の親たちは、お金があれば新しい通りを作っていました。" },
+          { t: "Both had too little money to build a new street.", soto: 1, why: "お金がなかったのは、祖母の親たちだけです。Ogawa には、銀行や広い道ができました。" },
+          { t: "Both were glad that the station opened in Ogawa.", soto: 1, why: "Minoki の人は、駅が来なかったことを不運だと思っていました。Ogawa の客が駅をどう思っているかは、書かれていません。" } ] },
         { type: "choice", q: "Choose the best sentence for [4].", to: 3, opts: [
           { t: "Bad luck can sometimes turn into good luck.", ok: true, why: "駅が来なかったのは不運でしたが、そのおかげで古い通りが残りました。最後の段落で、駅ができていたら今ごろは広い道を歩いているだろうと考えて、Kuro Hill に感謝しています。" },
-          { t: "A town needs a station if it wants many visitors.", why: "話と逆です。Minoki は、駅ができなかったために残った通りを見に、客が来るようになりました。" },
-          { t: "A wise plan is the only way to keep an old street.", why: "Minoki の通りは、計画がなくても残りました。only は言いすぎです。" },
-          { t: "People should not borrow money for a new hotel.", why: "お金を借りてホテルを建てた人の話は、第 2 段落に出てくる細かい点です。話の全体をまとめていません。" } ] }
+          { t: "A town needs a station if it wants many visitors.", soto: 1, why: "話と逆です。Minoki は、駅ができなかったために残った通りを見に、客が来るようになりました。" },
+          { t: "A wise plan is the only way to keep an old street.", soto: 1, why: "Minoki の通りは、計画がなくても残りました。only は言いすぎです。" },
+          { t: "People should not borrow money for a new hotel.", soto: 1, why: "お金を借りてホテルを建てた人の話は、第 2 段落に出てくる細かい点です。話の全体をまとめていません。" } ] }
       ] }
   ],
 
