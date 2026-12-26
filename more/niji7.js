@@ -129,7 +129,7 @@
     { t: R`$0<t<1$ として、$K_1$ を平面 $z=t$ で切る。切り口は、$t\le x\le1,\ t\le y\le1,\ xy\le t$ をみたす部分である。`, why: R`上の行の条件に $z=t$ を入れています。` },
     { t: R`曲線 $xy=t$ は、点 $(t,\ 1)$ と点 $(1,\ t)$ を通る。$t\le x\le1$ のとき、$t\le\dfrac tx\le1$ である。`, why: R`$x=t$ のとき $y=1$、$x=1$ のとき $y=t$ です。` },
     { t: R`切り口は、$t\le x\le1$ の範囲で、曲線 $y=\dfrac tx$ の下側にある部分だから、その面積は $\displaystyle\int_t^1\dfrac tx\,dx=-t\log t$ である。`, bad: 1 },
-    { t: R`$\varepsilon\to+0$ のとき $\varepsilon^2\log\varepsilon\to0$ だから、$K_1$ の体積は $\displaystyle\lim_{\varepsilon\to+0}\int_\varepsilon^1(-t\log t)\,dt=\lim_{\varepsilon\to+0}\left[-\dfrac{t^2}2\log t+\dfrac{t^2}4\right]_\varepsilon^1=\dfrac14$ である。`, why: R`部分積分の計算は合っています。$\log t$ は $t=0$ で決まらないので、下端を $\varepsilon$ にして極限をとっています。` },
+    { t: R`$\varepsilon\to+0$ のとき $\varepsilon^2\log\varepsilon\to0$ だから、$K_1$ の体積は $\displaystyle\lim_{\varepsilon\to+0}\int_\varepsilon^1(-t\log t)\,dt=\lim_{\varepsilon\to+0}\left[-\dfrac{t^2}2\log t+\dfrac{t^2}4\right]_\varepsilon^1=\dfrac14$ である。`, why: R`上の行の面積を認めれば、部分積分の計算は合っています。$\log t$ は $t=0$ で決まらないので、下端を $\varepsilon$ にして極限をとっています。` },
     { t: R`よって、求める体積は $3\cdot\dfrac14=\dfrac34$ である。`, why: "上の行までを認めれば、1 行目からこの値になります。" } ],
     c: "trans", fix: R`4 行目の条件には $y\ge t$ もあります。切り口は、曲線 $y=\dfrac tx$ の下側で、直線 $y=t$ の上側の部分です。面積は $\displaystyle\int_t^1\left(\dfrac tx-t\right)dx=-t\log t-t(1-t)$ となり、$K_1$ の体積は $\dfrac14-\dfrac16=\dfrac1{12}$、求める体積は $3\cdot\dfrac1{12}=\dfrac14$ です。` },
   model: [

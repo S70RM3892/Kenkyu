@@ -439,7 +439,7 @@ MICHI.add({
 
   niji: {
     note: "共テでは、言いかえた選択肢を選びます。二次では、自分で言いかえます。下線部の和訳では、組をひとまとまりに訳し、抽象語を「だれが、どうする」という文に開きます。下線部の説明では、this や the の付いた抽象語の中身を、前の文から探して書きます。題には、下線部の和訳と長文があります。「開店前の列」の the moment は、後ろに「主語＋動詞」が続く形で「〜したとたんに」です。後の 2 題には as close as や no more … than も出るので、難しければ、先に単元『比較』を学んでください。",
-    ids: ["retsu", "yohou", "furuhon", "narabi"],
+    ids: ["heater", "retsu", "yohou", "furuhon", "narabi"],
     bridge: [
       { type: "choice", q: "正しい訳はどれですか。 A habit that took years to form cannot be broken in a week, and those who promise to do so are often the least aware of how large a part it plays in their lives.", to: 1, opts: [
         { t: "何年もかけて身についた習慣は、1 週間ではやめられない。やめてみせると約束する人は、その習慣が自分の生活でどれほど大きな役割を果たしているかに、いちばん気づいていないことが多い。", ok: true, why: "form a habit（身につける）、break a habit（やめる）、play a part（役割を果たす）の 3 つの組を、まとまりで訳しています。do so は「1 週間でやめる」です。" },

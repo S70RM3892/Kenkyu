@@ -271,7 +271,7 @@ const kyokaPage = (() => {
           const t = tried.has(i), hit = l.bad && x.fin;
           return [h("button", { type: "button", class: "aline" + (hit ? " hit" : t ? " miss" : ""), disabled: x.fin || t, onclick: () => x.put([{ ok: l.bad ? 1 : 0, a: i, ...(l.bad ? {} : { c: g.c }) }], said(l.bad)) }, h("span", { class: "ln" }, String(i + 1)), tx("span", "", l.t)),
             hit && h("div", { class: "fb ng" }, h("div", {}, tx("p", "", l.why), h("p", { class: "ky-right" }, h("small", {}, "直した形"), " ", bits(g.right)), own(C, g.c) && h("p", { class: "tag" }, "この崩れの原因：", link(g.c)))),
-            !l.bad && t && h("div", { class: "fb" }, h("div", {}, tx("p", "", "この行は合っています。" + l.why))), !l.bad && !t && x.fin && tx("p", "okwhy", l.why)];
+            !l.bad && t && h("div", { class: "fb" }, h("div", {}, tx("p", "", (l.hiki ? "最初の誤りは、この行ではありません。" : "この行は合っています。") + l.why))), !l.bad && !t && x.fin && tx("p", "okwhy", l.why)];
         }))];
       }
     };

@@ -246,7 +246,7 @@ function pastMiss(d, x) { const V = d.vars || []; let t = null; for (const tr of
   return h("div", { class: "miss" }, h("p", { class: "ansline" }, h("s", {}, pretty(x.a)), mark(false)), feedback(false, t ? t[1] : "この値になる典型的な間違い方は見つかりませんでした。手がかりを見て、途中の式を一行ずつ確かめましょう。", t ? t[2] : "alg")); }
 
 function holeBody(box, p, s, done, after) {
-  const d = p.hole, e = evs(p.id, s), tried = new Set(e.map(x => x.a)); box.append(h("p", { class: "q" }, "次の答案には、論理の穴が 1 か所あります。その行を選んでください。"));
+  const d = p.hole, e = evs(p.id, s), tried = new Set(e.map(x => x.a)); box.append(h("p", { class: "q" }, "次の答案には、論理の穴が 1 か所あります。その穴が最初に入った行を選んでください。後の行は、それを引きついでいるだけのことがあります。"));
   const ol = h("div", { class: "answer" }); d.lines.forEach((l, i) => { const show = done || tried.has(i), hit = l.bad && done;
     ol.append(h("button", { type: "button", class: "aline" + (hit ? " hit" : tried.has(i) ? " miss" : ""), disabled: done || tried.has(i), onclick: () => { log(p, s, l.bad, l.bad ? null : d.c, i); after(s); } }, h("span", { class: "ln" }, String(i + 1)), rich("span", "", l.t)));
     if (show && !l.bad && (tried.has(i) || done)) ol.append(rich("p", "okwhy", l.why)); if (hit) ol.append(h("div", { class: "fb ng" }, h("div", {}, rich("p", "", d.fix), h("p", { class: "tag" }, "この穴の種類：", causeLink(d.c))))); });

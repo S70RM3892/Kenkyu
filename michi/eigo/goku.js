@@ -399,7 +399,7 @@ MICHI.add({
 
   niji: {
     note: "共テの形では、語順の動いた文を手がかりに、合う内容を選びます。二次の和訳では、もとの語順に戻した文の意味を、自分の訳で見せます。倒置や強調は、「〜してはじめて」「…なのは〜だ」のように、目立たせた所が伝わる訳にします。省かれた語と、同格の「〜という」は、読み手にわかるように補います。意味は合っていても、強めた所や補った語が訳に出ていないと、答案としては足りません。題はどれも、下線部の和訳です。",
-    ids: ["fuyu", "chizu", "sode", "kiro"],
+    ids: ["fuyu", "glove", "chizu", "sode", "kiro"],
     bridge: [
       { type: "choice", q: "正しい訳はどれですか。 It is not what a family album shows but what it leaves out that tells us who kept it, and for whom.（leave out：入れずにおく）", to: 1, opts: [
         { t: "家族のアルバムを、だれが、だれのために作っていたのかを教えてくれるのは、そこにある写真でなく、そこに入れられなかったもののほうだ。", ok: true, why: "It is と that を外すと、not A but B の全体が tells us の主語だとわかります。強調構文です。for whom の後ろには、he or she kept it（その人が作っていた）が省かれています。" },

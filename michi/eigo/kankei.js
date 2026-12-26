@@ -382,7 +382,7 @@ MICHI.add({
 
   niji: {
     note: "共テの形では、内容に合う選択肢を選びます。二次の和訳では、説明がどの名詞にかかるかを、自分の訳で示します。説明を付ける名詞を 1 つ間違えると、文全体の意味が変わります。まず [ ] で区切り、空いた所に先行詞を戻してから訳を書きます。題には、比べる文や、would を使った仮定の文も出てきます。難しければ、単元『比較』『仮定法』を学んでから戻ってきてもかまいません。",
-    ids: ["snow", "seed", "noon", "juunin"],
+    ids: ["pizza", "snow", "seed", "noon", "juunin"],
     bridge: [
       { type: "choice", q: "文全体の主語の中心と動詞の組はどれですか。 The path by which the villagers once carried salt over the mountains is now a road on which few drivers ever stop.", to: 3, opts: [
         { t: "path と is", ok: true, why: "The path [by which the villagers once carried salt over the mountains] is now a road [on which few drivers ever stop]. と区切ります。「かつて村人たちが塩を運んで山を越えた道は、今では、車を止める人もめったにいない道路だ」という文です。" },

@@ -388,7 +388,7 @@ MICHI.add({
 
   niji: {
     note: "共テの形では、つなぐ語や not を手がかりに、本文と合う選択肢を選びます。二次の和訳では、not が何を打ち消し、何が本当のことなのかを、自分の訳で見せます。訳を書く前に、否定の語とつなぐ語に印を付け、not がどこまで届くか、節が名詞、副詞、名詞の説明のどの仕事をするかを決めます。題には、下線部の和訳、長文、和文英訳があります。長文の「竹馬に乗ったアリ」には関係詞と仮定法も出てくるので、難しければ、単元『関係詞』と『仮定法』を見直してください。",
-    ids: ["noon", "jisho", "takeuma", "k-aikagi"],
+    ids: ["guard", "noon", "jisho", "takeuma", "k-aikagi"],
     bridge: [
       { type: "choice", q: "正しい訳はどれですか。 People remember the old ferry not because it was fast but because it was always late.（ferry：渡し船）", to: 7, opts: [
         { t: "人々がその古い渡し船を覚えているのは、速かったからでなく、いつも遅れていたからだ。", ok: true, why: "not A but B の A と B に because の節が入っています。not は 1 つ目の because の節だけを打ち消し、remember は本当のことです。" },
