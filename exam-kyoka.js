@@ -96,7 +96,7 @@ const EXAM2 = (() => {
     add(box, h("h1", {}, d.name + "の模試"), d.book.unsaved(), toshi(d.id),
       niji(h("div", { class: "ex-cards" }, h("section", { class: "sheet ex-card" }, h("p", { class: "ex-size" }, `${d.min} 分・${n} 題`), h("p", {}, d.slots.map(x => x[0]).join("、")),
         old == null ? h("p", { class: "quiet" }, "いま出せる題がありません。") : old > 0 && h("p", { class: "quiet" }, old < n ? `${old} 題は、前に解いた題から出します。` : "どの題も一度は解いています。解いてから長くたった題を先に出します。"),
-        h("button", { class: "btn primary", type: "button", disabled: old == null, onclick: go }, "模試を始める"), h("p", { class: "quiet" }, "始めると時計は止まりません。ページを閉じても、開き直せば続きから解けます。")))));
+        h("button", { class: "btn primary", type: "button", disabled: old == null, onclick: go }, "模試を始める"), h("p", { class: "quiet" }, "二次の模試は、始めると時計が止まりません。ページを閉じても、開き直せば続きから解けます。")))));
     const past = [...s.past].sort((a, b) => b.t - a.t);
     if (past.length) add(box, h("section", { class: "mi-course", "aria-labelledby": "h-past" }, h("h2", { id: "h-past" }, "二次の結果"), h("table", { class: "ex-table" }, h("caption", {}, "数字は、題ごとのできた割合（%）です。"), h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "開始"), d.slots.map((x, i) => h("th", { scope: "col" }, `${i + 1} 番`)), h("th", { scope: "col" }, "平均"))),
       h("tbody", {}, past.map(x => h("tr", {}, h("th", { scope: "row" }, h("a", { href: `${d.root}-${x.t}` }, when(x.t, DHM))), d.slots.map((_, i) => h("td", {}, x.ids[i] ? String(rate(x, x.ids[i])) : "—")), h("td", {}, h("b", {}, String(whole(x))))))))));

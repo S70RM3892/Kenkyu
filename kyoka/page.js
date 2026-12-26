@@ -281,7 +281,7 @@ const kyokaPage = (() => {
     const BUNYA = { kagaku: [["物質と状態", "kousei ketsugou mol joutai youeki"], ["反応と平衡", "sanenki sankakangen netsu heikou denri denchi"], ["無機物質", "hikinzoku kinzoku"], ["有機化合物", "yuuki1 yuuki2 kouzou"], ["高分子化合物", "tou amino gousei"]], kokugo: [["現代文", "gendai1 gendai2 gendai3 hyougen"], ["古文", "jodoushi joshi keigo kobun ronjiru waka"]] }[S.id] || [];
     const wake = () => bunya(S.id, jun(S.id, P), BUNYA);
     function home(main, box) {
-      document.title = S.name + "の診断" + SITE;
+      document.title = S.name + " 二次の問題" + SITE;
       const s = load(), w = weak(s), at = p => Math.max(0, compared(s, p, obj(s.self[p.id]).r) ? s.self[p.id].t : 0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), [lead, next] = susume(S.id, P, at, p => begun(s, p) && !finished(s, p), p => solved(s, p));
       const ax = Object.keys(S.axes).map(k => { let n = 0, ok = 0; for (const p of P) p.stages.forEach((g, i) => { if (g.ax === k) for (let r = 0; r <= run(s, p.id); r++) { const e = evs(s, p.id, "s" + i, r)[0]; if (e) { n++; if (e.ok) ok++; } } }); return [S.axes[k], ok, n]; });
       band(main, true, h("h1", { class: "band-name" }, S.name), tx("p", "band-lead", S.lead), next && h("div", { class: "row" }, h("a", { class: "btn primary", href: `${root}-${next.id}` }, lead + "：" + plain(next.title))), tabs(""));
@@ -402,15 +402,15 @@ ${Object.keys(C).map(c => c + "＝" + C[c].name).join("、")}
     function causes(main, box) {
       document.title = S.name + "の答案が崩れる原因" + SITE; const w = Object.fromEntries(weak(load())), ids = Object.keys(C);
       band(main, false, h("p", { class: "band-name" }, S.name), tabs("genin")); box.append(h("h1", {}, "答案が崩れる原因"), h("p", { class: "lead" }, `${S.name}の答案が崩れる原因を ${ids.length} に分けました。どれも短い説明と例、確認問題つきです。`),
-        h("ol", { class: "ky-causes" }, ids.map((c, i) => h("li", {}, h("span", { class: "no", "aria-hidden": "true" }, String(i + 1)), h("div", {}, h("p", {}, link(c), w[c] && h("span", { class: "now" }, `いまの弱点（${w[c]} 回）`)), tx("p", "ky-lead", C[c].lead))))));
+        h("ul", { class: "ky-causes" }, ids.map(c => h("li", {}, h("p", {}, link(c), w[c] && h("span", { class: "now" }, `いまの弱点（${w[c]} 回）`)), tx("p", "ky-lead", C[c].lead)))));
     }
     function cause(main, box, c) {
-      const d = C[c], ids = Object.keys(C), x = obj(d.ex), s = load(), uses = rokudai(S.id, P.filter(p => p.parts.some(q => q[2] === c) || p.stages.some(g => g.c === c || arr(g.opts).some(o => o.c === c) || arr(g.traps).some(t => t[2] === c))), p => `${root}-${p.id}`, p => solved(s, p) || compared(s, p)); document.title = d.name + SITE;
+      const d = C[c], x = obj(d.ex), s = load(), uses = rokudai(S.id, P.filter(p => p.parts.some(q => q[2] === c) || p.stages.some(g => g.c === c || arr(g.opts).some(o => o.c === c) || arr(g.traps).some(t => t[2] === c))), p => `${root}-${p.id}`, p => solved(s, p) || compared(s, p)); document.title = d.name + SITE;
       const line = (ok, k, t) => h("div", { class: "ky-exline" }, mark(ok), h("p", {}, h("small", {}, t), bits(x[k])));
-      band(main, false, h("p", { class: "band-name" }, S.name), tabs("genin")); box.append(crumb(...modoru(h("a", { href: root + "-genin" }, "崩れる原因")), h("span", {}, `${ids.indexOf(c) + 1} / ${ids.length}`)), h("article", { class: "lesson" }, h("h1", {}, d.name), tx("p", "lead", d.lead), arr(d.body).map(t => tx("p", "", t)),
+      band(main, false, h("p", { class: "band-name" }, S.name), tabs("genin")); box.append(crumb(...modoru(h("a", { href: root + "-genin" }, "崩れる原因"))), h("article", { class: "lesson" }, h("h1", {}, d.name), tx("p", "lead", d.lead), arr(d.body).map(t => tx("p", "", t)),
         x.ng && h("h2", {}, "例"), x.ng && h("div", { class: "ky-ex" }, line(false, "ng", "崩れた答案"), line(true, "ok", "直した形"), x.why && tx("p", "ky-why", x.why)),
         h("h2", {}, `確かめる ${d.drills.length} 題`), d.drills.map((q, i) => drill(c, q, i)),
-        uses.length > 0 && h("h2", {}, "この原因が出る題"), uses.length > 0 && h("ul", { class: "links" }, uses.map(p => h("li", {}, h("a", { href: `${root}-${p.id}` }, bits(p.title)), h("span", {}, plain(p.topic)))))));
+        uses.length > 0 && h("h2", {}, "この原因が関わる題"), uses.length > 0 && h("ul", { class: "links" }, uses.map(p => h("li", {}, h("a", { href: `${root}-${p.id}` }, bits(p.title)), h("span", {}, plain(p.topic)))))));
     }
     function drill(c, q, i) {
       const tried = new Set(), say = h("p", { class: "vh", role: "status" }), body = h("div", { class: "ky-drill" }), box = h("section", { class: "stage cur", "aria-label": `確認問題 ${i + 1}` }, say, body);

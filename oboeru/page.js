@@ -11,15 +11,15 @@
    ファイルの番号 0 は、いまのファイルにない語。記録は残し、出さない */
 const OBOERU = { cards: {}, add(id, n, list) { (this.cards[id] ||= {})[n] = list.filter(c => c && c.w && c.m && c.e).map(c => ({ ...c, f: n })); } };
 const oboeruPage = (() => {
-  /* 組。カードを足したら mai（全部の枚数）を直す。ファイルの数と、最後のファイルの枚数は、ここから決まる。units は入口を出す単元。単元の地図の 1 行は、はじめの単元のまとまりにだけ出す。tex は $数式$ を使う組だけ true */
+  /* 組。カードを足したら mai（全部の枚数）を直す。ファイルの数と、最後のファイルの枚数は、ここから決まる。tan は、はじめのほうのカードがその単元で習う語になっている単元（そこにだけ入口を出す）。tex は $数式$ を使う組だけ true */
   const KUMI = {
-    eigo: { name: "英単語", sub: "eigo", subName: "英語", mai: 1500, lang: "en", units: ["tango1", "tango2"], how: "線の語の意味を、頭の中で言ってみましょう。", k: ["京大の 20 年のうち", "年", "共通テストの 6 回のうち", "回"] },
-    jukugo: { name: "英熟語", sub: "eigo", subName: "英語", mai: 300, lang: "en", units: ["tango2"], how: "線の熟語の意味を、頭の中で言ってみましょう。", k: ["京大の 20 年のうち", "年", "共通テストの 6 回のうち", "回"], go: "熟語", r: "似た言い方" },
-    kobun: { name: "古文単語", sub: "kokugo", subName: "国語", mai: 300, units: ["kogo"], how: "線の語の意味を、頭の中で言ってみましょう。" },
-    kanbun: { name: "漢文の句と字", sub: "kokugo", subName: "国語", mai: 100, units: ["kango", "kanbun2"], how: "線の所の読みと意味を、頭の中で言ってみましょう。", go: "句や字" },
-    kagaku: { name: "化学の暗記", sub: "kagaku", subName: "化学", mai: 200, units: ["hikinzoku", "kinzoku", "yuuki1", "yuuki2"], tex: true, q: true, card: "化学の暗記カード", how: "答えを、頭の中で言ってみましょう。" },
-    sugaku: { name: "数学の式", sub: "sugaku", subName: "数学", mai: 200, units: ["suushiki", "sankaku", "vector", "bibun3", "sekibun3"], tex: true, q: true, card: "数学の式のカード", how: "答えを、頭の中で言ってみましょう。" },
-    butsuri: { name: "物理の式", sub: "butsuri", subName: "物理", mai: 170, units: ["undou", "tanshindou", "nami", "denba", "genshi"], tex: true, q: true, card: "物理の式のカード", how: "答えを、頭の中で言ってみましょう。" },
+    eigo: { name: "英単語", sub: "eigo", subName: "英語", mai: 1500, lang: "en", how: "線の語の意味を、頭の中で言ってみましょう。", k: ["京大の 20 年のうち", "年", "共通テストの 6 回のうち", "回"] },
+    jukugo: { name: "英熟語", sub: "eigo", subName: "英語", mai: 300, lang: "en", how: "線の熟語の意味を、頭の中で言ってみましょう。", k: ["京大の 20 年のうち", "年", "共通テストの 6 回のうち", "回"], go: "熟語", r: "似た言い方" },
+    kobun: { name: "古文単語", sub: "kokugo", subName: "国語", mai: 300, tan: "kogo", how: "線の語の意味を、頭の中で言ってみましょう。" },
+    kanbun: { name: "漢文の句と字", sub: "kokugo", subName: "国語", mai: 100, how: "線の所の読みと意味を、頭の中で言ってみましょう。", go: "句や字" },
+    kagaku: { name: "化学の暗記", sub: "kagaku", subName: "化学", mai: 200, tex: true, q: true, card: "化学の暗記カード", how: "答えを、頭の中で言ってみましょう。" },
+    sugaku: { name: "数学の式", sub: "sugaku", subName: "数学", mai: 200, tex: true, q: true, card: "数学の式のカード", how: "答えを、頭の中で言ってみましょう。" },
+    butsuri: { name: "物理の式", sub: "butsuri", subName: "物理", mai: 170, tex: true, q: true, card: "物理の式のカード", how: "答えを、頭の中で言ってみましょう。" },
   };
   const KEY = "kyodai-oboeru", SITE = " — 石段", HAKO = 100, MAI = 10, MA = [1, 3, 7, 16, 35, 80], HIN = { 動: "動詞", 名: "名詞", 形: "形容詞", 副: "副詞", 前: "前置詞", 接: "接続詞", 句: "句", 構: "構文" };
   const own = Object.hasOwn, obj = x => x && typeof x === "object" && !Array.isArray(x) ? x : {}, later = f => cleanup.push(f), calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -153,9 +153,9 @@ const oboeruPage = (() => {
       /* 答えが画面の下にはみ出すときだけ、押す所が見える所まで送る。例文は画面の上に残す */
       const show = (foot, panel) => { const d = foot.getBoundingClientRect().bottom - innerHeight + 16, m = panel.getBoundingClientRect().top - 8; if (d > 0 && m > 0) scrollBy({ top: Math.min(d, m), behavior: calm.matches ? "auto" : "smooth" }); };
       const end = () => {
-        const R = recs(id), d = today(), row = x => [x.c, when(rec(R, x.c.w)[0] - d)], yet = Q.filter(x => !x.ok), ok = Q.filter(x => x.ok), nx = tally(id), head = h("h2", { tabindex: "-1" }, `${Q.length} 枚終わり・言えた ${ok.length} 枚`);
+        const R = recs(id), d = today(), days = Q.map(x => rec(R, x.c.w)[0] - d), one = Q.length > 1 && days.every(n => n === days[0]), row = x => [x.c, one ? "" : when(rec(R, x.c.w)[0] - d)], /* 次の日がどれも同じなら、1 行で言う */ yet = Q.filter(x => !x.ok), ok = Q.filter(x => x.ok), nx = tally(id), head = h("h2", { tabindex: "-1" }, `${Q.length} 枚終わり・言えた ${ok.length} 枚`);
         const sec = (t, X) => X.length > 0 && h("div", {}, h("h3", {}, t), table(id, X.map(row)));
-        box.replaceChildren(...[noStore(), part("mi-end", head, h("div", { class: "row mi-foot" }, h("a", { class: "btn primary", href: "#home" }, "終わる"), nx.n > 0 && h("button", { type: "button", class: "link", onclick: start }, `${nx.call} ${nx.n} 枚`)), sec("まだ", yet), sec("言えた", ok))].filter(Boolean)); top(head);
+        box.replaceChildren(...[noStore(), part("mi-end", head, h("div", { class: "row mi-foot" }, h("a", { class: "btn primary", href: at(id) }, "終わる"), nx.n > 0 && h("button", { type: "button", class: "link", onclick: start }, `${nx.call} ${nx.n} 枚`)), one && h("p", {}, `どれも${when(days[0])}。`), sec("まだ", yet), sec("言えた", ok))].filter(Boolean)); top(head);
       };
       draw(held);
     };
@@ -169,15 +169,15 @@ const oboeruPage = (() => {
     if (arg === "kai") kai(main, box, id); else if (nums(id).includes(n)) list(main, box, id, n); else home(main, box, id);
     if (moved && (document.activeElement === document.body || !document.activeElement)) $("h1", main).focus({ preventScroll: true });
   };
-  const ofUnit = u => Object.keys(KUMI).filter(id => KUMI[id].sub === u.sub && KUMI[id].units.includes(u.id)), much = id => { const n = tally(id).due.length; return n ? `出し直すカード ${n} 枚` : ""; };
+  const much = id => tally(id).due.length ? "出し直すカードあり" : "";
   return Object.assign(page, {
     /* app.js の route() が使う。その組の教科。組がなければ undefined */
     sub: id => own(KUMI, id) ? KUMI[id].sub : undefined,
     /* 表紙の「今日のカード」。記録のある組は毎日出す。枚数は、押すと始まる回の枚数。今日の分が済んだ組と、出すカードがない組は、入口へ。どの組も記録がなければ null */
     omote() { const L = Object.keys(KUMI).map(id => [id, tally(id)]).filter(([, t]) => t.any).sort(([, a], [, b]) => (b.n > 0 && !b.fin) - (a.n > 0 && !a.fin)).slice(0, 3); return L.length ? h("p", { class: "ob-omote" }, "今日のカード", L.map(([id, t]) => { const go = t.n > 0 && !t.fin; return h("a", { href: at(id, go && "kai") }, `${KUMI[id].name} ${go ? t.n + " 枚" : t.fin ? "今日は済み" : when(t.next)}`); })) : null; },
-    /* 単元の地図の 1 行。us はそのまとまりの単元 */
-    row(us) { return Object.keys(KUMI).filter(id => us.some(u => u.sub === KUMI[id].sub && u.id === KUMI[id].units[0])).map(id => h("a", { class: "mi-unit", href: at(id) }, h("span", { class: "mi-name" }, h("b", {}, cards(id))), h("span", { class: "mi-was" }, much(id)))); },
+    /* 単元の地図の、その教科の組ごとの 1 行 */
+    row(sub) { return Object.keys(KUMI).filter(id => KUMI[id].sub === sub).map(id => h("a", { class: "mi-unit", href: at(id) }, h("span", { class: "mi-name" }, h("b", {}, cards(id))), h("span", { class: "mi-was" }, much(id)))); },
     /* 単元の入口の 1 段 */
-    unit(u) { return ofUnit(u).map(id => part("mi-toc", h("h2", {}, cards(id)), h("p", {}, "1 回 10 枚。忘れたころに、もう一度出します。"), h("div", { class: "row" }, h("a", { class: "btn", href: at(id) }, "カードを開く"), h("span", { class: "quiet" }, much(id))))); }
+    unit(u) { return Object.keys(KUMI).filter(id => KUMI[id].sub === u.sub && KUMI[id].tan === u.id).map(id => part("mi-toc", h("h2", {}, cards(id)), h("p", {}, "1 回 10 枚。忘れたころに、もう一度出します。"), h("div", { class: "row" }, h("a", { class: "btn", href: at(id) }, "カードを開く"), h("span", { class: "quiet" }, much(id))))); }
   });
 })();

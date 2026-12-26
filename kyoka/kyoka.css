@@ -53,7 +53,7 @@
 
 /* 一覧と原因 */
 .item .mita { font-size: 13px; color: var(--sub); white-space: nowrap; } @media (max-width: 640px) { .ky .axes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; } }
-.ky-causes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 48px; } .ky-causes li { display: grid; grid-template-columns: 2em minmax(0, 1fr); gap: 10px; border-top: 1px solid var(--line); padding: 14px 0 16px; } .ky-causes .cause { font-size: 18px; } .ky-causes .now { margin-left: 12px; }
+.ky-causes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 48px; } .ky-causes li { border-top: 1px solid var(--line); padding: 14px 0 16px; } .ky-causes .cause { font-size: 18px; } .ky-causes .now { margin-left: 12px; }
 .ky-ex { display: grid; gap: 16px; } .ky-exline { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; } .ky .ky-exline small { display: block; line-height: 1.5; font-family: var(--body); } .ky-exline p { font: 18px/1.9 var(--display); } .ky-drill { display: grid; gap: 14px; }
 
 /* 広い画面：本文を左に置いたまま、右で設問を解く */

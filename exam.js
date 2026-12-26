@@ -87,7 +87,7 @@ const EXAM = (() => {
     };
     add(box, h("h1", {}, "数学の模試"), unsaved(), toshi("sugaku"), niji(
       h("div", { class: "ex-cards" }, Object.keys(KINDS).map(card)),
-      h("ul", { class: "tasks" }, ["分野がなるべく重ならないように、まだ解いていない題を先に選びます。", "模試中に見えるのは問題文だけです。題名と分野は採点のときに出ます。", "始めると時計は止まりません。ページを閉じても、開き直せば続きから解けます。", "模試の記録は、このブラウザだけに残ります。"].map(t => h("li", {}, t)))));
+      h("p", { class: "quiet" }, "二次の模試は、始めると時計が止まりません。ページを閉じても、開き直せば続きから解けます。")));
     const past = [...s.past].sort((a, b) => b.t - a.t);
     if (past.length) add(box, h("section", { class: "mi-course", "aria-labelledby": "h-past" }, h("h2", { id: "h-past" }, "二次の結果"), h("table", { class: "ex-table" },
       h("caption", {}, "観点の数字は得点率（%）です。"), h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "開始"), AX.map(k => h("th", { scope: "col" }, AXES[k].name)), h("th", { scope: "col" }, "合計"))),
@@ -169,7 +169,7 @@ const EXAM = (() => {
 
     const weak = min === top ? h("p", {}, "すべての観点が満点です。") : flat ? h("p", {}, `どの観点も ${top} 点中 ${min} 点でした。点の低い題から解き直してください。`) : low.map(k => h("div", { class: "ex-weak" }, h("p", {}, "いちばん低いのは「", h("b", {}, AXES[k].name), `」で、${top} 点中 ${min} 点でした。${AXES[k].desc}です。`),
       h("h3", {}, "この観点で点を落とした題"), h("ul", { class: "links" }, x.ids.filter(id => got(x, id) && (x.m[id]?.[k] || 0) < FULL).sort((a, b) => (x.m[a]?.[k] || 0) - (x.m[b]?.[k] || 0)).slice(0, 3).map(id => h("li", {}, titleOf(id), h("span", {}, `${no(id)}・${x.m[id]?.[k] || 0} / ${FULL}`)))),
-      h("h3", {}, "戻るとよい基礎"), h("p", { class: "chips" }, Object.keys(CAUSES).filter(c => CAUSES[c].ax === k).map(causeLink))));
+      h("h3", {}, "戻るとよい原因"), h("p", { class: "chips" }, Object.keys(CAUSES).filter(c => CAUSES[c].ax === k).map(causeLink))));
 
     /* 時間配分 */
     const used = x.ids.some(st), lost = r.idle + x.ids.reduce((s, id) => s + (st(id) ? 0 : r.ms[id] || 0), 0), goal = id => has(id) ? PB[id].min * MIN : 0, says = [];

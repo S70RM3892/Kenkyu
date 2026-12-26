@@ -162,7 +162,7 @@ const art = id => { const e = h("div", { class: "art" }); e.innerHTML = ART[id] 
 const KK = typeof KEIKOU !== "undefined" && typeof keikouPage === "function" ? KEIKOU : {};
 const KT = typeof KEIKOU_KYOTE !== "undefined" ? KEIKOU_KYOTE : {}, ktOf = id => Object.keys(KT).find(k => KT[k].sub === id);
 const subNav = id => [units(id) && ["#m-" + id, "単元の道"], ...({
-  sugaku: [["#sugaku", "二次の問題"], ["#basics", "答案の基礎"], ["#exam", "模試"], ["#own", "過去問の添削"]],
+  sugaku: [["#sugaku", "二次の問題"], ["#basics", "崩れる原因"], ["#exam", "模試"], ["#own", "過去問の添削"]],
   eigo: [["#eigo", "二次の和訳"], typeof EIGO !== "undefined" && EIGO.kaku && ["#eigo-kaku", "二次の英作文"], typeof EIGO !== "undefined" && EIGO.yomu && ["#eigo-yomu", "二次の長文"], ["#eigo-genin", "崩れる原因"], mock("eigo") && ["#exam-eigo", "模試"], ["#eigo-keikou", "出題傾向"]]
 }[id] || [["#" + id, "二次の問題"], ["#" + id + "-genin", "崩れる原因"], mock(id) && ["#exam-" + id, "模試"]]), KK[id] ? ["#keikou-" + id, "出題傾向"] : id !== "eigo" && ktOf(id) && ["#keikou-kyote-" + ktOf(id), "共テの傾向"]].filter(Boolean);
 /* 数学のほかの模試（exam-kyoka.js）が、その教科で使えるか */
@@ -178,7 +178,7 @@ function band(id, kids, big) {
 function nextUp() {
   const rv = reviews(), due = rv.find(x => x.due <= Date.now()), on = p => !finished(p.id) && stagesOf(p).some(s => evs(p.id, s).length), last = {}; for (const e of Store.S.log) last[e.p] = Math.max(last[e.p] || 0, e.t);
   const [lead, p] = susume("sugaku", PROBLEMS, p => last[p.id] || 0, on, solved);
-  return due && lead !== "続きから" ? { p: due.p, rv, lead: "復習する" } : { p, rv, lead: lead.replace("の題", "の問題") };
+  return due && lead !== "続きから" ? { p: due.p, rv, lead: "復習する" } : { p, rv, lead };
 }
 const solved = p => finished(p.id) || Store.run(p.id) > 0;
 
@@ -195,23 +195,23 @@ function diagnosis(rv) {
   return h("section", { class: "diag mini", "aria-labelledby": "h-diag" }, h("h2", { id: "h-diag" }, "数学の診断"), h("p", { class: "quiet" }, "一度で正解した割合"),
     h("div", { class: "axes" }, Object.entries(AXES).map(([k, a]) => { const v = st[k].n ? Math.round(100 * st[k].ok / st[k].n) : 0; return h("div", {}, h("h3", {}, a.name), h("p", { class: "axis-v" }, st[k].n ? [h("b", {}, String(v)), "%"] : h("b", {}, "—")), h("span", { class: "bar", "aria-hidden": "true" }, h("i", { style: `width:${v}%` }))); })),
     (wk.length > 0 || late.length > 0) && h("div", { class: "diag-two" },
-      wk.length > 0 && h("div", {}, h("h3", {}, "戻るとよい基礎"), h("ul", { class: "links" }, wk.map(([c]) => h("li", {}, causeLink(c))))),
+      wk.length > 0 && h("div", {}, h("h3", {}, "戻るとよい原因"), h("ul", { class: "links" }, wk.map(([c]) => h("li", {}, causeLink(c))))),
       late.length > 0 && h("div", {}, h("h3", {}, "復習の予定" + (rv.length > 3 ? `（全部で ${rv.length} 題）` : "")), h("ul", { class: "due" }, late.map(x => { const d = Math.ceil((x.due - Date.now()) / DAY); return h("li", {}, h("a", { href: "#p-" + x.p.id }, x.p.title), h("span", { class: d <= 0 ? "now" : "" }, d <= 0 ? "今日" : `${d} 日後`)); })))));
 }
 const aboutBox = () => h("section", { class: "about" }, h("p", {}, "四つの観点は、京都大学が公表した出題意図を参考に決めました。観点と難易は学習の目安で、大学の採点基準ではありません。参考：", h("a", { href: "https://www.kyoto-u.ac.jp/sites/default/files/inline-files/admissionsundergradpast_eqR08_eqdocumentsR08_3_M04-c07252a84dded205bf1b783c16958a54.pdf" }, "令和 8 年度 出題意図 数学（理系）"), "、", h("a", { href: "https://kaisoku.kawai-juku.ac.jp/nyushi/honshi/26/k01/" }, "河合塾 2026 年度 京都大学前期 分析")));
 
 /* ── 数学の入口 ── */
 function sugaku() {
-  document.title = "数学 — 石段"; const nx = nextUp(), any = Store.S.log.length > 0, done = PROBLEMS.filter(solved).length;
+  document.title = "数学 二次の問題 — 石段"; const nx = nextUp(), any = Store.S.log.length > 0, done = PROBLEMS.filter(solved).length;
   main.append(band("sugaku", [h("h1", { class: "band-name" }, "数学"), h("p", { class: "band-lead" }, h("b", {}, PROBLEMS.length + " 題"), done > 0 && `のうち ${done} 題を解き終えました`), h("div", { class: "row" }, h("a", { class: "btn primary", href: "#p-" + nx.p.id }, nx.lead + "：" + nx.p.title))], true));
   if (any) main.append(diagnosis(nx.rv));
   const wake = () => FIELDS.map(f => [f, PROBLEMS.filter(p => p.field === f && !((filter === "both" && p.scope !== "文理共通") || (filter === "past" && !p.src)))]).filter(x => x[1].length), item = p => {
     const r = Store.run(p.id), on = stagesOf(p).some(s => evs(p.id, s, r).length), rr = !on && r > 0 ? r - 1 : r;
     return h("a", { class: "item", href: "#p-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, `${p.src ? `過去問 ${p.src.match(/令和\d+年度/)?.[0] ?? ""}・` : ""}${tangen("sugaku", p.id) || p.field}・${p.min} 分・${["", "基本", "標準", "やや難"][p.lv]}`),
       (on || r > 0) && shirushi([["plan", ["plan"]], ["form", ["key"]], ["calc", p.calc.map((_, i) => "c" + i)], ["logic", ["hole"]]].map(([a, ss]) => [AXES[a].name, ss.every(s => doneStage(p.id, s, rr)), ss.every(s => cleanStage(p.id, s, rr))]))); };
-  const sec = h("section", { class: "index", "aria-labelledby": "h-list" }), drawList = () => { sec.querySelectorAll(".jump, .hanrei, .fields").forEach(e => e.remove()); sec.append(...kirikae(wake(), item, nx.p, Object.values(AXES).map(a => a.name))); };
+  const sec = h("section", { class: "index", "aria-labelledby": "h-list" }), drawList = () => { const l = wake(); $("#h-list", sec).textContent = `問題 ${l.reduce((n, x) => n + x[1].length, 0)} 題`; sec.querySelectorAll(".jump, .hanrei, .fields").forEach(e => e.remove()); sec.append(...kirikae(l, item, nx.p, Object.values(AXES).map(a => a.name))); };
   const seg = h("div", { class: "seg", role: "group", "aria-label": "出題範囲" }, [["all", "すべて"], ["both", "文理共通だけ"], ...(PROBLEMS.some(p => p.src) ? [["past", "過去問だけ"]] : [])].map(([v, t]) => h("button", { type: "button", "aria-pressed": String(filter === v), onclick: e => { filter = v; try { localStorage.setItem("kyodai-filter", v); } catch { /* 次回は初期表示になる */ } seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === e.currentTarget)); drawList(); } }, t)));
-  sec.append(h("div", { class: "head" }, h("h2", { id: "h-list" }, "分野から選ぶ"), seg)); drawList(); main.append(sec, aboutBox());
+  sec.append(h("div", { class: "head" }, h("h2", { id: "h-list" }), seg)); drawList(); main.append(sec, aboutBox());
 }
 
 /* ── 問題 ── */
@@ -250,7 +250,7 @@ function problem(p) {
 }
 
 function log(p, s, ok, c, a) { Store.add({ p: p.id, r: Store.run(p.id), s, ok: ok ? 1 : 0, ...(c ? { c } : {}), ...(a !== undefined ? { a } : {}) }); }
-const feedback = (ok, text, c) => h("div", { class: "fb " + (ok ? "ok" : "ng") }, h("div", {}, rich("p", "", text), !ok && c && h("p", { class: "tag" }, "この間違いの基礎：", causeLink(c))));
+const feedback = (ok, text, c) => h("div", { class: "fb " + (ok ? "ok" : "ng") }, h("div", {}, rich("p", "", text), !ok && c && h("p", { class: "tag" }, "この間違いの原因：", causeLink(c))));
 /* 選択肢の並び。同じ種（題と回）なら同じ並びになる。どの選択肢も、どの位置にも同じくらい出る（test/kuse.js で数える） */
 const seeded = (n, seed) => { const a = [...Array(n).keys()]; let x = 2166136261; for (const c of String(seed)) x = Math.imul(x ^ c.charCodeAt(0), 16777619); const next = () => { x = (x + 0x6D2B79F5) | 0; let t = Math.imul(x ^ (x >>> 15), 1 | x); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return (t ^ (t >>> 14)) >>> 0; }; for (let i = n - 1; i > 0; i--) { const j = next() % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 /* 答案の行を選ぶ段の 1 行。t は選んだ行か、hit は誤りのある行とわかった後か。選択肢と同じに、選んだ行だけに ○ か × を付ける（説明を見て開いたときは付けない） */
@@ -303,11 +303,11 @@ function summary(p, seen) {
   /* 前の記録には、間違い方が見つからなかった計算にも原因が付いている。それは出さない */
   const ss = stagesOf(p), miss = ss.filter(s => !cleanStage(p.id, s)), cs = [...new Set(ss.flatMap(s => evs(p.id, s).filter(e => !e.ok && e.c && (axisOf(s) !== "calc" || trapOf(p.calc[+s.slice(1)], e.a))).map(e => e.c)))];
   return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この問題の診断"), miss.length === 0 && mark(true, true)),
-    h("p", {}, miss.length === 0 ? "すべての段階を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。" : `つまずいたのは「${[...new Set(miss.map(s => AXES[axisOf(s)].name))].join("」「")}」です。${cs.length ? "次の基礎に戻ると、同じ崩れ方を防げます。" : ""}`, !seen && "自分の答案を書いたら、その下の「模範答案と見比べる」を押してください。"),
+    h("p", {}, miss.length === 0 ? "すべての段階を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。" : `つまずいたのは「${[...new Set(miss.map(s => AXES[axisOf(s)].name))].join("」「")}」です。${cs.length ? "次の原因に戻ると、同じ崩れ方を防げます。" : ""}`, !seen && "自分の答案を書いたら、その下の「模範答案と見比べる」を押してください。"),
     cs.length > 0 && h("p", { class: "chips" }, cs.map(causeLink)));
 }
-/* ページの最後の 1 か所。ここまで来て、次の問題へ進む */
-const onward = p => { const nx = tsugi("sugaku", PROBLEMS, p, solved); return h("div", { class: "row", style: "margin-block:24px" }, h("a", { class: "btn primary", href: "#p-" + nx.id }, "次の問題：" + nx.title), h("button", { class: "btn", type: "button", onclick: () => { Store.again(p.id); [peek, hiraku].forEach(x => x.delete(p.id)); peek.delete("m-" + p.id); route(); const t = $(".stages h2"); t.tabIndex = -1; t.focus(); } }, "はじめから解き直す")); };
+/* ページの最後の 1 か所。ここまで来て、次の題へ進む */
+const onward = p => { const nx = tsugi("sugaku", PROBLEMS, p, solved); return h("div", { class: "row", style: "margin-block:24px" }, h("a", { class: "btn primary", href: "#p-" + nx.id }, "次の題：" + nx.title), h("button", { class: "btn", type: "button", onclick: () => { Store.again(p.id); [peek, hiraku].forEach(x => x.delete(p.id)); peek.delete("m-" + p.id); route(); const t = $(".stages h2"); t.tabIndex = -1; t.focus(); } }, "はじめから解き直す")); };
 const modelAnswer = p => h("section", { class: "model" }, h("h2", { tabindex: "-1" }, "模範答案"), p.model.map(l => rich("p", "", l)), h("div", { class: "note" }, h("h3", {}, "ひとこと"), rich("p", "", p.note)));
 
 let ticking = 0;
@@ -318,12 +318,12 @@ function stopwatch(p, change) {
   clearInterval(ticking); ticking = setInterval(draw, 1000); cleanup.push(() => clearInterval(ticking)); draw(); return h("div", { class: "watch" }, b, out);
 }
 
-/* ── 基礎に戻る ── */
+/* ── 崩れる原因 ── */
 function cause(c) {
   const d = CAUSES[c]; document.title = d.name + " — 石段";
   const uses = rokudai("sugaku", PROBLEMS.filter(p => p.hole.c === c || [...p.plan.opts, ...p.key.opts].some(o => o.c === c) || p.calc.some(k => k.traps.some(t => t[2] === c))), p => "#p-" + p.id, p => Store.run(p.id) > 0 || finished(p.id));
-  main.append(h("nav", { class: "crumb" }, modoru(h("a", { href: "#basics" }, "基礎の一覧")), h("span", {}, AXES[d.ax].name)), h("article", { class: "lesson" }, h("h1", {}, d.name), h("p", { class: "lead" }, d.lead), d.body.map(t => rich("p", "", t)), h("h2", {}, "確かめる 2 題"), d.drills.map((q, i) => drill(c, q, i)),
-    uses.length > 0 && [h("h2", {}, "この基礎が関わる問題"), h("ul", { class: "links" }, uses.map(p => h("li", {}, h("a", { href: "#p-" + p.id }, p.title), h("span", {}, p.field))))]));
+  main.append(h("nav", { class: "crumb" }, modoru(h("a", { href: "#basics" }, "崩れる原因")), h("span", {}, AXES[d.ax].name)), h("article", { class: "lesson" }, h("h1", {}, d.name), h("p", { class: "lead" }, d.lead), d.body.map(t => rich("p", "", t)), h("h2", {}, "確かめる 2 題"), d.drills.map((q, i) => drill(c, q, i)),
+    uses.length > 0 && [h("h2", {}, "この原因が関わる題"), h("ul", { class: "links" }, uses.map(p => h("li", {}, h("a", { href: "#p-" + p.id }, p.title), h("span", {}, p.field))))]));
 }
 function drill(c, q, i) {
   const box = h("section", { class: "stage cur" }), tried = new Set(); const draw = () => { const done = [...tried].some(j => q.opts[j].ok); box.replaceChildren(rich("p", "q", q.q));
@@ -331,9 +331,9 @@ function drill(c, q, i) {
   draw(); return box;
 }
 function basics() {
-  document.title = "基礎の一覧 — 石段"; const w = Object.fromEntries(weakness());
-  main.append(h("h1", {}, "基礎の一覧"), h("p", { class: "lead" }, "答案が崩れる原因を 14 種類に分けました。どれも短い説明と、確かめの 2 題つきです。"),
-    h("div", { class: "basics" }, Object.entries(AXES).map(([a, x]) => h("section", {}, h("h2", {}, x.name), h("p", { class: "quiet" }, x.desc), h("ul", {}, Object.entries(CAUSES).filter(([, c]) => c.ax === a).map(([k, c]) => h("li", {}, causeLink(k), w[k] && h("span", { class: "now" }, "いまの弱点"), h("p", {}, c.lead))))))));
+  document.title = "数学の答案が崩れる原因 — 石段"; const w = Object.fromEntries(weakness());
+  main.append(h("h1", {}, "答案が崩れる原因"), h("p", { class: "lead" }, `数学の答案が崩れる原因を ${Object.keys(CAUSES).length} に分けました。どれも短い説明と、確認問題つきです。`),
+    h("div", { class: "basics" }, Object.entries(AXES).map(([a, x]) => h("section", {}, h("h2", {}, x.name), h("p", { class: "quiet" }, x.desc), h("ul", {}, Object.entries(CAUSES).filter(([, c]) => c.ax === a).map(([k, c]) => h("li", {}, causeLink(k), w[k] && h("span", { class: "now" }, "いまの弱点" + (w[k].n > 0 ? `（${w[k].n} 回）` : "")), h("p", {}, c.lead))))))));
 }
 
 /* ── 添削 ── */
@@ -400,7 +400,7 @@ function gradeCard(g, old) {
   return h("div", { class: "grade" }, h("p", { class: "quiet" }, `${old ? "前回の添削 " : ""}${new Date(g.t).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" })}`), h("p", { class: "verdict" }, g.verdict),
     h("div", { class: "pts" }, Object.entries(AXES).map(([k, a]) => h("div", {}, h("span", {}, a.name), h("b", {}, g.marks[k] == null ? "—" : String(g.marks[k])), h("small", {}, "/ 5")))),
     g.good.length > 0 && h("div", {}, h("h3", {}, "よく書けている点"), h("ul", {}, g.good.map(x => h("li", {}, x)))),
-    g.issues.length > 0 && h("div", {}, h("h3", {}, "直すところ"), h("ol", { class: "issues" }, g.issues.map(i => h("li", {}, i.where && h("p", { class: "where" }, i.where), h("p", {}, i.what), h("p", { class: "fix" }, i.fix), i.cause && h("p", { class: "tag" }, "この間違いの基礎：", causeLink(i.cause)))))),
+    g.issues.length > 0 && h("div", {}, h("h3", {}, "直すところ"), h("ol", { class: "issues" }, g.issues.map(i => h("li", {}, i.where && h("p", { class: "where" }, i.where), h("p", {}, i.what), h("p", { class: "fix" }, i.fix), i.cause && h("p", { class: "tag" }, "この間違いの原因：", causeLink(i.cause)))))),
     g.next && h("p", {}, h("b", {}, "次にすること "), g.next), h("p", { class: "quiet" }, "点数は四つの観点の目安で、大学の採点ではありません。AI の添削は間違うことがあるので、解答と照らし合わせてください。"));
 }
 let history_ = () => {};

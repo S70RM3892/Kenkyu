@@ -17,9 +17,9 @@ EIGO.yomu = (() => {
 
   /* ── 題の一覧 ── */
   function home(box) {
-    document.title = "英語の長文" + SITE;
+    document.title = "英語 二次の長文" + SITE;
     const s = load(), at = p => Math.max(0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), [lead, next] = susume("eigo", P, at, p => begun(s, p) && !all(s, p), p => solved(s, p));
-    box.append(h("h1", {}, "長文を読んで説明する"), h("p", { class: "lead" }, "700 語ほどの文章に、空所補充、下線部の説明、下線部の和訳が付きます。自分の答案を書いてから、解答例と要素ごとに見比べます。"));
+    box.append(h("h1", {}, "二次の長文"), h("p", { class: "lead" }, "700 語ほどの文章に、空所補充、下線部の説明、下線部の和訳が付きます。自分の答案を書いてから、解答例と要素ごとに見比べます。"));
     if (!saved()) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と答案は消えます。"));
     box.append(h("div", { class: "row" }, h("a", { class: "btn primary", href: "#eigo-" + next.id }, lead + "：" + next.title)),
       h("section", { "aria-labelledby": "h-eg-yomu" }, h("h2", { id: "h-eg-yomu" }, `問題 ${P.length} 題`), P.some(p => begun(s, p) || run(s, p.id) > 0) && hanrei("印は、空所と、記号の付いた下線部の問いです。", "そろった"), h("div", { class: "list" }, P.map(p => {

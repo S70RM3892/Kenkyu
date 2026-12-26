@@ -227,7 +227,7 @@ MICHI.add({
         "**(2) 反対の語を打ち消す**\nHe is always on time. → He is never late.\n**rarely** めったに〜ない（rarely late → almost always on time）\n**refuse** 断る（refused to go → did not agree to go）\n**absent** 欠席の（was absent → was not there）",
         "**(3) 品詞や文の形を変える**\nBecause it did not rain → Because of a **lack** of rain\nThey no longer allow dogs. → Dogs are **banned**.\n**lack** は「足りないこと、ないこと」、**ban** は「禁止する」です。名詞が動詞に、能動が受け身に変わります。",
         "選択肢を読むときは、語が同じかどうかを見ません。「だれが、何を、どうした」が同じかどうかを見ます。",
-        "図では、広い語とせまい語を入れかえて、本文から言えるかどうかを試せます。文を打ち消しにすると、言える向きが逆になります。" ],
+        "図では、広い語とせまい語を入れかえて、本文から言えるかどうかを試せます。" ],
       fig: "kotobairekko",
       ex: { q: "2 つの文が同じ内容かどうかを確かめなさい。\n本文：Our relatives arrived late because of a lack of buses.\n選択肢：There were not enough buses, so members of our family did not come on time.",
         steps: [

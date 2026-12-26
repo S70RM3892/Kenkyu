@@ -33,10 +33,10 @@ EIGO.kaku = (() => {
 
   /* ── 題の一覧 ── */
   function home(box) {
-    document.title = "英語を書く" + SITE;
+    document.title = "英語 二次の英作文" + SITE;
     const s = load(), at = p => Math.max(0, marks(s, p, last(s, p)) ? s.self[p.id].t : 0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), [lead, next] = susume("eigo", P, at, p => begun(s, p) && !all(s, p), p => solved(s, p));
     const n = {}; P.forEach(p => Object.entries(reasons(s, p, last(s, p))).forEach(([k, x]) => { n[k] = (n[k] || 0) + x; })); const w = sorted(n);
-    box.append(h("h1", {}, "英語を書く"), h("p", { class: "lead" }, "和文英訳と自由英作文です。書く前に決めることを 1 つずつ確かめ、自分の英文を書いてから、例と見比べます。"));
+    box.append(h("h1", {}, "二次の英作文"), h("p", { class: "lead" }, "和文英訳と自由英作文です。書く前に決めることを 1 つずつ確かめ、自分の英文を書いてから、例と見比べます。"));
     if (!saved()) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と英文は消えます。"));
     box.append(h("div", { class: "row" }, h("a", { class: "btn primary", href: "#eigo-" + next.id }, lead + "：" + next.title)),
       ...Object.entries(KIND).map(([kind, K]) => h("section", { "aria-labelledby": "h-eg-" + kind }, h("h2", { id: "h-eg-" + kind }, `${K.name} ${P.filter(p => p.kind === kind).length} 題`), P.some(p => p.kind === kind && begun(s, p, last(s, p))) && hanrei(K.steps.map(x => x[1])), h("div", { class: "list" }, P.filter(p => p.kind === kind).map(p => {

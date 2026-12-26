@@ -57,15 +57,15 @@ const butsuriPage = (() => {
 
   /* ── 題の一覧 ── */
   function home(box) {
-    document.title = "物理" + SITE;
+    document.title = "物理 二次の問題" + SITE;
     const s = load(), w = weak(s), at = p => Math.max(0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), [lead, next] = susume("butsuri", P, at, p => begun(s, p) && !finished(s, p), p => solved(s, p));
     const fields = [...new Set(P.map(p => p.field))];
     const marks = p => { const r = run(s, p.id), on = begun(s, p), rr = !on && r > 0 ? r - 1 : r; return (on || r > 0) && shirushi(Object.entries(AX).map(([a, [n]]) => { const ks = stagesOf(p).filter(k => axisOf(k) === a); return [n, ks.every(k => done(s, p.id, k, rr)), ks.every(k => clean(s, p.id, k, rr))]; })); };
-    top(box, h("h1", { class: "band-name" }, "物理"), h("p", { class: "band-lead" }, "場面に分け、使える法則を選び、文字式で答える ", h("b", {}, P.length + " 題"), "。"),
+    top(box, h("h1", { class: "band-name" }, "物理"), h("p", { class: "band-lead" }, "場面に分け、使える法則を選び、文字式で答えます。"),
       h("div", { class: "row" }, h("a", { class: "btn primary", href: "#butsuri-" + next.id }, lead + "：" + next.title)), subMenu("butsuri"));
     if (!stored) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と答案は消えます。"));
     const ax = Object.entries(AX).map(([a, [n]]) => { let all = 0, ok = 0; for (const p of P) for (const k of stagesOf(p)) if (axisOf(k) === a) for (let r = 0; r <= run(s, p.id); r++) { const e = evs(s, p.id, k, r)[0]; if (e) { all++; if (e.ok) ok++; } } return [n, ok, all]; });
-    box.append(...[shindan("物理", ax, w.slice(0, 3).map(([c]) => link(c))), ichiran("問題", fields.map(f => [f, P.filter(p => p.field === f)]), p => h("a", { class: "item", href: "#butsuri-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, `${tangen("butsuri", p.id) || p.field}・${meta(p)}`), marks(p)), next, Object.values(AX).map(([n]) => n)),
+    box.append(...[shindan("物理", ax, w.slice(0, 3).map(([c]) => link(c))), ichiran(`問題 ${P.length} 題`, fields.map(f => [f, P.filter(p => p.field === f)]), p => h("a", { class: "item", href: "#butsuri-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, `${tangen("butsuri", p.id) || p.field}・${meta(p)}`), marks(p)), next, Object.values(AX).map(([n]) => n)),
       h("section", { class: "about" }, h("h2", {}, "この問題について"), h("p", {}, "問題、解説、図は AI（Claude）で作ったもので、京都大学とは関係がありません。答えは文字式で入力します。書き方が違っても、同じ式なら正解になります。目安の時間と難しさは、この問題集で決めたものです。")) ].filter(Boolean));
   }
 
@@ -294,8 +294,8 @@ ${Object.keys(C).map(c => c + "＝" + C[c].name).join("、")}`;
   /* 次元（unit）と極端な場合（ext）は、計算の答え合わせでも使う */
   const causesOf = p => new Set([...p.plan.rows.map(r => r.c), ...(p.force?.opts || []).map(o => o.c), ...(p.key?.opts || []).map(o => o.c), p.hole.c, ...p.calc.flatMap(q => ["unit", q.limits?.length && "ext", ...(q.traps || []).map(t => t[2])])]);
   function causes(box) {
-    document.title = "物理で崩れる原因" + SITE; const w = Object.fromEntries(weak(load())), ids = Object.keys(C);
-    box.append(h("h1", {}, "物理で崩れる原因"), h("p", { class: "lead" }, `答案が崩れる原因を ${ids.length} に分けました。どれも短い説明と確認問題つきです。`),
+    document.title = "物理の答案が崩れる原因" + SITE; const w = Object.fromEntries(weak(load())), ids = Object.keys(C);
+    box.append(h("h1", {}, "答案が崩れる原因"), h("p", { class: "lead" }, `物理の答案が崩れる原因を ${ids.length} に分けました。どれも短い説明と、確認問題つきです。`),
       h("div", { class: "basics" }, Object.entries(AX).map(([a, [n, t]]) => h("section", {}, h("h2", {}, n), h("p", { class: "quiet" }, t), h("ul", {}, ids.filter(c => C[c].ax === a).map(c => h("li", {}, link(c), w[c] && h("span", { class: "now bt-n" }, `いまの弱点（${w[c]} 回）`), h("p", {}, C[c].lead))))))));
   }
   function cause(box, c) {

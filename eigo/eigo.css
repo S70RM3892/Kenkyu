@@ -24,7 +24,7 @@
 .eg-sum { background: var(--wash); padding: 10px 14px; font-size: 15px; } .eg-sum .chips { margin-top: 4px; }
 
 /* 原因 */
-.eg-causes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 40px; } .eg-causes li { display: grid; grid-template-columns: 2em minmax(0, 1fr); gap: 10px; border-top: 1px solid var(--line); padding: 12px 0; } .eg-causes .now { margin-left: 12px; }
+.eg-causes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 40px; } .eg-causes li { border-top: 1px solid var(--line); padding: 12px 0; } .eg-causes .now { margin-left: 12px; }
 .eg-ex { background: var(--sheet); border: 1px solid var(--line); padding: 16px 18px; display: grid; gap: 10px; } .eg-ex p { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; } .eg-ex small { display: block; line-height: 1.5; } .eg-ex .eg-src { display: block; font-size: 17px; }
 .eg-drill { display: grid; gap: 12px; } .eg-line { font-size: 17px; background: var(--wash); padding: 8px 14px; }
 

@@ -66,11 +66,11 @@ const eigoPage = (() => {
   /* ── 題の一覧。分野の決め方は、化学や国語と同じ ── */
   const BUNYA = [["動詞と文の形", "bunkei jisei jodoushi tai juntai"], ["構文", "kankei hikaku katei setsuzoku goku"], ["語彙", "tango1 tango2"], ["読解", "yomi1 yomi2"]];
   function home(box) {
-    document.title = "英語 下線部和訳の診断" + SITE;
+    document.title = "英語 二次の和訳" + SITE;
     const s = load(), w = weak(s), at = p => Math.max(0, compared(s, p.id, s.self[p.id]?.r) ? s.self[p.id].t : 0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), [lead, next] = susume("eigo", P, at, p => begun(s, p.id) && !finished(s, p.id), p => solved(s, p));
     /* 帯は、英作文と長文の一覧と同じ細さにする（大きな帯は、教科の入口の「単元の道」だけ） */
     const b = $("#main > .band.big"); if (b) { b.classList.remove("big"); $(".art", b)?.remove(); }
-    box.append(h("h1", {}, "下線部和訳の診断"), h("p", { class: "lead" }, "京大の英語は、下線部を日本語に訳す問題が中心です。短い英文を骨組みから順に確かめ、訳がどこでずれるかを見つけます。"));
+    box.append(h("h1", {}, "二次の和訳"), h("p", { class: "lead" }, "京大の英語は、下線部を日本語に訳す問題が中心です。短い英文を骨組みから順に確かめ、訳がどこでずれるかを見つけます。"));
     if (!stored) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と訳は消えます。"));
     box.append(h("div", { class: "row" }, h("a", { class: "btn primary", href: "#eigo-" + next.id }, lead + "：" + next.title)),
       shindan("和訳", STEPS.map(([k, n]) => { let all = 0, ok = 0; for (const p of P) for (let r = 0; r <= run(s, p.id); r++) { const e = evs(s, p.id, k, r)[0]; if (e) { all++; if (e.ok) ok++; } } return [n, ok, all]; }), w.slice(0, 3).map(([c]) => link(c))) || "", ichiran(`問題 ${P.length} 題`, bunya("eigo", P, BUNYA), p => {
@@ -190,18 +190,18 @@ ${Object.keys(C).filter(c => !C[c].ex.ja).map(c => c + "＝" + C[c].name).join("
 
   /* ── 崩れる原因 ── */
   function causes(box) {
-    document.title = "訳が崩れる原因" + SITE; const w = Object.fromEntries(weak(load())), ids = Object.keys(C);
-    const list = ks => h("ol", { class: "eg-causes" }, ks.map(c => h("li", {}, h("span", { class: "no", "aria-hidden": "true" }, String(C[c].no)), h("div", {}, h("p", {}, link(c), w[c] && h("span", { class: "now" }, `いまの弱点（${w[c]} 回）`)), h("p", { class: "eg-lead" }, C[c].lead)))));
-    box.append(h("h1", {}, "訳が崩れる原因"), h("p", { class: "lead" }, `訳や英作文がずれる原因を ${ids.length} に分けました。どれも短い説明と例文、確認問題つきです。`), h("p", { class: "quiet" }, "過去問の設問の形から考えたもので、受験生の答案を集めて数えたものではありません。"),
+    document.title = "英語の答案が崩れる原因" + SITE; const w = Object.fromEntries(weak(load())), ids = Object.keys(C);
+    const list = ks => h("ul", { class: "eg-causes" }, ks.map(c => h("li", {}, h("p", {}, link(c), w[c] && h("span", { class: "now" }, `いまの弱点（${w[c]} 回）`)), h("p", { class: "eg-lead" }, C[c].lead))));
+    box.append(h("h1", {}, "答案が崩れる原因"), h("p", { class: "lead" }, `英語の答案が崩れる原因を ${ids.length} に分けました。どれも短い説明と例、確認問題つきです。`), h("p", { class: "quiet" }, "過去問の設問の形から考えたもので、受験生の答案を集めて数えたものではありません。"),
       h("section", {}, h("h2", {}, "英文を訳すとき"), list(ids.filter(c => !C[c].ex.ja))), h("section", {}, h("h2", {}, "英文を書くとき"), list(ids.filter(c => C[c].ex.ja))));
   }
   function cause(box, c) {
     const d = C[c], w = d.ex.ja, s = load(), uses = rokudai("eigo", P.filter(p => p.parts.some(x => x[2] === c)), p => "#eigo-" + p.id, p => solved(s, p) || compared(s, p.id)); document.title = d.name + SITE;
     const line = (ok, k, t) => h("p", {}, mark(ok), h("span", {}, h("small", {}, t), w ? en(d.ex[k]) : d.ex[k]));
-    const no = h("span", {}, `${d.no} / ${Object.keys(C).length}`); box.append(yori() ? h("nav", { class: "crumb", "aria-label": "いまの場所" }, modoru(), no) : back(h("a", { href: "#eigo-genin" }, "崩れる原因"), no), h("article", { class: "lesson" }, h("h1", {}, d.name), h("p", { class: "lead" }, d.lead), d.body.map(t => rich("p", "", t)),
+    const no = h("span", {}, w ? "英文を書くとき" : "英文を訳すとき"); box.append(yori() ? h("nav", { class: "crumb", "aria-label": "いまの場所" }, modoru(), no) : back(h("a", { href: "#eigo-genin" }, "崩れる原因"), no), h("article", { class: "lesson" }, h("h1", {}, d.name), h("p", { class: "lead" }, d.lead), d.body.map(t => rich("p", "", t)),
       h("h2", {}, "例"), h("div", { class: "eg-ex" }, h("p", { class: "eg-src" }, w || en(d.ex.en)), line(false, "ng", w ? "ずれた英文" : "ずれた訳"), line(true, "ok", w ? "直した英文" : "直した訳")),
       h("h2", {}, `確かめる ${d.drills.length} 題`), d.drills.map((q, i) => drill(c, q, i)),
-      uses.length > 0 && h("h2", {}, "この原因が出る題"), uses.length > 0 && h("ul", { class: "links" }, uses.map(p => h("li", {}, h("a", { href: "#eigo-" + p.id }, p.title), h("span", {}, p.topic))))));
+      uses.length > 0 && h("h2", {}, "この原因が関わる題"), uses.length > 0 && h("ul", { class: "links" }, uses.map(p => h("li", {}, h("a", { href: "#eigo-" + p.id }, p.title), h("span", {}, p.topic))))));
   }
   function drill(c, q, i) {
     const tried = new Set(), say = h("p", { class: "vh", role: "status" }), body = h("div", { class: "eg-drill" }), box = h("section", { class: "stage cur", "aria-label": `確認問題 ${i + 1}` }, say, body);
@@ -231,7 +231,7 @@ ${Object.keys(C).filter(c => !C[c].ex.ja).map(c => c + "＝" + C[c].name).join("
     const W = flat(K.wayaku), J = flat(K.waei), late = W.filter(r => r[0] >= 2015).length, old = W.length - late, ys = K.years.map(y => y[0]), lateY = ys.filter(y => y >= 2015).length, words = K.years.map(y => y[4]).sort((a, b) => a - b), n0 = v => v ? String(v) : h("span", { class: "eg-none" }, "0");
     const m = tally(K.marks.map(x => x[0]), W), ty = tally(K.types.map(x => x[0]), J), rel = W.filter(r => r[2].some(t => t.includes("関係詞"))).length, grow = x => x.late / late - x.old / old, of = (l, n) => l.find(x => x.n === n).all, jiyu = K.years.filter(y => y[3]).map(y => y[0]);
     const up = m.filter(x => x.all >= 10).sort((a, b) => grow(b) - grow(a)).slice(0, 2).map(x => `「${x.n}」（${pct(x.old, old)} から ${pct(x.late, late)}）`).join("と");
-    const nen = h("table", { class: "ex-table eg-table eg-years", hidden: true }, h("caption", {}, "「説明」は日本語で説明する問い、「空所」は語を選んで入れる空所の数です。語数は画像から機械で数えた概数で、7% ほどの誤差があります。2006〜2012 年度には、一部の学部だけの聞き取りもありました。"), h("thead", {}, h("tr", {}, ["年度", "和訳", "説明", "空所", "和英", "語数", "自分で書く英語"].map(t => h("th", { scope: "col" }, t)))),
+    const nen = h("table", { class: "ex-table eg-table eg-years", hidden: true }, h("caption", {}, "「説明」は日本語で説明する問い、「空所」は語を選んで入れる空所の数です。語数はおよその値で、7% ほどの誤差があります。2006〜2012 年度には、一部の学部だけの聞き取りもありました。"), h("thead", {}, h("tr", {}, ["年度", "和訳", "説明", "空所", "和英", "語数", "自分で書く英語"].map(t => h("th", { scope: "col" }, t)))),
       h("tbody", {}, K.years.map(([y, ex, bl, wr, wd, memo]) => h("tr", {}, h("th", { scope: "row" }, String(y)), [W.filter(r => r[0] === y).length, ex, bl, J.filter(r => r[0] === y).length].map(v => h("td", {}, n0(v))), h("td", {}, wd.toLocaleString()), h("td", { class: "eg-w" }, wr || h("span", { class: "eg-none" }, "なし"), memo && h("small", {}, memo))))));
     const facts = [
       [new Set(W.map(r => r[0])).size + " 年", ys.length + " 年", `下線部の和訳が出た年です。1 年の平均は、2014 年度までが ${(old / (ys.length - lateY)).toFixed(1)} 問、2015 年度からが ${(late / lateY).toFixed(1)} 問でした。`],
