@@ -48,8 +48,8 @@
         const T0 = YB + 42, B = [X0, T0, XM * S, h - T0 - 48], R = plot(B, [0, XM], [0, 40]); txt(x, "着く時刻 [µs]", [8, T0 - 15], c.ink, { b: 1, s: 12 }); x.strokeStyle = c.line; x.lineWidth = 1; x.strokeRect(...B); for (const v of [0, 20, 40]) { seg(x, R(0, v), R(XM, v), c.line, .8); txt(x, String(v), [X0 - 5, R(0, v)[1]], c.sub, { s: 11, a: "right" }); } for (const v of [0, 20, 40, 60]) { seg(x, R(v, 0), R(v, 40), c.line, .8); txt(x, String(v), [R(v, 0)[0], B[1] + B[3] + 12], c.sub, { s: 11, a: "center" }); }
         seg(x, R(0, 0), R(XM, XM / V1), c.noki, 2.2); seg(x, R(z.min, z.bone(z.min)), R(XM, z.bone(XM)), c.red, 2.4); seg(x, R(0, st.t), R(XM, st.t), c.sub, 1.2, [4, 4]); for (const r of RX) dot(x, R(r, z.bone(r)), 4, c.red, c.paper);
         txt(x, "発信器からの距離 [mm]", [w - 12, h - 21], c.sub, { s: 11, a: "right" }); txt(x, "青緑：直接波　赤：骨を通る波", [8, h - 6], c.sub, { s: 11 }); },
-      read(st) { const z = geo(st), [a, b] = RX.map(z.bone); return `骨を通る波が着く時刻　受信器 1：${f(a, 2)} µs　受信器 2：${f(b, 2)} µs　差 ${f(b - a, 2)} µs　間隔 20 mm ÷ 差 = ${f(20000 / (b - a), 0)} m/s`; } });
-    FIG_TASKS.bn21 = ["傾きを 0° にして、組織の厚さを変える。2 つの受信器に着く時刻と、その差を見比べて、変わるものと変わらないものを分ける", "傾き δ（右へ行くほど深いとき正）を 2° と −2° にして、時刻の差を 1 つずつ書きとる。−2° は、右の発信器から音を出したときに当たる。2 つの差の平均から、骨での速さを計算する"]; }
+      read(st) { const z = geo(st), [a, b] = RX.map(z.bone); return `骨を通る波が着く時刻　受信器 1：${f(a, 2)} µs　受信器 2：${f(b, 2)} µs　差 ${f(b - a, 2)} µs　（受信器の間隔は 20 mm）`; } });
+    FIG_TASKS.bn21 = ["傾きを 0° にして、組織の厚さを変える。2 つの受信器に着く時刻と、その差を見比べて、変わるものと変わらないものを分ける", "傾き δ（右へ行くほど深いとき正）を 2° と −2° にして、時刻の差を 1 つずつ書きとる。−2° は、右の発信器から音を出したときに当たる。(5) を解いてから、2 つの差を自分の式に入れ、設定した V₂ に近い値になるか確かめる"]; }
 
   PPROBLEMS.push(
 /* ───────── 熱と気体 ───────── */

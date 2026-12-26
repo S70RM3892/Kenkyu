@@ -90,7 +90,7 @@ Object.assign(PCAUSES, {
         const end = at(T, st.e, st.s), M = Math.max(1, ...["bat", "pot", "kin", "heat"].map(k => Math.abs(end[k]))), bx = side ? 6 : Math.max(0, x0), L = bx + 96, R = side ? w - 46 : Math.min(w, x0 + W) - 40, neg = Math.min(end.bat, end.pot) < 0, k = (neg ? (R - L - 32) / 2 : R - L) / M, zero = neg ? L + 32 + M * k : L;
         txt(x, side ? "放してからの合計（電池が出した分は、下の 3 つの和）" : "放してからの合計", [bx + 2, bar], c.sub, { s: 12 }); [["電池が出した", q.bat, c.noki], ["位置エネルギー", q.pot, c.ink], ["運動エネルギー", q.kin, c.ink], ["熱", q.heat, c.red]].forEach(([t, v, col], i) => { const y = bar + 22 + i * 24; txt(x, t, [L - 8, y], c.ink, { a: "right", s: 12 }); x.fillStyle = col; x.fillRect(Math.min(zero, zero + v * k), y - 7, Math.max(1, Math.abs(v * k)), 14); txt(x, f(v, 1), [zero + v * k + (v < -.05 ? -5 : 5), y], c.ink, { a: v < -.05 ? "right" : "left", s: 12 }); }); seg(x, [zero, bar + 11], [zero, bar + 106], c.sub, 1.2); },
       read(st) { const q = at(st.t, st.e, st.s), v = Math.abs(q.v) < .005; return `${v ? "棒は止まっている" : (q.v > 0 ? "棒は登っている　速さ " : "棒は降りている　速さ ") + f(Math.abs(q.v), 2)}　電流の大きさ ${f(Math.abs(q.I), 2)}（E₀/(Bℓ) と E₀/R を 1 とした値）`; } });
-    FIG_TASKS.bd11 = ["つなぎ方 2 で「力」を出し、放した直後から一定の速さになるまでに、磁場の力と電池の棒グラフの向きがいつ変わるかを見る", "つなぎ方 1 のまま E を E₀ より小さくする。棒が降りているとき、電池は充電されているか"]; }
+    FIG_TASKS.bd11 = ["「はたらく力」の段を終えてから、つなぎ方 2 で「力」を出し、放した直後から一定の速さになるまでに、磁場の力と電池の棒グラフの向きがいつ変わるかを見る", "つなぎ方 1 のまま E を E₀ より小さくする。棒が降りているとき、電池は充電されているか"]; }
 
   /* 図 d12：2 つの電池の間で極板を動かして 1 周する。d = C = V = 1。t の整数部分が過程の番号 − 1 */
   { const at = (t, n, k) => { const i = Math.min(3, Math.floor(t)), s = Math.min(1, t - i), go = (a, b) => a + (b - a) * s, W1 = (k - 1) / 2, W2 = k * (n - k) / (2 * n), W3 = -k * (k - 1) / (2 * n), q = 1 - k / n;
@@ -138,7 +138,7 @@ Object.assign(PCAUSES, {
         else { if (st.t >= 1) { const r = rad(st.al, st.be) * Math.PI / st.al * z; if (r <= q) dot(x, O, Math.max(1.5, r), c.redfill, c.red); } R.forEach(r => { const p = F(pos(r, st.t, st.be)); if (Math.abs(p[0] - O[0]) < q && Math.abs(p[1] - O[1]) < q) dot(x, p, 3, c.red); }); }
         txt(x, one ? "破線は B = 0 のときの線分" : "横の向きは広げてかいてある", [O[0], O[1] + q + 13], c.sub, { a: "center", s: 12 }); },
       read(st) { if (st.md === 2) return st.t < 1 ? "進みを「蛍光面」まで動かすと、像の半径が出ます。" : `像の半径は L の ${f(rad(st.al, st.be), 5)} 倍`; const p = Math.PI * st.be * st.t, r = p < 1e-9 ? 1 : Math.abs(Math.sin(p) / p); return st.t < 1 ? "進みを「蛍光面」まで動かすと、線分の長さが出ます。" : `線分の長さは、B = 0 のときの ${f(r, 2)} 倍`; } });
-    FIG_TASKS.bd13 = ["B を 0 から B₁ まで少しずつ大きくして、線分の長さと傾きを見る","「穴から広がる」で B を B₁ に合わせ、α を 0.4 から 0.2 にすると、像の半径が何分の 1 になるかを読み取る"]; }
+    FIG_TASKS.bd13 = ["B を 0 から B₁ まで少しずつ大きくして、線分の長さと傾きを見る","(5) を解いてから、「穴から広がる」で B を B₁ に合わせ、α を 0.4 から 0.2 にすると、像の半径が何分の 1 になるかを読み取る"]; }
 
   PPROBLEMS.push(
 /* ───────── 電磁誘導 ───────── */

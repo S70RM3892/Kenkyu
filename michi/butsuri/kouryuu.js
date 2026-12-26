@@ -355,7 +355,7 @@
             { t: R`$\dfrac{V_0}{R+\dfrac1{\omega C}}$`, why: R`抵抗とリアクタンスを、そのまま足しています。2 つの電圧は、同時に最大になりません。` },
             { t: R`$\dfrac{V_0}{\sqrt{R^2+\omega^2C^2}}$`, why: R`コンデンサーのリアクタンスを $\omega C$ としています。正しくは $\dfrac1{\omega C}$ です。` },
             { t: R`$\dfrac{V_0}{\sqrt{R^2+\omega^2L^2}}$`, why: R`それは道 1 の電流です。` },
-            { t: R`$\dfrac{V_0}{\sqrt{R^2+\left(\omega L-\dfrac1{\omega C}\right)^2}}$`, why: R`4 つの部品を直列とみています。$L$ は別の道にあるので、道 2 の電流には関わりません。` },
+            { t: R`$\dfrac{V_0}{\sqrt{R^2+\left(\omega L-\dfrac1{\omega C}\right)^2}}$`, why: R`コイルも、道 2 に直列に入っているとみています。$L$ は別の道にあるので、道 2 の電流には関わりません。` },
             { t: R`$\omega CV_0$`, why: R`スピーカーの抵抗を忘れています。` } ] },
 
           { type: "choice", q: R`道 2 を流れる電流の最大値と、周波数 $f$ の関係を表すグラフとして、最も適当なものを選べ。破線の高さは $\dfrac{V_0}R$ である。`, to: 4, opts: [

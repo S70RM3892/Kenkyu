@@ -149,7 +149,7 @@ MICHI.add({
         "「〜するべきだ」と訳すと誤りになります。それは should reserve の意味で、これからのことです。have＋過去分詞があれば、終わったことなので、「べきだった」「すればよかった」と、日本語の文の終わりも過去にします。",
         "似た形があと 2 つあります。**need not have**＋過去分詞は「〜する必要はなかったのに、した」、**could have**＋過去分詞は「〜できたのに、しなかった」です。You need not have waited for me.（待っていてくれなくてもよかったのに）では、相手は待っていました。could have は、仮定法の単元でまた出てきます。",
         "前に見た推量と、この後悔は、**本当はどうだったかを、話し手が知っているか**で分かれます。I must have left my umbrella on the bus.（傘をバスに置いてきたに違いない）では、まだわかっていません。I should have brought my umbrella.（傘を持ってくればよかった）では、持ってこなかったことを知っています。",
-        "should have＋過去分詞には、「もう〜したはずだ」という見込みの意味もあります。The package should have arrived by now.（荷物は、もう着いたはずだ）です。by now（今ごろはもう）のような語や、前後の話で見分けます。could have も、「〜したかもしれない」という推量になることがあります。" ],
+        "should have＋過去分詞には、「もう〜したはずだ」という見込みの意味もあります。The meeting should have ended by now.（会議は、もう終わったはずだ）です。by now（今ごろはもう）のような語や、前後の話で見分けます。could have も、「〜したかもしれない」という推量になることがあります。" ],
       ex: { q: "日本語にしなさい。 (1) My umbrella isn't here. I must have left it on the train. (2) It's raining, and I'm getting wet. I should have brought my umbrella.",
         steps: [
           ["(1) must have left は推量", "傘がどこにあるかは、まだわかりません。「電車に忘れてきたに違いない」と推量しています。"],

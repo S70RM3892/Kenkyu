@@ -398,7 +398,7 @@ MICHI.add({
           after: R`$\cos\angle\mathrm{ABC}=\dfrac{64+36-16}{2\cdot8\cdot6}=\dfrac{84}{96}=\dfrac78$ です。$8^2>6^2+4^2$ なので、$\angle\mathrm{ACB}$ は鈍角です。` },
         { type: "digits", q: R`(2)　太郎さんの方法で調べる。$\mathrm{BD}=x\ (0<x<6)$ とすると、$\mathrm{AD}^2=x^2-[アイ]x+[ウエ]$ である。点 D が B の近くから C の近くまで動くとき、AD の長さは [オ]。`, ans: { "アイ": "14", "ウエ": "64", "オ": 1 }, to: 5,
           sets: [{ for: ["オ"], opts: ["増え続ける", "減り続ける", "増えてから減る", "減ってから増える"] }],
-          traps: [["オ", 3, R`$x$ の 2 次関数とみたときの軸の位置を調べてください。軸は $0<x<6$ の中にありません。`], ["オ", 0, R`$x$ が 0 に近いときの AD は 8 に近く、6 に近いときは 4 に近くなります。`], ["アイ", "12", R`$2\cdot\mathrm{BD}\cdot\mathrm{BC}$ を使っています。三角形 ABD で角 B をはさむのは、AB と BD です。`]],
+          traps: [["オ", 3, R`$x$ の 2 次関数とみたときの軸の位置を調べてください。軸は $0<x<6$ の中にありません。`], ["オ", 0, R`$x$ が 0 に近いときの AD は 8 に近く、6 に近いときは 4 に近くなります。`], ["アイ", "16", R`$2\cdot\mathrm{AB}\cdot\mathrm{BD}\cos\angle\mathrm{ABC}$ の $\cos\angle\mathrm{ABC}=\dfrac78$ をかけ忘れています。`]],
           after: R`三角形 ABD の余弦定理から $\mathrm{AD}^2=64+x^2-2\cdot8\cdot x\cdot\dfrac78=x^2-14x+64=(x-7)^2+15$ です。軸 $x=7$ は範囲の右の外にあるので、$0<x<6$ では減り続けます。` },
         { type: "digits", q: R`(3)　花子さんの方法を、辺の長さを決めない三角形 ABC で考える。$\mathrm{BD}=p,\ \mathrm{DC}=q,\ \mathrm{AD}=d,\ \angle\mathrm{ADB}=\theta$ とすると、$\mathrm{AB}^2=p^2+d^2+{}$[ア]、$\mathrm{AC}^2=q^2+d^2+{}$[イ] である。`, ans: { "ア": 1, "イ": 2 }, to: 5,
           sets: [{ for: ["ア", "イ"], rep: true, opts: [R`$2pd\cos\theta$`, R`$(-2pd\cos\theta)$`, R`$2qd\cos\theta$`, R`$(-2qd\cos\theta)$`, R`$(-2pq\cos\theta)$`] }],

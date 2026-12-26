@@ -130,7 +130,7 @@ const michiPage = (() => {
   /* ── 入力の読み取り ── */
   /* expr.js の書き方の式を TeX にする。計算の順番の決まりは Expr と同じ。先に Expr.parse で読めたものだけに使う */
   function texOf(src, vars = []) {
-    const s = nk(src.replace(/²/g, "^2").replace(/³/g, "^3").replace(/ⁿ/g, "^n")).replace(/[−–—ー]/g, "-").replace(/[×・]/g, "*").replace(/÷/g, "/").replace(/[{[]/g, "(").replace(/[}\]]/g, ")").replace(/π/g, "pi").replace(/√/g, "sqrt").replace(/\s+/g, "").replace(/\*\*/g, "^");
+    const s = nk(Expr.flat(src)).replace(/[−–—ー]/g, "-").replace(/[×・]/g, "*").replace(/÷/g, "/").replace(/[{[]/g, "(").replace(/[}\]]/g, ")").replace(/π/g, "pi").replace(/√/g, "sqrt").replace(/\s+/g, "").replace(/\*\*/g, "^");
     const T = s.match(/\d+(?:\.\d+)?|sqrt|pi|[a-z]|[-+*/^()]/gi) || []; let i = 0;
     const bare = n => n.in ?? n.t, starts = () => T[i] && !/^[-+*/^)]$/.test(T[i]);
     const sum = () => { let a = prod(); while (T[i] === "+" || T[i] === "-") { const o = T[i++]; a = { t: a.t + o + prod().t }; } return a; };
@@ -142,10 +142,10 @@ const michiPage = (() => {
   }
   const readable = (v, V) => { try { Expr.parse(v, V); return true; } catch { return false; } };
   const show = (v, V) => readable(String(v), V) ? math(texOf(String(v), V)) : String(v);
-  const unitKey = t => nk(t || "").replace(/[$\s\\{}^]|mathrm|text|cdot|・|·/g, "").toLowerCase();
+  const unitKey = t => nk(Expr.flat(t || "")).replace(/−/g, "-").replace(/[$\s\\{}^()]|mathrm|text|cdot|・|·/g, "").toLowerCase();
   /* 数の入力。{ v } か { err } を返す */
   function num(src, unit) {
-    let t = nk(src).replace(/[−–—‐ー]/g, "-").replace(/,(?=\d{3}(?!\d))/g, "").replace(/[×*x]\s*10\s*\^/gi, "*10^").trim(); const U = unitKey(unit);
+    let t = nk(Expr.flat(src)).replace(/[−–—‐ー]/g, "-").replace(/,(?=\d{3}(?!\d))/g, "").replace(/[×*x]\s*10\s*\^/gi, "*10^").trim(); const U = unitKey(unit);
     if (U) { const m = t.match(/^([-+\d.*^()/ ]*?\d\)?)\s*([^\d\s.*^()/+-].*)$/); if (m && unitKey(m[2]) === U) t = m[1]; else if (m && !/^(sqrt|√|pi|π|e[-+]?\d)/i.test(m[2])) return { err: "単位は右に付いています。数だけを入力してください。" }; }
     t = t.replace(/(\d)e([-+]?\d+)$/i, "$1*10^($2)"); try { const v = Expr.parse(t, [])({}); if (Number.isFinite(v)) return { v }; } catch { /* 下で書き方を案内する */ }
     return { err: "数として読めませんでした。12、-3、5/2、1.8×10^-5 のように入力してください。" };

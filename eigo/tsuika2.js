@@ -141,7 +141,7 @@ EIGO.waei.push(
       { t: "Rumors spread without anyone knowing who started them.", why: "without の後ろに、knowing の主語として anyone を置いた形です。who started them は、だれが始めたかをたずねる節で、who が主語なので、語順は変わりません。" },
       { t: "When people repeat a story without even checking whether it is true,", why: "without の後ろは checking と〜ing にします。「確かめもせずに」の「も」を even で表しています。" },
       { t: "they probably do so less out of malice than out of a wish to surprise others.", why: "do so は、前の行の「確かめずに話す」を受けています。less A than B は「A というより B」で、A と B が、どちらも out of 〜（〜の気持ちから）でそろっています。" },
-      { t: "Even the whole town has heard the story,", bad: 1, k: "bunpo", fix: "even は副詞なので、それだけでは 2 つの文をつなげません。even after、even when、even though のように、接続詞と組にします。although でもつなげます。", right: "Even after the whole town has heard the story," },
+      { t: "Even the whole town has heard the story,", bad: 1, k: "bunpo", fix: "even は副詞なので、それだけでは 2 つの文をつなげません。even after、even when、even though のように、接続詞と組にします。although でもつなげます。5 行目の初めに but を足しても文はつながりますが、Even the whole town が「町全体でさえ」となり、「知れわたっても」の意味が出ません。", right: "Even after the whole town has heard the story," },
       { t: "it never reaches the ears of the one person it is about.", why: "it は、2 つとも the story です。the one person it is about は「その話の当人ただ 1 人」で、「だけは」の気持ちも出ます。reach the ears of 〜 は「〜の耳に届く」です。" } ] },
     models: [
       ["英訳例 1", "Rumors spread without anyone knowing who started them. When people pass on a story without even checking whether it is true, they probably do so not so much out of malice as out of a wish to surprise the listener. And even when the whole town knows about it, the person being talked about is the only one who never hears it."],

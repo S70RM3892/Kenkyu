@@ -60,7 +60,7 @@
     FIG_TASKS.d19 = ["方法 1 で回数を増やし、1 回に移る電気量がどう変わるか見る", "方法 2 でも回数を増やし、A の電気量の増え方を、方法 1 と比べる"]; }
 
   /* 図 n18：レンズと受光面。f = 1 とする。しぼりの直径、2 つの穴の間隔は、どちらも D とする */
-  { const im = v => v / (v - 1), calc = st => { const b = im(st.g), q = im(st.a), k = (b - q) / q; return { b, q, k, d: Math.abs(k) * st.D }; };
+  { const im = v => v / (v - 1), calc = st => { const b = im(st.g), q = im(st.a), k = (b - q) / q; return { b, q, k, d: Math.abs(k) * st.D }; }, was = {};
     FIGS.n18 = host => make(host, { id: "n18", label: "光源からの光が凸レンズを通って受光面に届くまでの図。下は、受光面を正面から見た図と、ぼけの直径のグラフ", h: 450, state: { e: 0, a: 5, g: 2.5, D: 1 },
       controls: [{ type: "choice", id: "e", label: "レンズの前", options: [[0, "しぼり"], [1, "2 つの穴"], [2, "片方の穴をふさぐ"]] }, { id: "a", label: "光源の距離 a", min: 1.5, max: 6, step: .1, fmt: v => v.toFixed(1) + " f" }, { id: "g", label: "ピントの距離 a₀", min: 2, max: 4, step: .1, fmt: v => v.toFixed(1) + " f" }, { id: "D", label: "D や s", min: .4, max: 1, step: .1, fmt: v => v.toFixed(1) }],
       draw(x, w, h, st, c) { const z = calc(st), U = (w - 26) / 9.1, y = 116, V = 116, L = 10 + 6 * U, H = st.D * V / 2, X = v => L + v * U, end = -z.k * H, up = c.red, dn = c.noki;
@@ -75,9 +75,9 @@
         const F = [8, 250, 104, 150], O = [60, 325]; x.fillStyle = c.wash; x.fillRect(...F); x.strokeStyle = c.line; x.lineWidth = 1; x.strokeRect(...F); txt(x, "受光面を", [8, 220], c.ink, { b: 1 }); txt(x, "正面から見る", [8, 237], c.ink, { b: 1 }); const rr = Math.abs(end), half = (s, col) => { x.beginPath(); x.arc(...O, Math.max(2.5, rr), s > 0 ? Math.PI : 0, s > 0 ? TAU : Math.PI); x.closePath(); x.fillStyle = col; x.fill(); };
         if (!st.e) { x.save(); x.globalAlpha = .75; half(1, end > 0 ? up : dn); half(-1, end > 0 ? dn : up); x.restore(); } else { if (st.e === 1) dot(x, [O[0], O[1] - end], 4.5, up); dot(x, [O[0], O[1] + end], 4.5, dn); }
         const B = [152, 250, w - 168, 150], Q = plot(B, [0, 1], [0, 1.2]), g = v => Math.abs(1 - st.g * v) / (st.g - 1) * st.D; x.strokeStyle = c.line; x.lineWidth = 1; x.strokeRect(...B); for (const v of [0, .5, 1]) txt(x, f(v, 1), [B[0] - 6, Q(0, v)[1]], c.sub, { s: 11, a: "right" }); for (const v of [0, .5, 1]) txt(x, f(v, 1), [Q(v, 0)[0], B[1] + B[3] + 12], c.sub, { s: 11, a: "center" });
-        clip(x, B, () => path(x, [Q(0, g(0)), Q(1 / st.g, 0), Q(1, g(1))], c.noki, 2.8)); clip(x, [B[0] - 6, B[1] - 6, B[2] + 12, B[3] + 12], () => dot(x, Q(1 / st.a, z.d), 5.5, c.red, c.paper)); txt(x, st.e ? "2 つの点の間隔" : "ぼけの直径 δ", [128, 237], c.ink, { b: 1 }); txt(x, "f ÷ a（右ほど近い）", [w - 16, h - 20], c.sub, { s: 12, a: "right" }); },
+        /* 折れ線はかかない（グラフをかくのは (3) の問い）。動かした a の点だけを残す */ const past = was[[st.g, st.D].join()] ||= new Set(); past.add(st.a); clip(x, [B[0] - 6, B[1] - 6, B[2] + 12, B[3] + 12], () => { for (const a of past) dot(x, Q(1 / a, g(1 / a)), 2.6, c.noki); dot(x, Q(1 / st.a, z.d), 5.5, c.red, c.paper); }); txt(x, st.e ? "2 つの点の間隔" : "ぼけの直径 δ", [128, 237], c.ink, { b: 1 }); txt(x, "f ÷ a（右ほど近い）", [w - 16, h - 20], c.sub, { s: 12, a: "right" }); },
       read(st) { const z = calc(st), n = Math.abs(st.a - st.g) < .01; return `像はレンズから ${f(z.q, 2)} f、受光面は ${f(z.b, 2)} f の所　${n ? "ピントが合っている" : `光源は a₀ より${st.a > st.g ? "遠く、像は受光面の手前" : "近く、像は受光面より先"}にできる`}`; } });
-    FIG_TASKS.n18 = ["「2 つの穴」で光源を a₀ の両側に動かし、受光面の赤い点と青い点が、それぞれどう動くか見る", "しぼりにして、a₀ を変えながら、グラフの折れ目と左の端の高さがどう変わるか見る"]; }
+    FIG_TASKS.n18 = ["「2 つの穴」で光源を a₀ の両側に動かし、受光面の赤い点と青い点が、それぞれどう動くか見る", "(3) のグラフをかいてから、しぼりにして、光源の距離 a を端から端まで動かす。残った点の並びを、自分のグラフと比べる。a₀ を変えると、並び方はどう変わるか"]; }
 
   Object.assign(PCAUSES, {
     doutai: { ax: "form", name: "導体の電荷と電位", lead: "つながった導体は、電位が等しい。電荷は、外側の表面に集まる。",

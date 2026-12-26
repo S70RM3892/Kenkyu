@@ -26,7 +26,7 @@
         path(x, Array.from({ length: 81 }, (_, i) => G(i / 4, at({ k: st.k, u: i / 4 }).P)), c.ink, 2.4); seg(x, G(0, 40), G(20, 40), c.noki, 2, [6, 4]); dot(x, G(st.u, q.P), 5, c.red, c.paper);
         txt(x, "破線：水が運ぶ運動エネルギー（1 秒間）", [8, 441], c.noki, { s: 11 }); txt(x, "u [m/s]", [w - 8, 441], c.sub, { s: 11, a: "right" }); },
       read(st) { const q = at(st); return `平均の力 ${f(q.F, 0)} N　仕事率 ${f(q.P, 1)} kW　当たった後の水の右向きの速度 ${f(q.out, 1)} m/s`; } });
-    FIG_TASKS.bm35 = ["「1 枚の板」で、u を大きくしてから、時刻を動かす。板に当たらない水は、どこにあるか。「板の水車」にかえると、その水はどうなるか", "「カップの水車」で、赤い矢印が消える u をさがす。そのときの仕事率を、水が 1 秒間に運ぶ運動エネルギーと比べる"]; }
+    FIG_TASKS.bm35 = ["「1 枚の板」で、u を大きくしてから、時刻を動かす。板に当たらない水は、どこにあるか。「板の水車」にかえると、その水はどうなるか", "(4) を解いてから、「カップの水車」で、赤い矢印が消える u をさがす。そのときの仕事率を、水が 1 秒間に運ぶ運動エネルギーと比べる"]; }
 
   /* 図 m36：落とす高さ 0.30 m。箱は床から離れないとする。縮みは x = d + A sin(ωt − φ)、sin φ = d/A */
   { const g = 9.8, h0 = .3, at = st => { const d = st.d / 100, L = st.L / 100, A = Math.sqrt(d * d + 2 * d * h0), o = Math.sqrt(g / d), p = Math.asin(d / A), hit = d + A > L + 1e-9, th = hit ? (p + Math.asin((L - d) / A)) / o : 1e9, X = t => t >= th ? L : d + A * Math.sin(o * t - p); return { d, L, A, hit, th, X, top: d + A, a: t => (X(t) - d) / d, G: A / d, brk: A / d > st.n + 1e-9 }; };

@@ -1,7 +1,10 @@
 /* 入力された数式を値にする小さな計算機。17π/54, √3/4, e^(1/e), (1+2(-1/2)^n)/6 などを読む */
 const Expr = (() => {
+  /* 上つきの字を ^ の形に直す。NFKC にかけると ² が 2 になってしまうので、必ずその前に通す */
+  const flat = s => String(s).replace(/[⁰¹²³⁴-⁹⁺⁻⁽⁾ⁿˣᵃᵇᵏᵐᵖᵗ]+/g, t => { const u = t.normalize("NFKC").replace(/−/g, "-"); return u.length > 1 ? "^(" + u + ")" : "^" + u; });
   function tokens(src, vars) {
-    let s = src.replace(/²/g, "^2").replace(/³/g, "^3").replace(/ⁿ/g, "^n").normalize("NFKC").replace(/[−–—ー]/g, "-").replace(/[×・]/g, "*").replace(/÷/g, "/")
+    if (/\d\s+[\d.]/.test(src)) throw new Error("数と数のあいだに記号がありません");
+    let s = flat(src).normalize("NFKC").replace(/[−–—ー]/g, "-").replace(/[×・]/g, "*").replace(/÷/g, "/")
       .replace(/[{[]/g, "(").replace(/[}\]]/g, ")").replace(/π/g, "pi").replace(/√/g, "sqrt").replace(/\s+/g, "").replace(/\*\*/g, "^")
       .replace(/^[a-z](_?\d)?=/i, "").replace(/([\d)])(個|通り|回|本|人|枚|組|倍|つ)$/, "$1"); /* 「a=3」の頭と、「5個」「12通り」の終わりは読み飛ばす */
     const out = [];
@@ -64,7 +67,7 @@ const Expr = (() => {
   /* 答えが配列なら、順序を問わない値の集合として比べる */
   function match(input, ans, vars = []) {
     if (!Array.isArray(ans)) {
-      const one = input.normalize("NFKC").replace(/(^|[^\d.,])(\d{1,3}(?:,\d{3})+)(?![\d,])/g, (_, h, n) => h + n.replace(/,/g, "")); /* 「2,240」は、けたの区切り */
+      const one = flat(input).normalize("NFKC").replace(/(^|[^\d.,])(\d{1,3}(?:,\d{3})+)(?![\d,])/g, (_, h, n) => h + n.replace(/,/g, "")); /* 「2,240」は、けたの区切り */
       if (/[,、]/.test(one)) return false; return same(one, ans, vars);
     }
     const parts = input.split(/[,、，\s]+/).map(s => s.replace(/^[a-z]=/i, "")).filter(Boolean);
@@ -75,9 +78,9 @@ const Expr = (() => {
   /* 「n^2/4(n-1)」のように、分母のかっこを省いた入力かどうか */
   function looseDenominator(input, ans, vars = []) {
     if (Array.isArray(ans)) return false;
-    const fixed = input.normalize("NFKC").replace(/\s+/g, "").replace(/\/(\d+)(\([^()]*\)|[a-zπ√])/g, "/($1$2)");
+    const fixed = flat(input).normalize("NFKC").replace(/\s+/g, "").replace(/\/(\d+)(\([^()]*\)|[a-zπ√])/g, "/($1$2)");
     try { return fixed !== input && match(fixed, ans, vars); } catch { return false; }
   }
-  return { parse, same, match, looseDenominator };
+  return { parse, same, match, looseDenominator, flat };
 })();
 if (typeof module !== "undefined") module.exports = Expr;

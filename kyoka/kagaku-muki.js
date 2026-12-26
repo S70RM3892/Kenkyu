@@ -188,7 +188,7 @@ KYOKA.more("kagaku", { problems: [
           { t: R`$2x+[\mathrm{NH_4^+}]=[\mathrm{OH^-}]+[\mathrm{Cl^-}]$`, ok: true, why: "正の電荷は錯イオンとアンモニウムイオン、負の電荷は水酸化物イオンと塩化物イオンがもっています。" },
           { t: R`$x+[\mathrm{NH_4^+}]=[\mathrm{OH^-}]+[\mathrm{Cl^-}]$`, c: "denka", why: "錯イオンは 2 価です。イオンの数を比べず、電荷の量を比べます。" },
           { t: R`$2x=[\mathrm{OH^-}]+[\mathrm{Cl^-}]$`, c: "denka", why: R`$\mathrm{NH_4^+}$ が抜けています。アンモニア水には、いつも $\mathrm{NH_4^+}$ があります。` } ] },
-        { type: "num", ax: "calc", name: "(3) の塩化物イオン", q: R`(3) $[\mathrm{Cl^-}]$ は何 mol/L か。有効数字 2 けたで答える。`, ans: .0664, tol: .008, sig: 2, unit: "mol/L", c: "keta", traps: [
+        { type: "num", ax: "calc", name: "(3) の塩化物イオン", q: R`(3) $[\mathrm{Cl^-}]$ は何 mol/L か。有効数字 2 けたで答える。`, ans: .0664, tol: .015, sig: 2, unit: "mol/L", c: "keta", traps: [
           [.0728, R`$[\mathrm{Cl^-}]=2x$ としています。$\mathrm{OH^-}$ と $\mathrm{NH_4^+}$ の電荷も数えます。`, "denka"],
           [.0546, R`$[\mathrm{OH^-}]$ を、実験 1 と同じ 0.020 mol/L のままにしています。$x$ が 4 倍になると、$K$ が一定なので、$[\mathrm{OH^-}]$ は $\dfrac12$ になります。`, "hyou"],
           [.075, R`$[\mathrm{OH^-}]$ を $\dfrac14$ にしています。$K$ の式には、$[\mathrm{OH^-}]$ の 2 乗が入っています。`, "hyou"],

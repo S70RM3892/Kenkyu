@@ -51,9 +51,9 @@
           seg(x, A, B, col, 1.8); x.save(); x.translate(...m); x.rotate(Math.atan2(u[1], u[0])); x.fillStyle = c.paper; x.fillRect(-14, -6, 28, 12); x.strokeStyle = col; x.lineWidth = 2; x.strokeRect(-14, -6, 28, 12); x.restore(); dot(x, A, 3, c.ink); dot(x, B, 3, c.ink);
           txt(x, n, [X + 9, y + 17], c.ink, { s: 12, b: 1 }); txt(x, on ? f(Math.abs(I), 2) + " mA" : "0 mA", [X + 9, y + 34], col, { s: 12 }); if (on) arrow(x, [m[0] - u[1] * 14 - u[0] * s, m[1] + u[0] * 14 - u[1] * s], [u[0] * s * 2, u[1] * s * 2], col, 2.4); });
         const z = E / q.I; txt(x, `測定値 E/I は ${f(z, 2)} kΩ`, [8, 338], c.ink, { b: 1 }); txt(x, `R₁ との差は ${f(z - st.R1, 2)} kΩ`, [8, 359], Math.abs(z - st.R1) < .005 ? c.noki : c.red, { b: 1 }); },
-      read(st) { const q = at(st); return `電位：b ${f(q.b, 2)} V、c ${f(q.c, 2)} V、d ${f(q.d, 2)} V${st.s === 4 && st.r && Math.abs(q.b - q.c) < 6e-3 ? `　b と c の電位がほぼ等しい。このときの (E − U)/I は ${f((E - st.U) / q.I, 2)} kΩ` : ""}`; } });
+      read(st) { const q = at(st); return `電位：b ${f(q.b, 2)} V、c ${f(q.c, 2)} V、d ${f(q.d, 2)} V${st.s === 4 && st.r && Math.abs(q.b - q.c) < 6e-3 ? `　b と c の電位がほぼ等しい` : ""}`; } });
     const df = st => st.s === 0 || st.s === 2;
-    FIG_TASKS.bd26 = ["r を 0 Ω にして、b と d のつなぎ方を変える。測定値が R₁ に等しくなるのは、どのつなぎ方のときか。そのとき、R₃ の電流はいくらか", "「b も d も地面」にして、r を 200 Ω にする。R₃ を小さくすると、差はどうなるか。次に「b は電源、d は地面」にして、R₃ の電流が 0 になる b の電位をさがす"]; }
+    FIG_TASKS.bd26 = ["r を 0 Ω にして、b と d のつなぎ方を変える。測定値が R₁ に等しくなるのは、どのつなぎ方のときか。そのとき、R₃ の電流はいくらか", "「b も d も地面」にして、r を 200 Ω にする。R₃ を小さくすると、差はどうなるか。次に「b は電源、d は地面」にして、R₃ の電流が 0 になる b の電位をさがす。(5) を解いてから、そのときの値を自分の式に入れ、設定した R₁ に近い値になるか確かめる"]; }
 
   PPROBLEMS.push(
 /* ───────── 円運動 ───────── */

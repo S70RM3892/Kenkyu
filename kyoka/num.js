@@ -3,7 +3,7 @@
    段のデータ：ans（丸める前の値）, tol（許す相対誤差）, unit, sig（求める有効数字のけた数）, traps: [[値, why, 原因id], …], c（けた・単位の間違いにつける原因 id）。
    sig がなければ tol だけで比べる。unit がなければ単位を求めない。
    画面が入力欄の横に unit を出すので、数だけの答えは正解とする。段に needUnit: true を足すと、画面は unit を出さず、単位の付け忘れを聞き返す。msg には $…$ の数式が入ることがある。NUM.tex(値, sig, unit) は答えを表示するための TeX。
-   kind: ok / long（けたが多い）/ zeros（20000 のように、けた数がわからない）/ round（途中の丸め）/ conv（別の単位で正しい）
+   kind: ok / long（けたが多い）/ zeros（20000 のように、けた数がわからない。2 けたの答えの 30 は ok）/ round（途中の丸め）/ conv（別の単位で正しい）
          read / sig / nounit（ここまで聞き返し）/ trap / unit / pow / expsign / sign / none */
 const NUM = (() => {
   /* ── 単位。[kg, m, s, A, K, mol, ℃, %] の指数と、基本単位に直す倍率で表す ── */
@@ -64,7 +64,7 @@ const NUM = (() => {
   function fit(v, r, E, sig, tol) {
     if (!E) return v === 0 ? "ok" : ""; const near = Math.abs(v - E) <= tol * Math.abs(E) * (1 + 1e-9); if (!sig) return near ? "ok" : "";
     const R = cut(E, sig), ulp = 10 ** (Math.floor(Math.log10(Math.abs(R)) + 1e-12) - sig + 1);
-    if (r.max >= sig) { if (same(v, R)) return r.min >= sig ? "ok" : "zeros"; if (r.max > sig && Math.abs(v - E) <= ulp * .5 * (1 + 1e-9)) return "long"; if (near) return "round"; }
+    if (r.max >= sig) { if (same(v, R)) return r.min >= sig || r.max === sig && ulp === 1 ? "ok" : "zeros"; if (r.max > sig && Math.abs(v - E) <= ulp * .5 * (1 + 1e-9)) return "long"; if (near) return "round"; }
     if (r.min < sig) for (let n = Math.max(1, r.min); n < sig && n <= r.max; n++) if (same(v, cut(E, n))) return "sig"; return "";
   }
   const HIT = new Set(["ok", "long", "zeros", "round"]);

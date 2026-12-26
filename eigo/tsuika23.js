@@ -31,7 +31,7 @@ EIGO.waei.push(
       ["英訳例 2", "It has been three years since my grandfather put a birdhouse in one of the trees in our garden. Not a single bird has moved into it yet. Yesterday I went out into the garden and found him up on a ladder. He was cleaning the empty little house. He told me that a new family would surely move in when spring came."]],
     parts: [
       ["祖父が庭の木に巣箱をかけて", "my grandfather put up（put、hung）a birdhouse in a tree in our garden など。巣箱は nest box、bird box、a small house for birds などでもよい。put は過去形も put で、putted としない", "kakeru", "goho"],
-      ["三年になる", "three years ago と過去形、または It has been three years since 〜。It is three years since 〜 でもよい。It becomes three years や、have put up 〜 three years ago としない", "sannen", "bunpo"],
+      ["三年になる", "three years ago と過去形、または It has been three years since 〜。It is three years since 〜 や Three years have passed since 〜 でもよい。It becomes three years や、have put up 〜 three years ago としない", "sannen", "bunpo"],
       ["鳥はまだ一羽も入っていない", "今までに一度もないこと。no birds have moved in yet、not a single bird has lived in it など。have not … any birds の順でもよい。The birdhouse is still empty. と、今の様子で書いてもよい。are not entering としない", "etense", "bunpo"],
       ["きのう庭に出ると", "庭に出たのは「私」。when I went out into the garden yesterday など。1 回の出来事なので過去形にする。if としない", "esubj", "imi"],
       ["はしごに上って", "はしごの上にいたことが伝わればよい。he was standing on a ladder and …、he was up on a ladder など。was climbing a ladder だと、上る途中になる。he was on a ladder, cleaning 〜 のように、後の単元で習う形で書いてあっても、正しい英文ならよい", "hashigo", "goho"],

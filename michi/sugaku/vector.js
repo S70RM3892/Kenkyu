@@ -313,11 +313,11 @@ kyote: [
     qs: [
       { type: "digits", q: R`布の大きさを調べる。$\overrightarrow{AB}\cdot\overrightarrow{AC}=[アイ]$ であり、1 目もりを長さ 1 とすると、三角形 ABC の面積は $\dfrac{[ウエ]}{[オ]}$ である。分数は、それ以上約分できない形で答えよ。`, ans: { "アイ": "36", "ウエ": "27", "オ": "2" }, to: 7,
         after: R`$\overrightarrow{AB}=(-6,\ 3,\ 0),\ \overrightarrow{AC}=(-6,\ 0,\ 3)$ なので、内積は $36+0+0=36$、大きさの 2 乗はどちらも 45 です。面積は $\dfrac12\sqrt{45\cdot45-36^2}=\dfrac12\sqrt{729}=\dfrac{27}2$ となります。` },
-      { type: "choice", q: R`平面 ABC 上の点 X は、実数 $t,\ u$ を使って $\overrightarrow{AX}=t\,\overrightarrow{AB}+u\,\overrightarrow{AC}$ と表せる。$\overrightarrow{OX}$ を $\vec a,\ \vec b,\ \vec c$ で表した式はどれか。`, to: 8, opts: [
-        { t: R`$(1-t-u)\vec a+t\vec b+u\vec c$`, ok: true, why: R`$\overrightarrow{OX}=\vec a+t(\vec b-\vec a)+u(\vec c-\vec a)$ を整理した式です。3 つの係数の和は、いつも 1 になります。` },
-        { t: R`$\vec a+t\vec b+u\vec c$`, why: R`$\overrightarrow{AB}$ を $\vec b$、$\overrightarrow{AC}$ を $\vec c$ としています。$\overrightarrow{AB}=\vec b-\vec a$ なので、$\vec a$ の係数も変わります。` },
-        { t: R`$(t+u-1)\vec a+t\vec b+u\vec c$`, why: R`$\overrightarrow{AX}=\overrightarrow{OX}-\overrightarrow{OA}$ です。$\vec a$ の符号が逆になっています。係数の和が 1 になりません。` },
-        { t: R`$-(t+u)\vec a+t\vec b+u\vec c$`, why: R`これは $\overrightarrow{AX}$ を書き直しただけの式です。O から出発するので、$\overrightarrow{OA}=\vec a$ を足します。` } ] },
+      { type: "choice", q: R`平面 ABC 上の点 X は、実数 $t,\ u$ を使って $\overrightarrow{CX}=t\,\overrightarrow{CA}+u\,\overrightarrow{CB}$ と表せる。$\overrightarrow{OX}$ を $\vec a,\ \vec b,\ \vec c$ で表した式はどれか。`, to: 8, opts: [
+        { t: R`$t\vec a+u\vec b+(1-t-u)\vec c$`, ok: true, why: R`$\overrightarrow{OX}=\vec c+t(\vec a-\vec c)+u(\vec b-\vec c)$ を整理した式です。3 つの係数の和は、いつも 1 になります。` },
+        { t: R`$t\vec a+u\vec b+\vec c$`, why: R`$\overrightarrow{CA}$ を $\vec a$、$\overrightarrow{CB}$ を $\vec b$ としています。$\overrightarrow{CA}=\vec a-\vec c$ なので、$\vec c$ の係数も変わります。` },
+        { t: R`$t\vec a+u\vec b+(t+u-1)\vec c$`, why: R`$\overrightarrow{CX}=\overrightarrow{OX}-\overrightarrow{OC}$ です。$\vec c$ の符号が逆になっています。係数の和が 1 になりません。` },
+        { t: R`$t\vec a+u\vec b-(t+u)\vec c$`, why: R`これは $\overrightarrow{CX}$ を書き直しただけの式です。O から出発するので、$\overrightarrow{OC}=\vec c$ を足します。` } ] },
       { type: "digits", q: R`飾りを点 P$\left(1,\ 1,\ \dfrac12\right)$ につるす。$\overrightarrow{OP}=\dfrac{[ア]}{[イ]}\vec a+\dfrac{[ウ]}{[エ]}\vec b+\dfrac{[オ]}{[カ]}\vec c$ である。分数は、それ以上約分できない形で答えよ。`, ans: { "ア": "1", "イ": "6", "ウ": "1", "エ": "3", "オ": "1", "カ": "6" }, to: 7,
         after: R`$s\vec a+t\vec b+u\vec c=(6s,\ 3t,\ 3u)$ です。$6s=1,\ 3t=1,\ 3u=\dfrac12$ から $s=\dfrac16,\ t=\dfrac13,\ u=\dfrac16$ です。和は $\dfrac23$ で 1 より小さいので、飾りは布の手前（O の側）にあります。` },
       { type: "digits", q: R`点 P$\left(1,\ 1,\ \dfrac12\right)$ につるした飾りの影が、布の上の点 R に映る。$\overrightarrow{OR}=k\,\overrightarrow{OP}$ とおくと、$k=\dfrac{[ア]}{[イ]}$ であり、R の $z$ 座標は $\dfrac{[ウ]}{[エ]}$ である。分数は、それ以上約分できない形で答えよ。`, ans: { "ア": "3", "イ": "2", "ウ": "3", "エ": "4" }, to: 8,

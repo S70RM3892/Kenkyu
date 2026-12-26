@@ -80,7 +80,7 @@ const zuKaiten = z => z.graph(310, 262, { x: [-.9, 5], y: [-.7, 4.6], name: HM, 
 
 /* 共テ 1 の旗。fl は 4 点（棒の下、棒の上、旗の先、旗の下） */
 const HATA = [[3, 1], [3, 3], [4, 2.5], [3, 2]], hata = f => z => { const p = HATA.map(f); return z.graph(130, 130, { x: [-3.5, 5.3], y: [-3.4, 4.4], name: ["", ""], grid: [1, 1], xt: [[2, "2"]] }, G => [G.poly(p.slice(1), "area"), G.chain(p.slice(1), "main"), G.seg(...p[0], ...p[1], "main"), G.seg(...p[1], ...p[3], "main")]); };
-const zuHata = z => z.graph(270, 230, { x: [-2.4, 5.4], y: [-1.4, 4.4], name: HM, grid: [1, 1], xt: [[2, "2"]], yt: [[1, "1"], [3, "3"]] }, G => [G.poly(HATA.slice(1), "area"), G.chain(HATA.slice(1), "main"), G.seg(3, 1, 3, 3, "main"), G.dot(2, 0), G.text(3.2, 2.5, "*F*", 34, -4)]);
+const zuHata = z => z.graph(270, 197, { x: [-2.4, 5.4], y: [-1.4, 4.4], name: HM, grid: [1, 1], xt: [[2, "2"]], yt: [[1, "1"], [3, "3"]] }, G => [G.poly(HATA.slice(1), "area"), G.chain(HATA.slice(1), "main"), G.seg(3, 1, 3, 3, "main"), G.dot(2, 0), G.text(3.2, 2.5, "*F*", 34, -4)]);
 /* 共テ 2 の図。円か直線と、除く点 */
 const en = (a, r, hole) => z => z.graph(130, 134, { x: [-2.5, 2.7], y: [-2.3, 2.5], name: ["", ""], xt: [[1, ""]], o: false }, G => [G.text(1, 0, "1", 9, 16), r ? G.circle(a, 0, r, "main") : G.seg(a, -2.3, a, 2.5, "main"), hole === undefined ? "" : G.dot(hole, 0, true)]);
 

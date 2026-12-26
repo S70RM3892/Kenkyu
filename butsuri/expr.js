@@ -20,7 +20,7 @@ const PExpr = (() => {
   /* ── 文字の表 ── */
   const LATIN = { α: "alpha", β: "beta", γ: "gamma", δ: "delta", ε: "epsilon", η: "eta", θ: "theta", κ: "kappa", λ: "lambda", μ: "mu", ν: "nu", ρ: "rho", σ: "sigma", τ: "tau", φ: "varphi", ω: "omega", Δ: "Delta", Φ: "Phi", Ω: "Omega" };
   const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
-  const clean = s => s.replace(/[′’‘´`＇ʹ]/g, "'").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻]+/g, t => { const u = [...t].map(c => c === "⁻" ? "-" : c === "ⁿ" ? "n" : SUP.indexOf(c)).join(""); return u.length > 1 ? "^(" + u + ")" : "^" + u; })
+  const clean = s => s.replace(/[′’‘´`＇ʹ]/g, "'").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻⁺]+/g, t => { const u = [...t].map(c => c === "⁻" ? "-" : c === "⁺" ? "+" : c === "ⁿ" ? "n" : SUP.indexOf(c)).join(""); return u.length > 1 ? "^(" + u + ")" : "^" + u; })
     .replace(/[¼-¾⅐-⅞]/g, c => "(" + c.normalize("NFKC") + ")").normalize("NFKC").replace(/⁄/g, "/")
     .replace(/[−–—ー‐―]/g, "-").replace(/[×✕・⋅∙·•∗]/g, "*").replace(/÷/g, "/").replace(/\*\*/g, "^");
   const canon = s => clean(s).replace(/[_{}\s]/g, "");

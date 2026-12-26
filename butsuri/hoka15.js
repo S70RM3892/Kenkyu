@@ -9,7 +9,7 @@
     const run = st => { const v = Math.round(st.V * 10), on = [0, 0, 0, 0], total = () => on.reduce((p, o, j) => p + o * K[j], 0); let lo = 0, hi = E;
       for (let i = 0; i < 3; i++) if (st.s >= 3 + 2 * i) { on[i] = 1; if (st.s >= 4 + 2 * i) { const a = total(); if (a * 10 > v) { on[i] = 0; hi = a; } else lo = a; } }
       const sum = total(), U = st.s < 2 ? 0 : (sum * 10 - v) / 10 * 8 / (8 + st.c); return { on, sum, U, lamp: U > 1e-9, lo, hi }; };
-    FIGS.d24 = host => make(host, { id: "d24", label: "上の極板を 1 本の導線でつないだ 4 つのコンデンサーの回路の図。下に、X の電位の目盛りと、V の範囲を表す帯", h: 364, state: { s: 0, V: 5.6, c: 0 },
+    FIGS.d24 = host => make(host, { id: "d24", label: "上の極板を 1 本の導線でつないだ 4 つのコンデンサーの回路の図。下に、X の電位の目盛りと、V の範囲を表す帯", h: 364, state: { s: 0, V: 2.6, c: 0 },
       controls: [{ id: "s", label: "手順", min: 0, max: 8, step: 1, fmt: v => NAME[v] }, { id: "V", label: "I の電位 V", min: .1, max: 7.9, step: .1, fmt: v => v.toFixed(1) + " V" }, { type: "choice", id: "c", label: "X と地面の間の電気容量", options: [[0, "余分な容量なし"], [8, "余分な容量 8C"]] }],
       draw(x, w, h, st, c) { const r = run(st), yX = 58, yT = 92, yB = 104, yN = 148, gap = 12, u = (w - 92 - 3 * gap) / 8; let X = 12;
         txt(x, "手順：" + NAME[st.s], [8, 14], c.ink, { b: 1 }); txt(x, "J は 8.0 V", [w - 8, 168], c.sub, { s: 12, a: "right" });
@@ -43,7 +43,7 @@
           const line = s => Array.from({ length: 240 }, (_, i) => { const v = .05 * (i + 1); return q(v, get(at(s, v))); }); clip(x, b, () => { if (st.n > 1 || st.c) path(x, line({ n: 1, c: 0 }), c.sub, 1.6, [2, 5]); path(x, line(st), c.ink, 2.4); }); dot(x, q(st.v, get(z)), 5, c.red, c.paper); };
         G(232, .9, [0, .4, .8], "電流の振幅 [A]（破線は Φ₀/L）", a => a.I, F0 / L); G(352, 1.2, [0, .5, 1], "余分に要る力の平均 [N]", a => a.F, 0); txt(x, "自転車の速さ [m/s]", [w - 14, 458], c.sub, { s: 11, a: "right" }); if (st.n > 1 || st.c) txt(x, "点線：電球だけ 1 個のとき", [8, 458], c.sub, { s: 11 }); },
       read(st) { const z = at(st, st.v); return `電流の振幅 ${f(z.I, 2)} A　電球の消費電力の平均${st.n > 1 ? "（2 個の和）" : ""} ${f(z.P, 2)} W　余分に要る力の平均 ${f(z.F, 2)} N`; } });
-    FIG_TASKS.d25 = ["電球 1 個、コンデンサーなしで、速さを 0.5 m/s から大きくしていく。磁束の和（赤い線）が小さくなっていくことを見る。余分に要る力の平均が最大になる速さも読む", "速さが 2 m/s のときと 10 m/s のときに、電球を 1 個から 2 個の直列に変える。消費電力の平均の和は、それぞれ大きくなるか、小さくなるか"]; }
+    FIG_TASKS.d25 = ["電球 1 個、コンデンサーなしで、速さを 0.5 m/s から大きくしていく。磁束の和（赤い線）の振幅が、どう変わるかを見る。余分に要る力の平均が最大になる速さも読む", "速さが 2 m/s のときと 10 m/s のときに、電球を 1 個から 2 個の直列に変える。消費電力の平均の和は、それぞれ大きくなるか、小さくなるか"]; }
 
   PPROBLEMS.push(
 /* ───────── 電場とコンデンサー ───────── */
