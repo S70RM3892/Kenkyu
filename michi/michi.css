@@ -18,7 +18,7 @@ main:has(> .mi) { min-height: calc(100vh - 130px); align-content: start; }
 .mi-top .in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: clamp(32px, 5vw, 80px); } .mi-top .mi-h { grid-area: 1 / 1; align-self: center; } .mi-top :is(.sub, .crumb) { grid-area: 1 / 1 / 2 / -1; justify-self: end; margin: 0; } .mi-top .in { padding-top: 10px; } .mi-h { font-size: 20px !important; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; } .mi-h span { font-size: 14.5px; font-weight: 500; }
 .mi-next { grid-column: 1; display: grid; gap: 14px; justify-items: start; padding-block: 34px 48px; } .mi-next .btn { margin-top: 10px; } .mi-next h2 { color: inherit; } .mi-top .mi-stairs { grid-area: 2 / 2; align-self: end; } .mi-door .in { gap: 12px; } .mi-need { font-size: 15px; }
 
-.mi-band .crumb a { position: relative; min-width: 44px; } .mi-band .crumb a::before { content: ""; position: absolute; inset: -9px 0; } .mi-band .sub a { min-width: 44px; place-items: center start; }
+.mi-band .crumb a { position: relative; min-width: 44px; } .mi-band .crumb a::before { content: ""; position: absolute; inset: -9px 0; } :is(.mi-band, [data-view="exam"] .band) .sub a { min-width: 44px; place-items: center start; }
 
 /* 4 段の階段。段の上の線（踏み面）が、進んだ分だけ白くなる */
 /* --d と --dd は段の明るさ。白い文字との差が 4.5 を切らないように、帯の色が明るい教科では小さくする */
@@ -32,7 +32,7 @@ main:has(> .mi) { min-height: calc(100vh - 130px); align-content: start; }
 [data-kyoka="kagaku"] .mi-stairs { --d: 3%; --dd: 2.5%; } [data-kyoka="butsuri"] .mi-stairs { --d: 6%; --dd: 3%; } [data-kyoka="eigo"] .mi-stairs { --d: 8%; --dd: 3.3%; }
 
 /* 単元の地図 */
-.mi-course { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 0 40px; border-top: 3px solid var(--ink); padding: 26px 0 0; } .mi .mi-course h2 { font-size: 28px; position: sticky; top: 20px; align-self: start; } .mi-units { display: grid; }
+.mi-course { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 0 40px; border-top: 3px solid var(--ink); padding: 26px 0 0; } :is(.mi, .ex) .mi-course h2 { font-size: 28px; position: sticky; top: 20px; align-self: start; } .mi-units { display: grid; }
 .mi-unit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: 0 40px; } .mi-name:only-child { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; } /* 記録のない単元は、名前と「先に」だけ */
 .mi-unit { align-items: end; padding: 18px 0 20px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; } .mi-unit:last-child { border: 0; } .mi-name { display: grid; align-self: center; } .mi-name b { font-size: 21px; line-height: 1.45; font-feature-settings: "palt"; word-break: auto-phrase; } .mi-name small { font-size: 14px; color: var(--sub); line-height: 1.6; } .mi-unit:hover b { color: var(--noki); text-decoration: underline; text-underline-offset: 5px; } .mi-now .mi-name small { color: var(--noki); font-weight: 700; }
 .mi-low { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; } .mi-low small { display: block; font-size: 13.5px; line-height: 1.5; margin-bottom: 4px; color: var(--sub); } .mi-low i { display: block; position: relative; height: calc(12px + var(--i) * 10px); background: var(--wash); } .mi-low i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--p) * 100%); background: var(--noki); }
@@ -103,7 +103,9 @@ html:has(.mi-clock) { scroll-padding-block: 92px 24px; }
 .mi-tabs { display: flex; min-width: 0; overflow-x: auto; scrollbar-width: none; position: relative; } .mi-tabs a { flex: none; display: grid; justify-items: start; min-height: 48px; min-width: 64px; padding: 2px 11px; line-height: 1.45; color: var(--ink); text-decoration: none; border-bottom: 3px solid transparent; } .mi-tabs a:hover, .mi-tabs a[aria-current] { border-color: var(--noki); } .mi-tabs a:focus-visible { outline-offset: -3px; } .mi-tabs b { font-size: 15px; white-space: nowrap; font-weight: 500; } .mi-tabs a[aria-current] b { font-weight: 900; color: var(--noki); } .mi-tabs small { font-size: 13px; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .mi-clock .mi-tabs { flex: 1 1 0; } .mi-clock.mi-long2 > .msg { flex: 1 0 100%; } .mi-clock > .msg:empty { display: none; } .mi-qh .mi-pt { font-size: 14.5px; font-weight: 500; color: var(--sub); }
 .mi-pick { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 22px; } .mi-pick legend { font-weight: 700; padding: 0; } .mi-pick label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
-.mi .mi-weak.mi-modoru a { grid-template-columns: minmax(9em, .5fr) minmax(0, 1fr); gap: 2px 20px; } .mi-unit > .mi-was { align-self: center; font-variant-numeric: tabular-nums; }
+.mi .mi-weak.mi-modoru a { grid-template-columns: minmax(9em, .5fr) minmax(0, 1fr); gap: 2px 20px; } .mi-unit > .mi-was { align-self: center; font-variant-numeric: tabular-nums; } .mi-now > .mi-was { color: var(--noki); font-weight: 700; }
+/* 「模試」の頁の、二次の模試 */
+.ex > .mi-course { margin-top: 18px; } .ex-niji { display: grid; gap: 22px; min-width: 0; } .ex .ex-card h3 { margin: 0; }
 
 /* 長い本文と縦書き。設問の中の傍線の記号（mi-sen）を押すと、本文のその傍線に色が付く（mi-ima） */
 .mi-sen { border: 0; margin: 0; padding: 0; background: none; color: var(--noki); font: inherit; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .28em; cursor: pointer; } .mi-sen:hover { background: var(--fill); } .mi-sen:focus-visible { outline-offset: -3px; } .mi-ima { background: var(--fill); }
@@ -116,7 +118,7 @@ html:has(.mi-clock) { scroll-padding-block: 92px 24px; }
 
 @media (min-width: 961px) { .mi-pane { position: sticky; top: 92px; } .mi-paper { max-height: calc(100vh - 116px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--sub) transparent; padding-right: 14px; } }
 @media (max-width: 960px) {
-  .mi { gap: 48px; } .mi-part, .mi-lesson, .mi-course { grid-template-columns: minmax(0, 1fr); gap: 18px; } .mi .mi-course h2 { position: static; } .mi-nav { display: none; } .mi-lesson > .mi-side { display: none; } .mi-toc ol { margin-top: 0; } .mi-probs ul { margin-top: 0; } .mi .mi-no, .mi-big { font-size: 64px; } .mi-read.two { grid-template-columns: minmax(0, 1fr); } .mi-read.two .mi-fig { position: static; } .mi-desk { grid-template-columns: minmax(0, 1fr); gap: 40px; } .mi-side { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; }
+  .mi { gap: 48px; } .mi-part, .mi-lesson, .mi-course { grid-template-columns: minmax(0, 1fr); gap: 18px; } :is(.mi, .ex) .mi-course h2 { position: static; } .mi-nav { display: none; } .mi-lesson > .mi-side { display: none; } .mi-toc ol { margin-top: 0; } .mi-probs ul { margin-top: 0; } .mi .mi-no, .mi-big { font-size: 64px; } .mi-read.two { grid-template-columns: minmax(0, 1fr); } .mi-read.two .mi-fig { position: static; } .mi-desk { grid-template-columns: minmax(0, 1fr); gap: 40px; } .mi-side { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; }
   .mi-pane.past:not(.up) .mi-peek { display: inline-flex; position: fixed; z-index: 4; right: 16px; bottom: calc(8px + env(safe-area-inset-bottom)); }
   /* 「問題文を見る」は下の帯に置き、選択肢に重ねない。帯の高さは、ページの終わりと、Tab で移るときの送りにも足す */
   .mi-pane.past:not(.up)::after { content: ""; position: fixed; z-index: 3; inset: auto 0 0 0; height: calc(66px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }

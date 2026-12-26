@@ -32,7 +32,7 @@ const Kunten = (() => {
     while (i < s.length) {
       const c = s[i], rest = s.slice(i);
       if (/[「『（]/.test(c)) { pre += c; i++; continue; }
-      if (/[、。」』）？]/.test(c)) { const m = rest.match(/^[、。」』）？](?:(?<=[」』])[ァ-ヶー]+)?/)[0]; if (U.length) U.at(-1).post.push([m[0], m.slice(1)]); else bad.push("先頭に " + c); i += m.length; continue; }
+      if (/[、。」』）？]/.test(c)) { const m = rest.match(/^(?:[」』][ァ-ヶー]*|[、。）？])/)[0]; if (U.length) U.at(-1).post.push([m[0], m.slice(1)]); else bad.push("先頭に " + c); i += m.length; continue; }
       if (/[　 ]/.test(c)) { i++; continue; }
       if (c === "{") { const m = rest.match(/^\{([^:{}]*):/); if (!m || line !== null) { bad.push("傍線の書き方 " + rest.slice(0, 8)); break; } line = name = m[1]; i += m[0].length; continue; }
       if (c === "}") { if (line === null) bad.push("} が余る"); line = null; i++; continue; }

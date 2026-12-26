@@ -53,7 +53,7 @@
   st: R`$\alpha,\ \beta$ は $0\le\alpha\le\beta<\pi$ をみたす定数とし、すべての実数 $\theta$ に対して $f(\theta)=|\sin\theta|+|\sin(\theta-\alpha)|+|\sin(\theta-\beta)|$ とする。$\theta$ がすべての実数を動くときの $f(\theta)$ の最小値を $m$ とする。$\alpha,\ \beta$ が $0\le\alpha\le\beta<\pi$ の範囲を動くとき、$m$ の最大値と、そのときの $\alpha,\ \beta$ の値を求めよ。`,
   plan: { q: "最初の一手として、いちばん見込みがあるのは？", opts: [
     { t: R`3 つの項のどれかが 0 になる $\theta$ で $f(\theta)$ の値を調べ、$m$ がこえられない値を見つける`, ok: 1, why: R`$m$ は、どの $\theta$ での値よりも大きくなりません。項が 1 つ消える $\theta$ では、$f$ の値が小さくなりやすく、式も簡単です。` },
-    { t: R`$0\le\theta\le\pi$ を分けて絶対値をすべて外し、区間ごとに $r\sin(\theta+\delta)$ の形に合成して、$r$ と $\delta$ を $\alpha,\ \beta$ の式で表す`, c: "alg", why: R`間違いではありませんが、遠回りです。$r$ と $\delta$ の式は、区間ごとに変わります。$m$ を上からおさえるのに要るのは、$r$ や $\delta$ の式ではなく、項が 1 つ消える $\theta$ での値だけです。` },
+    { t: R`$0\le\theta\le\pi$ を分けて絶対値をすべて外し、区間ごとに $r\sin(\theta+\delta)$ の形に合成して、$r$ と $\delta$ を $\alpha,\ \beta$ の式で表す`, c: "fix", why: R`間違いではありませんが、遠回りです。$r$ と $\delta$ の式は、区間ごとに変わります。$m$ を上からおさえるのに要るのは、$r$ や $\delta$ の式ではなく、項が 1 つ消える $\theta$ での値だけです。` },
     { t: R`3 つの項は同じ形なので、形が対称になる $\alpha,\ \beta$ が答えだと決め、その 1 組だけで最小値を計算する`, c: "ground", why: R`見当をつけるのには役立ちます。しかし、ほかの $\alpha,\ \beta$ で $m$ がもっと大きくならないことは、別に示します。` },
     { t: R`どの項も 1 以下だから $m\le3$ とし、$m$ が 3 に近くなる $\alpha,\ \beta$ を探す`, c: "eq", why: R`$m\le3$ は正しい式です。しかし、$m$ は最小値なので、3 には届きません。「以下である」と言えても、最大値が決まったことにはなりません。` } ] },
   key: { q: R`$\alpha,\ \beta$ を 1 組決めて考える。定数 $k$ について、「$m\le k$」と同じ意味であるものは？`, opts: [
@@ -62,11 +62,11 @@
     { t: R`すべての実数 $\theta$ で、$f(\theta)\ge k$ である`, c: "trans", why: R`これは「$m\ge k$」と同じ意味です。向きが逆です。` },
     { t: R`$f(\theta)=k$ となる実数 $\theta$ が、少なくとも 1 つある`, c: "case", why: R`$k$ が $f(\theta)$ の最大値より大きいときは、$m\le k$ なのに、$f(\theta)=k$ となる $\theta$ はありません。` } ] },
   calc: [
-    { q: R`$\theta$ がすべての実数を動くとき、$g(\theta)=3|\sin\theta|+2|\cos\theta|$ の最大値から最小値を引いた値は？`, ans: "sqrt(13)-2", hint: R`$g(\theta)$ は、$\theta$ を $-\theta$ や $\pi-\theta$ に替えても変わりません。$0\le\theta\le\dfrac\pi2$ で合成し、角の動く範囲を書きます。`,
+    { ren: 1, q: R`$\theta$ がすべての実数を動くとき、$g(\theta)=3|\sin\theta|+2|\cos\theta|$ の最大値から最小値を引いた値は？`, ans: "sqrt(13)-2", hint: R`$g(\theta)$ は、$\theta$ を $-\theta$ や $\pi-\theta$ に替えても変わりません。$0\le\theta\le\dfrac\pi2$ で合成し、角の動く範囲を書きます。`,
       traps: [["sqrt(13)-3", R`$\theta=\dfrac\pi2$ での値の 3 を最小値としています。もう一方の端の $\theta=0$ も調べます。`, "case"], ["2sqrt(13)", R`最小値を $-\sqrt{13}$ としています。絶対値がついているので、$g(\theta)$ は負になりません。`, "dom"]], after: R`$0\le\theta\le\dfrac\pi2$ では $g(\theta)=3\sin\theta+2\cos\theta=\sqrt{13}\sin(\theta+\delta)$ です。$\delta$ は点 $(3,\ 2)$ の角で、鋭角です。$\theta+\delta$ は $\delta$ から $\dfrac\pi2+\delta$ まで動き、途中で $\dfrac\pi2$ になるので、最大値は $\sqrt{13}$ です。最小になるのは範囲の端で、$g(0)=2,\ g\left(\dfrac\pi2\right)=3$ だから、最小値は 2 です。` },
     { q: R`$\alpha=\dfrac\pi4,\ \beta=\dfrac\pi2$ とする。$\theta$ がすべての実数を動くとき、$f(\theta)=|\sin\theta|+|\sin(\theta-\alpha)|+|\sin(\theta-\beta)|$ の最大値は？`, ans: "1+sqrt(2)", hint: R`$0\le\theta\le\pi$ を、項の符号が変わる所で区切ります。区間ごとに絶対値を外して合成し、正弦の山の頂上がその区間の中にあるかを調べます。`,
       traps: [["sqrt(3)", R`$0\le\theta\le\dfrac\pi2$ での最大値です。$\dfrac\pi2\le\theta\le\pi$ では符号の組み合わせが変わるので、別に調べます。`, "case"], ["1+sqrt(2)/2", R`$\theta=0$ や $\theta=\dfrac\pi2$ での値です。区間の途中で、もっと大きくなることがあります。`, "nec"], ["3", R`3 つの項が同時に 1 になる $\theta$ はありません。`, "eq"]], after: R`$\dfrac\pi2\le\theta\le\pi$ では、$f(\theta)=\sin\theta+\sin\left(\theta-\dfrac\pi4\right)-\cos\theta$ です。$\sin\theta-\cos\theta=\sqrt2\sin\left(\theta-\dfrac\pi4\right)$ だから、$f(\theta)=(1+\sqrt2)\sin\left(\theta-\dfrac\pi4\right)$ となり、$\theta=\dfrac{3\pi}4$ で最大値 $1+\sqrt2$ をとります。$0\le\theta\le\dfrac\pi2$ では、$\sin\theta+\cos\theta=\sqrt2\cos\left(\theta-\dfrac\pi4\right)$ です。$\varphi=\left|\theta-\dfrac\pi4\right|$ とおくと、$f(\theta)=\sqrt2\cos\varphi+\sin\varphi\le\sqrt3$ で、$1+\sqrt2$ より小さくなります。$f(\theta)$ は $\pi$ ごとに同じ値をくり返すので、最大値は $1+\sqrt2$ です。` },
-    { q: R`$0<\alpha<\dfrac\pi2$ とし、項を 2 つに減らした $h(\theta)=|\sin\theta|+|\sin(\theta-\alpha)|$ を考える。$\theta$ がすべての実数を動くとき、$h(\theta)$ の最大値が最小値のちょうど 3 倍になった。$\cos\alpha$ の値は？`, ans: "7/9", hint: R`$0\le\theta\le\alpha$ と $\alpha\le\theta\le\pi$ に分け、和を積に直します。どちらの区間に最大値がありますか。`,
+    { ren: 1, q: R`$0<\alpha<\dfrac\pi2$ とし、項を 2 つに減らした $h(\theta)=|\sin\theta|+|\sin(\theta-\alpha)|$ を考える。$\theta$ がすべての実数を動くとき、$h(\theta)$ の最大値が最小値のちょうど 3 倍になった。$\cos\alpha$ の値は？`, ans: "7/9", hint: R`$0\le\theta\le\alpha$ と $\alpha\le\theta\le\pi$ に分け、和を積に直します。どちらの区間に最大値がありますか。`,
       traps: [["-7/9", R`最大値を $2\sin\dfrac\alpha2$ としています。$0<\alpha<\dfrac\pi2$ では、$2\cos\dfrac\alpha2$ のほうが大きくなります。`, "case"], ["sqrt(5)/3", R`最大値を 2 としています。$\alpha$ が 0 でないので、2 つの項は同時に 1 になりません。`, "eq"]], after: R`$0\le\theta\le\alpha$ では $h(\theta)=2\sin\dfrac\alpha2\cos\left(\theta-\dfrac\alpha2\right)$、$\alpha\le\theta\le\pi$ では $h(\theta)=2\cos\dfrac\alpha2\sin\left(\theta-\dfrac\alpha2\right)$ です。最大値は $2\cos\dfrac\alpha2$、最小値は $h(0)=h(\alpha)=\sin\alpha$ です。$2\cos\dfrac\alpha2=3\cdot2\sin\dfrac\alpha2\cos\dfrac\alpha2$ から $\sin\dfrac\alpha2=\dfrac13$ となり、$\cos\alpha=1-2\cdot\dfrac19=\dfrac79$ です。` } ],
   hole: { lines: [
     { t: R`$a=\alpha,\ b=\beta-\alpha,\ c=\pi-\beta$ とおくと、$a,\ b,\ c$ はどれも 0 以上で、$a+b+c=\pi$ である。`, why: R`$0\le\alpha\le\beta<\pi$ から、3 つとも 0 以上です。足すと $\alpha,\ \beta$ が消えて、$\pi$ が残ります。` },
@@ -93,7 +93,7 @@
   st: R`中心 O、半径 1 の円形の紙があり、線分 AB はその直径である。O を通らない弦を 1 本選び、それを折り目として、短いほうの弧の側を折り返す。すると、短いほうの弧は紙の内側に移る。この移った弧（両端をふくむ）が、もとの位置の線分 AB（両端をふくむ）と共有点をもつとき、折り目にした弦の中点を M とする。このような点 M 全体がつくる図形の面積を求めよ。`,
   plan: { q: "最初の一手として、いちばん見込みがあるのは？", opts: [
     { t: R`折り目に関して O と対称な点 O$'$ をとり、移った弧を、O$'$ を中心とする円の一部とみる`, ok: 1, why: R`折っても、弧の形と大きさは変わりません。弧がどこにあるかは、中心 O$'$ の位置だけで決まります。M と O$'$ の位置の関係も簡単です。` },
-    { t: R`折り目の両端の座標を文字でおき、移った弧の上の点の座標を、その文字で表す`, c: "alg", why: R`間違いではありませんが、遠回りです。弧の上の点を 1 つずつ追うので、文字が増えます。弧をまとめて決めるものを探します。` },
+    { t: R`折り目の両端の座標を文字でおき、移った弧の上の点の座標を、その文字で表す`, c: "fix", why: R`間違いではありませんが、遠回りです。弧の上の点を 1 つずつ追うので、文字が増えます。弧をまとめて決めるものを探します。` },
     { t: R`移った弧が AB に接する場合だけを調べ、そのときの M がえがく線で囲まれた部分の面積を求める`, c: "nec", why: R`接するのは、共有点をもつ場合の一部です。接する場合の線だけで、求める図形のまわりが全部できるとは、まだ言えません。` },
     { t: R`円も AB も左右対称だから、折り目が AB に平行な場合と垂直な場合だけを調べる`, c: "ground", why: R`全体の図形が対称であることは言えます。しかし、1 本 1 本の折り目は、ななめでもかまいません。ななめの場合を別に調べます。` } ] },
   key: { q: R`折り目に関して O と対称な点を O$'$ とする。折る前の紙があった所の点 X（$OX\le1$）が、移った弧（両端をふくむ）の上にあるための必要十分条件は？`, opts: [
@@ -102,7 +102,7 @@
     { t: R`$OX=1$ かつ $O'X=1$`, c: "trans", why: R`両方をみたすのは、折り目の両端の 2 点だけです。` },
     { t: R`$MX=OM$（M は折り目の弦の中点）`, c: "ground", why: R`これは、M を中心として O と O$'$ を通る円です。移った弧の中心は M ではありません。` } ] },
   calc: [
-    { q: R`半径 5 の円形の紙があり、中心 O からの距離が 3 の点 P に印がある。O を通らない弦を折り目として、短いほうの弧の側を折り返すと、移った弧が P を通った。折り目の弦の長さの最大値は？`, ans: "4sqrt(6)", hint: R`折り目に関して O と対称な点 O$'$ は、P を中心とする半径 5 の円の上にあります。折り目が長いのは、O から近いときです。`,
+    { ren: 1, q: R`半径 5 の円形の紙があり、中心 O からの距離が 3 の点 P に印がある。O を通らない弦を折り目として、短いほうの弧の側を折り返すと、移った弧が P を通った。折り目の弦の長さの最大値は？`, ans: "4sqrt(6)", hint: R`折り目に関して O と対称な点 O$'$ は、P を中心とする半径 5 の円の上にあります。折り目が長いのは、O から近いときです。`,
       traps: [["6", R`折り目が O から最も遠いときの長さで、最小値です。`, "trans"], ["2sqrt(21)", R`O から折り目までの距離を、$OO'$ の最小値の 2 としています。折り目は $OO'$ の真ん中を通るので、その半分です。`, "alg"]], after: R`$O'P=5,\ OP=3$ より、$OO'$ の最小値は $5-3=2$ です。O から折り目までの距離は $OO'$ の半分なので、最小値は 1 です。弦の長さの最大値は $2\sqrt{5^2-1^2}=4\sqrt6$ となります。` },
     { q: R`中心 O、半径 1 の円形の紙と、その直径 AB がある。O を通らない弦を折り目として、短いほうの弧の側を折り返すと、移った弧が、もとの位置の線分 AB に接した。接点と O の距離が $\dfrac12$ のとき、折り目の弦の長さは？`, ans: "sqrt(11)/2", hint: R`接点を T、折り目に関して O と対称な点を O$'$ とします。三角形 O$'$TO は、どの角が直角ですか。`,
       traps: [["sqrt(3)", R`$OO'=1$ としています。1 になるのは $O'T$ で、$OO'$ は直角三角形の斜辺です。`, "trans"], ["sqrt(13)/2", R`$OO'^2=1-\dfrac14$ としています。直角は T にあるので、$OO'$ が斜辺です。`, "alg"]], after: R`$O'T=1$ で、$O'T\perp AB$ だから、$OO'^2=1+\dfrac14=\dfrac54$ です。O から折り目までの距離は $\dfrac12OO'$ で、その 2 乗は $\dfrac5{16}$ です。弦の長さは $2\sqrt{1-\dfrac5{16}}=\dfrac{\sqrt{11}}2$ となります。` },

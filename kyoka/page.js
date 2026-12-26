@@ -27,7 +27,7 @@ const kyokaPage = (() => {
   }
   const run = (s, p) => s.runs[p] > 0 ? Math.floor(s.runs[p]) : 0, evs = (s, p, k, r = run(s, p)) => s.log.filter(e => e.p === p && e.s === k && e.r === r);
   const done = (s, p, k, r) => evs(s, p, k, r).some(e => e.ok || e.a === "skip"), clean = (s, p, k, r) => !!evs(s, p, k, r)[0]?.ok;
-  const keys = p => p.stages.map((_, i) => "s" + i), finished = (s, p, r) => keys(p).every(k => done(s, p.id, k, r)), begun = (s, p, r) => keys(p).some(k => evs(s, p.id, k, r).length > 0);
+  const keys = p => p.stages.map((_, i) => "s" + i), finished = (s, p, r) => keys(p).every(k => done(s, p.id, k, r)), solved = (s, p) => run(s, p.id) > 0 || finished(s, p), begun = (s, p, r) => keys(p).some(k => evs(s, p.id, k, r).length > 0);
   /* 自己採点だけした回か。確認表に 1 つでも印があれば true */
   const compared = (s, p, r = run(s, p.id)) => { const x = obj(s.self[p.id]); return x.r === r && Object.keys(obj(x.v)).length > 0; };
 
@@ -99,10 +99,10 @@ const kyokaPage = (() => {
   }
 
   /* ── 本文 ── 縦書きは右から左へ送る。広い画面では左に置いたまま、狭い画面では下から引き出して、設問と見比べる */
-  const narrow = matchMedia("(max-width: 960px)"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const narrow = matchMedia("(max-width: 960px)"), yoko = matchMedia("(max-width: 760px)"), calm = matchMedia("(prefers-reduced-motion: reduce)");
   function reader(bk, t, uid = "ky-u") {
     const raw = arr(t.body).map(x => String(x).replace(/[\uE000-\uE002]/g, "")), notes = arr(t.notes).filter(Array.isArray), lab = labels(raw), us = [];
-    let v = t.v === true && bk.load().view !== "h", lines = [], pitch = 36, EDGE = 6, opener = null;
+    let v = t.v === true && bk.load().view !== "h", lines = [], pitch = 36, EDGE = 6;
     const tip = h("p", { class: "ky-tip", role: "status" }); let tipOf = -1;
     const note = i => { tipOf = tipOf === i ? -1 : i; tip.replaceChildren(...(tipOf < 0 ? [] : [h("b", {}, bits(notes[i][0])), " ", ...bits(notes[i][1])])); };
     const press = (i, inner) => h("span", { class: "ky-term", role: "button", tabindex: "0", title: "注を見る", onclick: () => note(i), onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); note(i); } } }, inner);
@@ -118,8 +118,9 @@ const kyokaPage = (() => {
     const page = d => { const n = Math.max(1, Math.floor((v ? scroll.clientWidth : scroll.clientHeight) / pitch) - 1) * pitch * d; scroll.scrollBy({ left: v ? -n : 0, top: v ? 0 : n, behavior: calm.matches ? "auto" : "smooth" }); };
     const btn = (d, t) => h("button", { type: "button", class: "btn small ky-turn", onclick: e => { if (e.currentTarget.getAttribute("aria-disabled") !== "true") page(d); } }, t), next = btn(1, ""), prev = btn(-1, ""), nav = h("div", { class: "ky-nav" });
     const seg = t.v === true && h("div", { class: "seg", role: "group", "aria-label": "本文の向き" }, [["v", "縦書き"], ["h", "横書き"]].map(([k, n]) => h("button", { type: "button", "aria-pressed": String((k === "v") === v), onclick: e => { const at = first(); v = k === "v"; bk.edit(s => { s.view = k; }); seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); turn(); to(lines[at] ?? 0, 1); } }, n)));
-    const view = h("div", { class: "ky-view" }, scroll, tip), shut = h("button", { type: "button", class: "btn small ky-shut", onclick: () => close(true) }, "閉じる"), inner = h("div", { class: "sheet ky-in" }, h("div", { class: "ky-bar" }, h("h2", {}, "本文"), seg, shut), view, nav);
-    const peek = h("button", { type: "button", class: "btn primary ky-peek", onclick: () => open(peek) }, "本文を見る"), pane = h("section", { class: "ky-pane", "aria-label": "本文" }, inner, peek);
+    const view = h("div", { class: "ky-view" }, scroll, tip), shut = h("button", { type: "button", class: "btn small ky-shut", onclick: () => H.close(true) }, "閉じる"), inner = h("div", { class: "sheet ky-in" }, h("div", { class: "ky-bar" }, h("h2", {}, "本文"), seg, shut), view, nav);
+    /* 狭い画面で、本文を下から引き出す（app.js の hikidashi）。開け閉めの前に見ていた行を、開け閉めの後も見せる */
+    const H = hikidashi("本文", inner, scroll, () => first(), n => { rule(); to(lines[n] ?? 0, 1); });
 
     /* 行の位置を測り、5 行ごとに番号を付ける。文字の大きさや幅が変わるたびに測り直す */
     const from = () => { const S = scroll.getBoundingClientRect(), B = body.getBoundingClientRect(); return v ? B.right - S.right : S.top - B.top; }, span = () => v ? scroll.clientWidth : scroll.clientHeight;
@@ -147,14 +148,9 @@ const kyokaPage = (() => {
     /* 広い画面では、縦書きの上でホイールを回すと左右に送る。端まで来たらページが動く */
     scroll.addEventListener("wheel", e => { if (!v || narrow.matches || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return; const a = scroll.scrollLeft; scroll.scrollLeft -= e.deltaY * (e.deltaMode === 1 ? 30 : 1); if (scroll.scrollLeft !== a) e.preventDefault(); }, { passive: false });
 
-    /* 狭い画面で、本文を下から引き出す */
-    function open(by) { if (inner.classList.contains("open")) return; const n = first(); opener = by; pane.style.minHeight = pane.offsetHeight + "px"; inner.classList.add("open"); pane.classList.add("up"); rule(); to(lines[n] ?? 0, 1); scroll.focus({ preventScroll: true }); }
-    function close(back) { if (!inner.classList.contains("open")) return; const n = first(); inner.classList.remove("open"); pane.classList.remove("up"); pane.style.minHeight = ""; rule(); to(lines[n] ?? 0, 1); if (back) (opener?.getClientRects().length ? opener : scroll).focus({ preventScroll: true }); opener = null; }
-    pane.onkeydown = e => { if (e.key === "Escape") { if (tipOf >= 0) note(tipOf); else close(true); } };
-    /* 本文がどれだけ見えているか。知らせ（IntersectionObserver）は少し遅れて届くので、押したときにもその場で測る */
-    const vis = () => { const b = pane.getBoundingClientRect(); return b.height ? Math.max(0, Math.min(b.bottom, innerHeight) - Math.max(b.top, 0)) / Math.min(b.height, innerHeight) : 1; };
+    H.el.onkeydown = e => { if (e.key === "Escape") { if (tipOf >= 0) note(tipOf); else H.close(true); } };
     function show(i, by) {
-      const u = us[i]; if (!u) return; if (narrow.matches && vis() < .6) open(by); us.forEach(x => x.classList.toggle("on", x === u));
+      const u = us[i]; if (!u) return; if (narrow.matches && H.vis() < .6) H.open(by); us.forEach(x => x.classList.toggle("on", x === u));
       const q = u.getClientRects()[0], B = body.getBoundingClientRect(); if (q) to(v ? B.right - (q.left + q.right) / 2 : (q.top + q.bottom) / 2 - B.top, 3, "smooth"); u.focus({ preventScroll: true });
       if (q && !narrow.matches) { const d = u.getClientRects()[0].top + 120 - innerHeight; if (d > 0) scrollBy(0, d); } // 本文の下が画面の外にあるとき
     }
@@ -164,14 +160,17 @@ const kyokaPage = (() => {
       out.push(s.slice(at)); return out;
     };
     const ro = new ResizeObserver(() => rule()); ro.observe(view);
-    const io = new IntersectionObserver(() => { const s = vis(); pane.classList.toggle("past", s < .6 && pane.getBoundingClientRect().top < 0); if (s >= .6) close(false); }, { threshold: [...Array(21).keys()].map(i => i / 20) }); io.observe(pane);
-    const wide = () => { if (!narrow.matches) close(false); }; narrow.addEventListener("change", wide); document.fonts?.ready.then(() => rule()); later(() => { ro.disconnect(); io.disconnect(); narrow.removeEventListener("change", wide); });
-    turn(); return { el: pane, refs, ready: rule };
+    document.fonts?.ready.then(() => rule()); later(() => ro.disconnect());
+    turn(); return { el: H.el, refs, ready: rule };
   }
 
   /* 問題用紙（設問、資料の表、字数）と、模範答案。模試（exam-kyoka.js）でも使う。text は本文（reader） */
   const paper = (p, text, cls = "exam") => h("article", { class: cls }, h("h2", { class: text ? null : "vh" }, text ? "設問" : "問題"), arr(p.st).map(t => tx("p", "stmt", t, text ? { word: text.refs } : {})), p.table && table(p.table), p.limit > 0 && !arr(p.st).some(t => /[\d０-９一二三四五六七八九十百]\s*字/.test(t)) && h("p", { class: "quiet" }, `${p.limit} 字以内（句読点も 1 字に数えます）`));
-  const answer = p => { const v = p.text?.v === true; return h("div", { class: v ? "ky-ans tate" : "ky-ans", ...(v ? { tabindex: "0", role: "region", "aria-label": "模範答案" } : {}) }, arr(p.model).map(t => tx("p", "", t, v ? TATE : {}))); };
+  /* 縦書きの本文の題は、模範答案も縦書き。狭い画面では横書きにして全部を見せる（kyoka.css）ので、キーで送る枠にしない */
+  const answer = p => {
+    const v = p.text?.v === true, e = h("div", { class: v ? "ky-ans tate" : "ky-ans", ...(v ? { role: "region", "aria-label": "模範答案" } : {}) }, arr(p.model).map(t => tx("p", "", t, v ? TATE : {}))); if (!v) return e;
+    const fit = () => { if (yoko.matches) e.removeAttribute("tabindex"); else e.tabIndex = 0; }; fit(); yoko.addEventListener("change", fit); later(() => yoko.removeEventListener("change", fit)); return e;
+  };
 
   /* 教科の色の帯。app.js が置いた帯があれば、中身をこの画面のものに替える。なければ作る */
   function band(main, big, ...kids) {
@@ -227,6 +226,8 @@ const kyokaPage = (() => {
         const n = g.items.length; let mix = seeded(n, x.seed); if (mix.every((v, i) => v === i)) mix = [...mix.slice(1), mix[0]];
         const name = i => KANA[mix.indexOf(i)], miss = x.ev.filter(e => !e.ok && Array.isArray(e.a)), last = miss.at(-1), keep = last ? Math.max(0, last.a.findIndex((v, i) => v !== i)) : 0, chip = i => h("span", { class: "ky-kana" }, name(i));
         const row = (j, i, end) => [h("span", { class: "ky-sn" }, String(j + 1)), chip(i), tx("span", "ky-t", g.items[i]), end];
+        /* 前の答えは、記号でなく語句で見せる（長い文は、はじめの 10 字）。まちがいのわけには段の説明を使う。並び順をそのまま言う文（…の順です。）は、まだ見せない */
+        const short = i => { const t = [...plain(g.items[i])]; return t.length > 12 ? t.slice(0, 10).join("") + "…" : t.join(""); }, chigai = k => (k ? `${k} 番目までは合っています。${k + 1} 番目からがちがいます。` : "1 番目からちがいます。"), wake = str(g.why).replace(/。(?!」)/g, "。\u0001").split("\u0001").filter(t => !/の順です。$/.test(t)).join("");
         if (x.fin) return [h("ol", { class: "ky-slots" }, g.items.map((_, i) => h("li", {}, h("div", { class: "ky-slot ok" }, row(i, i))))), h("div", { class: "ky-flat" }, fb(true, g.why))];
         const slots = g.items.map((_, i) => i < keep ? i : null), msg = h("p", { class: "msg", role: "alert" }), say = h("p", { class: "vh", role: "status" }), list = h("ol", { class: "ky-slots", "aria-label": "並べた順" }), pool = h("div", { class: "opts ky-pool", role: "group", "aria-label": "まだ並べていないもの" }), go = h("button", { type: "button", class: "btn primary ky-go" }, "答え合わせ");
         const set = (t, f) => { msg.textContent = ""; say.textContent = t; paint(); f()?.focus({ preventScroll: true }); }, at = j => $(`[data-j="${j}"]`, list);
@@ -240,11 +241,11 @@ const kyokaPage = (() => {
         }
         go.onclick = () => {
           const left = slots.filter(i => i == null).length; if (left) { msg.textContent = `あと ${left} つ並べてから、答え合わせをしてください。`; return; }
-          const ok = slots.every((v, i) => v === i), k = slots.findIndex((v, i) => v !== i); x.put([{ ok: ok ? 1 : 0, a: [...slots], ...(ok ? {} : { c: g.c }) }], ok ? "正解です。" : `順番がちがいます。${k ? `${k} 番目までは合っています。` : ""}${k + 1} 番目から並べ直してください。`);
+          const ok = slots.every((v, i) => v === i), k = slots.findIndex((v, i) => v !== i); x.put([{ ok: ok ? 1 : 0, a: [...slots], ...(ok ? {} : { c: g.c }) }], ok ? "正解です。" : chigai(k));
         };
         paint();
         return [h("p", { class: "quiet" }, "先に来るものから順に押します。並べたものは、もう一度押すと戻ります。", h("span", { class: "ky-keys" }, "上下の矢印キーで入れかえることもできます。")),
-          last && h("div", { class: "miss" }, h("p", { class: "ansline" }, h("span", {}, "前の答え ", last.a.map(name).join(" → ")), mark(false)), fb(false, keep ? `${keep} 番目までは合っています。${keep + 1} 番目から並べ直しましょう。` : "1 番目からちがいます。何が起きた後でないと次へ進めないかを考えましょう。", g.c)), list, pool, go, msg, say];
+          last && h("div", { class: "miss" }, h("p", { class: "ansline ky-seq" }, h("span", {}, last.a.map(short).join(" → ")), mark(false)), fb(false, chigai(keep) + wake, g.c)), list, pool, go, msg, say];
       },
 
       num(g, x) {
@@ -269,8 +270,8 @@ const kyokaPage = (() => {
         const tried = new Set(x.ev.map(e => e.a));
         return [h("div", { class: "answer" }, g.lines.flatMap((l, i) => {
           const t = tried.has(i), hit = l.bad && x.fin;
-          return [h("button", { type: "button", class: "aline" + (hit ? " hit" : t ? " miss" : ""), disabled: x.fin || t, onclick: () => x.put([{ ok: l.bad ? 1 : 0, a: i, ...(l.bad ? {} : { c: g.c }) }], said(l.bad)) }, h("span", { class: "ln" }, String(i + 1)), tx("span", "", l.t)),
-            hit && h("div", { class: "fb ng" }, h("div", {}, tx("p", "", l.why), h("p", { class: "ky-right" }, h("small", {}, "直した形"), " ", bits(g.right)), own(C, g.c) && h("p", { class: "tag" }, "この崩れの原因：", link(g.c)))),
+          return [gyou(i, tx("span", "", l.t), t, hit, x.fin, () => x.put([{ ok: l.bad ? 1 : 0, a: i, ...(l.bad ? {} : { c: g.c }) }], said(l.bad))),
+            hit && h("div", { class: "fb" }, h("div", {}, tx("p", "", KONO + l.why), h("p", { class: "ky-right" }, h("small", {}, "直した形"), " ", bits(g.right)), own(C, g.c) && h("p", { class: "tag" }, "この崩れの原因：", link(g.c)))),
             !l.bad && t && h("div", { class: "fb" }, h("div", {}, tx("p", "", (l.hiki ? "最初の誤りは、この行ではありません。" : "この行は合っています。") + l.why))), !l.bad && !t && x.fin && tx("p", "okwhy", l.why)];
         }))];
       }
@@ -281,15 +282,15 @@ const kyokaPage = (() => {
     const wake = () => bunya(S.id, jun(S.id, P), BUNYA);
     function home(main, box) {
       document.title = S.name + "の診断" + SITE;
-      const s = load(), w = weak(s), at = p => Math.max(0, compared(s, p, obj(s.self[p.id]).r) ? s.self[p.id].t : 0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p) && !finished(s, p)), fresh = jun(S.id, P).find(p => !at(p)), any = P.some(at), next = going || fresh || [...P].sort((a, b) => at(a) - at(b))[0];
+      const s = load(), w = weak(s), at = p => Math.max(0, compared(s, p, obj(s.self[p.id]).r) ? s.self[p.id].t : 0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), [lead, next] = susume(S.id, P, at, p => begun(s, p) && !finished(s, p), p => solved(s, p));
       const ax = Object.keys(S.axes).map(k => { let n = 0, ok = 0; for (const p of P) p.stages.forEach((g, i) => { if (g.ax === k) for (let r = 0; r <= run(s, p.id); r++) { const e = evs(s, p.id, "s" + i, r)[0]; if (e) { n++; if (e.ok) ok++; } } }); return [S.axes[k], ok, n]; });
-      band(main, true, h("h1", { class: "band-name" }, S.name), tx("p", "band-lead", S.lead), next && h("div", { class: "row" }, h("a", { class: "btn primary", href: `${root}-${next.id}` }, (going ? "続きから：" : !any ? "はじめの題：" : fresh ? "次の題：" : "もう一度解く：") + plain(next.title))), tabs(""));
+      band(main, true, h("h1", { class: "band-name" }, S.name), tx("p", "band-lead", S.lead), next && h("div", { class: "row" }, h("a", { class: "btn primary", href: `${root}-${next.id}` }, lead + "：" + plain(next.title))), tabs(""));
       if (!bk.stored) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と答案は消えます。"));
       fill(box, shindan(S.name, ax, w.slice(0, 3).map(([c]) => link(c))), ichiran(`問題 ${P.length} 題`, wake(), (p, t) => {
           const r = run(s, p.id), rr = !begun(s, p) && r > 0 ? r - 1 : r;
           return h("a", { class: "item", href: `${root}-${p.id}` }, tx("span", "ti", p.title), h("span", { class: "me" }, `${plain(p.topic).replace(t + "・", "")}・${p.min} 分・${LV[p.lv] || ""}`),
-            !begun(s, p, rr) ? compared(s, p, rr) && h("span", { class: "mita" }, "見比べた") : h("span", { class: "marks" }, p.stages.map((g, i) => { const k = "s" + i, d = done(s, p.id, k, rr), ok = d && clean(s, p.id, k, rr), n = S.axes[g.ax] || "段", t = n + (d ? (ok ? "：一度で正解" : "：つまずきあり") : "：まだ"); return h("span", { class: "mk " + (d ? (ok ? "ok" : "ng") : ""), title: t }, h("span", { "aria-hidden": "true" }, n[0]), h("span", { class: "vh" }, t + "。")); })));
-        }, next),
+            !begun(s, p, rr) ? compared(s, p, rr) && h("span", { class: "mita" }, "見比べた") : shirushi(p.stages.map((g, i) => [S.axes[g.ax] || "段", done(s, p.id, "s" + i, rr), clean(s, p.id, "s" + i, rr)])));
+        }, next, Object.values(S.axes)),
         h("section", { class: "about" }, h("h2", {}, "この問題について"), h("p", {}, "設問、答案、解説は自作です。" + (P.some(p => p.text) ? "引用した本文の出典は、本文の終わりに書いてあります。" : "") + "目安の時間と難しさは、この問題集で決めたものです。模範答案は書き方の一例で、言い方が違っても、必要な要素がそろっていれば正しい答案です。")));
     }
 
@@ -303,7 +304,7 @@ const kyokaPage = (() => {
       const figOk = p.fig && typeof FIGS !== "undefined" && own(FIGS, p.fig) && typeof FIGS[p.fig] === "function", figBox = figOk && h("section", { class: "figbox", "aria-label": "動く図" }); let figOn = false;
       const showFig = () => { if (!figBox || figOn) return; figOn = true; const f = h("div", { class: "fig panel" }), t = typeof FIG_TASKS !== "undefined" && own(FIG_TASKS, p.fig) ? arr(FIG_TASKS[p.fig]) : []; figBox.replaceChildren(h("h2", {}, "動かして確かめる"), f, h("ul", { class: "tasks" }, t.map(x => tx("li", "", x)))); try { const end = FIGS[p.fig](f); if (typeof end === "function") later(end); } catch { figBox.replaceChildren(h("p", { class: "quiet" }, "図を表示できませんでした。")); } };
       if (figBox && !done(load(), p.id, ks[0]) && !opened.has(p.id)) figBox.append(h("h2", {}, "動かして確かめる"), h("div", { class: "cover-note" }, h("p", {}, "1 段目を終えると、動く図が開きます。まず頭の中で動かしてみてください。"), h("button", { class: "btn small", type: "button", onclick: () => { opened.add(p.id); showFig(); } }, "先に図を触る")));
-      const write = writer(p, area, listen, () => { shown.add(p.id); draw(); const t = $("#ky-model", stages); t.focus({ preventScroll: true }); t.scrollIntoView({ block: "start" }); }); left.append(...(text ? [text.el] : [sheet, ...(figBox ? [figBox] : [])]));
+      const write = writer(p, area, listen, () => { shown.add(p.id); draw(); const t = $("#ky-model", stages); t.focus({ preventScroll: true }); t.scrollIntoView({ block: "start" }); }); left.append(...(text ? [text.el] : [mondaibun(sheet), ...(figBox ? [figBox] : [])]));
       band(main, false, crumb(h("a", { href: root }, S.name + "の問題"), h("span", {}, `${plain(p.topic)}・`, h("span", { class: "ky-nw" }, `目安 ${p.min} 分・`), h("span", { class: "ky-nw" }, LV[p.lv] || ""))), h("h1", {}, bits(p.title)), steps).classList.add("ky-band");
       fill(box, say, h("div", { class: "work" + (text ? " ky-work" : "") }, left, text ? h("div", { class: "ky-main" }, sheet, figBox, write, stages) : h("div", { class: "ky-main" }, write, stages)));
       text?.ready(); if (figBox && !figBox.children.length) showFig();
@@ -329,16 +330,17 @@ const kyokaPage = (() => {
           stages.append(sec);
         });
         if (rest.length && !shut) stages.append(h("p", { class: "rest" }, `このあと、${rest.join("")}の順に開きます。`));
-        if (all || shown.has(p.id) || compared(s, p)) stages.append(model(s), result(s, all));
+        /* 模範答案は、「見比べる」を押したときだけ開く。この回の確認表に印があれば、読み直しても開いておく */
+        const seen = shown.has(p.id) || compared(s, p); if (seen) stages.append(model(s)); if (seen || all) stages.append(result(s, all, seen));
         if (focus) { const t = $("#ky-" + focus, stages), b = $("h2", done(s, p.id, focus) ? t.nextElementSibling : t) || $("h2", t); t.classList.add("fresh"); b.tabIndex = -1; b.focus({ preventScroll: true }); }
       }
-      function result(s, all) {
-        const next = (nx => h("a", { class: "btn primary", href: P.length > 1 ? `${root}-${nx.id}` : root }, P.length > 1 ? "次の題：" + plain(nx.title) : "問題の一覧へ"))(tsugi(S.id, P, p));
+      function result(s, all, seen) {
+        const next = (nx => h("a", { class: "btn primary", href: P.length > 1 ? `${root}-${nx.id}` : root }, P.length > 1 ? "次の題：" + plain(nx.title) : "問題の一覧へ"))(tsugi(S.id, P, p, q => solved(s, q)));
         if (!all) return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断")), h("p", {}, "確認表の印は、弱点の記録に加わります。上の段も解くと、答案が崩れた所が分かります。"), h("div", { class: "row" }, next));
         const miss = p.stages.filter((_, i) => !clean(s, p.id, ks[i])), cs = [...new Set(ks.flatMap(k => evs(s, p.id, k).filter(e => !e.ok).flatMap(hit)))];
         const again = () => { edit(s => { s.runs[p.id] = run(s, p.id) + 1; }); shown.delete(p.id); hiraku.delete(p.id); unfold.clear(); draw(); const t = $("h2", stages); t.tabIndex = -1; t.focus(); };
         return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断"), miss.length === 0 && mark(true, true)),
-          h("p", {}, miss.length ? `つまずいたのは${[...new Set(miss.map(g => quote(g.name)))].join("")}です。${cs.length ? "次の原因に戻ると、同じ間違いを防げます。" : ""}` : "すべての段を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。上の確認表で見比べてください。"),
+          h("p", {}, miss.length ? `つまずいたのは${[...new Set(miss.map(g => quote(g.name)))].join("")}です。${cs.length ? "次の原因に戻ると、同じ間違いを防げます。" : ""}` : "すべての段を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。" + (seen ? "上の確認表で見比べてください。" : ""), seen ? "" : "自分の答案を書いたら、その下の「模範答案と見比べる」を押してください。"),
           cs.length > 0 && h("p", { class: "chips" }, cs.map(link)),
           h("div", { class: "row" }, next, h("button", { class: "btn", type: "button", onclick: again }, "はじめから解き直す")));
       }
@@ -403,9 +405,9 @@ ${Object.keys(C).map(c => c + "＝" + C[c].name).join("、")}
         h("ol", { class: "ky-causes" }, ids.map((c, i) => h("li", {}, h("span", { class: "no", "aria-hidden": "true" }, String(i + 1)), h("div", {}, h("p", {}, link(c), w[c] && h("span", { class: "now" }, `いまの弱点（${w[c]} 回）`)), tx("p", "ky-lead", C[c].lead))))));
     }
     function cause(main, box, c) {
-      const d = C[c], ids = Object.keys(C), x = obj(d.ex), uses = P.filter(p => p.parts.some(q => q[2] === c) || p.stages.some(g => g.c === c || arr(g.opts).some(o => o.c === c) || arr(g.traps).some(t => t[2] === c))); document.title = d.name + SITE;
+      const d = C[c], ids = Object.keys(C), x = obj(d.ex), s = load(), uses = rokudai(S.id, P.filter(p => p.parts.some(q => q[2] === c) || p.stages.some(g => g.c === c || arr(g.opts).some(o => o.c === c) || arr(g.traps).some(t => t[2] === c))), p => `${root}-${p.id}`, p => solved(s, p) || compared(s, p)); document.title = d.name + SITE;
       const line = (ok, k, t) => h("div", { class: "ky-exline" }, mark(ok), h("p", {}, h("small", {}, t), bits(x[k])));
-      band(main, false, h("p", { class: "band-name" }, S.name), tabs("genin")); box.append(crumb(h("a", { href: root + "-genin" }, "崩れる原因"), h("span", {}, `${ids.indexOf(c) + 1} / ${ids.length}`)), h("article", { class: "lesson" }, h("h1", {}, d.name), tx("p", "lead", d.lead), arr(d.body).map(t => tx("p", "", t)),
+      band(main, false, h("p", { class: "band-name" }, S.name), tabs("genin")); box.append(crumb(...modoru(h("a", { href: root + "-genin" }, "崩れる原因")), h("span", {}, `${ids.indexOf(c) + 1} / ${ids.length}`)), h("article", { class: "lesson" }, h("h1", {}, d.name), tx("p", "lead", d.lead), arr(d.body).map(t => tx("p", "", t)),
         x.ng && h("h2", {}, "例"), x.ng && h("div", { class: "ky-ex" }, line(false, "ng", "崩れた答案"), line(true, "ok", "直した形"), x.why && tx("p", "ky-why", x.why)),
         h("h2", {}, `確かめる ${d.drills.length} 題`), d.drills.map((q, i) => drill(c, q, i)),
         uses.length > 0 && h("h2", {}, "この原因が出る題"), uses.length > 0 && h("ul", { class: "links" }, uses.map(p => h("li", {}, h("a", { href: `${root}-${p.id}` }, bits(p.title)), h("span", {}, plain(p.topic)))))));

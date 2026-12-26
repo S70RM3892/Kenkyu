@@ -83,7 +83,7 @@
     { t: R`$\angle BAE=90^\circ$`, c: "trans", why: R`それは AB と AE が垂直という条件です。うつした三角形のどの角が $\angle CDA$ にあたるかは、D が E に、C が B にうつることから決まります。` },
     { t: "直角になる角は、いつも同じとは限らない", c: "case", why: R`$\angle ABC$ と $\angle BCD$ だけなら、そのとおりです。残る条件 $\angle CDA=90^\circ$ を、まだ使っていません。` } ] },
   calc: [
-    { q: R`$\angle ABC=\angle BCD=\angle CDA=90^\circ$ をみたす別の四面体 ABCD（$AC=1$ とはかぎらない）で、$AB=3,\ BC=2,\ CD=1$ のとき、体積は？`, ans: "2sqrt(2)/3", hint: R`$BE=CD=1$ です。直角三角形 ABE の残りの辺を求めます。DE は平面 ABC に平行です。`,
+    { ren: 1, q: R`$\angle ABC=\angle BCD=\angle CDA=90^\circ$ をみたす四面体 ABCD で、$AB=3,\ BC=2,\ CD=1$ のとき、体積は？`, ans: "2sqrt(2)/3", hint: R`$BE=CD=1$ です。直角三角形 ABE の残りの辺を求めます。DE は平面 ABC に平行です。`,
       traps: [["1", R`$\dfrac16\cdot3\cdot2\cdot1$ を計算しています。CD は BC に垂直ですが、AB には垂直でないので、平面 ABC からの高さになりません。`, "trans"], ["2sqrt(3)/3", R`AE の代わりに $DA=2\sqrt3$ を使っています。底面は三角形 ABE です。`, "trans"], ["2sqrt(2)", R`底面積 $\sqrt2$ に高さ 2 をかけています。四面体なので、さらに $\dfrac13$ をかけます。`, "alg"]], after: R`$AE=\sqrt{3^2-1^2}=2\sqrt2$ なので、三角形 ABE の面積は $\sqrt2$ です。体積は四面体 ABCE と等しく、$\dfrac13\cdot\sqrt2\cdot2=\dfrac{2\sqrt2}3$ です。` },
     { q: R`もとの四面体（$AC=1$）で、$BC=\dfrac12$ のとき、体積の最大値は？`, ans: "1/32", hint: R`$AB^2=1-\dfrac14$ です。斜辺が決まった直角三角形の面積が最大になるときを考えます。`,
       traps: [["1/24", R`$AE^2+BE^2=1$ としています。この和は $AB^2$ で、$1-BC^2=\dfrac34$ です。`, "trans"], ["1/16", R`$xy\le x^2+y^2$ から出る値ですが、等号が成り立ちません。$xy\le\dfrac{x^2+y^2}2$ を使います。`, "eq"]], after: R`$AE=x,\ BE=y$ とすると $x^2+y^2=\dfrac34$ で、$xy\le\dfrac38$ です。体積は $\dfrac16\cdot\dfrac12\,xy\le\dfrac1{32}$ です。` },

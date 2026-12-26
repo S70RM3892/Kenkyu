@@ -4,7 +4,7 @@
    記録は教科ごとに localStorage の kyodai-exam-<教科id> だけに置く。診断の記録は、解いたことがあるかを見るために読むだけ。
    1 回分の形は数学と同じで、kind は "niji"、at は開いている題の番号、m は { 題: { 項目の番号: 0 できた・1 あいまい・2 できていない } } */
 const EXAM2 = (() => {
-  const { MIN, HM, DHM, book, shuffle, tally, mins, when, put, add, show, askBox, sit, bars } = EXAM, SITE = " — 石段", KINDS = { niji: {} }, SHORT = .8, OVER = 10;
+  const { STATE, MIN, HM, DHM, book, shuffle, tally, mins, when, put, add, show, askBox, sit, bars, toshi, niji } = EXAM, SITE = " — 石段", KINDS = { niji: {} }, SHORT = .8, OVER = 10;
   const arr = x => Array.isArray(x) ? x : [], own = (o, k) => typeof k === "string" && Object.hasOwn(o, k), ky = id => (typeof KYOKA === "undefined" ? [] : KYOKA.list).find(s => s.id === id);
 
   /* ── 教科ごとの決まり ── min は制限時間、slots は大問の並び [名前, その欄に入る題か]。
@@ -74,9 +74,9 @@ const EXAM2 = (() => {
   const marks = (x, id) => Object.values(x.m[id] || {}), rate = (x, id) => { const v = marks(x, id); return v.length ? Math.round(100 * v.reduce((s, k) => s + (2 - k) / 2, 0) / v.length) : 0; }, whole = x => Math.round(x.ids.reduce((s, id) => s + rate(x, id), 0) / x.ids.length);
   const full = (x, d, id) => items(d, d.find(id)).every((_, i) => x.m[id]?.[i] != null);
 
-  /* 1 題ずつ見せる。番号を押すと題が替わり、読んでいた所は題ごとに覚えておく。name(i) は [読み上げる言葉, 済んだか] を返す */
-  function pager(d, x, secs, name) {
-    let at = Math.min(x.at || 0, secs.length - 1); const seen = {}, bar = () => $(".ex-bar", main), inner = e => [...e.querySelectorAll(".ky-scroll, .left")];
+  /* 1 題ずつ見せる。from は初めに開く題。番号を押すと題が替わり、読んでいた所は題ごとに覚えておく。name(i) は [読み上げる言葉, 済んだか] を返す */
+  function pager(d, x, secs, name, from = x.at || 0) {
+    let at = Math.min(from, secs.length - 1); const seen = {}, bar = () => $(".ex-bar", main), inner = e => [...e.querySelectorAll(".ky-scroll, .left")];
     const btns = secs.map((_, i) => h("button", { type: "button", onclick: () => go(i) }, String(i + 1))), row = h("div", { class: "seg mo-no", role: "group", "aria-label": "題を選ぶ" }, btns);
     const draw = () => { secs.forEach((e, i) => { e.hidden = i !== at; }); btns.forEach((b, i) => { const [t, ok] = name(i), a = `${i + 1} 番${t && "、" + t}`; b.setAttribute("aria-pressed", String(i === at)); b.classList.toggle("ok", ok); if (b.getAttribute("aria-label") !== a) b.setAttribute("aria-label", a); }); };
     function go(i) {
@@ -93,12 +93,12 @@ const EXAM2 = (() => {
   function lobby(box, s, d) {
     document.title = d.name + "の模試" + SITE; const seen = lastSeen(d, s), n = d.slots.length, old = pick(d, seen)?.filter(id => seen[id]).length;
     const go = () => { const now = d.book.load(); if (!now.cur) { const ids = pick(d, lastSeen(d, now)), t = Date.now(); now.cur = { t, end: t + d.min * MIN, kind: "niji", ids, ev: [], m: {} }; d.book.save(now); } show(); };
-    add(box, h("h1", {}, d.name + "の模試"), h("p", { class: "lead" }, "時間を計って 1 組を解きます。答案は紙に書き、終わったら模範答案と見比べて自分で採点します。"), d.book.unsaved(),
-      h("div", { class: "ex-cards" }, h("section", { class: "sheet ex-card" }, h("h2", {}, "二次の形"), h("p", { class: "ex-size" }, `${d.min} 分・${n} 題`), h("p", {}, d.slots.map(x => x[0]).join("、")),
+    add(box, h("h1", {}, d.name + "の模試"), d.book.unsaved(), toshi(d.id),
+      niji(h("div", { class: "ex-cards" }, h("section", { class: "sheet ex-card" }, h("p", { class: "ex-size" }, `${d.min} 分・${n} 題`), h("p", {}, d.slots.map(x => x[0]).join("、")),
         old == null ? h("p", { class: "quiet" }, "いま出せる題がありません。") : old > 0 && h("p", { class: "quiet" }, old < n ? `${old} 題は、前に解いた題から出します。` : "どの題も一度は解いています。解いてから長くたった題を先に出します。"),
-        h("button", { class: "btn primary", type: "button", disabled: old == null, onclick: go }, "模試を始める"), h("p", { class: "quiet" }, "始めると時計は止まりません。ページを閉じても、開き直せば続きから解けます。"))));
+        h("button", { class: "btn primary", type: "button", disabled: old == null, onclick: go }, "模試を始める"), h("p", { class: "quiet" }, "始めると時計は止まりません。ページを閉じても、開き直せば続きから解けます。")))));
     const past = [...s.past].sort((a, b) => b.t - a.t);
-    if (past.length) add(box, h("section", { "aria-labelledby": "h-past" }, h("h2", { id: "h-past" }, "これまでの模試"), h("table", { class: "ex-table" }, h("caption", {}, "数字は、題ごとのできた割合（%）です。"), h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "開始"), d.slots.map((x, i) => h("th", { scope: "col" }, `${i + 1} 番`)), h("th", { scope: "col" }, "平均"))),
+    if (past.length) add(box, h("section", { class: "mi-course", "aria-labelledby": "h-past" }, h("h2", { id: "h-past" }, "二次の結果"), h("table", { class: "ex-table" }, h("caption", {}, "数字は、題ごとのできた割合（%）です。"), h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "開始"), d.slots.map((x, i) => h("th", { scope: "col" }, `${i + 1} 番`)), h("th", { scope: "col" }, "平均"))),
       h("tbody", {}, past.map(x => h("tr", {}, h("th", { scope: "row" }, h("a", { href: `${d.root}-${x.t}` }, when(x.t, DHM))), d.slots.map((_, i) => h("td", {}, x.ids[i] ? String(rate(x, x.ids[i])) : "—")), h("td", {}, h("b", {}, String(whole(x))))))))));
   }
 
@@ -114,7 +114,7 @@ const EXAM2 = (() => {
 
   /* ── 自己採点 ── */
   function grade(box, x, d) {
-    document.title = "模試の自己採点" + SITE; const C = d.causes(), n = x.ids.length, r = tally(x, x.fin), prog = h("span", {}), sum = h("b", { class: "ex-time" }), msg = h("p", { class: "msg", role: "alert" }), paints = [];
+    document.title = "模試の自己採点" + SITE; const C = d.causes(), n = x.ids.length, r = tally(x, x.fin), prog = h("span", {}), sum = h("b", { class: "ex-time" }), mean = h("span", { class: "ex-left ex-red" }, h("span", { class: "quiet" }, "平均 "), sum, h("small", {}, " %")), /* 平均は、全部に印を付けるまで出さない */ msg = h("p", { class: "msg", role: "alert" }), paints = [];
     const set = (id, o) => { const c = d.book.edit(x, c => { c.m[id] = { ...c.m[id], ...o }; }); if (c) { x = c; msg.textContent = ""; paint(); } };
     const secs = x.ids.map((id, i) => {
       const p = d.find(id), t = type(d, p), S = states(d, p), its = items(d, p), v = t.view(p, i + 1, d), st = r.st[id] || 0, pts = h("b", {}), name = (j, k) => `mo-${i}-${j}-${k}`;
@@ -122,18 +122,18 @@ const EXAM2 = (() => {
       const all = st !== 2 && h("button", { class: "btn small", type: "button", onclick: () => { set(id, Object.fromEntries(its.map((_, j) => [j, 2]))); its.forEach((_, j) => { $("#" + name(j, 2), box).checked = true; }); } }, `白紙なので、すべて「${S[2]}」`);
       const check = h("section", { class: "sheet mo-check" }, h("h3", {}, "確認表"), h("ol", { class: "ky-parts" }, its.map(([a, b, cs], j) => { const link = [...new Set(cs)].filter(c => own(C, c)); return h("li", {}, h("fieldset", {}, h("legend", {}, a), h("p", {}, b, link.length > 0 && h("small", {}, t.tag || "原因：", link.flatMap((c, k) => [k ? "、" : "", cause(d, c)]))),
         h("div", { class: "ky-pick" }, S.map((s, k) => h("label", {}, h("input", { type: "radio", name: `mo-${i}-${j}`, id: name(j, k), value: k, checked: x.m[id]?.[j] === k, onchange: () => set(id, { [j]: k }) }), h("span", {}, s)))))); })), h("p", { class: "ex-sum" }, h("span", {}, `${i + 1} 番のできた割合`), h("span", { class: "ex-red" }, pts, h("small", {}, " %"))), all);
-      const head = h("div", { class: "mo-head" }, h("span", { class: "boxno", "aria-hidden": "true" }, String(i + 1)), h("div", {}, h("h2", {}, title(d, p)), h("p", { class: "quiet" }, `${field(p)}・目安 ${p.min} 分${st && r.ms[id] ? `・かかった時間 ${mins(r.ms[id])}` : ""}`)));
+      const head = h("div", { class: "mo-head" }, h("span", { class: "boxno", "aria-hidden": "true" }, String(i + 1)), h("div", {}, h("h2", {}, title(d, p)), h("p", { class: "quiet" }, h("b", {}, STATE[st]), `・${field(p)}・目安 ${p.min} 分${st && r.ms[id] ? `・かかった時間 ${mins(r.ms[id])}` : ""}`)));
       const model = h("section", { class: "sheet model" }, h("h3", {}, { yomu: "解答例", wayaku: "訳例", waei: "英訳例", jiyu: "答案例" }[d.id === "eigo" && kindOf(p)] || "模範答案"), t.model(p), p.note && !p.talk && h("div", { class: "note" }, h("h3", {}, "ひとこと"), ky(d.id) ? kyokaPage.ui.tx("p", "", p.note) : rich("p", "", p.note)));
       return h("section", { class: "mo-q", "aria-label": `${i + 1} 番` }, head, h("div", { class: "work" + (p.text ? " ky-work" : "") }, v.side || h("div", { class: "left" }, v.main), h("div", { class: "ky-main" }, v.side && v.main, model, check)));
     });
-    const pg = pager(d, x, secs, i => { const ok = full(x, d, x.ids[i]); return [ok ? "採点ずみ" : "", ok]; }), paint = () => { put(prog, `採点 ${x.ids.filter(id => full(x, d, id)).length} / ${n} 題`); put(sum, String(whole(x))); paints.forEach(f => f()); pg.draw(); };
+    const pg = pager(d, x, secs, i => { const ok = full(x, d, x.ids[i]); return [ok ? "採点ずみ" : "", ok]; }, Math.max(0, x.ids.findIndex(id => !full(x, d, id)))), paint = () => { put(prog, `採点 ${x.ids.filter(id => full(x, d, id)).length} / ${n} 題`); put(sum, String(whole(x))); mean.hidden = !x.ids.every(id => full(x, d, id)); paints.forEach(f => f()); pg.draw(); };
     const done = () => {
       const i = x.ids.findIndex(id => !full(x, d, id));
       if (i >= 0) { const its = items(d, d.find(x.ids[i])), j = its.findIndex((_, j) => x.m[x.ids[i]]?.[j] == null); pg.go(i); msg.textContent = `まだ印を付けていない項目があります。${i + 1} 番の ${j + 1} つ目から続けてください。`; $(`#mo-${i}-${j}-0`, box).focus(); return; }
       if (!d.book.edit(x, (c, s) => { s.past.push(c); s.cur = null; })) return; const to = `${d.root}-${x.t}`; if (location.hash === to) show(); else location.hash = to;
     };
     const quit = h("button", { class: "link", type: "button" }, "採点せずに、この模試を消す"), ask = askBox(quit, "この模試の印と採点は残りません。", [d.book.drop(x, "消す")]); quit.onclick = ask.open;
-    add(box, h("div", { class: "sheet ex-bar" }, h("div", { class: "ex-row" }, prog, h("span", { class: "ex-left ex-red" }, h("span", { class: "quiet" }, "平均 "), sum, h("small", {}, " %"))), pg.row),
+    add(box, h("div", { class: "sheet ex-bar" }, h("div", { class: "ex-row" }, prog, mean), pg.row),
       h("h1", {}, "自己採点"), h("p", {}, "自分の答案を模範答案と見比べて、項目ごとに印を付けます。言い方や解き方がちがっても、中身が合っていれば「" + states(d, d.find(x.ids[0]))[0] + "」にしてください。"), d.book.unsaved(), secs, msg, h("div", { class: "row" }, h("button", { class: "btn primary", type: "button", onclick: done }, "結果を見る")), quit, ask);
     paint(); measure(box);
   }
@@ -142,7 +142,9 @@ const EXAM2 = (() => {
   /* ── 結果 ── */
   function result(box, x, d, busy) {
     document.title = d.name + "の模試の結果" + SITE;
-    const C = d.causes(), r = tally(x, x.fin), st = id => r.st[id] || 0, spent = id => st(id) ? r.ms[id] || 0 : 0, goal = id => d.find(id)?.min || 0, no = id => `${x.ids.indexOf(id) + 1} 番`, miss = x.ids.filter(id => d.find(id) && rate(x, id) < 100).sort((a, b) => rate(x, a) - rate(x, b)), worst = miss[0];
+    const C = d.causes(), r = tally(x, x.fin), st = id => r.st[id] || 0, spent = id => st(id) ? r.ms[id] || 0 : 0, goal = id => d.find(id)?.min || 0, no = id => `${x.ids.indexOf(id) + 1} 番`, low = x.ids.filter(id => d.find(id) && rate(x, id) < 100).sort((a, b) => rate(x, a) - rate(x, b));
+    /* 手をつけた題が 1 つでもあれば、直す所はその中から出す。白紙の題は、手をつけた題が全部そろったときだけ、ボタンですすめる */
+    const hand = id => st(id) > 0 || rate(x, id) > 0, some = x.ids.some(hand), miss = some ? low.filter(hand) : low, worst = miss[0] || low[0];
     const w = {}; for (const id of miss) items(d, d.find(id)).forEach(([, , cs], j) => { if (x.m[id][j] > 0) for (const c of new Set(cs)) if (own(C, c)) w[c] = (w[c] || 0) + x.m[id][j]; });
     const weak = Object.keys(w).sort((a, b) => w[b] - w[a]).slice(0, 4), units = (typeof MICHI === "undefined" ? [] : MICHI.list).filter(u => u.sub === d.id && miss.some(id => arr(u.niji?.ids).includes(id))).slice(0, 4);
     const says = [], used = x.ids.some(st), over = x.ids.filter(id => goal(id) && spent(id) > goal(id) * MIN * 1.3).sort((a, b) => spent(b) - goal(b) * MIN - spent(a) + goal(a) * MIN)[0], none = x.ids.filter(id => !st(id) && !rate(x, id));
@@ -156,7 +158,7 @@ const EXAM2 = (() => {
       h("div", { class: "ex-two" },
         h("section", { "aria-labelledby": "h-pts" }, h("h2", { id: "h-pts" }, "題ごとの結果"), h("table", { class: "ex-table" }, h("thead", {}, h("tr", {}, ["題", "そろった項目", "割合"].map(t => h("th", { scope: "col" }, t)))),
           h("tbody", {}, x.ids.map((id, i) => { const p = d.find(id), v = marks(x, id); return h("tr", {}, h("th", { scope: "row" }, h("span", { class: "no" }, String(i + 1)), " ", p ? h("a", { href: href(d, id) }, title(d, p)) : "いまの問題集にない題"), h("td", {}, `${v.filter(k => !k).length} / ${v.length}`), h("td", {}, h("b", {}, String(rate(x, id))), h("small", {}, " %"))); })))),
-        h("section", { "aria-labelledby": "h-weak" }, h("h2", { id: "h-weak" }, "戻る所"), !miss.length && h("p", {}, "すべての項目がそろいました。"),
+        h("section", { "aria-labelledby": "h-weak" }, h("h2", { id: "h-weak" }, "戻る所"), !miss.length && h("p", {}, low.length ? "手をつけた題は、すべての項目がそろいました。" : "すべての項目がそろいました。"),
           weak.length > 0 && [h("h3", {}, "崩れる原因"), h("ul", { class: "weak" }, weak.map(c => h("li", {}, cause(d, c), rich("span", "", C[c].lead))))], units.length > 0 && [h("h3", {}, "単元"), h("ul", { class: "links" }, units.map(u => h("li", {}, h("a", { href: `#m-${d.id}-${u.id}` }, u.name))))],
           miss.length > 0 && !weak.length && !units.length && h("p", {}, "割合の低い題から、段階の問いで直してください。"))),
       h("section", { "aria-labelledby": "h-time" }, h("h2", { id: "h-time" }, "時間配分"), h("div", { class: "ex-two" }, used && bars(x, r, goal), h("ul", { class: "tasks" }, says.map(t => h("li", {}, t))))));
@@ -164,7 +166,7 @@ const EXAM2 = (() => {
 
   function page(id, t) {
     const d = SUB[id], s = d.book.load(), box = h("div", { class: "ex mo" + ({ eigo: " eg", butsuri: "" }[id] ?? " ky") }), old = t && s.past.find(x => x.t === +t); main.append(box);
-    if (old) result(box, old, d, !!s.cur); else if (s.cur) (s.cur.fin ? grade : desk)(box, s.cur, d); else lobby(box, s, d);
+    if (old) result(box, old, d, !!s.cur); else if (s.cur) { (s.cur.fin ? grade : desk)(box, s.cur, d); if (s.cur.fin) add(box, toshi(id)); } else lobby(box, s, d);
   }
   return { page, ready, SUB, pick };
 })();

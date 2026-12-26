@@ -51,8 +51,9 @@ const oboeruPage = (() => {
   function tally(id) {
     const R = recs(id), d = today(), last = nums(id).length, all = Object.keys(R).map(w => [w, rec(R, w, d)]).filter(([, r]) => r && r[4] >= 1 && r[4] <= last), due = all.filter(([, r]) => r[0] <= d).sort(([, a], [, b]) => a[0] - b[0] || a[4] - b[4] || a[1] - b[1]);
     const box = nums(id).map(n => { const L = all.filter(([, r]) => r[4] === n), ok = L.filter(([, r]) => r[1]).length; return { n, ok, yet: L.length - ok, rest: Math.max(0, size(id, n) - L.length) }; });
-    const old = Math.min(MAI, due.length), fresh = Math.min(MAI - old, box.reduce((a, b) => a + b.rest, 0)), did = all.filter(([, r]) => r[1] ? r[0] - MA[r[1] - 1] === d : r[0] === d + 1).length;
-    return { due, box, old, fresh, n: old + fresh, any: all.length > 0, next: Math.min(...all.map(([, r]) => r[0])) - d, more: did >= MAI, fin: did >= MAI && !due.length };
+    /* did は今日済んだ枚数。10 枚に届くまでは、残りだけを出す（途中でやめた人が、また 10 枚のはじめに戻らないように） */
+    const did = all.filter(([, r]) => r[1] ? r[0] - MA[r[1] - 1] === d : r[0] === d + 1).length, max = did < MAI ? MAI - did : MAI, old = Math.min(max, due.length), fresh = Math.min(max - old, box.reduce((a, b) => a + b.rest, 0));
+    return { due, box, max, old, fresh, n: old + fresh, any: all.length > 0, next: Math.min(...all.map(([, r]) => r[0])) - d, call: did >= MAI ? "もう" : did ? "今日の残り" : "今日の", fin: did >= MAI && !due.length };
   }
 
   /* ── カード ── */
@@ -68,12 +69,12 @@ const oboeruPage = (() => {
     const off = R => Object.keys(R).filter(w => good(R[w]) && (R[w][4] >= 1 && R[w][4] <= last ? have(id, R[w][4]) && !have(id, R[w][4]).some(c => c.w === w) : own(at, w)));
     if (off(recs(id)).length) edit(id, R => { for (const w of off(R)) R[w][4] = own(at, w) ? at[w] : 0; });
   }
-  /* 次の 10 枚を、要るファイルだけ読んでそろえる。番が来たカードが先、残りを新しいカード。{ cards, bad: 読めなかった番号 } */
+  /* 次の 10 枚（途中でやめた日は、その残り）を、要るファイルだけ読んでそろえる。番が来たカードが先、残りを新しいカード。{ cards, bad: 読めなかった番号 } */
   async function pick(id) {
-    const bad = new Set(), get = async N => { for (const n of await load(id, N.filter(n => !bad.has(n)))) bad.add(n); }; tidy(id);
-    let old; for (;;) { old = tally(id).due.filter(([, r]) => !bad.has(r[4])).slice(0, MAI); const N = old.map(([, r]) => r[4]).filter(n => !have(id, n)); if (!N.length) break; await get(N); }
+    const bad = new Set(), get = async N => { for (const n of await load(id, N.filter(n => !bad.has(n)))) bad.add(n); }; tidy(id); const { max } = tally(id);
+    let old; for (;;) { old = tally(id).due.filter(([, r]) => !bad.has(r[4])).slice(0, max); const N = old.map(([, r]) => r[4]).filter(n => !have(id, n)); if (!N.length) break; await get(N); }
     const cards = old.map(([w, r]) => have(id, r[4]).find(c => c.w === w));
-    for (const { n, rest } of tally(id).box) { if (cards.length >= MAI) break; if (!rest) continue; await get([n]); const R = recs(id); cards.push(...(have(id, n) || []).filter(c => !rec(R, c.w) && !cards.some(x => x.w === c.w)).slice(0, MAI - cards.length)); }
+    for (const { n, rest } of tally(id).box) { if (cards.length >= max) break; if (!rest) continue; await get([n]); const R = recs(id); cards.push(...(have(id, n) || []).filter(c => !rec(R, c.w) && !cards.some(x => x.w === c.w)).slice(0, max - cards.length)); }
     return { cards, bad: [...bad] };
   }
   const when = n => "次は" + (n <= 1 ? "あした" : ` ${n} 日後`);
@@ -107,7 +108,7 @@ const oboeruPage = (() => {
   /* ── 入口 ── */
   function home(main, box, id) {
     const K = KUMI[id], t = tally(id), lead = t.fin ? "今日は済みました。" : !t.n ? `いま出すカードはありません。${when(t.next)}です。` : !t.any ? "忘れたころに、もう一度出します。" : [t.old && `出し直すカード ${t.old} 枚`, t.fresh && `新しいカード ${t.fresh} 枚`].filter(Boolean).join("、"); document.title = K.name + SITE;
-    band(main, "mi-door ob-door", crumb(id), h("h1", { class: "xl", tabindex: "-1" }, K.name), h("p", { class: "band-lead" }, lead), t.n > 0 && h("div", { class: "row" }, h("a", { class: t.fin ? "link" : "btn primary", href: at(id, "kai") }, `${t.more ? "もう" : "今日の"} ${t.n} 枚`)));
+    band(main, "mi-door ob-door", crumb(id), h("h1", { class: "xl", tabindex: "-1" }, K.name), h("p", { class: "band-lead" }, lead), t.n > 0 && h("div", { class: "row" }, h("a", { class: t.fin ? "link" : "btn primary", href: at(id, "kai") }, `${t.call} ${t.n} 枚`)));
     box.append(...[noStore(), h("section", { class: "mi-course", "aria-labelledby": "ob-h" }, h("h2", { id: "ob-h" }, "100 枚ごと"), h("div", { class: "mi-units" }, t.box.map(({ n, ok, yet, rest }) => {
       const w = x => `width:${100 * x / (ok + yet + rest)}%`;
       return h("a", { class: "mi-unit", href: at(id, n) }, h("span", { class: "mi-name" }, h("b", {}, range(id, n))), ok + yet > 0 && h("span", { class: "ob-now" }, h("span", { class: "bar ob-bar", "aria-hidden": "true" }, h("i", { style: w(ok) }), h("i", { class: "yet", style: w(yet) })), h("span", { class: "me" }, [["言えた", ok], ["まだ", yet], ["まだ見ていない", rest]].filter(x => x[1]).map(([t, x]) => h("span", {}, `${t} ${x}`)))));
@@ -132,7 +133,7 @@ const oboeruPage = (() => {
     const f = e => { if (key && !e.ctrlKey && !e.altKey && !e.metaKey && !e.repeat && (e.key === "1" || e.key === "2")) { e.preventDefault(); key(e.key === "1"); } }; document.addEventListener("keydown", f); later(() => document.removeEventListener("keydown", f));
     const start = () => { key = null; ready(main, box, () => pick(id), begin); };
     const begin = ({ cards, bad }, held) => {
-      const t = tally(id), Q = cards.map(c => ({ c })), L = [...Q]; let i = 0; if (!Q.length && bad.length) return false; h1.textContent = `${t.more ? "もう" : "今日の"} ${Q.length} 枚`;
+      const t = tally(id), Q = cards.map(c => ({ c })), L = [...Q]; let i = 0; if (!Q.length && bad.length) return false; h1.textContent = `${t.call} ${Q.length} 枚`;
       if (!Q.length) { h1.textContent = K.name; steps.replaceWith(steps = h("ol", { hidden: true })); box.replaceChildren(h("p", { class: "lead" }, `いま出すカードはありません。${when(t.next)}です。`), h("div", { class: "row" }, h("a", { class: "btn primary", href: at(id) }, K.name + "へ戻る"))); return; }
       const dots = () => { const t = h("ol", { class: "steps mi-steps", "aria-label": "進み具合" }, Q.map((x, j) => { const c = L[i] === x ? "cur" : x.ok == null ? "" : x.ok ? "ok" : "ng"; return h("li", { class: c || null, "aria-current": c === "cur" ? "step" : null }, String(j + 1), h("span", { class: "vh" }, `枚目：${{ cur: "いまここ", ok: "言えた", ng: "まだ" }[c] || "これから"}`)); })); steps.replaceWith(t); steps = t; };
       /* 見出しに焦点を移す。カードの頭が画面の外か、下のほうにあるときだけ送る */
@@ -154,7 +155,7 @@ const oboeruPage = (() => {
       const end = () => {
         const R = recs(id), d = today(), row = x => [x.c, when(rec(R, x.c.w)[0] - d)], yet = Q.filter(x => !x.ok), ok = Q.filter(x => x.ok), nx = tally(id), head = h("h2", { tabindex: "-1" }, `${Q.length} 枚終わり・言えた ${ok.length} 枚`);
         const sec = (t, X) => X.length > 0 && h("div", {}, h("h3", {}, t), table(id, X.map(row)));
-        box.replaceChildren(...[noStore(), part("mi-end", head, h("div", { class: "row mi-foot" }, h("a", { class: "btn primary", href: "#home" }, "終わる"), nx.n > 0 && h("button", { type: "button", class: "link", onclick: start }, `もう ${nx.n} 枚`)), sec("まだ", yet), sec("言えた", ok))].filter(Boolean)); top(head);
+        box.replaceChildren(...[noStore(), part("mi-end", head, h("div", { class: "row mi-foot" }, h("a", { class: "btn primary", href: "#home" }, "終わる"), nx.n > 0 && h("button", { type: "button", class: "link", onclick: start }, `${nx.call} ${nx.n} 枚`)), sec("まだ", yet), sec("言えた", ok))].filter(Boolean)); top(head);
       };
       draw(held);
     };

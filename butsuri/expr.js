@@ -37,12 +37,13 @@ const PExpr = (() => {
   function tokens(src, tb) {
     let s = clean(String(src)); if (/\d\s+[\d.]/.test(s)) throw new Error("数と数のあいだに記号がありません");
     s = s.replace(/\s+/g, "").replace(/_[({[]([^(){}[\]]*)[)}\]]/g, "_$1").replace(/[{[]/g, "(").replace(/[}\]]/g, ")");
+    if (!tb.list.some(x => /^x/i.test(x.id))) s = s.replace(/(\d)x(?=\d)/gi, "$1*"); /* 文字の x を使わない問では、数と数の間の x は掛け算 */
     const q = s.split("="); if (q.length > 2) throw new Error("「=」は 1 つまでにしてください"); if (q.length === 2) s = q[1];
     const out = [], use = tb.list.length ? "。使える文字は " + tb.names + " です" : "";
     const put = (n, tk, stuck) => { const w = s.slice(0, n); s = s.slice(n); if (stuck && s[0] === "_") throw new Error(`文字 ${w}${s.match(/^_.?/)[0]} は使えません${use}`); if (stuck && /^[\d.]/.test(s)) throw new Error(`「${w}${s[0]}」は読めません。掛け算なら数を前に、累乗なら ${w}^${s[0]} と書いてください${use}`); out.push(tk); };
     while (s) {
       let m;
-      if ((m = s.match(/^(\d+(\.\d+)?|\.\d+)/))) { put(m[0].length, { k: "num", v: parseFloat(m[0]) }); continue; }
+      if ((m = s.match(/^(\d+(\.\d+)?|\.\d+)/))) { put(m[0].length, { k: "num", v: parseFloat(m[0]), t: m[0] }); continue; }
       if ((m = s.match(/^(√|[sS]qrt|[sS]in|[cC]os|[tT]an|exp(?=\()|log|ln)/)) && !(/^([A-Z]|ln)/.test(m[0]) && tb.splits(m[0]))) { const f = m[0] === "√" ? "sqrt" : m[0].toLowerCase(); put(m[0].length, { k: "fn", f: f === "ln" ? "log" : f }); continue; }
       if ((m = s.match(/^(π|pi)/)) && !(m[0] === "pi" && tb.splits("pi"))) { put(m[0].length, { k: "pi" }, 1); continue; }
       let best = null, len = 0; for (const x of tb.list) { m = s.match(x.re); if (m && m[0].length > len) { best = x; len = m[0].length; } }
@@ -209,14 +210,17 @@ const PExpr = (() => {
   /* ── 式を TeX にする。答えの表示と、「入力をこう読みました」の表示に使う ── */
   function tex(src, syms) {
     const sym = s => { const [a, b] = [s.id[0], s.id.slice(1)], q = b.replace(/'/g, ""); return (LATIN[a] ? "\\" + LATIN[a] + " " : a === "l" ? "\\ell " : a) + (q ? "_{" + q + "}" : "") + b.replace(/[^']/g, ""); };
-    const par = s => "\\left(" + s + "\\right)", head = n => n.k === "*" || n.k === "^" ? head(n.a) : n;
+    const par = s => "\\left(" + s + "\\right)", head = n => n.k === "*" || n.k === "^" || n.k === "deg" ? head(n.a) : n;
+    /* 掛け算の記号。省くと別の式に読めるときだけ出す：数の前（2·3、2.4×10^3）、数の分数の前（2·1/3 は 2 と 3 分の 1 に見える）、sinθ や logx の後（sinθ·t は sin(θt) に見える） */
+    const tail = n => n.k === "*" ? tail(n.b) : n, open = n => (n = n.k === "^" && n.a.k === "fn" ? n.a : n).k === "fn" && !["sqrt", "abs"].includes(n.f) && ["sym", "pi", "deg"].includes(n.a.k), plain = n => !some(n, x => x.k === "sym" || x.k === "pi" || x.k === "fn");
+    const times = (a, b) => { const l = tail(a), r = head(b), first = b.k === "*" ? (function f(n) { return n.k === "*" ? f(n.a) : n; })(b) : b; if (r.k === "num" && !r.e) return first.k === "^" && first.a.v === 10 || [l, r].some(n => n.k === "num" && !n.e && !Number.isInteger(n.v)) ? "\\times " : "\\cdot "; return r.k === "/" && plain(r) && l.k === "num" || open(l) && !(r.k === "fn" && !["sqrt", "abs"].includes(r.f)) ? "\\cdot " : ""; };
     const T = (n, p) => {
       switch (n.k) {
-        case "num": return n.e ? "e" : String(n.v); case "pi": return "\\pi "; case "sym": return sym(n.s); case "deg": return T(n.a, 2) + "^\\circ ";
+        case "num": return n.e ? "e" : /e/.test(String(n.v)) ? n.t : String(n.v); case "pi": return "\\pi "; case "sym": return sym(n.s); case "deg": return T(n.a, 2) + "^\\circ ";
         case "+": case "-": { const s = T(n.a, 0) + n.k + T(n.b, 1); return p ? par(s) : s; } case "neg": { const s = "-" + T(n.a, 1); return p ? par(s) : s; }
-        case "*": { const s = T(n.a, 1) + (head(n.b).k === "num" ? "\\cdot " : "") + T(n.b, 1); return p > 1 ? par(s) : s; }
+        case "*": { const s = T(n.a, 1) + times(n.a, n.b) + T(n.b, 1); return p > 1 ? par(s) : s; }
         case "/": { const s = `\\dfrac{${T(n.a, 0)}}{${T(n.b, 0)}}`; return p > 1 ? par(s) : s; }
-        case "^": { /* 指数の分数は小さくて読めないので、t/T と横に書く */ const ex = m => m.k === "neg" ? "-" + ex(m.a) : m.k === "/" ? `${T(m.a, 1)}/${T(m.b, 2)}` : T(m, 0), s = n.a.k === "fn" && TRIG[n.a.f] ? `\\${n.a.f}^{${T(n.b, 0)}}${arg(n.a.a)}` : T(n.a, 2) + `^{${ex(n.b)}}`; return p > 1 ? par(s) : s; }
+        case "^": { /* 指数の分数は小さくて読めないので、t/T と横に書く */ const ex = m => m.k === "neg" ? "-" + (/^([-+]|neg)$/.test(m.a.k) ? T(m.a, 1) : ex(m.a)) : m.k === "/" ? `${T(m.a, 1)}/${T(m.b, 2)}` : T(m, 0), s = n.a.k === "fn" && TRIG[n.a.f] && n.b.k === "num" ? `\\${n.a.f}^{${T(n.b, 0)}}${arg(n.a.a)}` : (n.a.k === "fn" && n.a.f !== "abs" ? par(T(n.a, 0)) : T(n.a, 2)) + `^{${ex(n.b)}}`; return p > 1 ? par(s) : s; }
       }
       return n.f === "sqrt" ? `\\sqrt{${T(n.a, 0)}}` : n.f === "abs" ? `\\left|${T(n.a, 0)}\\right|` : `\\${n.f}${arg(n.a)}`;
     };

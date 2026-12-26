@@ -120,7 +120,7 @@ PROBLEMS.push(
     { t: "辺 AB の中点を中心とする半径 1 の円の内部", c: "alg", why: R`$|\overrightarrow{PM}|^2<|\overrightarrow{MA}|^2=\frac14$ なので、半径は $\frac12$ です。` },
     { t: "辺 AB を直径とする円の外部", c: "trans", why: "円の外部では角 APB が鋭角になるか、P が直線 AB 上で A, B の外側にあるので、内積は正です。" } ] },
   calc: [
-    { q: R`別の図形で練習します。1 辺の長さが 1 の正三角形 KLM と同じ平面上で、$\overrightarrow{PK}\cdot\overrightarrow{PL}<0$ と $\overrightarrow{PK}\cdot\overrightarrow{PM}<0$ の両方をみたす点 P 全体がつくる図形の面積は？`, ans: "pi/6-sqrt(3)/8", hint: R`2 つの円は、K と辺 LM の中点で交わります。この 2 点を結ぶ弦の長さは $\frac{\sqrt3}2$、円の半径は $\frac12$ です。`,
+    { ren: 1, q: R`1 辺の長さが 1 の正三角形 KLM と同じ平面上で、$\overrightarrow{PK}\cdot\overrightarrow{PL}<0$ と $\overrightarrow{PK}\cdot\overrightarrow{PM}<0$ の両方をみたす点 P 全体がつくる図形の面積は？`, ans: "pi/6-sqrt(3)/8", hint: R`2 つの円は、K と辺 LM の中点で交わります。この 2 点を結ぶ弦の長さは $\frac{\sqrt3}2$、円の半径は $\frac12$ です。`,
       traps: [["pi/12-sqrt(3)/16", "弓形 1 つ分の面積です。共通部分は、弦の両側に弓形が 1 つずつあります。", "case"], ["pi/6-sqrt(3)/16", "三角形を 1 つしか引いていません。扇形 2 つから、三角形 2 つを引きます。", "alg"], ["2*pi/3-sqrt(3)/2", R`半径を 1 として計算しています。辺は直径なので、半径は $\frac12$ です。`, "alg"]], after: R`弦に対する中心角は $120^\circ$ なので、$2\left(\dfrac13\cdot\dfrac\pi4-\dfrac12\cdot\dfrac14\cdot\dfrac{\sqrt3}2\right)=\dfrac\pi6-\dfrac{\sqrt3}8$ です。` },
     { q: "問題の図形の面積は？", ans: "2", hint: "4 つの辺を直径とする円をかき、負の内積が奇数個になる所を塗ります。円 1 つから、重なりを除きます。",
       traps: [["pi/2+1", "負の内積が 1 つ以上ある範囲（4 つの円を合わせた図形）の面積です。負が 2 つの所では、積は正になります。", "case"], ["pi", "4 つの円の面積をそのまま足しています。重なった部分では積が正になるので、除きます。", "case"], ["2-pi/2", "正方形の内部だけの面積です。正方形の外側にも条件をみたす点があります。", "case"]], after: R`$4\left\{\dfrac\pi4-2\left(\dfrac\pi8-\dfrac14\right)\right\}=2$ です。$\pi$ が消えます。` } ],
@@ -153,7 +153,7 @@ PROBLEMS.push(
     { t: R`$-\dfrac{t+1}4$`, c: "alg", why: R`$\cos(B+C)=\cos B\cos C-\sin B\sin C$ です。加法定理の符号が逆になっています。` },
     { t: R`$\dfrac4{t-1}$`, c: "trans", why: R`それは $\tan A$ です。分母と分子が逆で、$t=1$、つまり $A=90^\circ$ のときに使えません。` } ] },
   calc: [
-    { q: R`$BC=1,\ \tan B+\tan C=6,\ \tan B\tan C=4$ である三角形 ABC の、外接円の半径は？`, ans: "sqrt(5)/4", hint: R`加法定理で $\dfrac{\cos A}{\sin A}$ の値を出し、$\sin A$ に直します。`,
+    { ren: 1, q: R`$BC=1,\ \tan B+\tan C=6,\ \tan B\tan C=4$ である三角形 ABC の、外接円の半径は？`, ans: "sqrt(5)/4", hint: R`加法定理で $\dfrac{\cos A}{\sin A}$ の値を出し、$\sin A$ に直します。`,
       traps: [["sqrt(5)/2", R`それは $2R$、つまり外接円の直径です。`, "alg"], ["sqrt(61)/12", R`$\cos A=-\cos(B+C)$ のマイナスか、加法定理の符号が違います。$\dfrac{\cos A}{\sin A}=\dfrac{4-1}6$ です。`, "alg"]], after: R`$\dfrac{\cos A}{\sin A}=\dfrac12$ なので $\sin A=\dfrac2{\sqrt5}$、$R=\dfrac1{2\sin A}=\dfrac{\sqrt5}4$ です。` },
     { q: R`もとの問題で、$R$ のとりうる値の範囲の、両端の値は？（小さい順に、コンマで区切る。端をふくむかどうかは、答案に書く）`, ans: ["1/2", "5/8"], hint: R`$t=\tan B\tan C$ とすると、$R=\dfrac{\sqrt{16+(t-1)^2}}8$ です。$t$ のとりうる値の範囲を調べます。`,
       traps: [[["sqrt(17)/8", "5/8"], R`$t$ の範囲の両端を入れただけです。$(t-1)^2$ が最小になるのは、途中の $t=1$ のときです。`, "ground"], [["1/2", "sqrt(17)/8"], R`$\dfrac{\sqrt{17}}8$ は、$t$ を 0 に近づけたときの値です。反対側の端のほうが、$(t-1)^2$ は大きくなります。`, "case"], [["1", "5/4"], R`正弦定理は $\dfrac{BC}{\sin A}=2R$ です。2 を忘れています。`, "alg"]], after: R`$t=1$ のとき $A=90^\circ$ で、BC が外接円の直径になります。$t=4$ のとき $\tan B=\tan C=2$ の二等辺三角形で、$\sqrt{16+9}=5$ です。` } ],

@@ -24,13 +24,13 @@
 .ky-notes { margin-block-start: 2em; font-size: 15px; line-height: 2; text-align: start; } .ky .ky-notes h3 { font: 700 15px/2 var(--display); } .ky-notes p { padding-inline-start: 2em; } .ky-nn { display: inline-block; inline-size: 2em; margin-inline-start: -2em; text-indent: 0; }
 .ky-src { margin-block-start: 1em; font-size: 15px; line-height: 2; text-align: end; } .ky-src.long { font-size: 14px; text-align: justify; }
 .ky-tip { position: absolute; inset: auto 0 0 0; z-index: 1; background: var(--wash); border-top: 3px solid var(--noki); padding: 14px 22px 16px; font-size: 16px; } .ky-tip:empty { display: none; }
-.ky-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px 12px; } .ky-nav[hidden] { display: none; } .ky-turn { min-width: 96px; } .ky-turn[aria-disabled="true"] { opacity: .4; cursor: default; } .ky-pos { font-size: 13.5px; line-height: 1.5; color: var(--sub); text-align: center; font-variant-numeric: tabular-nums; }
+.ky .ansline.ky-seq { font-size: 17px; } .ky-mon:not(.open) > .ky-bar { display: none; } .ky-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px 12px; } .ky-nav[hidden] { display: none; } .ky-turn { min-width: 96px; } .ky-turn[aria-disabled="true"] { opacity: .4; cursor: default; } .ky-pos { font-size: 13.5px; line-height: 1.5; color: var(--sub); text-align: center; font-variant-numeric: tabular-nums; }
 .ky-peek { display: none; } .ky-main { display: grid; gap: 30px; }
 @supports (height: round(down, 100%, 1em)) { .tate .ky-body { box-sizing: content-box; height: round(down, 100% - 42px, 1em); } }
 
 /* 設問、表、自分の答案 */
 .ky-wide { overflow-x: auto; } .ky-table { font-size: 15.5px; } .ky-table caption { caption-side: top; padding: 0 0 8px; } .ky-table th, .ky-table td { text-align: left; vertical-align: top; min-width: 5em; line-height: 1.7; } .ky-table .n { text-align: right; min-width: 3.5em; } .ky-table thead th { vertical-align: bottom; border-bottom: 2px solid var(--ink); font-weight: 700; padding-block: 6px; }
-.ky-write { display: grid; gap: 12px; } .ky .ky-write h2 { font-size: 20px; margin: 0; } .ky-write .btn { justify-self: start; } .ky-copy { display: grid; gap: 10px; justify-items: start; } .ky-copy textarea { width: 100%; } .ky-copy > div:empty, .ky-say:empty { display: none; } .ky-say { font-weight: 700; } .ky-count { font-size: 14.5px; color: var(--sub); margin-top: -4px; text-align: right; font-variant-numeric: tabular-nums; } .ky-count b { font-size: 20px; color: var(--ink); } .ky-count.over, .ky-count.over b { color: var(--red); }
+.ky-write { display: grid; gap: 12px; } .ky .ky-write h2, .ky-write h2 { font-size: 20px; margin: 0; } .ky-write .btn { justify-self: start; } .ky-copy { display: grid; gap: 10px; justify-items: start; } .ky-copy textarea { width: 100%; } .ky-copy > div:empty, .ky-say:empty { display: none; } .ky-say { font-weight: 700; } .ky-count { font-size: 14.5px; color: var(--sub); margin-top: -4px; text-align: right; font-variant-numeric: tabular-nums; } .ky-count b { font-size: 20px; color: var(--ink); } .ky-count.over, .ky-count.over b { color: var(--red); }
 
 /* 段の種類ごと */
 .ky-go { justify-self: start; } .ky-more { font-weight: 700; } .ky-flat .fb { padding-left: 0; } .ky-right { font-family: var(--display); font-weight: 700; margin-top: 6px; } .ky .ky-right small { font-family: var(--body); font-weight: 400; margin-right: 4px; }
@@ -60,12 +60,17 @@
 @media (min-width: 961px) {
   .ky-work { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); } .ky-side { position: sticky; top: 20px; } .ky-in { height: min(100vh - 40px, 660px); }
 }
-/* 狭い画面：本文を読み終えて下へ進むと「本文を見る」が出て、押すと下から引き出せる */
+/* 狭い画面：本文や問題文を読み終えて下へ進むと「本文を見る」「問題文を見る」が出て、押すと下から引き出せる（app.js の hikidashi。化学と物理の問題文にも使う）。
+   ボタンは画面の下の帯の上に置く。帯の分だけ頁の終わりをあけ、送る位置もずらすので、選択肢や入口が隠れたままにならない */
 @media (max-width: 960px) {
   .ky-body { font-size: 17px; } .ky-view { flex: none; } .ky-view:has(> .tate) { height: min(56vh, 32em); height: min(56svh, 32em); } .ky-in:not(.open) .ky-scroll:not(.tate) { overflow: visible; }
-  .ky-in.open { position: fixed; inset: auto 0 0 0; z-index: 5; border-width: 3px 0 0; border-color: var(--noki); border-radius: 14px 14px 0 0; padding-bottom: env(safe-area-inset-bottom); animation: ky-up .22s ease-out; } .ky-in.open .ky-view { height: min(46vh, 32em); height: min(46svh, 32em); } .ky-in.open .ky-shut { display: inline-flex; } .ky-in.open .ky-bar { padding-block: 6px 4px; } .ky .ky-in.open .ky-bar h2 { font-size: 17px; } .ky-in.open .ky-nav { padding-block: 4px 8px; }
-  .ky-pane.past:not(.up) .ky-peek { display: inline-flex; position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 4; } .ky:has(.ky-pane) { padding-bottom: 40px; } .ky:has(.ky-in.open) { padding-bottom: 60vh; }
+  .ky-in.open, .ky-mon.open { position: fixed; inset: auto 0 0 0; z-index: 5; border: solid var(--noki); border-width: 3px 0 0; border-radius: 14px 14px 0 0; padding-bottom: env(safe-area-inset-bottom); animation: ky-up .22s ease-out; } .ky-in.open .ky-view { height: min(46vh, 32em); height: min(46svh, 32em); } .ky-in.open .ky-shut { display: inline-flex; } .ky-in.open .ky-bar { padding-block: 6px 4px; } .ky .ky-in.open .ky-bar h2 { font-size: 17px; } .ky-in.open .ky-nav { padding-block: 4px 8px; }
+  .ky-mon.open { max-height: min(62vh, 640px); max-height: min(62svh, 640px); overflow-y: auto; overscroll-behavior: contain; background: var(--sheet); } .ky-mon.open:focus { outline: none; } .ky-mon.open > .ky-bar { position: sticky; top: 0; z-index: 1; justify-content: space-between; padding: 6px 12px 4px 20px; background: var(--sheet); } .ky-mon.open > .exam { padding: 6px 20px 24px; }
+  .ky-pane.past:not(.up) .ky-peek { display: inline-flex; position: fixed; right: 16px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 4; } .ky-pane.past:not(.up)::after { content: ""; position: fixed; z-index: 3; inset: auto 0 0 0; height: calc(66px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
+  html:has(.ky-pane.past:not(.up)) { scroll-padding-bottom: calc(78px + env(safe-area-inset-bottom)); } body:has(.ky-pane.past:not(.up)) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); } body:has(.ky-pane.up) { padding-bottom: 62vh; }
 }
 @keyframes ky-up { from { transform: translateY(24px); opacity: 0; } }
 @media (max-width: 680px) { .ky { gap: 26px; } .ky-tl li { grid-template-columns: 4.6em minmax(0, 1fr); } .ky-tl li::before { left: calc(4.6em + 14px); } .ky-tl li::after { left: calc(4.6em + 9px); } .ky-slot { padding-inline: 10px; gap: 9px; } .ky-bar { padding-left: 16px; } .ky-turn { min-width: 84px; padding-inline: 12px; } }
-@media (prefers-reduced-motion: reduce) { .ky-in.open { animation: none; } }
+/* 狭い画面では、縦書きの模範答案を横書きにして、すぐ上の自分の答案と見比べる */
+@media (max-width: 760px) { .ky-ans.tate { writing-mode: horizontal-tb; height: auto; overflow: visible; padding: 14px 18px; display: grid; gap: 10px; } .ky-ans.tate .ky-up { letter-spacing: 0; } .ky-ans.tate .ky-u { text-underline-position: auto; text-underline-offset: .28em; } }
+@media (prefers-reduced-motion: reduce) { .ky-in.open, .ky-mon.open { animation: none; } }

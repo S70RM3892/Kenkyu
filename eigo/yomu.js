@@ -10,7 +10,7 @@ EIGO.yomu = (() => {
   const blanksDone = (s, p, r) => p.blanks.every((_, i) => done(s, p.id, "s" + i, r)), blanksClean = (s, p, r) => p.blanks.every((_, i) => clean(s, p.id, "s" + i, r));
   const marks = (s, p, q, r = run(s, p.id)) => { const x = s.self[id(p, q)]; return x && x.r === r && x.v && typeof x.v === "object" ? kept(q.parts, x.v) : {}; };
   const full = (s, p, q, r) => { const v = marks(s, p, q, r); return q.parts.every((x, i) => v[cid(x, i)] != null); }, good = (s, p, q, r) => { const v = marks(s, p, q, r); return q.parts.every((x, i) => v[cid(x, i)] === 0); };
-  const all = (s, p, r) => blanksDone(s, p, r) && p.qs.every((_, i) => done(s, p.id, keyQ(p, i), r)), begun = (s, p, r = run(s, p.id)) => s.log.some(e => e.p === p.id && e.r === r);
+  const all = (s, p, r) => blanksDone(s, p, r) && p.qs.every((_, i) => done(s, p.id, keyQ(p, i), r)), solved = (s, p) => run(s, p.id) > 0 || all(s, p), begun = (s, p, r = run(s, p.id)) => s.log.some(e => e.p === p.id && e.r === r);
   /* その空所の選択肢。前の空所で使った語は除く */
   const opts = (p, i) => { const b = p.blanks[i], used = p.blanks.slice(0, i).map(x => x.ok); return p.pool.filter(w => !used.includes(w)).map(w => { if (w === b.ok) return { en: w, ok: 1, why: b.yes }; const [why, c] = [].concat(b.no[w]); return { en: w, why, c }; }); };
   const go = (e, focus = e) => { if (!e) return; focus.focus({ preventScroll: true }); e.scrollIntoView({ block: "start" }); };
@@ -18,14 +18,14 @@ EIGO.yomu = (() => {
   /* ── 題の一覧 ── */
   function home(box) {
     document.title = "英語の長文" + SITE;
-    const s = load(), at = p => Math.max(0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), going = P.find(p => begun(s, p) && !all(s, p)), fresh = jun("eigo", P).find(p => !at(p)), any = P.some(at), next = going || fresh || [...P].sort((a, b) => at(a) - at(b))[0];
+    const s = load(), at = p => Math.max(0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), [lead, next] = susume("eigo", P, at, p => begun(s, p) && !all(s, p), p => solved(s, p));
     box.append(h("h1", {}, "長文を読んで説明する"), h("p", { class: "lead" }, "700 語ほどの文章に、空所補充、下線部の説明、下線部の和訳が付きます。自分の答案を書いてから、解答例と要素ごとに見比べます。"));
     if (!saved()) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と答案は消えます。"));
-    box.append(h("div", { class: "row" }, h("a", { class: "btn primary", href: "#eigo-" + next.id }, (going ? "続きから：" : !any ? "はじめの題：" : fresh ? "次の題：" : "もう一度解く：") + next.title)),
-      h("section", { "aria-labelledby": "h-eg-yomu" }, h("h2", { id: "h-eg-yomu" }, `問題 ${P.length} 題`), h("div", { class: "list" }, P.map(p => {
-        const r0 = run(s, p.id), r = !begun(s, p) && r0 > 0 ? r0 - 1 : r0, mk = (name, short, d, ok) => { const t = name + (d ? (ok ? "：そろった" : "：つまずきあり") : "：まだ"); return h("span", { class: "mk " + (d ? (ok ? "ok" : "ng") : ""), title: t }, h("span", { "aria-hidden": "true" }, short), h("span", { class: "vh" }, t + "。")); };
+    box.append(h("div", { class: "row" }, h("a", { class: "btn primary", href: "#eigo-" + next.id }, lead + "：" + next.title)),
+      h("section", { "aria-labelledby": "h-eg-yomu" }, h("h2", { id: "h-eg-yomu" }, `問題 ${P.length} 題`), P.some(p => begun(s, p) || run(s, p.id) > 0) && hanrei("印は、空所と、記号の付いた下線部の問いです。", "そろった"), h("div", { class: "list" }, P.map(p => {
+        const r0 = run(s, p.id), r = !begun(s, p) && r0 > 0 ? r0 - 1 : r0;
         return h("a", { class: "item", href: "#eigo-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, `${p.topic}・${p.min} 分・${LV[p.lv]}`),
-          begun(s, p, r) && h("span", { class: "marks" }, mk("空所", "空", blanksDone(s, p, r), blanksClean(s, p, r)), p.qs.map(q => mk(`(${q.k}) ${NAME[q.kind]}`, q.k, full(s, p, q, r), good(s, p, q, r)))));
+          begun(s, p, r) && shirushi([["空所", blanksDone(s, p, r), blanksClean(s, p, r)], ...p.qs.map(q => [`(${q.k}) ${NAME[q.kind]}`, full(s, p, q, r), good(s, p, q, r), q.k])], "そろった"));
       }))),
       h("section", { class: "about" }, h("h2", {}, "この問題について"), h("p", {}, "英文、設問、解答例はすべて自作で、過去問の文章は載せていません。文章に出てくる歴史や実験の話は、資料で確かめたものです。目安の時間、字数、難しさは、この問題集で決めたものです。")));
   }
@@ -88,7 +88,7 @@ EIGO.yomu = (() => {
           h("div", { class: "eg-pick" }, STATE.map((n, v) => h("label", {}, h("input", { type: "radio", name: `eg-${q.k}-${i}`, value: v, checked: mine[key] === v, onchange: () => set(key, v) }), h("span", {}, n)))))); })), sum, copier(a => request(p, q, a), () => area.value.trim())];
     }
     function result(s) {
-      const r = run(s, p.id), nx = tsugi("eigo", P, p), left = p.qs.filter(q => !full(s, p, q)), bad = p.qs.filter(q => full(s, p, q) && !good(s, p, q)), fin = blanksDone(s, p), miss = [...(!fin || blanksClean(s, p) ? [] : ["空所補充"]), ...bad.map(q => `(${q.k}) の${NAME[q.kind]}`)];
+      const r = run(s, p.id), nx = tsugi("eigo", P, p, q => solved(s, q)), left = p.qs.filter(q => !full(s, p, q)), bad = p.qs.filter(q => full(s, p, q) && !good(s, p, q)), fin = blanksDone(s, p), miss = [...(!fin || blanksClean(s, p) ? [] : ["空所補充"]), ...bad.map(q => `(${q.k}) の${NAME[q.kind]}`)];
       const cs = [...new Set([...s.log.filter(e => e.p === p.id && e.r === r && !e.ok).map(e => e.c), ...p.qs.flatMap(q => { const v = marks(s, p, q); return q.parts.filter((x, i) => v[cid(x, i)] > 0).map(x => x[2]); })])].filter(c => own(EIGO.causes, c ?? ""));
       const again = () => { edit(s => { s.runs[p.id] = r + 1; }); draw(); const t = $("h2", stages); t.tabIndex = -1; go(box, t); };
       return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断"), fin && !miss.length && !left.length && mark(true, true)),

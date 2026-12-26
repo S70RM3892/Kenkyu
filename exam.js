@@ -70,9 +70,11 @@ const EXAM = (() => {
     opener.setAttribute("aria-expanded", "false"); box.open = () => { box.hidden = false; opener.setAttribute("aria-expanded", "true"); $("button", box).focus(); }; return box;
   }
 
-  /* ── 始める前 ── */
+  /* ── 始める前 ── 共通テストの通し（michi/page.js）と二次の模試を並べる。どの教科も同じ形 */
+  const toshi = sub => typeof michiPage === "function" && michiPage.toshi(sub);
+  const niji = (...kids) => h("section", { class: "mi-course", "aria-labelledby": "h-niji" }, h("h2", { id: "h-niji" }, "二次の模試"), h("div", { class: "ex-niji" }, h("p", {}, "時間を計って 1 組を解きます。答案は紙に書き、終わったら模範答案と見比べて自分で採点します。"), kids));
   function lobby(box, s) {
-    document.title = "模試" + SITE;
+    document.title = "数学の模試" + SITE;
     const card = kind => {
       const q = plan(kind, s), { K, n } = q, notes = [];
       if (n && n < K.n) notes.push(`いま出せるのは ${n} 題です。時間も ${q.min} 分に縮めます。`);
@@ -80,16 +82,16 @@ const EXAM = (() => {
       if (q.fresh < n) notes.push(q.fresh ? `まだ解いていない題は ${q.fresh} 題です。残りは、前に解いた題から出します。` : "どの題も一度は解いています。解いてから長くたった題を先に出します。");
       if (!n) notes.push("いま出せる題がありません。");
       const go = () => { const now = load(); if (!now.cur) { const f = plan(kind, now), t = Date.now(); now.cur = { t, end: t + f.min * MIN, kind, ids: pick(f), ev: [], m: {} }; save(now); } show(); };
-      return h("section", { class: "sheet ex-card" }, h("h2", {}, K.name), h("p", { class: "ex-size" }, `${n ? q.min : K.min} 分・${n || K.n} 題`), h("p", {}, K.from), notes.map(t => h("p", { class: "quiet" }, t)),
+      return h("section", { class: "sheet ex-card" }, h("h3", {}, K.name), h("p", { class: "ex-size" }, `${n ? q.min : K.min} 分・${n || K.n} 題`), h("p", {}, K.from), notes.map(t => h("p", { class: "quiet" }, t)),
         h("button", { class: "btn primary", type: "button", disabled: !n, onclick: go }, K.name + "の模試を始める"));
     };
-    add(box, h("h1", {}, "模試"), h("p", { class: "lead" }, "時間を計って 1 組を解きます。答案は紙に書き、終わったら模範答案と見比べて自分で採点します。"), unsaved(),
+    add(box, h("h1", {}, "数学の模試"), unsaved(), toshi("sugaku"), niji(
       h("div", { class: "ex-cards" }, Object.keys(KINDS).map(card)),
-      h("ul", { class: "tasks" }, ["分野がなるべく重ならないように、まだ解いていない題を先に選びます。", "模試中に見えるのは問題文だけです。題名と分野は採点のときに出ます。", "始めると時計は止まりません。ページを閉じても、開き直せば続きから解けます。", "模試の記録は、このブラウザだけに残ります。"].map(t => h("li", {}, t))));
+      h("ul", { class: "tasks" }, ["分野がなるべく重ならないように、まだ解いていない題を先に選びます。", "模試中に見えるのは問題文だけです。題名と分野は採点のときに出ます。", "始めると時計は止まりません。ページを閉じても、開き直せば続きから解けます。", "模試の記録は、このブラウザだけに残ります。"].map(t => h("li", {}, t)))));
     const past = [...s.past].sort((a, b) => b.t - a.t);
-    add(box, h("section", { "aria-labelledby": "h-past" }, h("h2", { id: "h-past" }, "これまでの模試"), past.length ? h("table", { class: "ex-table" },
+    if (past.length) add(box, h("section", { class: "mi-course", "aria-labelledby": "h-past" }, h("h2", { id: "h-past" }, "二次の結果"), h("table", { class: "ex-table" },
       h("caption", {}, "観点の数字は得点率（%）です。"), h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "開始"), AX.map(k => h("th", { scope: "col" }, AXES[k].name)), h("th", { scope: "col" }, "合計"))),
-      h("tbody", {}, past.map(x => h("tr", {}, h("th", { scope: "row" }, h("a", { href: "#exam-" + x.t }, `${when(x.t, DHM)} ${KINDS[x.kind].name}`)), AX.map(k => h("td", {}, String(Math.round(100 * x.ids.reduce((v, id) => v + (x.m[id]?.[k] || 0), 0) / (FULL * x.ids.length))))), h("td", {}, h("b", {}, String(total(x))), h("small", {}, ` / ${per * x.ids.length}`)))))) : h("p", { class: "quiet" }, "採点まで終えた模試が、ここに並びます。")));
+      h("tbody", {}, past.map(x => h("tr", {}, h("th", { scope: "row" }, h("a", { href: "#exam-" + x.t }, `${when(x.t, DHM)} ${KINDS[x.kind].name}`)), AX.map(k => h("td", {}, String(Math.round(100 * x.ids.reduce((v, id) => v + (x.m[id]?.[k] || 0), 0) / (FULL * x.ids.length))))), h("td", {}, h("b", {}, String(total(x))), h("small", {}, ` / ${per * x.ids.length}`))))))));
   }
 
   /* ── 模試中 ── */
@@ -123,10 +125,11 @@ const EXAM = (() => {
   const papers = cards => ({ el: h("div", { class: "ex-qs" }, cards.map((c, i) => h("article", { class: "sheet exam ex-q", "aria-label": `${i + 1} 番` }, h("div", { class: "ex-body" }, h("span", { class: "boxno", "aria-hidden": "true" }, String(i + 1)), h("div", {}, rich("p", "stmt", PB[c.id].st), srcLine(PB[c.id]))), c.el))) });
 
   /* ── 自己採点 ── */
+  const STATE = ["手をつけた印なし", "途中まで", "書けた"]; /* 模試中に付けた印の呼び名 */
   function grade(box, x) {
     document.title = "模試の自己採点" + SITE;
-    const n = x.ids.length, r = tally(x, x.fin), prog = h("span", {}), sum = h("b", { class: "ex-time" }), msg = h("p", { class: "msg", role: "alert" }), paints = [];
-    const paint = () => { put(prog, `採点 ${x.ids.filter(id => marked(x, id)).length} / ${n} 題`); put(sum, String(total(x))); paints.forEach(f => f()); };
+    const n = x.ids.length, r = tally(x, x.fin), prog = h("span", {}), sum = h("b", { class: "ex-time" }), all = h("span", { class: "ex-left ex-red" }, h("span", { class: "quiet" }, "合計 "), sum, h("small", {}, ` / ${per * n}`)), /* 合計は、全部に点をつけるまで出さない */ msg = h("p", { class: "msg", role: "alert" }), paints = [];
+    const paint = () => { put(prog, `採点 ${x.ids.filter(id => marked(x, id)).length} / ${n} 題`); put(sum, String(total(x))); all.hidden = !x.ids.every(id => marked(x, id)); paints.forEach(f => f()); };
     const set = (id, o) => { const c = edit(x, c => { c.m[id] = { ...c.m[id], ...o }; }); if (c) { x = c; msg.textContent = ""; paint(); } };
     const one = (id, i) => {
       const p = PB[id], st = r.st[id] || 0, bad = p.hole.lines.find(l => l.bad), pts = h("b", {}), name = (k, v) => `ex-${i}-${k}-${v}`;
@@ -135,7 +138,7 @@ const EXAM = (() => {
       const blank = st !== 2 && h("button", { class: "btn small", type: "button", onclick: () => { set(id, Object.fromEntries(AX.map(k => [k, 0]))); AX.forEach(k => { $("#" + name(k, 0), box).checked = true; }); } }, "白紙なので 0 点にする");
       paints.push(() => put(pts, String(got(x, id))));
       return h("section", { class: "ex-one", "aria-labelledby": `h-ex-${i}` },
-        h("div", { class: "ex-read" }, h("article", { class: "sheet exam" }, h("header", {}, h("span", { class: "boxno" }, String(i + 1)), h("h2", { id: `h-ex-${i}` }, p.title)), rich("p", "stmt", p.st), srcLine(p), h("p", { class: "quiet" }, `${p.field}・目安 ${p.min} 分${st && r.ms[id] ? `・かかった時間 ${mins(r.ms[id])}` : ""}`)),
+        h("div", { class: "ex-read" }, h("article", { class: "sheet exam" }, h("header", {}, h("span", { class: "boxno" }, String(i + 1)), h("h2", { id: `h-ex-${i}` }, p.title)), rich("p", "stmt", p.st), srcLine(p), h("p", { class: "quiet" }, h("b", {}, STATE[st]), `・${p.field}・目安 ${p.min} 分${st && r.ms[id] ? `・かかった時間 ${mins(r.ms[id])}` : ""}`)),
           h("section", { class: "sheet model" }, h("h3", {}, "模範答案"), p.model.map(l => rich("p", "", l)), h("div", { class: "note ex-note" }, h("h3", {}, "採点の要点"), bad && h("p", { class: "quiet" }, "次の行には論理の穴があります。自分の答案と見比べてください。"), bad && rich("p", "ex-bad", bad.t), rich("p", "", p.hole.fix), rich("p", "", p.note)))),
         h("div", { class: "sheet ex-score" }, h("p", { class: "ex-sum" }, h("span", {}, `${i + 1} 番の点`), h("span", { class: "ex-red" }, pts, h("small", {}, ` / ${per}`))), rows, blank));
     };
@@ -145,7 +148,7 @@ const EXAM = (() => {
       if (!edit(x, (c, s) => { s.past.push(c); s.cur = null; })) return; const to = "#exam-" + x.t; if (location.hash === to) show(); else location.hash = to;
     };
     const quit = h("button", { class: "link", type: "button" }, "採点せずに、この模試を消す"), ask = askBox(quit, "この模試の印と点は残りません。", [drop(x, "消す")]); quit.onclick = ask.open;
-    add(box, h("div", { class: "sheet ex-bar" }, h("div", { class: "ex-row" }, prog, h("span", { class: "ex-left ex-red" }, h("span", { class: "quiet" }, "合計 "), sum, h("small", {}, ` / ${per * n}`)))),
+    add(box, h("div", { class: "sheet ex-bar" }, h("div", { class: "ex-row" }, prog, all)),
       h("h1", {}, "自己採点"), h("p", {}, `自分の答案を模範答案と見比べて、観点ごとに 0〜${FULL} 点をつけます。直す所がなければ ${FULL} 点、大筋が合っていれば 3 点、書いていなければ 0 点が目安です。解き方がちがっても、筋が通っていれば点をつけてください。`), unsaved(),
       x.ids.map(one), msg, h("div", { class: "row" }, h("button", { class: "btn primary", type: "button", onclick: done }, "結果を見る")), quit, ask);
     paint();
@@ -156,13 +159,13 @@ const EXAM = (() => {
   function bars(x, r, goal) {
     const st = id => r.st[id] || 0, spent = id => st(id) ? r.ms[id] || 0 : 0, wide = Math.max(MIN, ...x.ids.map(id => Math.max(spent(id), goal(id) * MIN)));
     return h("div", {}, x.ids.map((id, i) => h("div", { class: "axis" }, h("span", { class: "axis-n" }, `${i + 1} 番`), h("span", { class: "bar ex-bar-t" }, h("i", { style: `width:${100 * spent(id) / wide}%` }), goal(id) > 0 && h("span", { style: `left:${100 * goal(id) * MIN / wide}%` })), h("span", { class: "axis-v" }, spent(id) ? mins(spent(id)) : "—"),
-      h("span", { class: "axis-d" }, [goal(id) > 0 && `目安 ${goal(id)} 分`, ["手をつけた印なし", "途中まで", "書けた"][st(id)]].filter(Boolean).join("・")))), h("p", { class: "quiet" }, "縦線が目安です。時間は、模試中に押した印から計算しています。"));
+      h("span", { class: "axis-d" }, [goal(id) > 0 && `目安 ${goal(id)} 分`, STATE[st(id)]].filter(Boolean).join("・")))), h("p", { class: "quiet" }, "縦線が目安です。時間は、模試中に押した印から計算しています。"));
   }
   function result(box, x, busy) {
     const K = KINDS[x.kind], n = x.ids.length, r = tally(x, x.fin), no = id => `${x.ids.indexOf(id) + 1} 番`, nos = a => a.map(id => x.ids.indexOf(id) + 1).join("、") + " 番", st = id => r.st[id] || 0, spent = id => st(id) ? r.ms[id] || 0 : 0;
     document.title = `${K.name}の模試の結果` + SITE;
     const sums = Object.fromEntries(AX.map(k => [k, x.ids.reduce((s, id) => s + (x.m[id]?.[k] || 0), 0)])), min = Math.min(...Object.values(sums)), top = FULL * n, low = min === top ? [] : AX.filter(k => sums[k] === min), flat = low.length === AX.length;
-    const worst = x.ids.filter(id => has(id) && got(x, id) < per).sort((a, b) => got(x, a) - got(x, b))[0];
+    const low_ = x.ids.filter(id => has(id) && got(x, id) < per), hand = low_.filter(id => st(id) || got(x, id)), worst = (hand.length ? hand : low_).sort((a, b) => got(x, a) - got(x, b))[0]; /* 白紙の題は、手をつけた題に直す所がないときだけすすめる */
 
     const weak = min === top ? h("p", {}, "すべての観点が満点です。") : flat ? h("p", {}, `どの観点も ${top} 点中 ${min} 点でした。点の低い題から解き直してください。`) : low.map(k => h("div", { class: "ex-weak" }, h("p", {}, "いちばん低いのは「", h("b", {}, AXES[k].name), `」で、${top} 点中 ${min} 点でした。${AXES[k].desc}です。`),
       h("h3", {}, "この観点で点を落とした題"), h("ul", { class: "links" }, x.ids.filter(id => got(x, id) && (x.m[id]?.[k] || 0) < FULL).sort((a, b) => (x.m[a]?.[k] || 0) - (x.m[b]?.[k] || 0)).slice(0, 3).map(id => h("li", {}, titleOf(id), h("span", {}, `${no(id)}・${x.m[id]?.[k] || 0} / ${FULL}`)))),
@@ -195,7 +198,7 @@ const EXAM = (() => {
   /* #exam は進み具合に合った画面、#exam-<開始時刻> はその回の結果 */
   function page(t) {
     const s = load(), box = h("div", { class: "ex" }), old = t && s.past.find(x => x.t === +t); main.append(box);
-    if (old) result(box, old, !!s.cur); else if (s.cur) s.cur.fin ? grade(box, s.cur) : sit(box, s.cur, bk, `${KINDS[s.cur.kind].name}の模試`, papers); else lobby(box, s);
+    if (old) result(box, old, !!s.cur); else if (s.cur) s.cur.fin ? (grade(box, s.cur), add(box, toshi("sugaku"))) : sit(box, s.cur, bk, `${KINDS[s.cur.kind].name}の模試`, papers); else lobby(box, s);
   }
-  return { page, MIN, HM, DHM, book, shuffle, tally, clock, mins, when, put, add, show, askBox, sit, bars };
+  return { page, STATE, MIN, HM, DHM, book, shuffle, tally, clock, mins, when, put, add, show, askBox, sit, bars, toshi, niji };
 })();

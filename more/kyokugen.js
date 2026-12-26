@@ -143,7 +143,7 @@
     { t: R`$\dfrac1{a_1+1}<S\le\dfrac1{a_1}$`, c: "alg", why: R`第 1 項がすでに $\dfrac1{a_1}$ で、そのあとも正の数を足します。$S$ は $\dfrac1{a_1}$ より大きくなります。` },
     { t: R`$S\ge\dfrac1{a_1-1}$`, c: "alg", why: R`$a_n\ge a_1$ なら $\dfrac1{a_n}\le\dfrac1{a_1}$ です。逆数にすると、不等号の向きが変わります。` } ] },
   calc: [
-    { q: R`正の整数の列 $b_1\le b_2\le b_3\le\cdots$ から、問題と同じ形の級数 $\dfrac1{b_1}+\dfrac1{b_1b_2}+\dfrac1{b_1b_2b_3}+\cdots$ をつくると、和が $\dfrac9{13}$ になった。$b_1b_2$ の値は？`, ans: "6", hint: R`$\dfrac1{b_1}<\dfrac9{13}\le\dfrac1{b_1-1}$ で $b_1$ を決めます。残りの和を $T$ とすると $\dfrac9{13}=\dfrac1{b_1}(1+T)$ です。`,
+    { ren: 1, q: R`正の整数の列 $b_1\le b_2\le b_3\le\cdots$ から、問題と同じ形の級数 $\dfrac1{b_1}+\dfrac1{b_1b_2}+\dfrac1{b_1b_2b_3}+\cdots$ をつくると、和が $\dfrac9{13}$ になった。$b_1b_2$ の値は？`, ans: "6", hint: R`$\dfrac1{b_1}<\dfrac9{13}\le\dfrac1{b_1-1}$ で $b_1$ を決めます。残りの和を $T$ とすると $\dfrac9{13}=\dfrac1{b_1}(1+T)$ です。`,
       traps: [["12", R`残りの和を $\dfrac9{13}-\dfrac12=\dfrac5{26}$ として $b_2=6$ としています。第 2 項から先には $\dfrac1{b_1}$ がかかっているので、$b_1$ 倍します。`, "alg"], ["2", R`残りの和を $2\cdot\dfrac9{13}=\dfrac{18}{13}$ として $b_2=1$ としています。第 1 項の分の 1 を引きます。`, "alg"]], after: R`$b_1=2$ で、残りの和は $2\cdot\dfrac9{13}-1=\dfrac5{13}$ です。$\dfrac13<\dfrac5{13}\le\dfrac12$ から $b_2=3$ です。` },
     { q: R`本問の数列 $\{a_n\}$ で、$a_1a_2a_3a_4$ の値は？`, ans: "192", hint: R`残りの和は、$\dfrac57,\ \dfrac37,\ \dfrac27$ と変わり、その次も同じように求めます。`,
       traps: [["120", R`$2,3,4$ の次を 5 としていませんか。3 項を決めたあとの残りの和は $\dfrac17$ です。`, "ground"], ["168", R`4 番目を 7 とした値です。$a_4=7$ なら、そこで和が $\dfrac57$ になり、続きの正の項を足すとこえてしまいます。`, "eq"]], after: R`$2\cdot3\cdot4\cdot8=192$ です。` } ],
