@@ -49,7 +49,7 @@ EIGO.wayaku.push(
       { sv: ["he", "has been lost"], ok: 1, why: "has been＋過去分詞なので、「〜されてきた」という受け身です。In nine years は「いつの間に」を表す前置詞のかたまりなので、外します。" },
       { sv: ["he", "lost"], c: "voc", why: "has been を見落とした読みです。「彼が何かをなくした」なら、lost の後ろに「何を」が要りますが、ここにはありません。" },
       { sv: ["nine years", "has been lost"], c: "subj", why: "「9 年が失われた」という読みです。nine years は In のかたまりの中にあり、複数なので has とも合いません。" },
-      { sv: ["four hundred beginners", "carried"], c: "order", why: "運んだのは新米たちですが、この文では by の後ろに置かれています。主語の場所にあるのは、運ばれた he です。" } ] },
+      { sv: ["four hundred beginners", "carried"], c: "bunkei-1", why: "運んだのは新米たちですが、この文では by の後ろに置かれています。主語の場所にあるのは、運ばれた he です。" } ] },
     link: { name: "指示内容", q: "最後の they は、だれを指していますか。文の中の語から選んでください。", opts: [
       { en: "people in this town", ok: 1, why: "2 文目の主語をそのまま受けています。助けてもらったのに、オスカーの名前を聞くことがない人たちです。" },
       { en: "hands", c: "refer", why: "すぐ前の複数の名詞に飛びついた読みです。hands は火事から人を助け出す人たちの手で、その人たちは、学校でオスカーを知っています。" },

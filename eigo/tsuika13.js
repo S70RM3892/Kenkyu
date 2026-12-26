@@ -28,7 +28,7 @@ EIGO.wayaku.push(
       { t: "借りた分をちょうど返すのが、どれほど誠実なことに見えようとも、", c: "order", why: "However honest を「どれほど誠実に〜でも」とし、it が to give back 以下を受けると読んだ、正しい訳です。" },
       { t: "そうすることは、隣の人を、店を相手にするときと同じように扱うことである。", c: "ellip", why: "would の後ろに treat を補って、a shop を目的語にした、正しい訳です。" },
       { t: "店は、パンの代金が払われてしまえば、もうこちらに何も求めない。", c: "attach", why: "which は a shop を受けます。once は「いったん〜すれば」です。" },
-      { t: "そして、借りているのが卵一個までの小さな物であるならば、", bad: 1, c: "mood", fix: "be it no more than an egg は、be を主語の前に出した形で、even if it is no more than an egg（たとえ卵一個にすぎなくても）と同じ意味です。「〜ならば」という条件にすると、借りが大きいときには戸をたたくわけがないことになり、「どんなに小さくても、借りがありさえすればよい」という筆者の考えと合いません。", right: "そして、借りているのがたとえ卵一個にすぎなくても、" },
+      { t: "そして、借りているのが卵一個までの小さな物であるならば、", bad: 1, c: "setsuzoku-5", fix: "be it no more than an egg は、be を主語の前に出した形で、even if it is no more than an egg（たとえ卵一個にすぎなくても）と同じ意味です。「〜ならば」という条件にすると、借りが大きいときには戸をたたくわけがないことになり、「どんなに小さくても、借りがありさえすればよい」という筆者の考えと合いません。", right: "そして、借りているのがたとえ卵一個にすぎなくても、" },
       { t: "二人のうちの一方が、まだ相手に何かを借りている間だけ、", c: "idiom", why: "only as long as を「〜の間だけ」とし、owe A B を「A に B を借りている」とした、正しい訳です。" },
       { t: "二人のどちらにも、相手の家の戸をたたくわけがあるのである。", c: "word", why: "either of you を「どちらにも」とした、正しい訳です。It is … that の強調の形は、前の行の「〜だけ」に出ています。" } ] },
     model: "借りた分をちょうど返すのがどれほど誠実なことに見えようとも、そうすることは、隣の人を、店を相手にするときと同じように扱うことである。店は、パンの代金が払われてしまえば、もうこちらに何も求めない。そして、二人のうちの一方が、たとえ卵一個にすぎなくても、まだ相手に何かを借りている間だけ、二人のどちらにも、相手の家の戸をたたくわけがあるのである。",
@@ -38,7 +38,7 @@ EIGO.wayaku.push(
       ["treat your neighbor as you would a shop", "「隣の人を、店を扱うのと同じように扱う」。would の後ろに treat が省かれている。店が隣の人を扱うのではない", "ellip"],
       ["which wants nothing more from you once the bread is paid for", "「（店は）いったんパンの代金が払われれば、もうそれ以上何も求めない」。which は a shop。once は「一度」「かつて」ではない", "attach"],
       ["it is only as long as one of you still owes the other something", "「二人の一方が、まだ相手に何かを借りている間だけ」。as long as は、ここでは「〜の間は、〜するかぎり」。後ろの that と組んで目立たせる形", "idiom"],
-      ["be it no more than an egg", "「たとえそれ（借りている物）が卵一個にすぎなくても」。「卵一個までならば」という条件ではない", "mood"],
+      ["be it no more than an egg", "「たとえそれ（借りている物）が卵一個にすぎなくても」。「卵一個までならば」という条件ではない", "setsuzoku-5", "mood"],
       ["either of you has a reason to knock at the other's door", "「二人のどちらにも、相手の家の戸をたたく（相手をたずねる）わけがある」", "word"] ] }
 );
 EIGO.setsumei.push(

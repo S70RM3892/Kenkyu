@@ -13,7 +13,7 @@ EIGO.wayaku.push(
       { sv: ["those of us", "can … call"], ok: 1, why: "who go back … novel は us の説明、knowing … page はコンマではさまれた割り込みです。両方を外すと those of us can hardly call it … が残ります。" },
       { sv: ["those of us", "go back"], c: "subj", why: "go back は who の節の中の動詞です。ここを主節にすると「私たちは小説に戻る」で文が終わり、後ろの can hardly call の主語がなくなります。" },
       { sv: ["who", "will be dead"], c: "attach", why: "knowing の目的語になる節の中です。ここを主節にすると「だれが死んでいるだろうか」という問いになり、筆者の考えが訳に出ません。" },
-      { sv: ["we", "have no idea"], c: "order", why: "admitting that の節の中の主語と動詞です。ここを主節にすると「何を求めて読み返すのかわからない」が結論になります。その前の without を読み落としています。" } ] },
+      { sv: ["we", "have no idea"], c: "subj", why: "admitting that の節の中の主語と動詞です。ここを主節にすると「何を求めて読み返すのかわからない」が結論になります。その前の without を読み落としています。" } ] },
     link: { name: "指示内容", q: "The loss（失うこと）は、前の段落のどんな内容を受けていますか。", opts: [
       { t: "結末を初めて知るときの驚きを、味わえなくなること", ok: 1, why: "[2] の a surprise can be enjoyed only once と gives up a pleasure を受けます。There is no denying that …（〜は否定できない）で認めたことを、The loss is real ともう一度認め、but で向きを変えています。" },
       { t: "作者が手間をかけて鍵を隠したことが、むだになること", c: "refer", why: "[1] のおじの言葉から考えた読みです。[2] で筆者が「否定できない」と認めているのは、読む人が楽しみを 1 つ手放すことです。" },
@@ -29,7 +29,7 @@ EIGO.wayaku.push(
       { t: "しかし、最後のページまでにだれが死んでいるのかをよく知りながら、", c: "attach", why: "knowing … の主語は those of us です。「知りながら読み返す」とつながります。「知るために」と目的に読むと、perfectly well と合いません。" },
       { t: "気に入った小説を数年ごとに読み返す私たちのような者には、", c: "idiom", why: "go back to a novel を「読み返す」と開いた、正しい訳です。「小説の所へ戻る」と 1 語ずつ訳すと、何をするのかが伝わりません。" },
       { t: "それを、物語そのものを失うことだとは、まず言えない。", c: "word", why: "hardly は「ほとんど〜ない」です。hard と取り違えて「苦労して言う」と訳すと、向きが逆になります。" },
-      { t: "そして、自分が何を求めて読み返すのかわからないと、認めることもない。", bad: 1, c: "neg", fix: "can hardly … without 〜ing は「〜せずには、まず…できない」、つまり「…すれば、〜することになる」です。without 以下は、言えない理由になっています。ずれた訳では、「言えない」と「認めない」が別々に並び、なぜ言えないのかがわかりません。", right: "言えば、自分が何を求めて読み返すのかまったくわからないと、認めることになる。" } ] },
+      { t: "そして、自分が何を求めて読み返すのかわからないと、認めることもない。", bad: 1, c: "setsuzoku-9", fix: "can hardly … without 〜ing は「〜せずには、まず…できない」、つまり「…すれば、〜することになる」です。without 以下は、言えない理由になっています。ずれた訳では、「言えない」と「認めない」が別々に並び、なぜ言えないのかがわかりません。", right: "言えば、自分が何を求めて読み返すのかまったくわからないと、認めることになる。" } ] },
     model: "失うものがあるのは確かだ。しかし、最後のページまでにだれが死んでいるのかをよく知りながら、気に入った小説を数年ごとに読み返す私たちのような者には、それを、物語そのものを失うことだとは、まず言えない。そう言えば、自分が何を求めて読み返すのかまったくわからないと、認めることになるからだ。",
     parts: [
       ["The loss is real, but", "「失うものがあるのは確かだが」と、驚きを失うことを認めてから向きを変える", "refer"],
@@ -37,7 +37,7 @@ EIGO.wayaku.push(
       ["who go back every few years to a favorite novel", "「気に入った小説を数年ごとに読み返す」。「小説に立ち戻る」でも意味は合う", "idiom"],
       ["knowing perfectly well who will be dead by the last page", "「最後のページまでにだれが死んでいるのかをよく知りながら（知ったうえで）」", "attach"],
       ["call it the loss of the story itself", "it は The loss。「それを、物語そのものを失うことだと言う（呼ぶ）」", "voc", "word"],
-      ["can hardly … without admitting", "「認めずには、まず…と言えない」「…と言えば、認めることになる」。「まず〜ない」は「とても〜ない」でもよい", "neg"],
+      ["can hardly … without admitting", "「認めずには、まず…と言えない」「…と言えば、認めることになる」。「まず〜ない」は「とても〜ない」でもよい", "setsuzoku-9", "neg"],
       ["we have no idea what we go back for", "「自分が何を求めて（何のために）読み返すのか、まったくわからない」。for を落とさない", "natural"] ] },
 
   { id: "retsu", title: "開店前の列", topic: "街と人", lv: 3, min: 17, syn: ["語義・比喩", "挿入", "関係詞", "並列", "省略", "譲歩"],
@@ -49,7 +49,7 @@ EIGO.wayaku.push(
     bone: { q: "この文は、コロンの前と後ろに分かれています。コロンの前の、主節の主語と動詞はどれですか。", opts: [
       { sv: ["The line", "is"], ok: 1, why: "which to a passerby … patience は、コンマではさまれた The line の説明です。外すと The line is really a set of accounts が残ります。" },
       { sv: ["a passerby", "must look"], c: "attach", why: "a passerby は前置詞 to の後ろにあるので、主語になりません。look の主語は which、つまり The line です。「列は、通りすがりの人には〜に見える」となります。" },
-      { sv: ["The line", "must look"], c: "order", why: "must look は which の節の中の動詞です。ここを主節にすると「列は辛抱に見えるにちがいない」が結論になり、really の後ろにある筆者の考えが訳から落ちます。" },
+      { sv: ["The line", "must look"], c: "subj", why: "must look は which の節の中の動詞です。ここを主節にすると「列は辛抱に見えるにちがいない」が結論になり、really の後ろにある筆者の考えが訳から落ちます。" },
       { sv: ["all of us", "keep"], c: "subj", why: "that の節の中で accounts を説明する動詞です。ここを主節にすると「私たち全員がつけている」で終わり、何の話なのかがわかりません。" } ] },
     link: { name: "かかり先", q: "and lose it all の lose の主語はどれですか。", opts: [
       { en: "people", ok: 1, why: "build up、draw on、lose の 3 つが、コンマと and で並んでいます。主語はどれも people です。" },

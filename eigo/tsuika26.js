@@ -49,7 +49,7 @@ EIGO.wayaku.push(
       { sv: ["The owners", "call"], ok: 1, why: "of the dogs と in the park をかっこに入れて外すと、The owners call が残ります。and の後ろの find も、主語は同じ The owners です。" },
       { sv: ["the dogs", "call"], c: "subj", why: "the dogs は of のかたまりの中にあり、だれの飼い主かを説明しています。複数なので call と形は合いますが、主語にはなりません。" },
       { sv: ["the park", "call"], c: "attach", why: "the park は動詞のすぐ前にありますが、in のかたまりの中です。単数なので、主語なら calls になるはずです。" },
-      { sv: ["any face", "find"], c: "order", why: "any face は find の後ろにあります。「する」側ではなく「される」側で、主語は前の The owners です。" } ] },
+      { sv: ["any face", "find"], c: "bunkei-1", why: "any face は find の後ろにあります。「する」側ではなく「される」側で、主語は前の The owners です。" } ] },
     link: { name: "かかり先", q: "find any face without a dog beside it a complete mystery で、a complete mystery は、何のことを言っていますか。", opts: [
       { t: "any face のことで、その顔がまったくのなぞだという関係", ok: 1, why: "without a dog beside it をかっこに入れると、find any face a complete mystery が残ります。間に is を入れて any face is a complete mystery と言えるので、「A を B だと思う」という形です。A に長い説明が付いて、B が離れています。" },
       { t: "a dog のことで、そばの犬がまったくのなぞだという関係", c: "attach", why: "近くにある a dog と結んだ読みです。a dog は without のかたまりの中にあり、しかも「そばに犬がいない」と言っているので、その犬の説明はできません。" },

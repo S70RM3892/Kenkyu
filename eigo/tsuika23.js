@@ -34,7 +34,7 @@ EIGO.waei.push(
       ["三年になる", "three years ago と過去形、または It has been three years since 〜。It is three years since 〜 や Three years have passed since 〜 でもよい。It becomes three years や、have put up 〜 three years ago としない", "sannen", "bunpo"],
       ["鳥はまだ一羽も入っていない", "今までに一度もないこと。no birds have moved in yet、not a single bird has lived in it など。have not … any birds の順でもよい。The birdhouse is still empty. と、今の様子で書いてもよい。are not entering としない", "etense", "bunpo"],
       ["きのう庭に出ると", "庭に出たのは「私」。when I went out into the garden yesterday など。1 回の出来事なので過去形にする。if としない", "esubj", "imi"],
-      ["はしごに上って", "はしごの上にいたことが伝わればよい。he was standing on a ladder and …、he was up on a ladder など。was climbing a ladder だと、上る途中になる。he was on a ladder, cleaning 〜 のように、後の単元で習う形で書いてあっても、正しい英文ならよい", "hashigo", "goho"],
+      ["はしごに上って", "はしごの上にいたことが伝わればよい。he was standing on a ladder and …、he was up on a ladder など。was climbing a ladder だと、上る途中になる。he was on a ladder, cleaning 〜 のように書いてあっても、正しい英文ならよい", "hashigo", "goho"],
       ["その空き家をそうじしていた", "庭に出た時の途中のことなので、was cleaning。cleaned だと、私が出た後にそうじを始めたように読める。空き家は the empty house や the empty birdhouse。前の文に birdhouse があれば、it でもよい", "souji", "bunpo"],
       ["春になったら", "この次の春のこと。when spring comes と現在形で書く。when spring will come としない。in spring や next spring でもよい。if spring comes だと、春が来るかどうかわからない話になる", "haru", "bunpo"],
       ["きっとだれかが引っ越してくる", "someone（a new family、some birds）will surely move in、is sure to move in など。「きっと」と思っているのは祖父なので、he is sure。I'm sure は、祖父の言葉を “ ” で書くときだけ使える。come to live there でもよい", "hikkoshi", "imi"],
@@ -70,7 +70,7 @@ EIGO.waei.push(
     parts: [
       ["祖母が毎月、畑の野菜を送ってくれる", "sends us vegetables from her garden、sends vegetables to us など。日本文にない us を書く。毎月のことなので sends と現在形にする。畑は field でもよい", "okuru", "goho"],
       ["箱のすきまには、いつも古い新聞が入っている", "There are always some old newspapers between the vegetables. など。She always puts old newspapers between them. と、祖母を主語にしてもよい。There has 〜 や Old newspapers are entering 〜 としない。「すきま」は between the vegetables や in the gaps。in the box だけだと「すきま」が出ないが、意味のまちがいではない", "sukima", "bunpo"],
-      ["野菜を傷めないためだ", "keep the vegetables safe、protect the vegetables など。「ぶつかって傷つかないように」と読むのが自然だが、「新鮮に保つ」と読んで keep the vegetables fresh としてもよい。safe や fresh を、safely や freshly としない。「〜するために」「〜しないように」を、後の単元で習う形で書いてあっても、正しい英文ならよい", "itameru", "bunpo"],
+      ["野菜を傷めないためだ", "keep the vegetables safe、protect the vegetables など。「ぶつかって傷つかないように」と読むのが自然だが、「新鮮に保つ」と読んで keep the vegetables fresh としてもよい。safe や fresh を、safely や freshly としない。「〜するために」「〜しないように」は、どんな形で書いてあっても、正しい英文ならよい", "itameru", "bunpo"],
       ["というが", "言うのは祖母。she says that 〜, but … とする。前に「母」が出ているときは、she ではなく my grandmother と書くと確か", "esubj", "imi"],
       ["母は野菜を玄関に置いたまま", "my mother leaves the vegetables by the front door（in the hall）など。at the front door でもよい。「運ばずに、そこに置いておく」が伝わればよい。without taking them to the kitchen でもよい", "okippanashi", "goho"],
       ["先に新聞を読み始める", "starts to read（begins reading）the newspapers first など。reads 〜 first でもよい。at first は「はじめのうちは」なので使わない", "sakini", "goho"],

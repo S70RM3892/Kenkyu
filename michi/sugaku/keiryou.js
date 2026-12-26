@@ -84,19 +84,27 @@ const zuSeigen = z => { const r = 60, one = (cx, a, s) => { const O = [cx, 84], 
 /* 空間図形の例題：O から底面に垂線をひいた四面体 */
 const zuShimen = z => { const f = (X, Y, Z) => [30 + 43 * X - 26 * Y, 126 - 20 * Y - 38 * Z], A = f(0, 0, 0), B = f(2, -2 * Math.sqrt(3), 0), C = f(5, 0, 0), h = [2.5, -Math.sqrt(3) / 2], H = f(...h, 0), O = f(...h, 3); return z.svg(272, 222, z.poly([A, H, O], "area none"), sen(z, A, C, "thin dash"), z.chain([A, B, C, O, A], "bold"), sen(z, O, B), sen(z, O, H, "main dash"), sen(z, A, H, "main dash"), migi(z, H, O, A, 9), ji(z, O, "O", 0, -8), ji(z, A, "A", -11, 6), ji(z, B, "B", 2, 19), ji(z, C, "C", 12, 6), ji(z, H, "H", 0, 18), ji(z, mid(O, A), "4", -11, -3), ji(z, mid(A, B), "4", -9, 11), ji(z, f(4.25, 0, 0), "5", 0, -5)); };
 
+/* 「はじめて」の動かない図 */
+const yumi = (z, x, y, r, a, b, c = "thin") => z.chain(Array.from({ length: 31 }, (_, i) => { const t = (a + (b - a) * i / 30) * Math.PI / 180; return [x + r * Math.cos(t), y - r * Math.sin(t)]; }), c);
+const zuHanbun = z => z.svg(316, 158, z.poly([[20, 136], [90, 136], [90, 14.8]], "area none"), z.line(90, 14.8, 160, 136, "thin dash"), z.line(90, 136, 160, 136, "thin dash"), z.chain([[20, 136], [90, 136], [90, 14.8], [20, 136]], "bold"), migi(z, [90, 136], [20, 136], [90, 14.8]), z.text(43, 82, "2", "end"), z.text(55, 153, "1"), z.text(97, 92, "√3", "start"), z.text(45, 130, "60°"), z.text(78, 74, "30°"), z.poly([[208, 136], [292, 136], [292, 52]], "area none"), z.chain([[208, 136], [208, 52], [292, 52]], "thin dash"), z.chain([[208, 136], [292, 136], [292, 52], [208, 136]], "bold"), migi(z, [292, 136], [208, 136], [292, 52]), z.text(240, 87, "√2", "end"), z.text(250, 153, "1"), z.text(300, 99, "1", "start"), z.text(241, 130, "45°"));
+const zuHanen = z => { const one = (c, a, b) => [z.arrow(c - 68, 96, c + 72, 96, "thin"), z.line(c, 96, c, 28, "thin"), yumi(z, c, 96, 56, 0, 180, ""), yumi(z, c, 96, 56, a, b, "main")]; return z.svg(326, 134, one(82, 30, 150), z.line(20, 68, 146, 68, "dash"), z.dot(82 + 48.5, 68, true), z.dot(82 - 48.5, 68, true), z.text(137, 62, "30°", "start"), z.text(29, 62, "150°", "end"), z.text(86, 84, "1/2", "start"), z.text(82, 130, "sin *θ* > 1/2"), one(246, 0, 60), z.line(274, 104, 274, 26, "dash"), z.dot(274, 47.5, true), z.dot(302, 96), z.text(282, 44, "60°", "start"), z.text(316, 114, "0°"), z.text(270, 114, "1/2"), z.text(222, 130, "cos *θ* > 1/2")); };
+const zuYogen = z => { const A = [38, 148], B = [218, 148], C = [112, 42], H = [112, 148]; return z.svg(280, 174, z.arrow(18, 148, 262, 148, "thin"), z.arrow(38, 166, 38, 18, "thin"), z.text(268, 153, "*x*", "start"), z.text(38, 12, "*y*"), z.poly([A, B, C], "area none"), z.chain([A, B, C, A], "bold"), z.line(...C, ...H, "thin dash"), migi(z, H, B, C), yumi(z, 38, 148, 22, 0, 55), z.dot(...C), z.text(29, 163, "A"), z.text(218, 166, "B(*c*, 0)"), z.text(112, 32, "C(*b* cos *A*, *b* sin *A*)", "start"), z.text(67, 90, "*b*", "end"), z.text(173, 90, "*a*", "start"), z.text(134, 166, "*c*")); };
+const zuNaisetsu = z => { const A = [100, 22], B = [28, 160], C = [262, 160], d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]), a = d(B, C), b = d(C, A), c = d(A, B), I = [0, 1].map(i => (a * A[i] + b * B[i] + c * C[i]) / (a + b + c)), r = 160 - I[1]; return z.svg(290, 184, z.poly([I, B, C], "area none"), z.circle(...I, r, "main"), z.chain([A, B, C, A], "bold"), [A, B, C].map(p => z.line(...I, ...p)), z.line(...I, I[0], 160, "main"), migi(z, [I[0], 160], C, I), z.dot(...I), z.text(100, 15, "A"), z.text(16, 168, "B"), z.text(274, 168, "C"), z.text(145, 179, "*a*"), z.text(192, 86, "*b*", "start"), z.text(56, 88, "*c*", "end"), z.text(I[0] + 7, 140, "*r*", "start")); };
+const zuToridasu = z => { const A = [84, 20], B = [16, 118], C = [96, 160], D = [154, 108], M = [125, 134], a = [208, 128], b = [296, 128], m = [252, 66]; return z.svg(316, 180, z.poly([A, B, M], "area none"), z.chain([A, B, C, D, A, C], "bold"), z.line(...B, ...D, "thin dash"), z.line(...A, ...M, "main"), z.line(...B, ...M, "main dash"), z.dot(...M), z.text(84, 14, "A"), z.text(8, 126, "B"), z.text(96, 175, "C"), z.text(164, 113, "D"), z.text(131, 150, "M", "start"), z.poly([a, b, m], "area none"), z.chain([a, m, b], "main"), z.line(...a, ...b, "bold"), z.text(200, 142, "A"), z.text(304, 142, "B"), z.text(252, 58, "M"), z.text(224, 94, "√3", "end"), z.text(281, 94, "√3", "start"), z.text(252, 145, "2")); };
 MICHI.add({
   sub: "sugaku", id: "keiryou", name: "図形と計量", course: "数学I", order: 40, need: ["suushiki", "nijikansuu"],
   goal: "三角比を鈍角まで使い、正弦定理と余弦定理を選んで、平面や空間の図形の長さ、角、面積、体積を求められる。",
 
   lesson: [
-    { name: "角から長さの比が決まる", fig: "keiryouHi",
+    { name: "角から長さの比が決まる", fig: "keiryouHi", figAt: 4,
       body: [
         R`木の根もとから 10 m 離れて立ち、木のてっぺんを見上げると、水平から $35^\circ$ の向きに見えました。木に登らずに、高さを求めてみます。`,
         R`1 つの角が $35^\circ$ の直角三角形は、どれも残りの角が $55^\circ$ になり、同じ形（相似）です。だから、大きさが違っても、辺の長さの比は変わりません。角を決めると、比が決まります。図の三角形で確かめてください。`,
         R`$\angle\mathrm C=90^\circ$ の直角三角形 ABC で、角 A の大きさを $\theta$（シータ）とします。直角に向かい合う辺 AB が**斜辺**です。角 A に向かい合う辺 BC をここでは**高さ**、角 A と直角にはさまれた辺 AC を**底辺**と呼びます。三角形が傾いていても、どの角から見るかで決めます。`,
         R`高さ÷斜辺を $\sin\theta$（サイン、**正弦**）、底辺÷斜辺を $\cos\theta$（コサイン、**余弦**）、高さ÷底辺を $\tan\theta$（タンジェント、**正接**）といいます。まとめて**三角比**といいます。`,
-        R`1 辺が 2 の正三角形を、頂点から向かいの辺に下ろした垂線で半分に切ります。できる直角三角形は、角が $30^\circ,\ 60^\circ$、斜辺が 2、短い辺が 1 です。残りの辺は、三平方の定理で $\sqrt{2^2-1^2}=\sqrt3$ です。だから $\sin30^\circ=\dfrac12,\ \cos30^\circ=\dfrac{\sqrt3}2,\ \tan30^\circ=\dfrac1{\sqrt3}$ です。$60^\circ$ から見ると高さと底辺が入れかわり、$\sin60^\circ=\dfrac{\sqrt3}2,\ \cos60^\circ=\dfrac12,\ \tan60^\circ=\sqrt3$ です。`,
+        R`1 辺が 2 の正三角形を、頂点から向かいの辺に下ろした垂線で半分に切ります。できる直角三角形は、斜辺が 2、短い辺が 1 です。残りの辺は、三平方の定理で $\sqrt{2^2-1^2}=\sqrt3$ です。だから $\sin30^\circ=\dfrac12,\ \cos30^\circ=\dfrac{\sqrt3}2,\ \tan30^\circ=\dfrac1{\sqrt3}$ です。$60^\circ$ から見ると高さと底辺が入れかわり、$\sin60^\circ=\dfrac{\sqrt3}2,\ \cos60^\circ=\dfrac12,\ \tan60^\circ=\sqrt3$ です。`,
         R`1 辺が 1 の正方形を対角線で切ると、角が $45^\circ$、斜辺が $\sqrt{1^2+1^2}=\sqrt2$ の直角三角形になります。だから $\sin45^\circ=\cos45^\circ=\dfrac1{\sqrt2},\ \tan45^\circ=1$ です。ほかの角の値は、三角比の表で調べます。`,
+        { t: "左は 1 辺 2 の正三角形を半分にした直角三角形。角は 60° と 30°、辺は 2、1、√3。右は 1 辺 1 の正方形を対角線で切った直角三角形。角は 45°、斜辺は √2", draw: zuHanbun },
         R`比の式は、長さを求める式に直して使います。高さ＝斜辺 $\times\sin\theta$、底辺＝斜辺 $\times\cos\theta$、高さ＝底辺 $\times\tan\theta$ です。木の高さは、目の高さから上が $10\times\tan35^\circ=10\times0.7002=7.002$、つまり約 7.0 m です。これに目の高さを足します。` ],
       ex: { q: R`$\angle\mathrm C=90^\circ$ の直角三角形 ABC で、$\mathrm{AB}=5,\ \mathrm{BC}=3$ である。$\sin A,\ \cos A,\ \tan A$ の値を求めよ。`,
         steps: [
@@ -108,7 +116,7 @@ MICHI.add({
         traps: [[18.2, R`$\tan20^\circ$ をかけています。50 m は坂道に沿った長さなので斜辺です。底辺ではありません。`], [47.0, R`$\cos20^\circ$ をかけています。これは、水平に進んだ長さです。`]],
         after: R`50 m は斜辺、求めるのは高さなので、$50\times\sin20^\circ=50\times0.3420=17.1$ です。` } },
 
-    { name: "鈍角まで広げる", fig: "keiryouEn",
+    { name: "鈍角まで広げる", fig: "keiryouEn", figAt: 4,
       body: [
         R`三角形には $120^\circ$ のような**鈍角**（$90^\circ$ より大きく $180^\circ$ より小さい角）もあります。直角三角形の中に鈍角は作れないので、座標を使って決め直します。`,
         R`原点 O を中心とする半径 1 の円の、上半分をかきます。$x$ 軸の正の向きから反時計回りに角 $\theta$ をとり、円の上の点を P$(x,\ y)$ とします。$\cos\theta=x,\ \sin\theta=y,\ \tan\theta=\dfrac yx$ と決めます。`,
@@ -157,6 +165,7 @@ MICHI.add({
         R`$\tan\theta$ は原点と P を結ぶ直線の傾きです。$\tan\theta=-1$ なら、傾きが $-1$ の直線と半円の交点を見て、$\theta=135^\circ$ です。`,
         R`不等式も同じ図で読みます。$\sin\theta>\dfrac12$ は、高さが $\dfrac12$ より上の部分なので $30^\circ<\theta<150^\circ$ です。`,
         R`$\cos$ の不等式は、向きに注意します。$\cos\theta>\dfrac12$ は、横の位置が $\dfrac12$ より右の部分です。角が大きいほど P は左にあって $\cos$ は小さいので、答えは $0^\circ\le\theta<60^\circ$ です。`,
+        { t: "半径 1 の半円が 2 つ。左は高さ 1/2 の横線が 30° と 150° の点で半円と交わり、その上の弧が太い。右は横の位置 1/2 の縦線が 60° の点で交わり、その右の弧が太い", draw: zuHanen },
         R`$\sin^2\theta$ と $\cos\theta$ が混ざった式は、$\sin^2\theta=1-\cos^2\theta$ で $\cos\theta$ だけにそろえます。$\cos\theta=t$ とおくと、2 次方程式や 2 次不等式になります。P は半円の上にあるので、$-1\le\cos\theta\le1,\ 0\le\sin\theta\le1$ です。この範囲に入らない $t$ は捨てます。` ],
       ex: { q: R`$0^\circ\le\theta\le180^\circ$ のとき、方程式 $2\sin^2\theta=3\cos\theta$ を解け。`,
         steps: [
@@ -199,6 +208,7 @@ MICHI.add({
       body: [
         R`2 辺が 5 と 8 で、そのあいだの角が $60^\circ$ の三角形があります。残りの辺の長さは決まるはずですが、向かい合う辺と角の組がないので、正弦定理は使えません。`,
         R`そこで座標に置きます。A を原点、B を $(c,\ 0)$ とすると、C は A から距離 $b$、角 $A$ の向きにあるので $(b\cos A,\ b\sin A)$ です。$A$ が鈍角でも、この書き方のままで C は左側に来ます。`,
+        { t: "A を原点、B を x 軸の上の (c, 0) に置いた三角形 ABC。C は A から距離 b の所にあり、座標は (b cos A, b sin A)。辺 BC の長さが a", draw: zuYogen },
         R`B と C の距離の 2 乗を三平方の定理で出すと、$a^2=(b\cos A-c)^2+(b\sin A)^2$ です。展開して $\sin^2A+\cos^2A=1$ を使うと、$a^2=b^2+c^2-2bc\cos A$ となります。これが**余弦定理**です。$b^2,\ c^2$ についても、文字を入れかえた式が成り立ちます。`,
         R`はじめの例では、$25+64-2\cdot5\cdot8\cdot\dfrac12=49$ なので、残りの辺は 7 です。`,
         R`$A=90^\circ$ なら $\cos A=0$ で、三平方の定理になります。$-2bc\cos A$ は、直角からのずれを直す項です。$A$ が鈍角なら $\cos A$ が負なので、この項は足し算になり、$a$ は長くなります。`,
@@ -216,7 +226,7 @@ MICHI.add({
         traps: [["1", R`$\cos150^\circ$ を $+\dfrac{\sqrt3}2$ としています。鈍角の余弦は負なので、最後の項は足し算になります。`], ["13", R`$\mathrm{BC}^2$ の値です。長さは、その正の平方根です。`], ["sqrt(10)", R`最後の項の 2 を落としています。引くのは $2bc\cos A$ です。`]],
         after: R`$\mathrm{BC}^2=4+3-2\cdot2\cdot\sqrt3\cdot\left(-\dfrac{\sqrt3}2\right)=7+6=13$ です。` } },
 
-    { name: "三角形がいくつできるか", fig: "keiryouKosuu",
+    { name: "三角形がいくつできるか", fig: "keiryouKosuu", figAt: 3,
       body: [
         R`3 辺を決めたときは、いちばん長い辺が、残りの 2 辺の和より短くなければ三角形になりません。2, 3, 6 では、2 と 3 の辺が届きません。長さに文字が入るときは、この条件を先に調べます。`,
         R`2 辺と、あいだに**ない** 1 つの角を決めたときは、三角形が 1 つに決まるとは限りません。図では、AB と角 A を決め、B を中心に半径 BC の円をかいています。円が、A から右へのびる半直線と交わる所が C です。`,
@@ -242,6 +252,7 @@ MICHI.add({
         R`三角形 ABC で AB を底辺とみると、高さは余弦定理の節で置いた C の $y$ 座標、$b\sin A$ です。だから面積は $S=\dfrac12bc\sin A$ です。$A$ が鈍角でも、このまま使えます。`,
         R`3 辺だけがわかっているときは、余弦定理で $\cos A$、相互関係で $\sin A$、面積の順に出します。三角形の角の $\sin$ はいつも正なので、符号には迷いません。`,
         R`3 つの辺に接する円を**内接円**、その中心を**内心**といいます。内心と 3 つの頂点を結ぶと、内接円の半径 $r$ を高さとする 3 つの三角形に分かれます。だから $S=\dfrac12r(a+b+c)$ で、面積から $r$ が出ます。`,
+        { t: "三角形 ABC と内接円。内心と 3 つの頂点を結ぶ線で 3 つの三角形に分かれ、内心から辺 BC に下ろした半径 r が、下の三角形の高さになっている", draw: zuNaisetsu },
         R`角 A の二等分線と BC の交点を D とすると、$\mathrm{BD}:\mathrm{DC}=\mathrm{AB}:\mathrm{AC}$ です。理由は「図形の性質」の単元で示します。AD の長さは、三角形 ABD と ACD の面積の和が、全体の面積になることから求めます。式は $\dfrac12bc\sin A=\dfrac12(b+c)\cdot\mathrm{AD}\sin\dfrac A2$ です。`,
         R`円に内接する四角形 ABCD では、対角線 AC をひいて 2 つの三角形に分けます。$B+D=180^\circ$ なので $\cos D=-\cos B,\ \sin D=\sin B$ です。$\mathrm{AC}^2$ を 2 通りに書くと、わからないものは $\cos B$ だけになります。` ],
       ex: { q: R`円に内接する四角形 ABCD で、$\mathrm{AB}=2,\ \mathrm{BC}=4,\ \mathrm{CD}=3,\ \mathrm{DA}=2$ である。AC の長さと、四角形の面積 $S$ を求めよ。`,
@@ -261,6 +272,7 @@ MICHI.add({
       body: [
         R`空間図形の長さや角も、三角形で求めます。まず、求めたいものをふくむ三角形を 1 つ選び、それだけを平らな紙にかき直します。1 度の余弦定理に入れてよいのは、1 つの三角形の辺と角だけです。`,
         R`1 辺が 2 の正四面体 ABCD（4 つの面が正三角形の立体）で、CD の中点を M とし、$\angle\mathrm{AMB}$ を調べます。取り出すのは三角形 ABM です。$\mathrm{AM}=\mathrm{BM}=\sqrt3$ は面の正三角形の高さ、$\mathrm{AB}=2$ なので、$\cos\angle\mathrm{AMB}=\dfrac{3+3-4}{2\cdot\sqrt3\cdot\sqrt3}=\dfrac13$ です。`,
+        { t: "左は正四面体 ABCD。CD の中点 M と A、B を結んだ三角形 ABM に色が付いている。右は、その三角形だけを平らにかき直した図で、AM と BM が √3、AB が 2", draw: zuToridasu },
         R`AM は面 ACD の上、BM は面 BCD の上にあります。違う面の線でも、端がつながって 1 つの三角形になれば使えます。反対に、AM, BC, CD のように 1 つの三角形にならない 3 本は、同じ余弦定理に入れられません。`,
         R`体積には高さが要ります。頂点 O から平面 ABC に垂線 OH を下ろすと、OH は、平面 ABC の上のどの直線とも垂直です。だから、OH と、H から平面 ABC の上の点へひいた線は、直角三角形を作ります。`,
         R`とくに $\mathrm{OA}=\mathrm{OB}=\mathrm{OC}$ なら、$\mathrm{HA}^2=\mathrm{OA}^2-\mathrm{OH}^2$ などから $\mathrm{HA}=\mathrm{HB}=\mathrm{HC}$ となります。H は、三角形 ABC の外接円の中心です。HA は外接円の半径なので、正弦定理で出ます。`,

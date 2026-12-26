@@ -25,27 +25,29 @@ const eigoPage = (() => {
   const kept = (parts, v) => { const o = { ...obj(v) }; for (const [, , c, old] of parts) if (old && old in o) { o[c] ??= o[old]; delete o[old]; } return o; };
   /* 原因ごとに、間違えた回数と、確認表で「合っている」以外にした数を足す。確認問題をすべて正解した時より前のものは数えない */
   function weak(s) {
-    const out = [];
+    const out = [], self = Object.entries(s.self).map(([k, x]) => own(BY, k) && x ? { ...x, v: kept(BY[k].parts, x.v) } : x);
     for (const c of Object.keys(C)) {
       const got = new Set(); let t0 = 0;
       for (const e of s.log) if (e.p === "drill" && e.c === c && e.ok) { got.add(e.s); if (got.size >= C[c].drills.filter(q => !(q.from > e.t)).length) { t0 = e.t; got.clear(); } }
-      const n = s.log.filter(e => !e.ok && e.c === c && e.t > t0).length + Object.values(s.self).filter(x => x?.t > t0 && x.v?.[c] > 0).length; if (n) out.push([c, n]);
+      const n = s.log.filter(e => !e.ok && e.c === c && e.t > t0).length + self.filter(x => x?.t > t0 && x.v?.[c] > 0).length; if (n) out.push([c, n]);
     }
     return out.sort((a, b) => b[1] - a[1]);
   }
 
   /* ── 部品 ── */
-  const en = t => h("span", { lang: "en", class: "eg-en" }, t), link = c => h("a", { class: "cause", href: "#eigo-c-" + c }, C[c].name);
+  const en = t => h("span", { lang: "en", class: "eg-en" }, t), saki = c => { if (own(C, c ?? "")) return [C[c].name, "#eigo-c-" + c]; const [, a, n] = /^(\w+)-(\d+)$/.exec(c) || [], u = a && MI.find(u => u.sub === "eigo" && u.id === a), x = u?.lesson[n - 1]; return x && [`${u.name}「${x.name}」`, `#m-eigo-${a}-hajime-${n}`]; };
+  /* 間違えたときに戻る所。原因の id なら原因の頁、合う原因がなくて「単元の id-節の番号」（jodoushi-5）なら、その節。弱点に数えるのは、原因の id だけ */
+  const link = c => { const s = saki(c); return s && h("a", { class: "cause", href: s[1] }, s[0]); }, na = (c, t = "原因：") => own(C, c) ? t : "戻る節：";
   const back = (...x) => h("nav", { class: "crumb", "aria-label": "いまの場所" }, h("a", { href: "#eigo" }, "英語"), x);
   /* 上の帯のメニューで、いまの題がある一覧に下線を付ける（app.js は一覧の画面にしか付けない） */
   const here = a => $(`#main > .band .sub a[href="${a}"]`)?.setAttribute("aria-current", "page");
-  const fb = (ok, text, c, tag = "このずれの原因：") => h("div", { class: "fb " + (ok ? "ok" : "ng") }, h("div", {}, rich("p", "", text), !ok && c && h("p", { class: "tag" }, tag, link(c))));
+  const fb = (ok, text, c, tag = "このずれの原因：") => h("div", { class: "fb " + (ok ? "ok" : "ng") }, h("div", {}, rich("p", "", text), !ok && saki(c) && h("p", { class: "tag" }, na(c, tag), link(c))));
   const label = o => o.sv ? h("span", { class: "eg-sv" }, h("span", {}, h("small", {}, "主語"), " ", en(o.sv[0])), " ", h("span", {}, h("small", {}, "動詞"), " ", en(o.sv[1]))) : o.en ? en(o.en) : rich("span", "", o.t);
   const said = ok => ok ? "正解です。" : "ちがいます。選んだ所の下に理由があります。";
   /* 選択肢。tried = 選んだ番号の集合、fin = 正解が出た後か */
   const choices = (opts, seed, tried, fin, pick) => h("div", { class: "opts" }, seeded(opts.length, seed).flatMap(i => {
     const o = opts[i], t = tried.has(i), show = t || (fin && o.ok);
-    return [h("button", { type: "button", class: "opt" + (show ? (o.ok ? " ok" : " ng") : ""), disabled: fin || t, onclick: () => pick(i, o) }, label(o), show && mark(!!o.ok)), show && fb(!!o.ok, o.why, o.c)];
+    return [h("button", { type: "button", class: "opt" + (show ? (o.ok ? " ok" : " ng") : ""), disabled: fin || t, onclick: () => pick(i, o) }, label(o), show && shirube(!!o.ok, t)), show && fb(!!o.ok, o.why, o.c)];
   }));
 
   /* 「…と見比べる」を押したとき、確認表の見出しへ移る */
@@ -67,12 +69,13 @@ const eigoPage = (() => {
   const BUNYA = [["動詞と文の形", "bunkei jisei jodoushi tai juntai"], ["構文", "kankei hikaku katei setsuzoku goku"], ["語彙", "tango1 tango2"], ["読解", "yomi1 yomi2"]];
   function home(box) {
     document.title = "英語 二次の和訳" + SITE;
-    const s = load(), w = weak(s), at = p => Math.max(0, compared(s, p.id, s.self[p.id]?.r) ? s.self[p.id].t : 0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), [lead, next] = susume("eigo", P, at, p => begun(s, p.id) && !finished(s, p.id), p => solved(s, p));
+    /* 弱点は、和訳の題の記録だけから出す（英作文と長文の分は「崩れる原因」の頁で見る） */
+    const s = load(), w = weak({ ...s, log: s.log.filter(e => e.p === "drill" || own(BY, e.p)), self: Object.fromEntries(Object.entries(s.self).filter(([k]) => own(BY, k))) }), at = p => Math.max(0, compared(s, p.id, s.self[p.id]?.r) ? s.self[p.id].t : 0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), [lead, next] = susume("eigo", P, at, p => begun(s, p.id) && !finished(s, p.id), p => solved(s, p)), kiku = w.slice(0, 3).filter(([c]) => next.parts.some(x => x[2] === c));
     /* 帯は、英作文と長文の一覧と同じ細さにする（大きな帯は、教科の入口の「単元の道」だけ） */
     const b = $("#main > .band.big"); if (b) { b.classList.remove("big"); $(".art", b)?.remove(); }
     box.append(h("h1", {}, "二次の和訳"), h("p", { class: "lead" }, "京大の英語は、下線部を日本語に訳す問題が中心です。短い英文を骨組みから順に確かめ、訳がどこでずれるかを見つけます。"));
     if (!stored) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と訳は消えます。"));
-    box.append(h("div", { class: "row" }, h("a", { class: "btn primary", href: "#eigo-" + next.id }, lead + "：" + next.title)),
+    box.append(h("div", { class: "row" }, h("a", { class: "btn primary", href: "#eigo-" + next.id }, lead + "：" + next.title)), kiku.length ? h("p", { class: "quiet" }, `この題で、弱点の「${kiku.map(([c]) => C[c].name).join("」「")}」を練習できます。`) : "",
       shindan("和訳", STEPS.map(([k, n]) => { let all = 0, ok = 0; for (const p of P) for (let r = 0; r <= run(s, p.id); r++) { const e = evs(s, p.id, k, r)[0]; if (e) { all++; if (e.ok) ok++; } } return [n, ok, all]; }), w.slice(0, 3).map(([c]) => link(c))) || "", ichiran(`問題 ${P.length} 題`, bunya("eigo", P, BUNYA), p => {
         const r = run(s, p.id), rr = !begun(s, p.id) && r > 0 ? r - 1 : r;
         return h("a", { class: "item", href: "#eigo-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, `${p.topic}・${p.min} 分・${LV[p.lv]}`),
@@ -107,37 +110,38 @@ const eigoPage = (() => {
     const answer = (k, i, ok, c) => put(k, { ok: ok ? 1 : 0, a: i, ...(!ok && c ? { c } : {}) }, said(ok));
 
     function draw(focus) {
-      const s = load(), all = finished(s, p.id); let open = true; stages.replaceChildren();
+      const s = load(), all = finished(s, p.id), seen = peek.has(p.id) || compared(s, p.id); let open = true; stages.replaceChildren();
+      /* 訳例は、「見比べる」を押したときだけ開く。この回の確認表に印があれば、読み直しても開いておく。開いたあとは、段より先に置く */
+      if (seen) stages.append(model(s));
       /* まだ何も答えていない題では、段を閉じておく。選択肢が、自分で訳す前に目に入らないようにする */
-      const shut = !peek.has(p.id) && !compared(s, p.id) && !hiraku.has(p.id) && !STEPS.some(([k]) => evs(s, p.id, k).length);
+      const shut = !seen && !hiraku.has(p.id) && !STEPS.some(([k]) => evs(s, p.id, k).length);
       text.replaceChildren(...passage(p, done(s, p.id, "bone")));
       if (shut) stages.append(h("section", { class: "stage shut", id: "eg-shut" }, h("h2", {}, "段に分けて考える"), h("p", { class: "quiet" }, "先に自分で書くときは、書いたあとで開いてください。段の選択肢は、答えの手がかりになります。"), h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: () => { hiraku.add(p.id); draw("bone"); } }, "1 段目を開く"))));
-      else STEPS.forEach(([k, ax], i) => {
+      else STEPS.forEach(([k], i) => {
         const d = done(s, p.id, k), cur = open && !d, tried = new Set(evs(s, p.id, k).map(e => e.a)), sec = h("section", { class: "stage " + (d ? "done" : cur ? "cur" : "lock"), id: "eg-" + k },
-          h("header", {}, h("span", { class: "sn" }, String(i + 1)), h("h2", {}, name(k)), h("span", { class: "ax" }, ax), d && (clean(s, p.id, k) ? mark(true) : h("span", { class: "fixed" }, "直した"))));
+          h("header", {}, h("span", { class: "sn" }, String(i + 1)), h("h2", {}, name(k)), d && (clean(s, p.id, k) ? mark(true) : h("span", { class: "fixed" }, "直した"))));
         if (!d && !cur) sec.append(h("p", { class: "quiet" }, "前の段階を終えると開きます。"));
         else if (k === "slip") sec.append(h("p", { class: "q" }, "次の訳には、英文の意味とずれている所が 1 か所あります。その行を選んでください。"), slip(tried, d));
         else sec.append(rich("p", "q", p[k].q), choices(p[k].opts, p.id + k + run(s, p.id), tried, d, (j, o) => answer(k, j, o.ok, o.c)));
         if (cur) { sec.append(skipBtn(() => put(k, { ok: 0, a: "skip" }, "説明を開きました。"))); open = false; } else if (tried.has("skip")) sec.append(h("p", { class: "quiet" }, "説明を見て進みました。次に解くときは自分で選んでみましょう。"));
         stages.append(sec);
       });
-      /* 訳例は、「見比べる」を押したときだけ開く。この回の確認表に印があれば、読み直しても開いておく */
-      const seen = peek.has(p.id) || compared(s, p.id); if (seen) stages.append(model(s)); if (seen || all) stages.append(result(s, all, seen));
+      if (seen || all) stages.append(result(s, all, seen));
       if (focus) { const t = $("#eg-" + focus, stages), b = $("h2", done(s, p.id, focus) ? t.nextElementSibling : t); t.classList.add("fresh"); b.tabIndex = -1; b.focus({ preventScroll: true }); }
     }
     const slip = (tried, d) => h("div", { class: "answer" }, p.slip.lines.flatMap((l, i) => {
       const t = tried.has(i), hit = l.bad && d;
       return [gyou(i, h("span", {}, l.t), t, hit, d, () => answer("slip", i, l.bad, l.c)),
-        hit && h("div", { class: "fb" }, h("div", {}, rich("p", "", KONO + l.fix), h("p", { class: "eg-right" }, h("small", {}, "直した形"), " ", l.right), h("p", { class: "tag" }, "このずれの原因：", link(l.c)))),
+        hit && h("div", { class: "fb" }, h("div", {}, rich("p", "", KONO + l.fix), h("p", { class: "eg-right" }, h("small", {}, "直した形"), " ", l.right), h("p", { class: "tag" }, na(l.c, "このずれの原因："), link(l.c)))),
         !l.bad && t && fb(false, "この行は合っています。" + l.why, l.c, "ここを疑ったときに戻る所："), !l.bad && !t && d && rich("p", "okwhy", l.why)];
     }));
     function result(s, all, seen) {
       const next = (nx => h("a", { class: "btn primary", href: "#eigo-" + nx.id }, "次の題：" + nx.title))(tsugi("eigo", P, p, q => solved(s, q)));
       if (!all) return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断")), h("p", {}, "確認表の印は、弱点の記録に加わります。上の 4 つの段階も解くと、訳がずれた所が分かります。"), h("div", { class: "row" }, next));
-      const miss = STEPS.filter(([k]) => !clean(s, p.id, k)), cs = [...new Set(STEPS.flatMap(([k]) => evs(s, p.id, k).filter(e => !e.ok && own(C, e.c ?? "")).map(e => e.c)))];
+      const miss = STEPS.filter(([k]) => !clean(s, p.id, k)), cs = [...new Set(STEPS.flatMap(([k]) => evs(s, p.id, k).filter(e => !e.ok && saki(e.c)).map(e => e.c)))];
       const again = () => { edit(s => { s.runs[p.id] = run(s, p.id) + 1; }); peek.delete(p.id); hiraku.delete(p.id); draw(); const t = $("h2", stages); t.tabIndex = -1; t.focus(); };
       return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断"), miss.length === 0 && mark(true, true)),
-        h("p", {}, miss.length ? `つまずいたのは「${miss.map(x => x[1]).join("」「")}」です。${cs.length ? "次の原因に戻ると、同じずれを防げます。" : ""}` : "すべての段階を一度で通過しました。あとは、自分の言葉で訳せるかどうかです。" + (seen ? "上の確認表で見比べてください。" : ""), seen ? "" : "自分の訳を書いたら、その下の「訳例と見比べる」を押してください。"),
+        h("p", {}, miss.length ? `つまずいたのは「${miss.map(x => x[1]).join("」「")}」です。${cs.length ? "次の所に戻ると、同じずれを防げます。" : ""}` : "すべての段階を一度で通過しました。あとは、自分の言葉で訳せるかどうかです。" + (seen ? "上の確認表で見比べてください。" : ""), seen ? "" : "自分の訳を書いたら、その下の「訳例と見比べる」を押してください。"),
         cs.length > 0 && h("p", { class: "chips" }, cs.map(link)),
         h("div", { class: "row" }, next, h("button", { class: "btn", type: "button", onclick: again }, "はじめから解き直す")));
     }
@@ -145,10 +149,10 @@ const eigoPage = (() => {
     function model(s) {
       const r = run(s, p.id), mine = s.self[p.id]?.r === r ? kept(p.parts, s.self[p.id].v) : {}, sum = h("p", { class: "eg-sum", role: "status" });
       const paint = () => { const v = p.parts.map(x => mine[x[2]]), n = k => v.filter(x => x === k).length, bad = p.parts.filter(x => mine[x[2]] > 0);
-        sum.replaceChildren(v.every(x => x == null) ? "自分の訳と見比べて、要素ごとに印を付けてください。" : `${STATE.map((t, k) => `${t} ${n(k)}`).join("・")}（全 ${v.length} 要素）`, ...(bad.length ? [h("span", { class: "chips" }, "戻る原因：", bad.map(x => link(x[2])))] : [])); };
+        sum.replaceChildren(v.every(x => x == null) ? "自分の訳と見比べて、要素ごとに印を付けてください。" : `${STATE.map((t, k) => `${t} ${n(k)}`).join("・")}（全 ${v.length} 要素）`, ...(bad.length ? [h("span", { class: "chips" }, "戻る所：", bad.map(x => link(x[2])))] : [])); };
       const set = (c, v) => { mine[c] = v; edit(s => { s.self[p.id] = { r, t: Date.now(), v: { ...mine } }; }); paint(); }; paint();
       return h("section", { class: "sheet eg-model" }, h("h2", { id: "eg-model", tabindex: "-1" }, "訳例と確認表"), mirror, h("h3", {}, "訳例"), h("p", { class: "eg-ja" }, p.model), h("p", { class: "quiet" }, "訳し方は 1 つに決まりません。言い方が違っても、次の要素がそろっていれば意味は伝わります。"),
-        h("ol", { class: "eg-parts" }, p.parts.map(([e, t, c], i) => h("li", {}, h("fieldset", {}, h("legend", {}, en(e)), h("p", {}, t, " ", h("small", {}, "原因：", link(c))),
+        h("ol", { class: "eg-parts" }, p.parts.map(([e, t, c], i) => h("li", {}, h("fieldset", {}, h("legend", {}, en(e)), h("p", {}, t, " ", h("small", {}, na(c), link(c))),
           h("div", { class: "eg-pick" }, STATE.map((n, v) => h("label", {}, h("input", { type: "radio", name: "eg-part-" + i, value: v, checked: mine[c] === v, onchange: () => set(c, v) }), h("span", {}, n)))))))), sum, copier(a => request(p, a), () => area.value.trim()));
     }
     draw();
@@ -168,8 +172,8 @@ ${p.pre} 【${p.u}】 ${p.post}
 （【 】の中が、訳す下線部です）
 
 <要素の表>
-原因の id｜原因の名前｜英文の部分｜訳に出すこと
-${p.parts.map(([e, t, c]) => [c, C[c].name, e, t].join("｜")).join("\n")}
+原因の id｜原因か、戻る節の名前｜英文の部分｜訳に出すこと
+${p.parts.map(([e, t, c]) => [c, saki(c)?.[0], e, t].join("｜")).join("\n")}
 </要素の表>
 
 <訳例>
@@ -195,13 +199,16 @@ ${Object.keys(C).filter(c => !C[c].ex.ja).map(c => c + "＝" + C[c].name).join("
     box.append(h("h1", {}, "答案が崩れる原因"), h("p", { class: "lead" }, `英語の答案が崩れる原因を ${ids.length} に分けました。どれも短い説明と例、確認問題つきです。`), h("p", { class: "quiet" }, "過去問の設問の形から考えたもので、受験生の答案を集めて数えたものではありません。"),
       h("section", {}, h("h2", {}, "英文を訳すとき"), list(ids.filter(c => !C[c].ex.ja))), h("section", {}, h("h2", {}, "英文を書くとき"), list(ids.filter(c => C[c].ex.ja))));
   }
+  /* その原因を習う節 */
+  const NARAU = { word: "tango1-1", idiom: "tango2-1", subj: "bunkei-4", attach: "kankei-9", coord: "setsuzoku-1", ellip: "goku-7", refer: "yomi2-2", neg: "setsuzoku-7", comp: "hikaku-4", natural: "goku-9", mood: "katei-7", order: "goku-3", voc: "bunkei-7", esubj: "kaku1-1", etense: "kaku1-3", everb: "kaku1-2" };
   function cause(box, c) {
     const d = C[c], w = d.ex.ja, s = load(), uses = rokudai("eigo", P.filter(p => p.parts.some(x => x[2] === c)), p => "#eigo-" + p.id, p => solved(s, p) || compared(s, p.id)); document.title = d.name + SITE;
     const line = (ok, k, t) => h("p", {}, mark(ok), h("span", {}, h("small", {}, t), w ? en(d.ex[k]) : d.ex[k]));
     const no = h("span", {}, w ? "英文を書くとき" : "英文を訳すとき"); box.append(yori() ? h("nav", { class: "crumb", "aria-label": "いまの場所" }, modoru(), no) : back(h("a", { href: "#eigo-genin" }, "崩れる原因"), no), h("article", { class: "lesson" }, h("h1", {}, d.name), h("p", { class: "lead" }, d.lead), d.body.map(t => rich("p", "", t)),
+      saki(NARAU[c]) && h("p", { class: "eg-narau" }, "習う節：", h("a", { href: saki(NARAU[c])[1] }, saki(NARAU[c])[0])),
       h("h2", {}, "例"), h("div", { class: "eg-ex" }, h("p", { class: "eg-src" }, w || en(d.ex.en)), line(false, "ng", w ? "ずれた英文" : "ずれた訳"), line(true, "ok", w ? "直した英文" : "直した訳")),
       h("h2", {}, `確かめる ${d.drills.length} 題`), d.drills.map((q, i) => drill(c, q, i)),
-      uses.length > 0 && h("h2", {}, "この原因が関わる題"), uses.length > 0 && h("ul", { class: "links" }, uses.map(p => h("li", {}, h("a", { href: "#eigo-" + p.id }, p.title), h("span", {}, p.topic))))));
+      uses.length > 0 && h("h2", {}, "この原因が関わる題"), uses.length > 0 && h("ul", { class: "links" }, uses.map(p => h("li", {}, h("a", { href: "#eigo-" + p.id }, p.title), h("span", {}, `${p.topic}・${LV[p.lv]}`))))));
   }
   function drill(c, q, i) {
     const tried = new Set(), say = h("p", { class: "vh", role: "status" }), body = h("div", { class: "eg-drill" }), box = h("section", { class: "stage cur", "aria-label": `確認問題 ${i + 1}` }, say, body);

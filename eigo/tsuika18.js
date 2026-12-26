@@ -33,7 +33,7 @@ EIGO.wayaku.push(
     model: "郵便で古本を売る者には、実物よりよく聞こえる言葉を使う余裕はない、と売り手は説明した。「fine」は、これまでにだれかが開いたとはほとんど思えないような一冊のために、取っておかなければならない。「fair」は、裁判官についてなら大変なほめ言葉になるだろうが、古本屋仲間では、その本がさんざんな目にあってきたということを、礼儀を失わずに言える、ぎりぎりの言葉である。「good」はといえば、年月のせいでその本がどれほどひどく傷んでいようと、一ページも欠けてはいないと、買い手に約束しているだけなのである。",
     parts: [
       ["A man who sells old books by post … cannot afford words that flatter", "「郵便で古本を売る者には、実物よりよく聞こえる（お世辞の、ほめすぎの）言葉を使う余裕はない」。「使うわけにはいかない」でもよい。「言葉を買うお金がない」ではない", "voc"],
-      ["“fine” has to be kept for a copy that hardly looks as if anyone has ever opened it", "「だれかが開いたとはほとんど思えないような（ほぼ新品に見える）一冊のために、取っておかなければならない」。copy は「一冊」「本」。「写し」「コピー」ではない。hardly の打ち消しを落とさない", "neg"],
+      ["“fine” has to be kept for a copy that hardly looks as if anyone has ever opened it", "「だれかが開いたとはほとんど思えないような（ほぼ新品に見える）一冊のために、取っておかなければならない」。copy は「一冊」「本」。「写し」「コピー」ではない。hardly の打ち消しを落とさない", "setsuzoku-9", "neg"],
       ["which would be high praise for a judge", "「裁判官についてなら（裁判官に使えば）、大変なほめ言葉になるだろうが」。「公正だ」という意味は、書きそえても、書かなくてもよい。「裁判官がほめる」ではない", "attach"],
       ["is as close as good manners will let the trade come to saying that", "「古本屋仲間（この商売の人たち、業界）が、礼儀を守りながら〜と言うのに、いちばん近い言い方だ」。「礼儀の許すかぎりで、〜と言っているのに等しい」でもよい。the trade は「貿易」ではない", "comp"],
       ["a book has been through a great deal", "「本が、さんざんな目にあってきた」「いろいろなことをくぐりぬけてきた」。傷んでいることが伝わればよい。「取引」ではない", "idiom"],

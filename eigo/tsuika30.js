@@ -12,7 +12,7 @@ EIGO.wayaku.push(
       { sv: ["The field", "grew"], ok: 1, why: "on the hill と behind his house は、前置詞のかたまりです。かっこに入れて外すと、The field grew more stones が残ります。人ではなく、畑が主語です。" },
       { sv: ["his house", "grew"], c: "subj", why: "his house は動詞のすぐ前にありますが、behind のかたまりの中の名詞です。どこの丘かを説明しているだけなので、主語になりません。" },
       { sv: ["the hill", "grew"], c: "subj", why: "the hill は on のかたまりの中の名詞です。ここを主語にすると、はじめの The field が余ります。" },
-      { sv: ["more stones", "grew"], c: "order", why: "more stones は grew の後ろにあります。英語は置く場所が役目を決めるので、ここは「何を」に当たる目的語です。" } ] },
+      { sv: ["more stones", "grew"], c: "bunkei-1", why: "more stones は grew の後ろにあります。英語は置く場所が役目を決めるので、ここは「何を」に当たる目的語です。" } ] },
     link: { name: "指示内容", q: "It ran along the road for a while and stopped. は、どういうことですか。はじめに、It が何を指すかを決めなさい。", opts: [
       { t: "塀は、道に沿ってしばらく続き、そこで終わっていた", ok: 1, why: "It は、すぐ前の a low wall です。長い物が主語のとき、run は「のびている、続いている」という意味になります。stop も、そこで塀が終わることを表します。" },
       { t: "ノートンさんは、道に沿ってしばらく走り、そこで立ち止まった", c: "refer", why: "人なら He です。It は、人の名前の代わりにはなりません。ここまでの下線部にも、人を表す主語は出てきません。" },
@@ -52,19 +52,19 @@ EIGO.wayaku.push(
     link: { name: "時の関係", q: "① for thirty years が表す期間と、② for the last two が表す期間を、時間の順に並べると、どうなりますか。", opts: [
       { t: "①はもう終わっていて、その後に来た②は、今も続いている", ok: 1, why: "for は長さを言うだけなので、動詞の形で決めます。was は今と切れた過去、has been は過去から今に届く形です。two の後ろには years が省かれていて、the last two years は「今までの二年」です。" },
       { t: "②は①の終わりの部分で、①も②も昔のことである", c: "word", why: "last を「最後の」と取り、三十年の終わりに②を入れた読みです。それなら、昔のことなので、2 つ目の動詞も was になります。" },
-      { t: "①は今も続いていて、②はその途中で終わっている", c: "mood", why: "2 つの動詞の形を、逆に取っています。今に届くのは has been のほうです。店の主人が出ていったのも、二年前です。" },
-      { t: "②が先にあって、その後に来た①が、今も続いている", c: "mood", why: "①の動詞は was なので、今には届きません。店の主人が毎朝札を掛けていたのは、娘の町へ行く前のことです。" } ] },
+      { t: "①は今も続いていて、②はその途中で終わっている", c: "jisei-7", why: "2 つの動詞の形を、逆に取っています。今に届くのは has been のほうです。店の主人が出ていったのも、二年前です。" },
+      { t: "②が先にあって、その後に来た①が、今も続いている", c: "jisei-7", why: "①の動詞は was なので、今には届きません。店の主人が毎朝札を掛けていたのは、娘の町へ行く前のことです。" } ] },
     mean: { name: "言い方のちがい", q: "通りの人は、he closed the shop と言わずに、he has gone out for coffee と言います。この言い方では、エイベルさんは、どんな人だということになりますか。", opts: [
       { t: "ちょっと出かけていて、まだ戻っていない人", ok: 1, why: "has gone out は「出ていって、今ここにいない」です。出かけている間のことが、今も続いています。closed なら、店をたたむという出来事が、過去の点として終わったことになります。" },
-      { t: "毎朝コーヒーを飲みに出かけていた、昔の店の主人", c: "mood", why: "それなら、過去の習慣なので used to go out for coffee や went out for coffee every morning とします。has gone は、今いないことまで伝える形です。" },
-      { t: "向かいの店へ、コーヒーを飲みに行ったことがある人", c: "mood", why: "「行ったことがある」なら has been です。has gone は、行ってしまって、今ここにいないことを表します。" },
+      { t: "毎朝コーヒーを飲みに出かけていた、昔の店の主人", c: "jisei-6", why: "それなら、過去の習慣なので used to go out for coffee や went out for coffee every morning とします。has gone は、今いないことまで伝える形です。" },
+      { t: "向かいの店へ、コーヒーを飲みに行ったことがある人", c: "jisei-6", why: "「行ったことがある」なら has been です。has gone は、行ってしまって、今ここにいないことを表します。" },
       { t: "店をやめて、コーヒーを売る仕事に出ている人", c: "idiom", why: "go out for coffee は「コーヒーを飲みに出る」です。前の文章でも、エイベルさんは went to the café … for coffee と、飲みに行く側でした。" } ] },
     slip: { lines: [
       { t: "札は、三十年の間は正しく、この二年はずっとまちがっているのに、", c: "ellip", why: "the last two の後ろに years を戻しています。「ずっとまちがっている」に、今も続いていることが出ています。but は「のに」でつないでもかまいません。" },
       { t: "この通りには、それを外した人がいない。", c: "idiom", why: "take down は、掛けてある物を「取り外す」です。it はドアの札を指します。has taken なので、今も掛かったままです。" },
       { t: "知らない人にエイベルさんのことをたずねられても、私たちは、店をたたんだとは言わない。", c: "natural", why: "「知らない人が彼についてたずねるとき」を、私たちを主語にして言いかえています。closed は、ここでは店をやめることです。" },
-      { t: "あの人はコーヒーを飲みに出かけていて、", c: "mood", why: "has gone out は「出ていって、今ここにいない」です。「出かけていて」に、まだ戻っていないことが出ています。" },
-      { t: "もう飲み終えたから、じきに戻ってくるだろう、と言うのである。", bad: 1, c: "mood", fix: "when he has finished it は「〜したら」と時を表す節です。前に will be back があるので、これからのことを言っています。この has finished は、「もう終えた」ではなく、「終えたら」と読みます。これからの話でも、時を表す節の中では will を使わないからです。手紙の I have not finished my coffee yet とも合います。", right: "飲み終えたら戻ってくる、と言うのである。" } ] },
+      { t: "あの人はコーヒーを飲みに出かけていて、", c: "jisei-6", why: "has gone out は「出ていって、今ここにいない」です。「出かけていて」に、まだ戻っていないことが出ています。" },
+      { t: "もう飲み終えたから、じきに戻ってくるだろう、と言うのである。", bad: 1, c: "jisei-5", fix: "when he has finished it は「〜したら」と時を表す節です。前に will be back があるので、これからのことを言っています。この has finished は、「もう終えた」ではなく、「終えたら」と読みます。これからの話でも、時を表す節の中では will を使わないからです。手紙の I have not finished my coffee yet とも合います。", right: "飲み終えたら戻ってくる、と言うのである。" } ] },
     model: "札に書いてあることは、三十年の間は正しく、この二年はずっとまちがったままだが、私たちの通りには、札を外した人がいない。知らない人にエイベルさんのことをたずねられても、私たちは、店をたたんだとは言わない。コーヒーを飲みに出ていて、飲み終えたら戻ってくる、と言うのである。",
     parts: [
       ["The sign was right for thirty years", "「札（に書いてあること）は、三十年の間、正しかった」「うそをつかなかった」。「正しい」は「そのとおりだった」でもよい。「右にあった」ではない", "word"],
@@ -72,5 +72,5 @@ EIGO.wayaku.push(
       ["nobody on our street has taken it down", "「私たちの通りのだれも、それを外していない」。「書きとめていない」ではない", "idiom"],
       ["When strangers ask about him", "「知らない人（よその人）が彼のことをたずねると」「たずねられると」。him はエイベルさん", "refer"],
       ["we do not say that he closed the shop", "「私たちは、彼が店をたたんだ（閉めた、やめた）とは言わない」。not は say を打ち消す。「閉めなかったと言う」ではない", "neg"],
-      ["he has gone out for coffee … will be back when he has finished it", "「コーヒーを飲みに出ていて（出かけたところで）、飲み終えたら戻ってくる」。has finished は、これからのこと。「飲みに行ったことがある」「もう飲み終えた」ではない", "mood"] ] }
+      ["he has gone out for coffee … will be back when he has finished it", "「コーヒーを飲みに出ていて（出かけたところで）、飲み終えたら戻ってくる」。has finished は、これからのこと。「飲みに行ったことがある」「もう飲み終えた」ではない", "jisei-6", "mood"] ] }
 );

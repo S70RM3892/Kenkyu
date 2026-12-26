@@ -90,6 +90,13 @@ FIG_TASKS.sankakuGousei = ["a を −1、b を 1 にして、点が第何象限�
       z.text(A[0] - 10, A[1] + 15, "A"), z.text(B[0] + 12, B[1] + 6, "B"), z.text(C[0] - 4, C[1] - 7, "C"), z.text(D[0] - 10, D[1] - 2, "D"), z.text((A[0] + B[0]) / 2 + 12, (A[1] + B[1]) / 2 + 14, "24"), z.text((A[0] + D[0]) / 2 + 13, (A[1] + D[1]) / 2 - 1, "7"));
   };
 
+/* 「はじめて」の動かない図 */
+const yumi = (z, x, y, r, a, b, c = "thin") => z.chain(Array.from({ length: 31 }, (_, i) => { const t = (a + (b - a) * i / 30) * Math.PI / 180; return [x + r * Math.cos(t), y - r * Math.sin(t)]; }), c);
+const zuIppan = z => { const c = [76, 88], P = Array.from({ length: 66 }, (_, i) => { const d = i * 6, t = d * Math.PI / 180, r = 17 + d / 26; return [c[0] + r * Math.cos(t), c[1] - r * Math.sin(t)]; }), e = P[65]; return z.svg(326, 176, z.line(76, 88, 146, 88, "bold"), z.line(76, 88, 137, 53, "main"), z.line(76, 88, 137, 123, "dash"), z.chain(P.slice(0, 64), "thin"), z.arrow(...P[62], ...e, "thin"), yumi(z, 76, 88, 46, 0, -26), z.arrow(76 + 46 * Math.cos(.38), 88 + 46 * Math.sin(.38), 76 + 46 * Math.cos(.52), 88 + 46 * Math.sin(.52), "thin"), z.text(60, 44, "390°"), z.text(127, 145, "−30°"), z.text(140, 47, "動径"), z.text(136, 104, "始線", "start"), z.arrow(176, 88, 316, 88, "thin"), z.arrow(246, 160, 246, 12, "thin"), z.text(319, 80, "*x*"), z.text(256, 16, "*y*"), z.line(246, 88, 212, 29, "main"), yumi(z, 246, 88, 16, 0, 120), z.text(258, 71, "120°", "start"), z.text(287, 48, "第1象限"), z.text(200, 70, "第2象限"), z.text(204, 128, "第3象限"), z.text(287, 128, "第4象限")); };
+const zuKodo = z => { const q = 180 / Math.PI, c = Math.cos(1), s = Math.sin(1); return z.svg(230, 186, z.circle(88, 94, 80, "thin"), z.circle(88, 94, 40, "thin"), z.line(88, 94, 168, 94), z.line(88, 94, 88 + 80 * c, 94 - 80 * s), yumi(z, 88, 94, 80, 0, q, "main"), yumi(z, 88, 94, 40, 0, q, "main"), z.dot(88, 94), z.text(108, 111, "5 m"), z.text(103, 45, "10 m", "end"), z.text(166, 52, "弧 10 m", "start"), z.text(131, 86, "5 m", "start")); };
+const zuTan = z => { const h = Math.PI / 2; return z.graph(310, 214, { x: [-3.1, 5.1], y: [-3.3, 3.4], name: ["*θ*", "*y*"], o: false }, G => [G.text(0, 0, "O", 10, 16), [-h, h, 3 * h].map(v => G.seg(v, -3.3, v, 3.4, "thin dash")), G.f(Math.tan, "main", [-1.35, 1.35]), G.f(Math.tan, "main", [2 * h - 1.35, 2 * h + 1.35]), G.text(-h, 0, "−π/2", -3, 17, "end"), G.text(h, 0, "π/2", 4, 17, "start"), G.text(2 * h, 0, "π", -9, -7), G.text(3 * h, 0, "3π/2", -4, 17, "end")]); };
+const zuEnhan = z => { const one = (c, a, b) => [z.arrow(c - 66, 76, c + 72, 76, "thin"), z.arrow(c, 144, c, 8, "thin"), yumi(z, c, 76, 54, 0, 360, ""), yumi(z, c, 76, 54, a, b, "main")]; return z.svg(326, 168, one(82, 30, 150), z.line(20, 49, 146, 49, "dash"), z.dot(82 + 46.8, 49, true), z.dot(82 - 46.8, 49, true), z.text(136, 43, "π/6", "start"), z.text(35, 40, "5π/6", "end"), z.text(86, 66, "1/2", "start"), z.text(82, 163, "sin *θ* > 1/2"), one(246, -60, 60), z.line(273, 12, 273, 138, "dash"), z.dot(273, 29.2), z.dot(273, 122.8), z.text(280, 26, "π/3", "start"), z.text(280, 137, "5π/3", "start"), z.text(269, 92, "1/2", "end"), z.text(246, 163, "cos *θ* ≧ 1/2")); };
+const zuKahou = z => { const at = (c, d) => [c + 56 * Math.cos(d * Math.PI / 180), 80 - 56 * Math.sin(d * Math.PI / 180)], one = (c, p, q) => [z.arrow(c - 66, 80, c + 70, 80, "thin"), z.arrow(c, 146, c, 10, "thin"), yumi(z, c, 80, 56, 0, 360, ""), z.line(c, 80, ...at(c, p)), z.line(c, 80, ...at(c, q)), z.line(...at(c, p), ...at(c, q), "main"), z.dot(...at(c, p)), z.dot(...at(c, q))]; return z.svg(326, 170, one(80, 115, 40), yumi(z, 80, 80, 14, 0, 115), yumi(z, 80, 80, 27, 0, 40), z.text(51, 22, "P"), z.text(130, 40, "Q", "start"), z.text(69, 60, "*α*", "end"), z.text(110, 73, "*β*", "start"), z.text(80, 164, "もとの図"), one(226, 75, 0), yumi(z, 226, 80, 16, 0, 75), z.text(246, 20, "P", "start"), z.text(289, 73, "Q", "start"), z.text(305, 97, "(1, 0)"), z.text(230, 97, "*α*−*β*", "start"), z.text(226, 164, "−*β* だけ回した図")); };
 MICHI.add({
   sub: "sugaku", id: "sankaku", name: "三角関数", course: "数学II", order: 100, need: ["nijikansuu", "keiryou"],
   goal: "角を回った量としてとらえ、サイン、コサイン、タンジェントのグラフ、方程式、最大・最小を、単位円と加法定理から自分で組み立てて解けるようになる。",
@@ -101,6 +108,7 @@ MICHI.add({
         R`反時計回りを正、時計回りを負と決めます。逆向きの $30^\circ$ は $-30^\circ$ です。はじめの位置の半直線を**始線**、回る半直線を**動径**といい、こうして広げた角を**一般角**といいます。`,
         R`動径が $30^\circ$ と同じ位置に来る角は、$390^\circ,\ 750^\circ,\ -330^\circ$ などたくさんあります。1 周するごとに同じ位置に戻るので、まとめて $30^\circ+360^\circ\times n$（$n$ は整数）と書きます。`,
         R`座標で考えるときは、原点を中心に、$x$ 軸の正の部分を始線にします。$x$ 軸と $y$ 軸で分けた 4 つの部分を、右上から反時計回りに、第 1 象限、第 2 象限、第 3 象限、第 4 象限といいます。$120^\circ$ の動径は第 2 象限にあります。`,
+        { t: "左は、始線から反時計回りに 1 周と 30° 回った 390° の動径。時計回りの −30° は別の位置にある。右は、x 軸と y 軸で分けた 4 つの象限と、第 2 象限にある 120° の動径", draw: zuIppan },
         R`ここで三角比を思い出しておきます。直角三角形の 1 つの鋭角について、斜辺を 1 としたときの高さが $\sin$、底辺が $\cos$、高さ÷底辺が $\tan$ です。`,
         R`辺の比が $1:2:\sqrt3$ の三角形から、$\sin30^\circ=\dfrac12,\ \cos30^\circ=\dfrac{\sqrt3}2,\ \tan30^\circ=\dfrac1{\sqrt3}$ です。$60^\circ$ では高さと底辺が入れかわり、$\sin60^\circ=\dfrac{\sqrt3}2,\ \cos60^\circ=\dfrac12,\ \tan60^\circ=\sqrt3$ です。`,
         R`辺の比が $1:1:\sqrt2$ の三角形から、$\sin45^\circ=\cos45^\circ=\dfrac{\sqrt2}2,\ \tan45^\circ=1$ です。$120^\circ$ のような鈍角では、$\sin120^\circ=\sin60^\circ$、$\cos120^\circ=-\cos60^\circ$ でした。負になる理由は、3 つめの節で円を使って見直します。` ],
@@ -119,6 +127,7 @@ MICHI.add({
       body: [
         "半径 10 m の円い池のふちを 10 m 歩きます。次に、半径 5 m の円い池のふちを 5 m 歩きます。歩いた道のりは違いますが、池の中心から見て回った角は同じです。どちらも「半径と同じ長さの弧」を進んだからです。",
         R`円はどれも同じ形なので、弧の長さが半径の何倍かを言えば、角の大きさが決まります。弧の長さ÷半径で角を表す方法を**弧度法**、その単位を**ラジアン**といいます。弧が半径と同じ長さのとき 1 ラジアンで、およそ $57.3^\circ$ です。`,
+        { t: "中心が同じで、半径が 10 m と 5 m の 2 つの円。どちらも半径と同じ長さの弧を太くかいてあり、2 つの弧を見る角は同じ", draw: zuKodo },
         R`1 周の弧は $2\pi r$ なので、半径 $r$ の $2\pi$ 倍です。だから $360^\circ$ は $2\pi$ ラジアン、$180^\circ$ は $\pi$ ラジアンです。`,
         R`これを分けると $30^\circ=\dfrac\pi6,\ 45^\circ=\dfrac\pi4,\ 60^\circ=\dfrac\pi3,\ 90^\circ=\dfrac\pi2$ です。度からは $\dfrac\pi{180}$ 倍、ラジアンからは $\dfrac{180}\pi$ 倍で直せます。単位のラジアンは、ふつう書きません。`,
         R`半径 $r$、中心角 $\theta$（シータ）の扇形では、弧の長さが半径の $\theta$ 倍なので $l=r\theta$ です。面積は、円の面積 $\pi r^2$ の $\dfrac\theta{2\pi}$ 倍なので $S=\dfrac12r^2\theta$ です。`,
@@ -135,7 +144,7 @@ MICHI.add({
         traps: [["7/2", "周の長さをそのまま弧の長さとしています。扇形の周には、半径が 2 本ふくまれます。"], ["5/2", "半径を 1 本だけ引いています。まっすぐな辺は 2 本あります。"], ["3*pi/2", R`弧の長さ÷半径が、そのままラジアンの値です。$\pi$ をかける必要はありません。`]],
         after: R`弧の長さは $14-4\times2=6$ なので、中心角は $6\div4=\dfrac32$ ラジアンです。$\pi$ の付かないラジアンの値もあります。` } },
 
-    { name: "単位円で値を決める", fig: "sankakuEn",
+    { name: "単位円で値を決める", fig: "sankakuEn", figAt: 4,
       body: [
         R`直角三角形で決めた $\sin$ は、$210^\circ$ や $-30^\circ$ には使えません。そこで、原点を中心とする半径 1 の円を使います。これを**単位円**といいます。`,
         R`角 $\theta$ の動径と単位円の交点を P$(x,\ y)$ とします。$\cos\theta=x,\ \sin\theta=y,\ \tan\theta=\dfrac yx$ と決めます。鋭角なら、斜辺 1 の直角三角形の底辺と高さなので、三角比と同じ値です。`,
@@ -163,6 +172,7 @@ MICHI.add({
         R`前の節の図で、横に $\theta$、縦に P の高さをとると、$y=\sin\theta$ のグラフになりました。$-1$ と 1 の間を上下する波で、$2\pi$ 進むごとに同じ形をくり返します。この $2\pi$ を**周期**といいます。`,
         R`$\cos\theta=\sin\left(\theta+\dfrac\pi2\right)$ なので、$y=\cos\theta$ のグラフは、$\sin$ のグラフを左へ $\dfrac\pi2$ ずらしたものです。$\sin$ のグラフは原点について対称、$\cos$ のグラフは $y$ 軸について対称です。`,
         R`$y=\tan\theta$ は、$\pi$ 足すと同じ値に戻るので、周期は $\pi$ です。$\theta$ が左から $\dfrac\pi2$ に近づくと値は限りなく大きくなり、右から近づくと限りなく小さくなります。グラフは直線 $\theta=\dfrac\pi2$ に近づくだけで、届きません。このような直線を**漸近線**といいます。`,
+        { t: "y＝tan θ のグラフ。θ が −π/2 から π/2 の間と、π/2 から 3π/2 の間に、同じ形の右上がりの曲線がある。縦の破線が漸近線", draw: zuTan },
         R`$y=2\sin\theta$ は、高さがどこも 2 倍です。値は $-2$ から 2 まで動き、周期は変わりません。`,
         R`$y=\sin2\theta$ は、$2\theta$ が $2\pi$ 進むと 1 つの波が終わります。$\theta$ は $\pi$ だけ進めばよいので、周期は半分の $\pi$ です。$k>0$ のとき、$\sin k\theta$ と $\cos k\theta$ の周期は $\dfrac{2\pi}k$、$\tan k\theta$ の周期は $\dfrac\pi k$ です。`,
         R`平行移動は、2 次関数と同じ考えです。$y=\sin(\theta-p)$ は、$y=\sin\theta$ を $\theta$ 軸の方向に $p$ だけ動かしたグラフです。`,
@@ -185,6 +195,7 @@ MICHI.add({
         R`$0\le\theta<2\pi$ で $\sin\theta=\dfrac12$ となる角を探します。$\sin$ は高さなので、単位円と直線 $y=\dfrac12$ の交点を見ます。交点は左右に 2 つあり、$\theta=\dfrac\pi6,\ \dfrac{5\pi}6$ です。`,
         R`$\cos\theta=\dfrac12$ なら横の位置なので、縦の直線 $x=\dfrac12$ との交点です。$\theta=\dfrac\pi3,\ \dfrac{5\pi}3$ となります。$\tan\theta=1$ なら傾きが 1 の直線との交点で、$\theta=\dfrac\pi4,\ \dfrac{5\pi}4$ です。角の範囲に決まりがないときは、$\dfrac\pi6+2n\pi$（$n$ は整数）のように書きます。`,
         R`不等式も同じ図で読めます。$\sin\theta>\dfrac12$ は、直線 $y=\dfrac12$ より上の弧なので $\dfrac\pi6<\theta<\dfrac{5\pi}6$ です。$\cos\theta\ge\dfrac12$ は右側の弧で、$0$ をまたぐので、$0\le\theta\le\dfrac\pi3,\ \dfrac{5\pi}3\le\theta<2\pi$ と 2 つに分けて書きます。`,
+        { t: "単位円が 2 つ。左は横の直線 y＝1/2 と π/6、5π/6 の点で交わり、その上の弧が太い。右は縦の直線 x＝1/2 と π/3、5π/3 の点で交わり、その右の弧が太い", draw: zuEnhan },
         R`$\tan\theta>1$ では、$\dfrac\pi2$ と $\dfrac{3\pi}2$ に値がないことに気をつけます。$\dfrac\pi4<\theta<\dfrac\pi2,\ \dfrac{5\pi}4<\theta<\dfrac{3\pi}2$ です。`,
         R`式の中が $2\theta$ のときは、範囲も 2 倍にします。$0\le\theta<2\pi$ で $\sin2\theta=\dfrac{\sqrt3}2$ を解くなら、$t=2\theta$ とおくと $0\le t<4\pi$ で、2 周分です。$t=\dfrac\pi3,\ \dfrac{2\pi}3,\ \dfrac{7\pi}3,\ \dfrac{8\pi}3$ なので、$\theta=\dfrac\pi6,\ \dfrac\pi3,\ \dfrac{7\pi}6,\ \dfrac{4\pi}3$ の 4 つです。$t$ を 1 周で止めると、2 つ落とします。`,
         R`$\sin$ と $\cos$ が混ざった式は、$\sin^2\theta+\cos^2\theta=1$ で 1 種類にそろえます。$2\cos^2\theta+3\sin\theta-3=0$ なら、$2(1-\sin^2\theta)+3\sin\theta-3=0$ から $(2\sin\theta-1)(\sin\theta-1)=0$ となり、$\sin\theta$ の 2 次方程式として解けます。` ],
@@ -206,6 +217,7 @@ MICHI.add({
         R`$\sin(30^\circ+60^\circ)$ は 1 ですが、$\sin30^\circ+\sin60^\circ$ は約 1.37 です。$\sin$ は、かっこの中の足し算で分けられません。正しい分け方を、単位円から作ります。`,
         R`単位円の上に、角 $\alpha$ の点 P$(\cos\alpha,\ \sin\alpha)$ と、角 $\beta$ の点 Q$(\cos\beta,\ \sin\beta)$ をとります。三平方の定理で式を作り、$\sin^2\alpha+\cos^2\alpha=1$ などを使うと、$\mathrm{PQ}^2=(\cos\alpha-\cos\beta)^2+(\sin\alpha-\sin\beta)^2=2-2(\cos\alpha\cos\beta+\sin\alpha\sin\beta)$ です。`,
         R`図の全体を $-\beta$ だけ回します。Q は $(1,\ 0)$、P は $(\cos(\alpha-\beta),\ \sin(\alpha-\beta))$ に移ります。回しても距離は変わらないので、同じように計算して $\mathrm{PQ}^2=2-2\cos(\alpha-\beta)$ です。`,
+        { t: "左は、単位円の上に角 α の点 P と角 β の点 Q をとり、線分 PQ を結んだ図。右は、全体を −β だけ回した図で、Q は (1, 0)、P は角 α−β の所にあり、PQ の長さは変わらない", draw: zuKahou },
         R`2 つを比べると $\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$ となります。$\beta$ を $-\beta$ に変えると、$\sin\beta$ の符号だけが変わるので、$\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$ です。`,
         R`$\sin$ は $\cos$ に直して作ります。$\sin(\alpha+\beta)=\cos\left\{\left(\dfrac\pi2-\alpha\right)-\beta\right\}$ に上の差の式を使います。$\cos\left(\dfrac\pi2-\alpha\right)=\sin\alpha$ などから、$\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$ です。$\beta$ を $-\beta$ に変えて、$\sin(\alpha-\beta)=\sin\alpha\cos\beta-\cos\alpha\sin\beta$ です。これらを**加法定理**といいます。`,
         R`$\sin(\alpha+\beta)$ を $\cos(\alpha+\beta)$ で割り、分母と分子を $\cos\alpha\cos\beta$ で割ると、$\tan(\alpha+\beta)=\dfrac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}$ です。差のときは $\tan(\alpha-\beta)=\dfrac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}$ です。$\tan$ は直線の傾きなので、2 直線のつくる角（なす角）もわかります。傾き 3 と $\dfrac12$ なら、$\left(3-\dfrac12\right)\div\left(1+\dfrac32\right)=1$ で、なす角は $\dfrac\pi4$ です。`,
@@ -242,7 +254,7 @@ MICHI.add({
         traps: [["3/5", R`大きさは合っています。$\dfrac\pi2<\dfrac\alpha2<\dfrac{3\pi}4$ なので動径は第 2 象限にあり、$\cos$ は負です。`], ["-4/5", R`$\dfrac{1-\cos\alpha}2$ を使っています。これは $\sin^2\dfrac\alpha2$ です。`], ["-7/50", R`$\cos\alpha$ を 2 で割っています。角が半分になっても、$\cos$ の値は半分になりません。`]],
         after: R`$\cos^2\dfrac\alpha2=\dfrac12\left(1-\dfrac7{25}\right)=\dfrac9{25}$ です。$\dfrac\alpha2$ の動径は第 2 象限にあるので、$\cos\dfrac\alpha2=-\dfrac35$ です。` } },
 
-    { name: "サインとコサインを 1 つにまとめる", fig: "sankakuGousei",
+    { name: "サインとコサインを 1 つにまとめる", fig: "sankakuGousei", figAt: 4,
       body: [
         R`$\sin\theta+\cos\theta$ の値を順に見ると、$\theta=0$ で 1、$\dfrac\pi4$ で $\sqrt2$、$\dfrac\pi2$ で 1、$\dfrac{3\pi}4$ で 0 です。これは $\sin$ の波を $\sqrt2$ 倍して、左へ $\dfrac\pi4$ ずらした値と同じです。2 つの波の和が、1 つの波になっています。`,
         R`加法定理で $r\sin(\theta+\alpha)=r\cos\alpha\sin\theta+r\sin\alpha\cos\theta$ と広げます。これが $a\sin\theta+b\cos\theta$ と同じになるには、$a=r\cos\alpha,\ b=r\sin\alpha$ であればよいことになります。`,

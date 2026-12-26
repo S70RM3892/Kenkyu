@@ -112,7 +112,9 @@ const SUBJECTS = [
 /* 単元の道（michi/）。まだ単元がないうちは、入口を出さない */
 const MI = typeof MICHI !== "undefined" && typeof michiPage === "function" ? MICHI.list : [], units = id => MI.filter(u => u.sub === id).length;
 /* 一覧の上に出す短い診断。axes は [名前, 一度で正解した数, 答えた数]。ichiran は分野を札で切りかえる一覧で、wake は [分野, 題の並び]、next は上のボタンがすすめる題 */
-const shindan = (name, axes, links) => { const on = axes.some(x => x[2]); return (on || links.length > 0) && h("section", { class: "diag mini", "aria-labelledby": "h-mini" }, h("h2", { id: "h-mini" }, name + "の診断"),
+/* 割合は、答えた数が 3 つ以上の観点が 2 つそろってから出す。1 題だけの 0% や 100% は、何も教えない */
+const tariru = axes => axes.filter(x => x[2] >= 3).length > 1;
+const shindan = (name, axes, links) => { const on = tariru(axes); return (on || links.length > 0) && h("section", { class: "diag mini", "aria-labelledby": "h-mini" }, h("h2", { id: "h-mini" }, name + "の診断"),
   on && h("p", { class: "quiet" }, "一度で正解した割合"), on && h("div", { class: "axes" }, axes.map(([t, ok, n]) => { const v = n ? Math.round(100 * ok / n) : 0; return h("div", {}, h("h3", {}, t), h("p", { class: "axis-v" }, h("b", {}, n ? String(v) : "—"), n ? "%" : ""), h("span", { class: "bar", "aria-hidden": "true" }, h("i", { style: `width:${v}%` }))); })),
   links.length > 0 && h("div", {}, h("h3", {}, "戻るとよい原因"), h("ul", { class: "links yoko" }, links.map(a => h("li", {}, a))))); };
 /* 選んだ分野と、開いた題の位置。題から戻ったときに使う。保存はしないので、開きなおすと最初の決まりに戻る */
@@ -149,11 +151,14 @@ const hikidashi = (name, inner, face = inner, mae = () => {}, ato = () => {}) =>
 };
 /* 問題用紙を、そのまま引き出せるようにする */
 const mondaibun = paper => { const shut = h("button", { type: "button", class: "btn small" }, "閉じる"), H = hikidashi("問題文", h("div", { class: "ky-mon", tabindex: "-1" }, h("div", { class: "ky-bar" }, h("b", {}, "問題文"), shut), paper)); shut.onclick = () => H.close(true); return H.el; };
-/* 原因の頁。題の頁の原因を押して来たときは、その題（yori）を履歴に付けておき、上の入口を題へ戻る道に替える。題は、まだ解いていないものから 6 つまで */
+/* 原因の頁。題の頁の原因を押して来たときは、その題（yori）を履歴に付けておき、上の入口を題へ戻る道に替える。題は、まだ解いていないものから、やさしい順に 6 つまで */
+const NAN = ["", "基本", "標準", "やや難", "難"];
 const yori = () => history.state?.yori, modoru = (...x) => yori() ? [h("a", { class: "modoru", href: yori().from }, `「${yori().name}」に戻る`)] : x;
-const rokudai = (sub, uses, href, solved) => { const l = jun(sub, uses).filter(p => href(p) !== yori()?.from); return [...l.filter(p => !solved(p)), ...l.filter(solved)].slice(0, 6); };
+const rokudai = (sub, uses, href, solved) => { const l = jun(sub, uses).filter(p => href(p) !== yori()?.from).sort((a, b) => a.lv - b.lv); return [...l.filter(p => !solved(p)), ...l.filter(solved)].slice(0, 6); };
 /* まだ手を付けていない題では、段を閉じておく。選択肢が、自分で書く前に目に入らないようにする */
 const shutBox = (open, name = "1 段目を開く") => h("section", { class: "stage shut" }, h("h2", {}, "段に分けて考える"), h("p", { class: "quiet" }, "先に自分で書くときは、書いたあとで開いてください。段の選択肢は、答えの手がかりになります。"), h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: open }, name)));
+/* 段の右上の、観点の札。段の名前に同じ言葉があれば出さない */
+const fuda = (name, ax) => ax && !name.includes(ax) && h("span", { class: "ax" }, ax);
 /* 覚えるカード（oboeru/） */
 const OB = typeof oboeruPage === "function" ? oboeruPage : null;
 const art = id => { const e = h("div", { class: "art" }); e.innerHTML = ART[id] || ""; return e; };
@@ -191,9 +196,9 @@ function home() {
 }
 /* 一覧の前に置くので、短く。数字 4 つと、戻る先と、近い復習だけ */
 function diagnosis(rv) {
-  const st = axisStats(), wk = weakness().slice(0, 3), late = rv.slice(0, 3);
-  return h("section", { class: "diag mini", "aria-labelledby": "h-diag" }, h("h2", { id: "h-diag" }, "数学の診断"), h("p", { class: "quiet" }, "一度で正解した割合"),
-    h("div", { class: "axes" }, Object.entries(AXES).map(([k, a]) => { const v = st[k].n ? Math.round(100 * st[k].ok / st[k].n) : 0; return h("div", {}, h("h3", {}, a.name), h("p", { class: "axis-v" }, st[k].n ? [h("b", {}, String(v)), "%"] : h("b", {}, "—")), h("span", { class: "bar", "aria-hidden": "true" }, h("i", { style: `width:${v}%` }))); })),
+  const st = axisStats(), wk = weakness().slice(0, 3), late = rv.slice(0, 3), on = tariru(Object.values(st).map(x => ["", x.ok, x.n]));
+  return (on || wk.length + late.length > 0) && h("section", { class: "diag mini", "aria-labelledby": "h-diag" }, h("h2", { id: "h-diag" }, "数学の診断"), on && h("p", { class: "quiet" }, "一度で正解した割合"),
+    on && h("div", { class: "axes" }, Object.entries(AXES).map(([k, a]) => { const v = st[k].n ? Math.round(100 * st[k].ok / st[k].n) : 0; return h("div", {}, h("h3", {}, a.name), h("p", { class: "axis-v" }, st[k].n ? [h("b", {}, String(v)), "%"] : h("b", {}, "—")), h("span", { class: "bar", "aria-hidden": "true" }, h("i", { style: `width:${v}%` }))); })),
     (wk.length > 0 || late.length > 0) && h("div", { class: "diag-two" },
       wk.length > 0 && h("div", {}, h("h3", {}, "戻るとよい原因"), h("ul", { class: "links" }, wk.map(([c]) => h("li", {}, causeLink(c))))),
       late.length > 0 && h("div", {}, h("h3", {}, "復習の予定" + (rv.length > 3 ? `（全部で ${rv.length} 題）` : "")), h("ul", { class: "due" }, late.map(x => { const d = Math.ceil((x.due - Date.now()) / DAY); return h("li", {}, h("a", { href: "#p-" + x.p.id }, x.p.title), h("span", { class: d <= 0 ? "now" : "" }, d <= 0 ? "今日" : `${d} 日後`)); })))));
@@ -204,7 +209,7 @@ const aboutBox = () => h("section", { class: "about" }, h("p", {}, "四つの観
 function sugaku() {
   document.title = "数学 二次の問題 — 石段"; const nx = nextUp(), any = Store.S.log.length > 0, done = PROBLEMS.filter(solved).length;
   main.append(band("sugaku", [h("h1", { class: "band-name" }, "数学"), h("p", { class: "band-lead" }, h("b", {}, PROBLEMS.length + " 題"), done > 0 && `のうち ${done} 題を解き終えました`), h("div", { class: "row" }, h("a", { class: "btn primary", href: "#p-" + nx.p.id }, nx.lead + "：" + nx.p.title))], true));
-  if (any) main.append(diagnosis(nx.rv));
+  if (any) main.append(diagnosis(nx.rv) || "");
   const wake = () => FIELDS.map(f => [f, PROBLEMS.filter(p => p.field === f && !((filter === "both" && p.scope !== "文理共通") || (filter === "past" && !p.src)))]).filter(x => x[1].length), item = p => {
     const r = Store.run(p.id), on = stagesOf(p).some(s => evs(p.id, s, r).length), rr = !on && r > 0 ? r - 1 : r;
     return h("a", { class: "item", href: "#p-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, `${p.src ? `過去問 ${p.src.match(/令和\d+年度/)?.[0] ?? ""}・` : ""}${tangen("sugaku", p.id) || p.field}・${p.min} 分・${["", "基本", "標準", "やや難"][p.lv]}`),
@@ -235,11 +240,11 @@ function problem(p) {
       const inner = h("div", { class: "stage-in", id: "in-stage-" + s, hidden: done && !opened.has(s) }), fold = done && h("button", { class: "fold", type: "button", "aria-expanded": String(opened.has(s)), "aria-controls": inner.id, "aria-label": name + "の説明", onclick: () => { const on = !opened.delete(s); if (on) opened.add(s); inner.hidden = !on; box.classList.toggle("open", on); fold.setAttribute("aria-expanded", String(on)); } });
       steps.append(h("li", { class: done ? (clean ? "ok" : "ng") : cur ? "cur" : "", "aria-current": cur ? "step" : null }, name.replace("方針を選ぶ", "方針").replace("鍵になる式", "鍵の式").replace("答案の穴を見つける", "答案の穴"), h("span", { class: "vh" }, done ? (clean ? "：一度で正解" : "：直した") : cur ? "：いまここ" : "：まだ")));
       if (cur) open = false; if (shut) return; if (done && opened.has(s)) box.classList.add("open");
-      box.append(h("header", {}, h("span", { class: "sn" }, String(i + 1)), h("h2", {}, name), h("span", { class: "ax" }, AXES[axisOf(s)].name), done && (clean ? mark(true) : h("span", { class: "fixed" }, "直した")), fold));
+      box.append(h("header", {}, h("span", { class: "sn" }, String(i + 1)), h("h2", {}, name), fuda(name, AXES[axisOf(s)].name), done && (clean ? mark(true) : h("span", { class: "fixed" }, "直した")), fold));
       if (!done && !cur) { rest.push(name); return; } body(inner, p, s, done, after); box.append(inner);
       stages.append(box); });
     if (shut) { stages.append(shutBox(() => { hiraku.add(p.id); draw(ks.find(s => !doneStage(p.id, s)) || ks[0]); }, begun ? "段を開く" : undefined)); return; }
-    if (rest.length) stages.append(h("p", { class: "rest" }, `このあと、${rest.join("、")}の順に開きます。`));
+    if (rest.length) stages.append(h("p", { class: "rest" }, `このあと、「${rest.join("」「")}」${rest.length > 1 ? "の順に" : "が"}開きます。`));
     /* 模範答案、診断、次の問題の順。模範答案は、「見比べる」を押したときだけ開く */
     if (seen) stages.append(mine.model); if (open) stages.append(summary(p, seen), onward(p));
     if (focus) { const t = $("#stage-" + focus, stages); t?.classList.add("fresh"); const n = t && t.classList.contains("done") ? (t.nextElementSibling) : t; if (n) { const b = n.querySelector("h2"); b.tabIndex = -1; b.focus({ preventScroll: true }); } }
@@ -256,13 +261,15 @@ const seeded = (n, seed) => { const a = [...Array(n).keys()]; let x = 2166136261
 /* 答案の行を選ぶ段の 1 行。t は選んだ行か、hit は誤りのある行とわかった後か。選択肢と同じに、選んだ行だけに ○ か × を付ける（説明を見て開いたときは付けない） */
 const gyou = (i, body, t, hit, stop, pick) => h("button", { type: "button", class: "aline" + (hit ? " hit" : t ? " miss" : ""), disabled: stop || t, onclick: pick }, h("span", { class: "ln" }, String(i + 1)), body, t && mark(!!hit));
 const KONO = "**この行が誤りです。**";
+/* 選択肢の右の印。自分で選んだものに ○ か ×。選ばないまま出した正解には、○ でなく「正解」の字 */
+const shirube = (ok, mine) => ok && !mine ? h("span", { class: "sei" }, "正解") : mark(ok);
 const skipBtn = fn => h("button", { class: "link", type: "button", onclick: fn }, "わからないので説明を見る");
 
 function mcBody(box, p, s, done, after) {
   const d = p[s], e = evs(p.id, s), tried = new Set(e.map(x => x.a)), skipped = tried.has("skip");
   box.append(rich("p", "q", d.q)); const ul = h("div", { class: "opts" });
   for (const i of seeded(d.opts.length, p.id + s + Store.run(p.id))) { const o = d.opts[i], t = tried.has(i), show = t || (done && o.ok);
-    const b = h("button", { type: "button", class: "opt" + (show ? (o.ok ? " ok" : " ng") : ""), disabled: done || t, onclick: () => { log(p, s, o.ok, o.c, i); after(s); } }, rich("span", "", o.t), show && mark(!!o.ok));
+    const b = h("button", { type: "button", class: "opt" + (show ? (o.ok ? " ok" : " ng") : ""), disabled: done || t, onclick: () => { log(p, s, o.ok, o.c, i); after(s); } }, rich("span", "", o.t), show && shirube(!!o.ok, t));
     ul.append(b); if (show) ul.append(feedback(!!o.ok, o.why, o.c)); }
   box.append(ul); if (!done) box.append(skipBtn(() => { log(p, s, false, null, "skip"); after(s); })); else if (skipped) box.append(h("p", { class: "quiet" }, "説明を見て進みました。次に解くときは自分で選んでみましょう。"));
 }
@@ -323,7 +330,7 @@ function cause(c) {
   const d = CAUSES[c]; document.title = d.name + " — 石段";
   const uses = rokudai("sugaku", PROBLEMS.filter(p => p.hole.c === c || [...p.plan.opts, ...p.key.opts].some(o => o.c === c) || p.calc.some(k => k.traps.some(t => t[2] === c))), p => "#p-" + p.id, p => Store.run(p.id) > 0 || finished(p.id));
   main.append(h("nav", { class: "crumb" }, modoru(h("a", { href: "#basics" }, "崩れる原因")), h("span", {}, AXES[d.ax].name)), h("article", { class: "lesson" }, h("h1", {}, d.name), h("p", { class: "lead" }, d.lead), d.body.map(t => rich("p", "", t)), h("h2", {}, "確かめる 2 題"), d.drills.map((q, i) => drill(c, q, i)),
-    uses.length > 0 && [h("h2", {}, "この原因が関わる題"), h("ul", { class: "links" }, uses.map(p => h("li", {}, h("a", { href: "#p-" + p.id }, p.title), h("span", {}, p.field))))]));
+    uses.length > 0 && [h("h2", {}, "この原因が関わる題"), h("ul", { class: "links" }, uses.map(p => h("li", {}, h("a", { href: "#p-" + p.id }, p.title), h("span", {}, `${p.field}・${NAN[p.lv]}`))))]));
 }
 function drill(c, q, i) {
   const box = h("section", { class: "stage cur" }), tried = new Set(); const draw = () => { const done = [...tried].some(j => q.opts[j].ok); box.replaceChildren(rich("p", "q", q.q));
@@ -372,7 +379,7 @@ function grader({ key, p, compare }) {
   const pq = own && photoPicker("f-q", "問題の写真"), pa = photoPicker("f-" + key, "答案の写真"), q = own && keep(h("textarea", { id: "t-q", rows: 4 }), "own-q"), a = keep(h("textarea", { id: "t-" + key, rows: own ? 7 : 9 }), key);
   const name = own && keep(h("input", { id: "t-name", type: "text", placeholder: "例：2024 年度 理系 3" }), "own-name"), msg = h("p", { class: "msg", role: "alert" }), out = h("div"), lead = h("p", { class: "quiet" }), btn = h("button", { class: own ? "btn primary" : "btn", type: "button" }, "添削してもらう"), stop = h("button", { class: "btn", type: "button", hidden: true }, "やめる"); let ctl;
   /* 欄の文は、写真を付けられるか、Claude を直接呼べるかで替える */
-  const fit = () => { const ph = photoOk(), ai = !!sampleFn; pa.el.hidden = !ph; a.placeholder = ai ? `答案を入力します。${ph ? "写真だけでもかまいません。" : ""}\n例：f(x)=x^2-2x とおくと f'(x)=2x-2 …` : "ここに答案を書くと、依頼文に入ります。紙に書いたときは、空のままでかまいません。";
+  const fit = () => { const ph = photoOk(), ai = !!sampleFn; pa.el.hidden = !ph; a.placeholder = ai ? `答案を入力します。${ph ? "写真だけでもかまいません。" : ""}\n例：f(x)=x^2-2x とおくと f'(x)=2x-2 …` : own ? "ここに答案を書くと、依頼文に入ります。紙に書いたときは、空のままでかまいません。" : "自分で書いてから、模範答案と見比べます。紙に書いたときは、空のままでかまいません。";
     lead.textContent = ph ? "紙に書いた答案の写真か、入力した文章を、Claude が四つの観点で読みます。" : ai ? "入力した答案を、Claude が四つの観点で読みます。" : "依頼文をコピーして Claude などの AI に貼り付けると、四つの観点で添削してもらえます。紙の答案は、写真を一緒に添付します。";
     if (own) { pq.el.hidden = !ph; q.placeholder = ph ? "写真の代わりに、問題文を入力してもかまいません。" : ai ? "問題文を入力します。" : "ここに問題文を書くと、依頼文に入ります。紙の問題のときは、空のままでかまいません。"; } }; fit();
   if (!own) box.append(h("h2", {}, "自分の答案"));

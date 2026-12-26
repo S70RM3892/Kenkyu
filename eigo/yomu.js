@@ -45,7 +45,7 @@ EIGO.yomu = (() => {
     box.append(back(h("a", { href: "#eigo-yomu" }, "長文"), h("span", {}, `${p.topic}・目安 ${p.min} 分・${LV[p.lv]}`)), say, h("div", { class: "work" },
       h("div", { class: "left" }, h("article", { class: "sheet exam" }, h("header", {}, h("h1", {}, p.title)), h("p", { class: "quiet" }, "本文の ( ア ) や (A) を押すと、その設問へ移ります。"), text, h("p", { class: "eg-gloss" }, p.gloss.map(([a, b]) => h("span", {}, en(a), " ", b))))), stages));
 
-    const head = (n, name, ax, end) => h("header", {}, h("span", { class: "sn" }, String(n)), h("h2", {}, name), h("span", { class: "ax" }, ax), end);
+    const head = (n, name, ax, end) => h("header", {}, h("span", { class: "sn" }, String(n)), h("h2", {}, name), fuda(name, ax), end);
     function draw(focus) {
       const s = load(), secs = [blank(s), ...p.qs.map((q, i) => ask(s, q, i))], cur = secs.findIndex(x => !x.classList.contains("done")); if (cur >= 0) secs[cur].classList.add("cur");
       paint(); stages.replaceChildren(...secs); if (p.qs.every((_, i) => done(s, p.id, keyQ(p, i)))) stages.append(result(s));
@@ -54,7 +54,7 @@ EIGO.yomu = (() => {
     const $$ = (q, e) => [...e.querySelectorAll(q)];
 
     function blank(s) {
-      const d = blanksDone(s, p), sec = h("section", { class: "stage" + (d ? " done" : ""), id: "eg-blank" }, head(1, "空所に入る語", "空所補充", d && (blanksClean(s, p) ? mark(true) : h("span", { class: "fixed" }, "直した"))), h("p", { class: "q" }, `本文の空所 ${p.blanks.map(b => `( ${b.k} )`).join(" ")} に入る語を選びなさい。同じ語は 1 度しか使いません。`));
+      const d = blanksDone(s, p), sec = h("section", { class: "stage" + (d ? " done" : ""), id: "eg-blank" }, head(1, "空所に入る語", "", d && (blanksClean(s, p) ? mark(true) : h("span", { class: "fixed" }, "直した"))), h("p", { class: "q" }, `本文の空所 ${p.blanks.map(b => `( ${b.k} )`).join(" ")} に入る語を選びなさい。同じ語は 1 度しか使いません。`));
       for (const [i, b] of p.blanks.entries()) {
         const k = "s" + i, e = evs(s, p.id, k), dq = done(s, p.id, k);
         sec.append(h("h3", { id: "eg-q-" + b.k }, `( ${b.k} )`), h("p", { class: "eg-line" }, en(b.line.replace(/\[(.)\]/, (_, x) => `(\u00a0${dq ? b.ok : x}\u00a0)`))), see(b.k, `( ${b.k} )`),
@@ -97,6 +97,8 @@ EIGO.yomu = (() => {
         h("div", { class: "row" }, h("a", { class: "btn primary", href: "#eigo-" + nx.id }, "次の題：" + nx.title), fin && h("button", { class: "btn", type: "button", onclick: again }, "はじめから解き直す")));
     }
     draw();
+    /* 途中の題は、次に解く問から出す。原因の頁から戻って、もとの所に置かれたときは動かさない */
+    const s = load(); if (begun(s, p) && !all(s, p)) requestAnimationFrame(() => { const t = $(".stage.cur", stages); if (!t?.isConnected || scrollY > 0) return; const b = $$("[id^=eg-q-]", t).at(-1) || $("h2", t); b.tabIndex = -1; go(b.tagName === "H2" ? t : b, b); });
   }
 
   function request(p, q, a) {

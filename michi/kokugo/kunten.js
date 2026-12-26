@@ -145,7 +145,7 @@ const Kunten = (() => {
     const ji = i => `「${U[i].w.join("")}」`, isDone = i => S.slice(0, k).filter(s => s.i === i).length;
     const why = i => {
       const u = U[i], m = u.m; if (u.x) return `${ji(i)}は、ここでは読まない字です。`; if (isDone(i) === (u.two ? 2 : 1)) return `${ji(i)}は、もう読みました。`;
-      if (m && !head(m) && !(u.two && !isDone(i))) { const b = base(m), q = series(m); return m.endsWith("レ") ? `${ji(i)}にはレ点があります。すぐ下の${ji(i + 1)}を読んでから返ります。` : `${ji(i)}には${b}点があります。${SER[q][SER[q].indexOf(b) - 1]}点${b === "下" ? "（中点があれば中点）" : ""}の付いた字を読んでから返ります。`; }
+      if (m && !head(m) && !(u.two && !isDone(i))) { const b = base(m), q = series(m); let j = q < 0 ? 0 : SER[q].indexOf(b) - 1; while (j > 0 && !U.some(x => x.m && base(x.m) === SER[q][j])) j--; /* 上下点のように中点のない文では、上点と言う */ return m.endsWith("レ") ? `${ji(i)}にはレ点があります。すぐ下の${ji(i + 1)}を読んでから返ります。` : `${ji(i)}には${b}点があります。${SER[q][j]}点の付いた字を読んでから返ります。`; }
       return "まだです。上から見て、まだ読んでいない字を探します。返り点の付いた字を読んだら、返る番の字がないかも見ます。";
     };
     function go(i, told) {

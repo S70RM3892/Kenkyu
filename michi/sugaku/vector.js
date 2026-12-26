@@ -60,6 +60,18 @@ FIGS.vecmen = host => {
 FIG_TASKS.vecmen = ["s、t、u を動かして P を平面 ABC の上に乗せる。3 通りの組を見つけて、係数の和を比べる", "図を回して平面 ABC を真横から見て、P が乗っているかを確かめる"];
 }
 
+/* 「はじめて」の動かない図 */
+const yumi = (z, x, y, r, a, b, c = "thin") => z.chain(Array.from({ length: 31 }, (_, i) => { const t = (a + (b - a) * i / 30) * Math.PI / 180; return [x + r * Math.cos(t), y - r * Math.sin(t)]; }), c);
+const migi = (z, p, a, b, s = 9) => { const u = q => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[0] - p[0]) / l * s, (q[1] - p[1]) / l * s]; }, v = u(a), w = u(b); return z.chain([[p[0] + v[0], p[1] + v[1]], [p[0] + v[0] + w[0], p[1] + v[1] + w[1]], [p[0] + w[0], p[1] + w[1]]], "thin"); };
+const yav = (z, x, y, t) => [z.text(x, y, `*${t}*`), z.line(x - 6, y - 12, x + 6, y - 12, "thin"), z.path(`M${x + 2.5} ${y - 14.5}L${x + 6} ${y - 12}L${x + 2.5} ${y - 9.5}`, "thin")];
+const zuHitoshii = z => z.svg(230, 120, z.line(24, 96, 68, 26, "thin"), z.line(154, 96, 198, 26, "thin"), z.arrow(24, 96, 154, 96, "main"), z.arrow(68, 26, 198, 26, "main"), z.text(14, 106, "A"), z.text(165, 106, "B"), z.text(208, 24, "C"), z.text(57, 24, "D"));
+const zuTsunagu = z => z.svg(230, 128, z.arrow(26, 104, 130, 104), z.arrow(130, 104, 196, 26), z.arrow(26, 104, 194, 24, "main"), z.text(15, 113, "A"), z.text(140, 117, "B"), z.text(208, 24, "C"));
+const zuSa = z => z.svg(260, 144, z.arrow(30, 122, 206, 104), z.arrow(30, 122, 92, 26), z.arrow(206, 104, 92, 26, "main"), z.text(18, 132, "O"), z.text(218, 110, "A"), z.text(88, 18, "B"), yav(z, 122, 134, "a"), yav(z, 46, 72, "b"), yav(z, 160, 56, "b"), z.text(174, 56, "−"), yav(z, 188, 56, "a"));
+const zuSeibun = z => z.graph(236, 176, { x: [0, 5], y: [0, 4], grid: [1, 1] }, G => [G.arrow(1, 1, 4, 3, "main"), G.seg(1, 1, 4, 1, "dash"), G.seg(4, 1, 4, 3, "dash"), G.text(2.5, 1, "3", 0, 17), G.text(4, 2, "2", 11, 5), yav(z, G.X(2.3), G.Y(2) - 8, "a")]);
+const zuNaiseki = z => z.svg(280, 156, z.line(26, 116, 138, 116, "main"), z.arrow(26, 116, 236, 116), z.arrow(26, 116, 138, 28), z.line(138, 28, 138, 116, "dash"), migi(z, [138, 116], [236, 116], [138, 28]), yumi(z, 26, 116, 26, 0, 38), z.text(15, 122, "O"), z.text(62, 108, "*θ*"), yav(z, 72, 62, "a"), yav(z, 250, 121, "b"), z.span(26, 134, 138, 134, ""), z.text(68, 154, "|"), yav(z, 76, 154, "a"), z.text(84, 154, "| cos *θ*", "start"));
+const zuIchi = z => { const O = [126, 152], A = [32, 48], B = [242, 66], P = [102, 54]; return z.svg(270, 176, z.line(...A, ...B, "bold"), z.arrow(...O, ...A), z.arrow(...O, ...B), z.arrow(...O, ...P, "main"), z.dot(...P), z.text(126, 170, "O"), z.text(22, 48, "A"), z.text(254, 70, "B"), z.text(102, 44, "P"), z.text(66, 41, "*m*"), z.text(176, 50, "*n*"), yav(z, 66, 112, "a"), yav(z, 127, 104, "p"), yav(z, 198, 124, "b")); };
+const zuKouten = z => { const O = [28, 150], A = [250, 150], B = [104, 22], C = [102, 150], D = [66, 86], P = [102.8, 98.8 ]; return z.svg(276, 176, z.chain([O, A, B, O], "bold"), z.line(...A, ...D, "main"), z.line(...B, ...C, "main"), z.dot(...P), z.dot(...C), z.dot(...D), z.text(17, 160, "O"), z.text(262, 160, "A"), z.text(104, 14, "B"), z.text(102, 168, "C"), z.text(54, 86, "D"), z.text(114, 93, "P")); };
+const zuKuukan = z => { const O = [100, 116], H = [172, 158], P = [172, 62]; return z.svg(270, 190, z.arrow(...O, 34, 182), z.arrow(...O, 246, 116), z.arrow(...O, 100, 18), z.text(24, 186, "*x*"), z.text(256, 121, "*y*"), z.text(90, 20, "*z*"), z.text(88, 114, "O"), z.poly([O, H, P], "area none"), z.chain([[58, 158], H, [214, 116]], "thin dash"), z.line(...O, ...H, "main"), z.line(...H, ...P, "main"), z.line(...O, ...P, "bold"), migi(z, H, O, P), z.dot(...P), z.text(180, 56, "P(*x*, *y*, *z*)", "start"), z.text(180, 104, "*z*", "start"), z.text(140, 177, "√(*x*^{2}+*y*^{2})")); };
 MICHI.add({
 sub: "sugaku", id: "vector", name: "ベクトル", course: "数学C", order: 160, need: ["keiryou", "zukeihouteishiki"],
 goal: R`図形の点や辺をベクトルで表し、比、角、交点、平面との交わりを計算で求めて、そうなる理由を答案に書ける。`,
@@ -69,8 +81,10 @@ lesson: [
     R`「駅から 3 km の所に学校がある」と聞いても、場所は 1 つに決まりません。「駅から東へ 3 km」と、向きも聞けば決まります。移動、力、速度のように、大きさと向きの両方で決まる量があります。`,
     R`このような量を矢印でかきます。矢印の長さが大きさ、矢の先が向きを表します。A から B への矢印を $\overrightarrow{AB}$ と書き、A を**始点**、B を**終点**といいます。`,
     R`「東へ 3 km」という移動は、どこから始めても同じ移動です。そこで、矢印をかいた場所は気にせず、向きと大きさだけを考えたものを**ベクトル**といいます。平行四辺形 ABCD では、$\overrightarrow{AB}$ と $\overrightarrow{DC}$ は場所が違いますが、向きも長さも同じなので、$\overrightarrow{AB}=\overrightarrow{DC}$ です。1 つの文字で $\vec a$ とも書きます。`,
+        { t: "平行四辺形 ABCD。下の辺の A から B への矢印と、上の辺の D から C への矢印は、向きも長さも同じ", draw: zuHitoshii },
     R`ベクトルの大きさを $|\overrightarrow{AB}|,\ |\vec a|$ と書きます。矢印の長さなので、0 以上の数です。大きさが 1 のベクトルを**単位ベクトル**といいます。`,
     R`A から B へ、続けて B から C へ移動すると、結果は A から C への移動と同じです。これを $\overrightarrow{AB}+\overrightarrow{BC}=\overrightarrow{AC}$ と書き、ベクトルの**和**といいます。前の終点と次の始点が同じ文字なら、しりとりのようにつながります。順番を入れかえた $\vec a+\vec b$ と $\vec b+\vec a$ は等しくなります。平行四辺形の 2 辺を、どちらから先に通っても、同じ頂点に着くからです。`,
+        { t: "A から B への矢印の先に、B から C への矢印がつながっている。A から C へ直接向かう矢印が、2 つの和", draw: zuTsunagu },
     R`A から B へ行って戻ると、動かなかったのと同じです。これを $\overrightarrow{AB}+\overrightarrow{BA}=\vec 0$ と書き、$\vec 0$ を**{零|れい}ベクトル**といいます。大きさは 0 で、向きは考えません。$\overrightarrow{BA}$ は $\overrightarrow{AB}$ と大きさが同じで向きが逆のベクトルです。これを**逆ベクトル**といい、$-\overrightarrow{AB}$ と書きます。` ],
   ex: { q: R`平行四辺形 ABCD で、$\overrightarrow{AB}=\vec a,\ \overrightarrow{AD}=\vec b$ とする。$\overrightarrow{AC},\ \overrightarrow{CD},\ \overrightarrow{CA}$ を $\vec a,\ \vec b$ で表せ。`, steps: [
       [R`$\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{BC}$`, "A から C へ、B を通って行くと考えます。"],
@@ -84,10 +98,11 @@ lesson: [
       { t: R`$\overrightarrow{PR}$`, why: R`2 つの矢印の始点の文字を並べています。前の終点と次の始点が同じ文字になるように並べかえてから、両端を読みます。` },
       { t: R`$\vec 0$`, why: R`$\vec 0$ になるのは、行った道を戻るときです。P から Q へ行ったあと R から P へ行くと書かれていますが、Q と R が同じ点とは限りません。` } ] } },
 
-{ name: "差と実数倍", fig: "vecwa", body: [
+{ name: "差と実数倍", fig: "vecwa", figAt: 6, body: [
     R`同じ移動 $\vec a$ を 2 回続けることを $2\vec a$ と書きます。向きはそのままで、大きさが 2 倍です。$-2\vec a$ は、向きが逆で大きさが 2 倍です。このように実数をかけることを**実数倍**といいます。$0\,\vec a=\vec 0$ です。`,
     R`足し算と実数倍は、文字式と同じように計算できます。たとえば $2(\vec a+\vec b)=2\vec a+2\vec b$、$3\vec a-5\vec a=-2\vec a$ です。`,
     R`引き算 $\vec a-\vec b$ は、$\vec a+(-\vec b)$ のことです。始点を O にそろえて $\overrightarrow{OA}=\vec a,\ \overrightarrow{OB}=\vec b$ とします。A から B へは、A から O へ戻り、O から B へ進めば着きます。だから $\overrightarrow{AB}=-\vec a+\vec b=\vec b-\vec a$ です。**「終点の矢印」から「始点の矢印」を引く**と覚えます。`,
+        { t: "O から A への矢印 a と、O から B への矢印 b。A から B への矢印が b−a", draw: zuSa },
     R`$\vec 0$ でない 2 つのベクトルの向きが同じか逆のとき、**平行**であるといいます。$\vec a\parallel\vec b$ となるのは、$\vec b=k\vec a$ となる実数 $k$ があるときです。$k$ が正なら同じ向き、負なら逆の向きです。`,
     R`$\vec 0$ でなく、平行でもない 2 つのベクトル $\vec a,\ \vec b$ があると、平面上のどの点 P へも、$\vec a$ の方向と $\vec b$ の方向に進むだけで着けます。P を通って OB に平行な直線を引き、直線 OA と交わる点まで進んでから、向きを変えればよいからです。つまり $\overrightarrow{OP}=s\vec a+t\vec b$ と書けます。下の図で確かめてください。`,
     R`しかも、$s$ と $t$ の組は 1 通りしかありません。もし $s\vec a+t\vec b=s'\vec a+t'\vec b$ で $s\ne s'$ なら、$(s-s')\vec a=(t'-t)\vec b$ となり、$\vec a$ が $\vec b$ の実数倍になって、平行でないことに反します。$s=s'$ なら $(t'-t)\vec b=\vec 0$ が残り、$\vec b\ne\vec 0$ なので $t=t'$ です。だから、**$\vec 0$ でなく、平行でもない 2 つのベクトルでは、両辺の係数を比べてよい**のです。` ],
@@ -104,6 +119,7 @@ lesson: [
 
 { name: "成分で計算する", body: [
     R`座標平面では、矢印を「右へいくつ、上へいくつ」の 2 つの数で表せます。右へ 3、上へ 2 進むベクトルを $\vec a=(3,\ 2)$ と書きます。左や下へ進むときは負の数にします。3 を **$x$ 成分**、2 を **$y$ 成分**といいます。`,
+        { t: "ます目の上の矢印 a。右へ 3、上へ 2 進んでいる", draw: zuSeibun },
     R`大きさは三平方の定理で出ます。$\vec a=(a_1,\ a_2)$ なら $|\vec a|=\sqrt{a_1^2+a_2^2}$ です。$(3,\ 2)$ の大きさは $\sqrt{9+4}=\sqrt{13}$ です。`,
     R`右への移動と上への移動は、別々に足せます。だから、和も差も実数倍も、成分ごとに計算します。$(3,\ 2)+(1,\ -4)=(4,\ -2)$、$2(3,\ 2)=(6,\ 4)$ です。`,
     R`原点 O から点 A への矢印 $\overrightarrow{OA}$ の成分は、A の座標と同じ数になります。A$(a_1,\ a_2)$、B$(b_1,\ b_2)$ なら、$\overrightarrow{AB}=\overrightarrow{OB}-\overrightarrow{OA}=(b_1-a_1,\ b_2-a_2)$ です。終点の座標から始点の座標を引きます。`,
@@ -120,6 +136,7 @@ lesson: [
 { name: "内積で角をはかる", body: [
     R`そりにひもを付けて、斜め上に引く場面を考えます。そりを前へ進めるのに役立つのは、引く力のうち、進む向きの分だけです。引く力を $\vec a$、進む移動を $\vec b$、2 つの間の角を $\theta$ とすると、進む向きの分は $|\vec a|\cos\theta$ です。`,
     R`この「向きをそろえた分」に $|\vec b|$ をかけた数 $|\vec a||\vec b|\cos\theta$ を、$\vec a$ と $\vec b$ の**内積**といい、$\vec a\cdot\vec b$ と書きます。**内積は、ベクトルでなく 1 つの数です。** 角 $\theta$ は、2 つの矢印の始点をそろえてはかり、$0^\circ$ 以上 $180^\circ$ 以下とします。どちらかが $\vec 0$ なら、内積は 0 とします。`,
+        { t: "O から出る矢印 a と b。a の先から b へ垂線を下ろすと、O から垂線の足までの長さが、a の大きさ × cos θ", draw: zuNaiseki },
     R`$\cos\theta$ の符号から、内積が正なら $\theta$ は $90^\circ$ より小さく、負なら $90^\circ$ より大きいと分かります。$\vec 0$ でない 2 つのベクトルでは、**垂直であることと、$\vec a\cdot\vec b=0$ が同じこと**です。同じベクトルどうしの内積は $\vec a\cdot\vec a=|\vec a|^2$ です。`,
     R`成分で書くと $\vec a\cdot\vec b=a_1b_1+a_2b_2$ となります。理由は余弦定理です。三角形 OAB で $|\vec b-\vec a|^2=|\vec a|^2+|\vec b|^2-2\,\vec a\cdot\vec b$ が成り立ちます。左辺を成分で書くと $(b_1-a_1)^2+(b_2-a_2)^2$ で、展開して右辺と比べると、残るのが $a_1b_1+a_2b_2$ です。`,
     R`角は $\cos\theta=\dfrac{\vec a\cdot\vec b}{|\vec a||\vec b|}$ から求めます。図をかかなくても、成分だけで角が分かります。`,
@@ -137,6 +154,7 @@ lesson: [
 { name: "位置ベクトルと、線分を分ける点", body: [
     R`点の場所をベクトルで表します。基準の点 O を 1 つ決めると、点 P の場所は矢印 $\overrightarrow{OP}$ で決まります。これを P の**位置ベクトル**といい、P$(\vec p)$ と書きます。A$(\vec a)$、B$(\vec b)$ なら $\overrightarrow{AB}=\vec b-\vec a$ です。`,
     R`線分 AB の上に、AP：PB$=m:n$ となる点 P をとることを、$m:n$ に**内分**するといいます。A から B までの $\dfrac m{m+n}$ だけ進むので、$\vec p=\vec a+\dfrac m{m+n}(\vec b-\vec a)=\dfrac{n\vec a+m\vec b}{m+n}$ です。`,
+        { t: "基準の点 O から A、P、B へ矢印 a、p、b が出ている。P は線分 AB の上にあり、AP と PB の比が m：n", draw: zuIchi },
     R`$\vec a$ に付くのが、遠いほうの比 $n$ であることに注意します。P が A に近いほど $m$ は小さく、$n$ の割合が大きくなります。**近い点の係数が大きい**と考えれば、逆にしません。真ん中の点（中点）は $\dfrac{\vec a+\vec b}2$ です。`,
     R`P が直線 AB の上の、線分 AB より外の所にあって、AP：PB$=m:n$（$m\ne n$）となるときは、$m:n$ に**外分**するといいます。たとえば $3:1$ に外分する点は、B の先にあります。A から B までの長さが 2 なら AP は 3 なので、$\vec p=\vec a+\dfrac32(\vec b-\vec a)=\dfrac{-\vec a+3\vec b}2$ です。一般に $\dfrac{-n\vec a+m\vec b}{m-n}$ で、内分の式の $n$ を $-n$ に変えた形です。`,
     R`三角形 ABC の頂点と、向かいの辺の中点を結ぶ 3 本の線は、1 点で交わります。この点が**重心** G です。BC の中点を M とすると AG：GM$=2:1$ なので、$\vec g=\dfrac{\vec a+2\vec m}3$ です。$\vec m=\dfrac{\vec b+\vec c}2$ を入れると $\vec g=\dfrac{\vec a+\vec b+\vec c}3$ になります。`,
@@ -152,7 +170,7 @@ lesson: [
       { t: R`$\dfrac{-3\vec a+\vec b}{-2}$`, why: R`$1:3$ に外分する点です。線分の外にあり、A の先に出ます。` },
       { t: R`$\dfrac{3\vec a+\vec b}3$`, why: R`分母は、比の和 $1+3=4$ です。係数の和が 1 になっているかを確かめると、気づけます。` } ] } },
 
-{ name: "3 点が一直線上にある条件", fig: "vecline", body: [
+{ name: "3 点が一直線上にある条件", fig: "vecline", figAt: 3, body: [
     R`3 点 A, B, P が一直線上にあるのは、$\overrightarrow{AP}$ が $\overrightarrow{AB}$ の実数倍になるときです。2 つの矢印は平行で、しかも同じ点 A から出ているからです。式では $\overrightarrow{AP}=t\,\overrightarrow{AB}$ です。`,
     R`基準の点を O として書き直すと、$\overrightarrow{OP}=\vec a+t(\vec b-\vec a)=(1-t)\vec a+t\vec b$ です。係数の $1-t$ と $t$ を足すと、いつも 1 になります。逆に、$\overrightarrow{OP}=s\vec a+t\vec b$ で $s+t=1$ なら、この形に戻せるので、P は直線 AB の上にあります。`,
     R`3 点 O, A, B が一直線上にないときは、$\vec a,\ \vec b$ が $\vec 0$ でなく平行でもないので、係数は 1 通りに決まります。だから、**P が直線 AB の上にあることと、$s+t=1$ が同じこと**になります。さらに $s\ge0,\ t\ge0$ なら、線分 AB の上にあります。下の図で、$s+t$ を変えて確かめてください。`,
@@ -173,7 +191,7 @@ lesson: [
     R`係数を比べてよいのは、第 2 節で見たとおり、2 つのベクトルが $\vec 0$ でなく、平行でもないときだけです。答案には「$\vec a\ne\vec 0,\ \vec b\ne\vec 0,\ \vec a\not\parallel\vec b$ だから」と書きます。この 1 行がないと、比べてよい理由が示されません。`,
     R`直線の上にあることの表し方は、前の節の「係数の和が 1」です。直線 AD の上なら $(1-s)\overrightarrow{OA}+s\,\overrightarrow{OD}$ と書きます。そのあと $\overrightarrow{OD}$ を、手順 1 で決めた 2 つのベクトルに直します。`,
     R`交点が出たら、係数を見て確かめます。三角形の内部の点なら、$\overrightarrow{OP}=x\vec a+y\vec b$ で $x>0,\ y>0,\ x+y<1$ になっているはずです。` ],
-  ex: { q: R`三角形 OAB で、辺 OA を $1:2$ に内分する点を C、辺 OB の中点を D とし、AD と BC の交点を P とする。$\overrightarrow{OA}=\vec a,\ \overrightarrow{OB}=\vec b$ として $\overrightarrow{OP}$ を表せ。また、直線 OP と辺 AB の交点を E とするとき、AE：EB を求めよ。`, steps: [
+  ex: { q: R`三角形 OAB で、辺 OA を $1:2$ に内分する点を C、辺 OB の中点を D とし、AD と BC の交点を P とする。$\overrightarrow{OA}=\vec a,\ \overrightarrow{OB}=\vec b$ として $\overrightarrow{OP}$ を表せ。また、直線 OP と辺 AB の交点を E とするとき、AE：EB を求めよ。`, fig: { t: "三角形 OAB。辺 OA の上に C、辺 OB の上に D があり、AD と BC が三角形の中の P で交わる", draw: zuKouten }, steps: [
       [R`$\overrightarrow{OC}=\dfrac13\vec a,\ \overrightarrow{OD}=\dfrac12\vec b$`, R`O を基準にし、$\vec a$ と $\vec b$ で表します。`],
       [R`$\overrightarrow{OP}=(1-s)\vec a+\dfrac s2\vec b$`, R`P は AD の上にあり、AP：PD$=s:(1-s)$ とおきました。$(1-s)\overrightarrow{OA}+s\,\overrightarrow{OD}$ です。`],
       [R`$\overrightarrow{OP}=\dfrac t3\vec a+(1-t)\vec b$`, R`P は BC の上にもあり、BP：PC$=t:(1-t)$ とおきました。$(1-t)\overrightarrow{OB}+t\,\overrightarrow{OC}$ です。`],
@@ -190,6 +208,7 @@ lesson: [
 { name: "空間の座標とベクトル", body: [
     R`部屋の隅に立つと、床と壁の境目が 2 本、柱の線が 1 本、互いに垂直に出ています。この 3 本を $x$ 軸、$y$ 軸、$z$ 軸とすると、空間の点は $(x,\ y,\ z)$ の 3 つの数で表せます。床にあたる平面を **$xy$ 平面**といい、$z=0$ の点の集まりです。$z=3$ の点を集めると、$xy$ 平面に平行な平面になります。`,
     R`原点 O と点 P$(x,\ y,\ z)$ の距離は $\sqrt{x^2+y^2+z^2}$ です。まず床の上で $\sqrt{x^2+y^2}$ を出し、それと高さ $z$ で、もう一度三平方の定理を使います。`,
+        { t: "原点から出る x 軸、y 軸、z 軸と、点 P。P の真下の床の点までの距離が √(x²＋y²) で、そこから高さ z だけ上に P がある", draw: zuKuukan },
     R`空間でも、ベクトルの意味と計算の決まりは平面と同じで、成分が 3 つになるだけです。$\overrightarrow{AB}$ は、終点の座標から始点の座標を引きます。内積は $\vec a\cdot\vec b=a_1b_1+a_2b_2+a_3b_3$ で、垂直なら 0、角は $\cos\theta=\dfrac{\vec a\cdot\vec b}{|\vec a||\vec b|}$ です。内分点や重心の式も、そのまま使えます。`,
     R`違うのは、必要なベクトルの本数です。平面は 2 本で足りましたが、空間では 3 本要ります。4 点 O, A, B, C が同じ平面上にないとき、空間のどの点 P も $\overrightarrow{OP}=s\vec a+t\vec b+u\vec c$ と、1 通りに表せます。だから、このときも両辺の係数を比べられます。`,
     R`中心 C$(\vec c)$ からの距離が $r$ の点を集めると、座標平面では円、空間では**球面**です。式はどちらも $|\vec p-\vec c|=r$ です。球面の中心が $(a,\ b,\ c)$ なら、$(x-a)^2+(y-b)^2+(z-c)^2=r^2$ と書けます。円の式に、$z$ の項が増えた形です。`,
@@ -205,7 +224,7 @@ lesson: [
     traps: [[49, R`2 乗のままです。$|\overrightarrow{AB}|^2=49$ なので、平方根をとります。`], [5, R`成分 $2,\ -3,\ 6$ をそのまま足しています。2 乗してから足し、平方根をとります。`], [11, R`成分の絶対値を足しています。2 乗してから足し、平方根をとります。`]],
     after: R`$\overrightarrow{AB}=(2,\ -3,\ 6)$ なので、距離は $\sqrt{4+9+36}=\sqrt{49}=7$ です。` } },
 
-{ name: "4 点が同じ平面上にある条件", fig: "vecmen", body: [
+{ name: "4 点が同じ平面上にある条件", fig: "vecmen", figAt: 4, body: [
     R`一直線上にない 3 点 A, B, C を通る平面は、1 つだけです。三脚が、がたつかずに立つのと同じです。$\overrightarrow{AB}$ と $\overrightarrow{AC}$ は平行でないので、この平面の上の点 P へは、A からこの 2 つの方向に進めば着けます（第 2 節）。だから $\overrightarrow{AP}=t\,\overrightarrow{AB}+u\,\overrightarrow{AC}$ と書けます。`,
     R`基準の点を O にして書き直すと、$\overrightarrow{OP}=\vec a+t(\vec b-\vec a)+u(\vec c-\vec a)=(1-t-u)\vec a+t\vec b+u\vec c$ です。3 つの係数を足すと 1 になります。`,
     R`逆に、$\overrightarrow{OP}=s\vec a+t\vec b+u\vec c$ で和が 1 なら、この形に戻せます。4 点 O, A, B, C が同じ平面上にないとき（四面体をつくるとき）は、係数が 1 通りに決まるので、**P が平面 ABC の上にあることと、$s+t+u=1$ が同じこと**になります。直線のときの「係数の和が 1」に、文字が 1 つ増えただけです。`,

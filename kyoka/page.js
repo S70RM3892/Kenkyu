@@ -200,7 +200,7 @@ const kyokaPage = (() => {
     /* 選択肢。tried = 選んだ番号の集合、fin = 正解が出た後か */
     const choices = (opts, seed, tried, fin, pick) => h("div", { class: "opts" }, seeded(opts.length, seed).flatMap(i => {
       const o = opts[i], t = tried.has(i), show = t || (fin && o.ok);
-      return [h("button", { type: "button", class: "opt" + (show ? (o.ok ? " ok" : " ng") : ""), disabled: fin || t, onclick: () => pick(i, o) }, tx("span", "", o.t), show && mark(!!o.ok)), show && fb(!!o.ok, o.why, o.c)];
+      return [h("button", { type: "button", class: "opt" + (show ? (o.ok ? " ok" : " ng") : ""), disabled: fin || t, onclick: () => pick(i, o) }, tx("span", "", o.t), show && shirube(!!o.ok, t)), show && fb(!!o.ok, o.why, o.c)];
     }));
 
     /* ── 段の種類 ── どれも x = { ev: この回の記録, fin: 終わったか, seed, put(記録, 読み上げる文), q: 段の id } を受け取り、並べる要素を返す */
@@ -210,7 +210,7 @@ const kyokaPage = (() => {
       multi(g, x) {
         const right = g.opts.flatMap((o, i) => o.ok ? [i] : []), tried = new Set(x.ev.flatMap(e => arr(e.a))), pick = new Set(), msg = h("p", { class: "msg", role: "alert" }), rest = right.filter(i => !tried.has(i)).length;
         const box = h("div", { class: "opts" }, seeded(g.opts.length, x.seed).flatMap(i => {
-          const o = g.opts[i], t = tried.has(i), show = t || (x.fin && o.ok), b = h("button", { type: "button", class: "opt ky-check" + (show ? (o.ok ? " ok" : " ng") : ""), disabled: x.fin || t, "aria-pressed": String(t), onclick: () => { pick.has(i) ? pick.delete(i) : pick.add(i); b.setAttribute("aria-pressed", String(pick.has(i))); msg.textContent = ""; } }, h("i", { class: "ky-box", "aria-hidden": "true" }), tx("span", "", o.t), show && mark(!!o.ok));
+          const o = g.opts[i], t = tried.has(i), show = t || (x.fin && o.ok), b = h("button", { type: "button", class: "opt ky-check" + (show ? (o.ok ? " ok" : " ng") : ""), disabled: x.fin || t, "aria-pressed": String(t), onclick: () => { pick.has(i) ? pick.delete(i) : pick.add(i); b.setAttribute("aria-pressed", String(pick.has(i))); msg.textContent = ""; } }, h("i", { class: "ky-box", "aria-hidden": "true" }), tx("span", "", o.t), show && shirube(!!o.ok, t));
           return [b, show && fb(!!o.ok, o.why, o.c)];
         }));
         const go = () => {
@@ -226,8 +226,8 @@ const kyokaPage = (() => {
         const n = g.items.length; let mix = seeded(n, x.seed); if (mix.every((v, i) => v === i)) mix = [...mix.slice(1), mix[0]];
         const name = i => KANA[mix.indexOf(i)], miss = x.ev.filter(e => !e.ok && Array.isArray(e.a)), last = miss.at(-1), keep = last ? Math.max(0, last.a.findIndex((v, i) => v !== i)) : 0, chip = i => h("span", { class: "ky-kana" }, name(i));
         const row = (j, i, end) => [h("span", { class: "ky-sn" }, String(j + 1)), chip(i), tx("span", "ky-t", g.items[i]), end];
-        /* 前の答えは、記号でなく語句で見せる（長い文は、はじめの 10 字）。まちがいのわけには段の説明を使う。並び順をそのまま言う文（…の順です。）は、まだ見せない */
-        const short = i => { const t = [...plain(g.items[i])]; return t.length > 12 ? t.slice(0, 10).join("") + "…" : t.join(""); }, chigai = k => (k ? `${k} 番目までは合っています。${k + 1} 番目からがちがいます。` : "1 番目からちがいます。"), wake = str(g.why).replace(/。(?!」)/g, "。\u0001").split("\u0001").filter(t => !/の順です。$/.test(t)).join("");
+        /* 前の答えは、記号でなく語句で見せる（長い文は、はじめの 10 字）。まちがいのわけには、段のヒント（hint）か、なければ段の説明を使う。並び順をそのまま言う文（…の順です。）は、まだ見せない */
+        const short = i => { const t = [...plain(g.items[i])]; return t.length > 12 ? t.slice(0, 10).join("") + "…" : t.join(""); }, chigai = k => (k ? `${k} 番目までは合っています。${k + 1} 番目からがちがいます。` : "1 番目からちがいます。"), wake = str(g.hint) || str(g.why).replace(/。(?!」)/g, "。\u0001").split("\u0001").filter(t => !/の順です。$/.test(t)).join("");
         if (x.fin) return [h("ol", { class: "ky-slots" }, g.items.map((_, i) => h("li", {}, h("div", { class: "ky-slot ok" }, row(i, i))))), h("div", { class: "ky-flat" }, fb(true, g.why))];
         const slots = g.items.map((_, i) => i < keep ? i : null), msg = h("p", { class: "msg", role: "alert" }), say = h("p", { class: "vh", role: "status" }), list = h("ol", { class: "ky-slots", "aria-label": "並べた順" }), pool = h("div", { class: "opts ky-pool", role: "group", "aria-label": "まだ並べていないもの" }), go = h("button", { type: "button", class: "btn primary ky-go" }, "答え合わせ");
         const set = (t, f) => { msg.textContent = ""; say.textContent = t; paint(); f()?.focus({ preventScroll: true }); }, at = j => $(`[data-j="${j}"]`, list);
@@ -324,12 +324,12 @@ const kyokaPage = (() => {
           if (!d && !cur) { rest.push(quote(g.name)); return; }
           if (shut) { open = false; stages.append(h("section", { class: "stage shut", id: "ky-shut" }, h("h2", {}, "段に分けて考える"), h("p", { class: "quiet" }, "先に自分で書くときは、書いたあとで開いてください。段の選択肢は、答えの手がかりになります。"), h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: () => { hiraku.add(p.id); draw(k); } }, "1 段目を開く")))); return; }
           const on = !d || unfold.has(k), inner = h("div", { class: "stage-in", id: "ky-in-stage-" + k, hidden: !on }), fold = d && h("button", { class: "fold", type: "button", "aria-expanded": String(on), "aria-controls": inner.id, "aria-label": plain(g.name) + "の説明", onclick: () => { const now = !unfold.delete(k); if (now) unfold.add(k); inner.hidden = !now; sec.classList.toggle("open", now); fold.setAttribute("aria-expanded", String(now)); } });
-          const sec = h("section", { class: "stage " + (d ? "done" + (on ? " open" : "") : "cur"), id: "ky-" + k }, h("header", {}, h("span", { class: "sn" }, String(i + 1)), h("h2", {}, bits(g.name)), h("span", { class: "ax" }, ax), d && (ok ? mark(true) : h("span", { class: "fixed" }, "直した")), fold), inner);
+          const sec = h("section", { class: "stage " + (d ? "done" + (on ? " open" : "") : "cur"), id: "ky-" + k }, h("header", {}, h("span", { class: "sn" }, String(i + 1)), h("h2", {}, bits(g.name)), fuda(plain(g.name), ax), d && (ok ? mark(true) : h("span", { class: "fixed" }, "直した")), fold), inner);
           inner.append(tx("p", "q", g.q, ask)); const f = own(KIND, g.type) && KIND[g.type]; fill(inner, ...(f ? f(g, { ev, fin: d, seed: p.id + k + r, put: (es, t) => put(k, es, t), q: k }) : [h("p", { class: "msg" }, "この段は表示できません。")]));
           if (cur) { inner.append(skipBtn(() => put(k, [{ ok: 0, a: "skip" }], "説明を開きました。"))); open = false; } else if (ev.some(e => e.a === "skip")) inner.append(h("p", { class: "quiet" }, "説明を見て進みました。次に解くときは自分で考えてみましょう。"));
           stages.append(sec);
         });
-        if (rest.length && !shut) stages.append(h("p", { class: "rest" }, `このあと、${rest.join("")}の順に開きます。`));
+        if (rest.length && !shut) stages.append(h("p", { class: "rest" }, `このあと、${rest.join("")}${rest.length > 1 ? "の順に" : "が"}開きます。`));
         /* 模範答案は、「見比べる」を押したときだけ開く。この回の確認表に印があれば、読み直しても開いておく */
         const seen = shown.has(p.id) || compared(s, p); if (seen) stages.append(model(s)); if (seen || all) stages.append(result(s, all, seen));
         if (focus) { const t = $("#ky-" + focus, stages), b = $("h2", done(s, p.id, focus) ? t.nextElementSibling : t) || $("h2", t); t.classList.add("fresh"); b.tabIndex = -1; b.focus({ preventScroll: true }); }
@@ -410,7 +410,7 @@ ${Object.keys(C).map(c => c + "＝" + C[c].name).join("、")}
       band(main, false, h("p", { class: "band-name" }, S.name), tabs("genin")); box.append(crumb(...modoru(h("a", { href: root + "-genin" }, "崩れる原因"))), h("article", { class: "lesson" }, h("h1", {}, d.name), tx("p", "lead", d.lead), arr(d.body).map(t => tx("p", "", t)),
         x.ng && h("h2", {}, "例"), x.ng && h("div", { class: "ky-ex" }, line(false, "ng", "崩れた答案"), line(true, "ok", "直した形"), x.why && tx("p", "ky-why", x.why)),
         h("h2", {}, `確かめる ${d.drills.length} 題`), d.drills.map((q, i) => drill(c, q, i)),
-        uses.length > 0 && h("h2", {}, "この原因が関わる題"), uses.length > 0 && h("ul", { class: "links" }, uses.map(p => h("li", {}, h("a", { href: `${root}-${p.id}` }, bits(p.title)), h("span", {}, plain(p.topic)))))));
+        uses.length > 0 && h("h2", {}, "この原因が関わる題"), uses.length > 0 && h("ul", { class: "links" }, uses.map(p => h("li", {}, h("a", { href: `${root}-${p.id}` }, bits(p.title)), h("span", {}, `${plain(p.topic)}・${NAN[p.lv]}`))))));
     }
     function drill(c, q, i) {
       const tried = new Set(), say = h("p", { class: "vh", role: "status" }), body = h("div", { class: "ky-drill" }), box = h("section", { class: "stage cur", "aria-label": `確認問題 ${i + 1}` }, say, body);

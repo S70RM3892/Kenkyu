@@ -16,12 +16,12 @@ EIGO.wayaku.push(
     link: { name: "だれの動作か", q: "he still goes to have it cut で、it を cut するのはだれですか。また、to have は、goes とどうつながっていますか。", opts: [
       { t: "切るのは床屋のフランク。切ってもらう目的で出かける", ok: 1, why: "have A done で「A を〜してもらう」です。it（髪）は「切られる」側なので、cut は過去分詞です。to have は、出かける目的を表しています。" },
       { t: "切るのは祖父。自分で切る目的で出かける", c: "voc", why: "自分で切るなら goes to cut it です。have の後ろに it が先に出て、その後ろに cut があるので、切る人は別にいます。" },
-      { t: "切るのは祖父。自分で切り終えてから出かける", c: "mood", why: "to have cut it という、前のことを表す形と取り違えた読みです。その形では、have のすぐ後ろに過去分詞が来ます。ここでは、間に it があります。" },
+      { t: "切るのは祖父。自分で切り終えてから出かける", c: "voc", why: "to have cut it という、前のことを表す形と取り違えた読みです。その形では、have のすぐ後ろに過去分詞が来ます。ここでは、間に it があります。" },
       { t: "切るのはフランク。切ってもらいに行かなくてはならない", c: "word", why: "have to do（〜しなければならない）と取り違えた読みです。ここの並びは have to ではなく、to have です。" } ] },
     mean: { name: "語のつながり", q: "The two men seem to have decided long ago not to talk about it は、二人のどんな様子を言っていますか。", opts: [
       { t: "そのことは話さないと、ずっと前に決めたらしい", ok: 1, why: "to have decided は、seem より前のことを表します。not は後ろの to talk を打ち消し、not to talk about it が、決めた中身になっています。" },
       { t: "ずっと前に決めたことを、もう話さなくなったらしい", c: "neg", why: "not to talk about it を、決めた後の様子だと考えた読みです。decided to do の to do は、何を決めたのかを表します。" },
-      { t: "そのことは話さないと、これから決めるらしい", c: "mood", why: "to have decided は、もう決めてあることを表します。long ago（ずっと前に）も付いているので、これからの話ではありません。" },
+      { t: "そのことは話さないと、これから決めるらしい", c: "juntai-9", why: "to have decided は、もう決めてあることを表します。long ago（ずっと前に）も付いているので、これからの話ではありません。" },
       { t: "そのことを話すとは、ずっと前から決めていないらしい", c: "neg", why: "not が decided を打ち消すと考えた読みです。それなら not が to have decided の前に来ます。ここでは、to talk のすぐ前にあります。" } ] },
     slip: { lines: [
       { t: "前の散髪で、髪をほとんど残さず切ってしまったのに、", bad: 1, c: "attach", fix: "left は「残っている」と hair を説明しています。to cut も hair を説明していて、「（これから）切るための髪」です。髪を切り終えたという話ではありません。後で、代わりの若い人が散髪はいらないと言ったのも、髪がもうほとんどないからです。", right: "切る髪は、もうほとんど残っていないのに、" },
@@ -35,7 +35,7 @@ EIGO.wayaku.push(
       ["he still goes to have it cut", "「祖父は、それでも（今でも）髪を切ってもらいに行く」。切るのは床屋。「自分で切りに」「切ってから」ではない。日本語の「髪を切りに行く」は、床屋で切ってもらう意味にもなるので、認める", "voc"],
       ["trying not to finish too soon", "「早く終わりすぎないようにしながら」「早く終わらせまいとして」。気をつけているのはフランク。「早く終わらせようとせずに」は、意味がずれる", "neg"],
       ["keeps the scissors moving in the air around my grandfather's ears for half an hour", "「祖父の耳のまわりの空中で、三十分間はさみを動かし続ける」。in the air を落とすと、本当に髪を切っていることになる", "natural"],
-      ["The two men seem to have decided long ago", "「二人は、ずっと前に決めたらしい（ようだ）」。「らしい」は今の推量、「決めた」は前のこと。「決めるらしい」「決めたらしかった」ではない", "mood"],
+      ["The two men seem to have decided long ago", "「二人は、ずっと前に決めたらしい（ようだ）」。「らしい」は今の推量、「決めた」は前のこと。「決めるらしい」「決めたらしかった」ではない", "juntai-9", "mood"],
       ["not to talk about it", "「そのことは話さない（口にしない）と」。決めた中身。it は、切る髪がほとんどないのに散髪を続けていること。「髪がないこと」とだけ取ってもよい", "refer"] ] },
 
   { id: "pizza", title: "おばにかかってくる電話", topic: "電話と町", lv: 2, min: 17, syn: ["関係詞", "挿入", "指示内容", "長い主語"],
@@ -62,7 +62,7 @@ EIGO.wayaku.push(
     slip: { lines: [
       { t: "おなかがすいているだけだとおばが思う相手には、かけるつもりだった番号を教える。", c: "voc", why: "are given は「与えられる」側です。日本語では、おばを「する」側にして「教える」とすると自然です。番号は、ピザ屋の番号です。" },
       { t: "声をかけてきて、おばに別の話を始める相手には、", bad: 1, c: "subj", fix: "whose voices tell her something else は、もとの文に戻すと Their voices tell her something else. です。tell の主語は「声」で、電話の相手ではありません。声の調子から、おなかがすいているのとは別の何かがわかる、ということです。相手が別の話をするなら、Callers who tell her something else となります。", right: "声の様子から、それだけではないとわかる相手には、" },
-      { t: "昼に何を食べたのかをたずねる。", c: "natural", why: "are asked の主語は Callers なので、たずねられるのは電話の相手、たずねるのはおばです。" },
+      { t: "昼に何を食べたのかをたずねる。", c: "voc", why: "are asked の主語は Callers なので、たずねられるのは電話の相手、たずねるのはおばです。" },
       { t: "そのおかげで、おばには友達が何人かできた。", c: "refer", why: "bring A B は「A に B をもたらす」です。「おばに何人かの友達をもたらした」を、日本語らしく言いかえています。" },
       { t: "どの友達も、おばは顔を一度も見たことがない。", c: "attach", why: "whose faces は seen の目的語で、もとの文は She has never seen their faces. です。前から順に訳して、ここで文を分けてもかまいません。" } ] },
     model: "おなかがすいているだけだとおばが思う相手には、かけるつもりだった番号を教える。声の様子から、それだけではないとわかる相手には、昼に何を食べたのかをたずねる。そのおかげで、おばには、顔を一度も見たことのない友達が何人かできた。",

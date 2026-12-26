@@ -12,7 +12,7 @@ EIGO.wayaku.push(
       { sv: ["rewashing", "did not undo"], ok: 1, why: "almost red … at the other は、コンマではさまれた、色の説明です。外すと、The tablecloth came out … と rewashing did not undo … の 2 つが残ります。rewashing は「洗い直すこと」です。" },
       { sv: ["The tablecloth", "did not undo"], c: "coord", why: "1 つ目の主語が、and の後ろまで続くと考えた読みです。and の後ろには rewashing という新しい主語があります。" },
       { sv: ["the other", "did not undo"], c: "attach", why: "the other は at の後ろにあり、「もう片方の端では」という色の説明の中にあります。and の前で、説明は終わっています。" },
-      { sv: ["the damage", "undo"], c: "order", why: "the damage は undo の後ろにあります。「元に戻す」側ではなく、「元に戻される」側です。" } ] },
+      { sv: ["the damage", "undo"], c: "bunkei-1", why: "the damage は undo の後ろにあります。「元に戻す」側ではなく、「元に戻される」側です。" } ] },
     link: { name: "語義", q: "uneven は un＋even です。この even と同じ意味の even を使っている文はどれですか。", opts: [
       { en: "The cook cut the carrots into even pieces.", ok: 1, why: "「大きさのそろった」です。even には「どこも同じで、ばらつきがない」という形容詞の意味があります。un が付くと「そろっていない」です。すぐ後ろに、片方の端は赤に近く、もう片方は白に近いとあるので、色に「むらがある」と決まります。" },
       { en: "Even my little brother can swim.", c: "word", why: "「弟でさえ」の even は副詞です。いちばんよく見る使い方ですが、ここの uneven は、名詞 pink を説明する形容詞です。" },
@@ -67,7 +67,7 @@ EIGO.wayaku.push(
       { t: "おじは、学生を呼び戻すことを許されていない。", c: "refer", why: "them は students です。call A back には「A に電話をかけ直す」という意味もありますが、ここでは部屋を出ていく学生の話です。" } ] },
     model: "兄弟のことは、聞かれないかぎり口にしないように言われているので、おじはこれまで、何百人もの学生が、数字の並んだ紙を何枚も手に、礼を言って部屋を出ていくのを見てきたが、そのとき、いちばん大事な質問は、まだされないままだった。おじは、学生を呼び戻すことを許されていない。",
     parts: [
-      ["Having been told not to mention the brother", "「兄弟のことを口にしないように言われているので」。brother は「兄」「弟」「兄弟」のどれでもよい。「言われていて」「言われたおじは」でもよい。言われたのはおじで、見てきたことより前", "mood"],
+      ["Having been told not to mention the brother", "「兄弟のことを口にしないように言われているので」。brother は「兄」「弟」「兄弟」のどれでもよい。「言われていて」「言われたおじは」でもよい。言われたのはおじで、見てきたことより前", "juntai-9", "mood"],
       ["without being asked", "「聞かれないかぎり」「聞かれもしないのに（話してはいけない）」。「聞かれても（話さない）」ではない", "neg"],
       ["he has watched hundreds of students thank him and leave the room", "「おじは、何百人もの学生が自分に礼を言って部屋を出ていくのを見てきた」。礼を言うのも出ていくのも学生", "voc"],
       ["carrying pages of numbers", "「数字の並んだ（数字を書いた）紙を何枚も持って」。持っているのは学生", "attach"],

@@ -14,19 +14,19 @@
 .eg-m > span { white-space: nowrap; }
 .eg-gloss { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 14px; color: var(--sub); border-top: 1px solid var(--line); padding-top: 12px; }
 .eg-write h2 { font-size: 17px; } .eg-write .btn { justify-self: start; } .eg-copy { display: grid; gap: 10px; justify-items: start; } .eg-copy > div:empty { display: none; } .eg-copy textarea { width: 100%; } .eg-model h3 { margin: 0; } .eg-mine { background: var(--wash); padding: 8px 14px; white-space: pre-wrap; overflow-wrap: anywhere; } .eg-say { font-size: 14px; font-weight: 700; } .eg-say:empty { display: none; }
-.eg-sv { display: flex; flex-wrap: wrap; gap: 2px 20px; } .eg-right { font-family: var(--display); font-weight: 700; margin-top: 6px; } .eg-right small { font: 13px var(--body); margin-right: 4px; }
+.eg-sv { display: flex; flex-wrap: wrap; gap: 2px 20px; } .eg-right { font-family: var(--display); font-weight: 700; margin-top: 6px; } .eg-right small { font: 13px var(--body); margin-right: 4px; } .eg .ex-bad.eg-ok { border-left-color: var(--sub); }
 
 /* 訳例と確認表 */
 .eg-model { margin-top: 16px; padding: 20px 24px; display: grid; gap: 14px; min-width: 0; } .eg-ja { font: 17px/2.05 var(--display); }
 .eg-parts { list-style: none; padding: 0; border-bottom: 1px solid var(--line); } .eg-parts li { border-top: 1px solid var(--line); padding: 12px 0 14px; } .eg-parts fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 6px; } .eg-parts legend { padding: 0; font-weight: 700; line-height: 1.6; } .eg-parts p { font-size: 15px; } .eg-parts small { display: block; } .eg-parts small a { font-weight: 400; }
 .eg-pick { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--sub); border-radius: 4px; max-width: 26em; } .eg-pick label { position: relative; display: grid; cursor: pointer; } .eg-pick label + label { border-left: 1px solid var(--line); }
 .eg-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .eg-pick span { display: grid; place-items: center; min-height: 44px; font-size: 14px; } .eg-pick label:hover span { background: var(--wash); } .eg-pick input:checked + span { background: var(--noki); color: var(--noki-ink); font-weight: 700; } .eg-pick input:focus-visible + span { outline: 3px solid var(--noki); outline-offset: 2px; z-index: 1; }
-.eg-sum { background: var(--wash); padding: 10px 14px; font-size: 15px; } .eg-sum .chips { margin-top: 4px; }
+.eg-narau a { display: inline-block; padding-block: 8px; font-weight: 700; } .eg-sum { background: var(--wash); padding: 10px 14px; font-size: 15px; } .eg-sum .chips { margin-top: 4px; }
 
 /* 原因 */
 .eg-causes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 40px; } .eg-causes li { border-top: 1px solid var(--line); padding: 12px 0; } .eg-causes .now { margin-left: 12px; }
 .eg-ex { background: var(--sheet); border: 1px solid var(--line); padding: 16px 18px; display: grid; gap: 10px; } .eg-ex p { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; } .eg-ex small { display: block; line-height: 1.5; } .eg-ex .eg-src { display: block; font-size: 17px; }
-.eg-drill { display: grid; gap: 12px; } .eg-line { font-size: 17px; background: var(--wash); padding: 8px 14px; }
+.eg-drill[hidden] { display: none; } .eg-drill { display: grid; gap: 12px; } .eg-line { font-size: 17px; background: var(--wash); padding: 8px 14px; }
 
 /* 出題傾向 */
 .eg-kk h1 { font-size: clamp(30px, 4.6vw, 52px); } .eg-kk .kk-facts { margin-top: 44px; } .eg-kk > section { margin-top: 60px; } .eg-kk > section > h2 { font-size: 28px; margin: 0 0 10px; } .eg-kk > .kk-about > h2 { font-size: 20px; } .eg-kk .kk-about p + p { margin-top: 10px; } .eg-kk .eg-up { margin-top: 18px; max-width: 46em; } .eg-kk .row { margin-top: 16px; }

@@ -40,7 +40,7 @@ EIGO.wayaku.push(
       ["for … was the object by which losing weight was defined", "「〜は、重さが減るということを定義している、その物だったからだ」。for は理由", "natural"],
       ["A cylinder that had been made the measure of all other things", "「ほかのすべての物をはかる基準（尺度）にされた円柱」。「作られた」ではない", "voc", "word"],
       ["could not, without contradiction, be said", "「矛盾なしには、〜と言えない」「〜と言えば矛盾する」", "order"],
-      ["to have lost anything at all", "「少しでも何かを失ったと（言う）」。to have lost は、言う時より前のこと。「失っている」でもよい", "mood"] ] }
+      ["to have lost anything at all", "「少しでも何かを失ったと（言う）」。to have lost は、言う時より前のこと。「失っている」でもよい", "juntai-9", "mood"] ] }
 );
 
 EIGO.setsumei.push(

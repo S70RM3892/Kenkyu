@@ -12,7 +12,7 @@ EIGO.wayaku.push(
     bone: { q: "セミコロン（;）の後ろの部分で、文の中心になる主語と動詞はどれですか。", opts: [
       { sv: ["to lose", "is"], ok: 1, why: "to lose から like a child までが、とても長い主語です。so 〜 that のまとまりと、when のまとまりを外すと、to lose to him … is as hard …（負けることは…と同じくらいむずかしい）が残ります。" },
       { sv: ["he", "goes"], c: "attach", why: "goes は、so little, and so late … that の後ろの動詞です。どれほどうまく負けるかを言うまとまりの一部で、文の中心ではありません。" },
-      { sv: ["he", "watches"], c: "order", why: "he watches for は、nothing を後ろから説明しています。それをふくむ when のまとまりは、長い主語の中への割り込みです。" },
+      { sv: ["he", "watches"], c: "subj", why: "he watches for は、nothing を後ろから説明しています。それをふくむ when のまとまりは、長い主語の中への割り込みです。" },
       { sv: ["it", "is"], c: "comp", why: "2 つ目の as の後ろの主語と動詞で、くらべる相手を言う部分です。中心は、1 つ目の as の前の is です。" } ] },
     link: { name: "かかり先", q: "that he goes to bed の that は、前のどの語句と組になっていますか。", opts: [
       { en: "so little, and so late", ok: 1, why: "so ＋形容詞・副詞 … that 〜 の形です。so が 2 つ並び、「とてもわずかな差で、しかもとてもおそくなってから負けるので、その子は〜」と、どちらも that につながります。" },
@@ -21,7 +21,7 @@ EIGO.wayaku.push(
       { en: "as hard", c: "comp", why: "as hard は that より後ろにあり、as it is for a good actor の as と組になっています。" } ] },
     mean: { name: "語義", q: "when there is nothing から like a child までは、男の子のどんな様子を言っていますか。", opts: [
       { t: "子ども扱いされていないかどうかに、何よりも気をつけて目を光らせている", ok: 1, why: "nothing … so 〜 as A は「A ほど〜なものは、ほかに何もない」、つまり「A がいちばん〜」です。he watches for は nothing の説明で、「その子が（現れないかと）見張っているもの」です。that he is being … は、some sign（しるし）の中身です。" },
-      { t: "子ども扱いされていても、そのしるしにはまったく気づかずに遊んでいる", c: "neg", why: "nothing だけを見て「何も見ていない」と取った読みです。nothing は so closely as とひとまとまりで、「それより注意して見張っているもの」がない、と言っています。" },
+      { t: "子ども扱いされていても、そのしるしにはまったく気づかずに遊んでいる", c: "comp", why: "nothing だけを見て「何も見ていない」と取った読みです。nothing は so closely as とひとまとまりで、「それより注意して見張っているもの」がない、と言っています。" },
       { t: "勝ち負けはよく見ているが、子ども扱いのしるしは、それほど注意して見ていない", c: "coord", why: "くらべる向きが逆です。いちばん注意して見張っているのが、as の後ろの「子ども扱いのしるし」です。" },
       { t: "子どもとしてやさしくしてもらえるしるしを、何よりも楽しみに待っている", c: "word", why: "be treated like a child は「子ども扱いされる」で、一人前に見てもらえないことです。それを楽しみに待っているのなら、わざと負けたことを、これほどうまくかくす必要はありません。" } ] },
     slip: { lines: [
@@ -36,7 +36,7 @@ EIGO.wayaku.push(
       ["to lose to him … is as hard for a strong player", "「（その子に）…負けることは、強い人にとって同じくらいむずかしい」。to lose から like a child までが主語", "subj"],
       ["by so little, and so late in the game", "「とてもわずかな差で、しかも勝負のとてもおそい所で」。2 つとも lose につながる", "coord"],
       ["that he goes to bed quite certain that he has really won", "so 〜 that の that。「その子が、ほんとうに（自分の力で）勝ったとすっかり信じて（確信して）寝床に入るほど（ように）」", "attach"],
-      ["when there is nothing he watches for so closely as some sign", "「しるしがないかと、何よりも注意深く見張っているのに」。when は「〜するときに」「〜ので」でもよい。「何も見ていない」ではない", "neg"],
+      ["when there is nothing he watches for so closely as some sign", "「しるしがないかと、何よりも注意深く見張っているのに」。when は「〜するときに」「〜ので」でもよい。「何も見ていない」ではない", "comp", "neg"],
       ["that he is being treated like a child", "「（自分が）子ども扱いされているという」。some sign の中身", "natural"],
       ["as it is for a good actor", "「うまい役者にとって（むずかしいの）と同じくらい」。is の後ろに hard が省かれ、it は後ろの to play 以下を受ける", "ellip"],
       ["to play a bad one and be believed", "「へたな役者を演じて、本物だと思ってもらう（信じてもらう）」。one は actor。「悪役」ではない", "refer"] ] }

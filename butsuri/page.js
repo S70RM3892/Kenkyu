@@ -51,7 +51,7 @@ const butsuriPage = (() => {
   /* 1 つを選ぶ選択肢。tried = 選んだ番号の集合、fin = 正解が出た後か */
   const choices = (opts, seed, tried, fin, pick) => h("div", { class: "opts" }, seeded(opts.length, seed).flatMap(i => {
     const o = opts[i], t = tried.has(i), on = t || (fin && o.ok);
-    return [h("button", { type: "button", class: "opt" + (on ? (o.ok ? " ok" : " ng") : ""), disabled: fin || t, onclick: () => pick(i, o) }, rich("span", "", o.t), on && mark(!!o.ok)), on && fb(!!o.ok, o.why, o.c)];
+    return [h("button", { type: "button", class: "opt" + (on ? (o.ok ? " ok" : " ng") : ""), disabled: fin || t, onclick: () => pick(i, o) }, rich("span", "", o.t), on && shirube(!!o.ok, t)), on && fb(!!o.ok, o.why, o.c)];
   }));
   const flip = (b, on) => { b.setAttribute("aria-checked", String(on)); return on; };
 
@@ -103,7 +103,7 @@ const butsuriPage = (() => {
       ks.forEach((k, i) => {
         const d = done(s, p.id, k), cur = i === now, es = evs(s, p.id, k), name = HEAD[k] || "計算" + (p.calc.length > 1 ? " " + (+k.slice(1) + 1) : ""), box = h("section", { class: "stage " + (d ? "done" : cur ? "cur" : "lock") + (d && opened.has(k) ? " open" : ""), id: "bt-" + k }), sec = h("div", { class: "stage-in", id: "in-bt-" + k, hidden: d && !opened.has(k) });
         const fold = d && h("button", { class: "fold", type: "button", "aria-expanded": String(opened.has(k)), "aria-controls": sec.id, "aria-label": name + "の説明", onclick: () => { const on = !opened.delete(k); if (on) opened.add(k); sec.hidden = !on; box.classList.toggle("open", on); fold.setAttribute("aria-expanded", String(on)); } });
-        box.append(h("header", {}, h("span", { class: "sn" }, String(i + 1)), h("h2", {}, name), h("span", { class: "ax" }, AX[axisOf(k)][0]), ...(d ? [clean(s, p.id, k) ? mark(true) : h("span", { class: "fixed" }, "直した"), fold] : [])));
+        box.append(h("header", {}, h("span", { class: "sn" }, String(i + 1)), h("h2", {}, name), fuda(name, AX[axisOf(k)][0]), ...(d ? [clean(s, p.id, k) ? mark(true) : h("span", { class: "fixed" }, "直した"), fold] : [])));
         if (d || cur) { (BODY[k] || calcBody)(sec, p, k, es, d, (e, t) => put(k, e, t)); box.append(sec); }
         if (d && k === "plan" && off) sec.append(h("button", { class: "btn small quietbtn", type: "button", onclick: toFig }, "動く図を見る"));
         if (cur) sec.append(skipBtn(() => put(k, { ok: 0, a: "skip", c: k === "hole" ? p.hole.c : [] }, "説明を開きました。"))); else if (d && es.some(e => e.a === "skip")) sec.append(h("p", { class: "quiet" }, "説明を見て進みました。次に解くときは、自分で答えてみましょう。"));
@@ -150,10 +150,10 @@ const butsuriPage = (() => {
     const o = p.force.opts, past = es.map(e => e.a).filter(Array.isArray).map(a => a.filter(i => own(o, i))), bad = new Set(past.flat().filter(i => !o[i].ok)), sel = new Set((past.at(-1) || []).filter(i => o[i].ok)), left = o.filter((x, i) => x.ok && !sel.has(i)).length, msg = h("p", { class: "msg", role: "alert" });
     sec.append(rich("p", "q", p.force.q), h("div", { class: "opts" }, seeded(o.length, p.id + "force" + run(load(), p.id)).flatMap(i => {
       const x = o[i], on = bad.has(i) || (d && x.ok);
-      return [h("button", { type: "button", role: "checkbox", class: "opt bt-check" + (on ? (x.ok ? " ok" : " ng") : ""), "aria-checked": String(d ? !!x.ok : sel.has(i)), disabled: d || bad.has(i), onclick: e => { flip(e.currentTarget, !sel.has(i)) ? sel.add(i) : sel.delete(i); } }, tick(), rich("span", "", x.t), on && mark(!!x.ok)), on && fb(!!x.ok, x.why, x.c)];
+      return [h("button", { type: "button", role: "checkbox", class: "opt bt-check" + (on ? (x.ok ? " ok" : " ng") : ""), "aria-checked": String(d ? !!x.ok : sel.has(i)), disabled: d || bad.has(i), onclick: e => { flip(e.currentTarget, !sel.has(i)) ? sel.add(i) : sel.delete(i); } }, tick(), rich("span", "", x.t), on && shirube(!!x.ok, sel.has(i))), on && fb(!!x.ok, x.why, x.c)];
     })));
     if (d) return;
-    if (past.length) sec.append(left ? fb(false, `はたらいている力が、あと ${left} つあります。${{ "力学": "物体に触れているものと重力を、もう一度数えてみましょう。加速する物体から見るときは、慣性力も数えます。", "電磁気": "触れているものから受ける力、重力、電場や磁場から受ける力を、もう一度数えてみましょう。", "原子": "触れているものから受ける力と、電気をもつ粒どうしの静電気力を、もう一度数えてみましょう。" }[p.field] || "物体に触れているものから受ける力と重力を、もう一度数えてみましょう。"}`, "fbd") : h("p", { class: "hint" }, "余分な力を外しました。印が残っているものでよければ、もう一度答え合わせをしてください。"));
+    if (past.length) sec.append(left ? fb(false, `はたらいている力が、あと ${left} つあります。${{ "力学": "物体に触れているものと重力を、もう一度数えてみましょう。" + (o.some(x => x.ok && x.t.includes("慣性力")) ? "加速する物体から見るときは、慣性力も数えます。" : ""), "電磁気": "触れているものから受ける力、重力、電場や磁場から受ける力を、もう一度数えてみましょう。", "原子": "触れているものから受ける力と、電気をもつ粒どうしの静電気力を、もう一度数えてみましょう。" }[p.field] || "物体に触れているものから受ける力と重力を、もう一度数えてみましょう。"}`, "fbd") : h("p", { class: "hint" }, "余分な力を外しました。印が残っているものでよければ、もう一度答え合わせをしてください。"));
     sec.append(h("div", { class: "row" }, h("button", { type: "button", class: "btn primary", onclick: () => {
       if (!sel.size) { msg.textContent = "はたらいている力を、すべて選んでください。"; return; }
       const a = [...sel].sort((x, y) => x - y), extra = a.filter(i => !o[i].ok), lack = o.some((x, i) => x.ok && !sel.has(i)); put({ ok: !extra.length && !lack, a, c: [...extra.map(i => o[i].c), ...(lack ? ["fbd"] : [])] }); } }, "答え合わせ"), h("span", { class: "quiet" }, "いくつ選んでもかまいません。")), msg);
@@ -227,7 +227,7 @@ const butsuriPage = (() => {
 
   /* ── 自分の答案と、AI への添削の依頼文 ── */
   function writer(p, compare) {
-    const id = "bt-text-" + p.id, area = h("textarea", { id, rows: 9, placeholder: "ここに答案を書くと、依頼文に入ります。紙に書いたときは、空のままでかまいません。", oninput: () => edit(s => put1(s.text, p.id, area.value)) }), ok = h("p", { class: "quiet", role: "status" }), msg = h("p", { class: "msg", role: "alert" }), out = h("div", { hidden: true }); area.value = String(load().text[p.id] ?? "");
+    const id = "bt-text-" + p.id, area = h("textarea", { id, rows: 9, placeholder: "自分で書いてから、模範答案と見比べます。紙に書いたときは、空のままでかまいません。", oninput: () => edit(s => put1(s.text, p.id, area.value)) }), ok = h("p", { class: "quiet", role: "status" }), msg = h("p", { class: "msg", role: "alert" }), out = h("div", { hidden: true }); area.value = String(load().text[p.id] ?? "");
     const copy = async () => {
       const mine = area.value.trim(), t = request(p, mine); ok.textContent = msg.textContent = ""; out.hidden = true; out.replaceChildren();
       try { await navigator.clipboard.writeText(t); ok.textContent = mine ? "コピーしました。Claude などの AI に貼り付けてください。" : "コピーしました。Claude などの AI に貼り付け、紙に書いた答案の写真を一緒に添付してください。"; }
@@ -302,7 +302,7 @@ ${Object.keys(C).map(c => c + "＝" + C[c].name).join("、")}`;
     const d = C[c], s = load(), uses = rokudai("butsuri", P.filter(p => causesOf(p).has(c)), p => "#butsuri-" + p.id, p => solved(s, p)); document.title = d.name + SITE;
     const ax = h("span", {}, AX[d.ax][0]); box.append(yori() ? h("nav", { class: "crumb", "aria-label": "いまの場所" }, modoru(), ax) : back(h("a", { href: "#butsuri-genin" }, "崩れる原因"), ax), h("article", { class: "lesson" }, h("h1", {}, d.name), h("p", { class: "lead" }, d.lead), d.body.map(t => rich("p", "", t)),
       h("h2", {}, `確かめる ${d.drills.length} 題`), d.drills.map((q, i) => drill(c, q, i)),
-      uses.length > 0 && [h("h2", {}, "この原因が関わる題"), h("ul", { class: "links" }, uses.map(p => h("li", {}, h("a", { href: "#butsuri-" + p.id }, p.title), h("span", {}, p.field))))]));
+      uses.length > 0 && [h("h2", {}, "この原因が関わる題"), h("ul", { class: "links" }, uses.map(p => h("li", {}, h("a", { href: "#butsuri-" + p.id }, p.title), h("span", {}, `${p.field}・${NAN[p.lv]}`))))]));
   }
   function drill(c, q, i) {
     const tried = new Set(), say = h("p", { class: "vh", role: "status" }), q0 = rich("p", "q", q.q), box = h("section", { class: "stage cur", "aria-label": `確認問題 ${i + 1}` });

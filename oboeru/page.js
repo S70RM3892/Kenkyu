@@ -1,7 +1,7 @@
 /* 覚えるカードの画面。oboeruPage(main, 組の id, 引数) を呼ぶと main に描く。引数は #oboeru-<組の id>- の後ろ：
-   なし = 入口、kai = 10 枚の回、番号 = その 100 枚の一覧。
+   なし = 入口、kai = 10 枚の回、番号 = その 100 枚の一覧、単元の id = その単元の一覧（tani の組だけ）。
    カードは oboeru/<組の id>-<番号>.js（1 ファイル 100 枚）が OBOERU.add(組の id, 番号, [カード, …]) で渡す。
-   入口は枚数と記録だけで描き、ファイルは読まない。回は、出す 10 枚の入ったファイルだけを、一覧は、その 1 つだけを読む。
+   入口は枚数と記録だけで描き、ファイルは読まない（tani の組だけは、単元ごとの数を出すので全部読む）。回は、出す 10 枚の入ったファイルだけを、一覧は、その 1 つだけを読む。
    カードの形： { w 見出し, p 品詞, m 意味, e 例文（見出しの語を * * で囲む）, t 訳, n ひとこと, r [[派生語, 品詞, 意味], …], k [京大で出た年の数, 共テで出た回の数]（数えた組だけ）, s 例文の出典（古文と漢文）, y 書き下し（漢文だけ） }
    問いに答える組（化学、数学、物理）は q: true。e が問い、m が答え、w はカードの名前
    app.js の $, h, tex, cleanup を使う（呼ばれるのは app.js を読んだ後）。部品の見た目は michi.css のもの。
@@ -11,15 +11,15 @@
    ファイルの番号 0 は、いまのファイルにない語。記録は残し、出さない */
 const OBOERU = { cards: {}, add(id, n, list) { (this.cards[id] ||= {})[n] = list.filter(c => c && c.w && c.m && c.e).map(c => ({ ...c, f: n })); } };
 const oboeruPage = (() => {
-  /* 組。カードを足したら mai（全部の枚数）を直す。ファイルの数と、最後のファイルの枚数は、ここから決まる。tan は、はじめのほうのカードがその単元で習う語になっている単元（そこにだけ入口を出す）。tex は $数式$ を使う組だけ true */
+  /* 組。カードを足したら mai（全部の枚数）を直す。ファイルの数と、最後のファイルの枚数は、ここから決まる。tan は、はじめのほうのカードがその単元で習う語になっている単元（そこにだけ入口を出す）。tex は $数式$ を使う組だけ true。tani は、カードの p が単元の名前になっている組。一覧を単元で分け、新しいカードは、手をつけた単元の物から出す */
   const KUMI = {
     eigo: { name: "英単語", sub: "eigo", subName: "英語", mai: 1500, lang: "en", how: "線の語の意味を、頭の中で言ってみましょう。", k: ["京大の 20 年のうち", "年", "共通テストの 6 回のうち", "回"] },
     jukugo: { name: "英熟語", sub: "eigo", subName: "英語", mai: 300, lang: "en", how: "線の熟語の意味を、頭の中で言ってみましょう。", k: ["京大の 20 年のうち", "年", "共通テストの 6 回のうち", "回"], go: "熟語", r: "似た言い方" },
     kobun: { name: "古文単語", sub: "kokugo", subName: "国語", mai: 300, tan: "kogo", how: "線の語の意味を、頭の中で言ってみましょう。" },
     kanbun: { name: "漢文の句と字", sub: "kokugo", subName: "国語", mai: 100, how: "線の所の読みと意味を、頭の中で言ってみましょう。", go: "句や字" },
     kagaku: { name: "化学の暗記", sub: "kagaku", subName: "化学", mai: 200, tex: true, q: true, card: "化学の暗記カード", how: "答えを、頭の中で言ってみましょう。" },
-    sugaku: { name: "数学の式", sub: "sugaku", subName: "数学", mai: 200, tex: true, q: true, card: "数学の式のカード", how: "答えを、頭の中で言ってみましょう。" },
-    butsuri: { name: "物理の式", sub: "butsuri", subName: "物理", mai: 170, tex: true, q: true, card: "物理の式のカード", how: "答えを、頭の中で言ってみましょう。" },
+    sugaku: { name: "数学の式", sub: "sugaku", subName: "数学", mai: 200, tani: true, tex: true, q: true, card: "数学の式のカード", how: "答えを、頭の中で言ってみましょう。" },
+    butsuri: { name: "物理の式", sub: "butsuri", subName: "物理", mai: 170, tani: true, tex: true, q: true, card: "物理の式のカード", how: "答えを、頭の中で言ってみましょう。" },
   };
   const KEY = "kyodai-oboeru", SITE = " — 石段", HAKO = 100, MAI = 10, MA = [1, 3, 7, 16, 35, 80], HIN = { 動: "動詞", 名: "名詞", 形: "形容詞", 副: "副詞", 前: "前置詞", 接: "接続詞", 句: "句", 構: "構文" };
   const own = Object.hasOwn, obj = x => x && typeof x === "object" && !Array.isArray(x) ? x : {}, later = f => cleanup.push(f), calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -58,6 +58,9 @@ const oboeruPage = (() => {
 
   /* ── カード ── */
   const have = (id, n) => obj(OBOERU.cards[id])[n];
+  /* tani の組の単元 [{ id, name }] を習う順に。te は、そのうち手をつけた単元の名前 */
+  const tan = id => KUMI[id].tani ? MICHI.list.filter(u => u.sub === KUMI[id].sub).sort((a, b) => a.order - b.order) : [], te = id => KUMI[id].tani ? michiPage.te(KUMI[id].sub) : [];
+  const zenbu = id => nums(id).flatMap(n => have(id, n) || []);
   /* 足りないファイルだけを読む。読めなかった番号の列を返す */
   const load = (id, N) => Promise.all([...new Set(N)].filter(n => !have(id, n)).map(n => new Promise(end => {
     const s = document.createElement("script"), fin = () => { clearTimeout(t); s.remove(); end(have(id, n) ? 0 : n); }, t = setTimeout(fin, 20000);
@@ -74,6 +77,7 @@ const oboeruPage = (() => {
     const bad = new Set(), get = async N => { for (const n of await load(id, N.filter(n => !bad.has(n)))) bad.add(n); }; tidy(id); const { max } = tally(id);
     let old; for (;;) { old = tally(id).due.filter(([, r]) => !bad.has(r[4])).slice(0, max); const N = old.map(([, r]) => r[4]).filter(n => !have(id, n)); if (!N.length) break; await get(N); }
     const cards = old.map(([w, r]) => have(id, r[4]).find(c => c.w === w));
+    const T = te(id); if (T.length && cards.length < max && tally(id).box.some(b => b.rest)) { await get(nums(id)); const R = recs(id); cards.push(...zenbu(id).filter(c => T.includes(c.p) && !rec(R, c.w)).slice(0, max - cards.length)); }
     for (const { n, rest } of tally(id).box) { if (cards.length >= max) break; if (!rest) continue; await get([n]); const R = recs(id); cards.push(...(have(id, n) || []).filter(c => !rec(R, c.w) && !cards.some(x => x.w === c.w)).slice(0, max - cards.length)); }
     return { cards, bad: [...bad] };
   }
@@ -107,21 +111,24 @@ const oboeruPage = (() => {
 
   /* ── 入口 ── */
   function home(main, box, id) {
-    const K = KUMI[id], t = tally(id), lead = t.fin ? "今日は済みました。" : !t.n ? `いま出すカードはありません。${when(t.next)}です。` : !t.any ? "忘れたころに、もう一度出します。" : [t.old && `出し直すカード ${t.old} 枚`, t.fresh && `新しいカード ${t.fresh} 枚`].filter(Boolean).join("、"); document.title = K.name + SITE;
+    const K = KUMI[id], t = tally(id), tana = h("div"), lead = t.fin ? "今日は済みました。" : !t.n ? `いま出すカードはありません。${when(t.next)}です。` : !t.any ? "忘れたころに、もう一度出します。" : [t.old && `出し直すカード ${t.old} 枚`, t.fresh && `新しいカード ${t.fresh} 枚`].filter(Boolean).join("、"); document.title = K.name + SITE;
     band(main, "mi-door ob-door", crumb(id), h("h1", { class: "xl", tabindex: "-1" }, K.name), h("p", { class: "band-lead" }, lead), t.n > 0 && h("div", { class: "row" }, h("a", { class: t.fin ? "link" : "btn primary", href: at(id, "kai") }, `${t.call} ${t.n} 枚`)));
-    box.append(...[noStore(), h("section", { class: "mi-course", "aria-labelledby": "ob-h" }, h("h2", { id: "ob-h" }, "100 枚ごと"), h("div", { class: "mi-units" }, t.box.map(({ n, ok, yet, rest }) => {
+    box.append(...[noStore(), K.tani ? tana : sec("100 枚ごと", t.box.map(({ n, ...x }) => gyo(at(id, n), range(id, n), x)))].filter(Boolean));
+    if (K.tani) ready(main, tana, () => load(id, nums(id)), bad => { if (bad.length) return false; const R = recs(id), C = zenbu(id); tana.append(sec("単元ごと", tan(id).flatMap(u => { const L = C.filter(c => c.p === u.name).map(c => rec(R, c.w)), ok = L.filter(r => r?.[1]).length, yet = L.filter(Boolean).length - ok; return L.length ? [gyo(at(id, u.id), u.name, { ok, yet, rest: L.length - ok - yet })] : []; }))); });
+  }
+  const sec = (t, L) => h("section", { class: "mi-course", "aria-labelledby": "ob-h" }, h("h2", { id: "ob-h" }, t), h("div", { class: "mi-units" }, L));
+  function gyo(href, name, { ok, yet, rest }) {
       const w = x => `width:${100 * x / (ok + yet + rest)}%`;
-      return h("a", { class: "mi-unit", href: at(id, n) }, h("span", { class: "mi-name" }, h("b", {}, range(id, n))), ok + yet > 0 && h("span", { class: "ob-now" }, h("span", { class: "bar ob-bar", "aria-hidden": "true" }, h("i", { style: w(ok) }), h("i", { class: "yet", style: w(yet) })), h("span", { class: "me" }, [["言えた", ok], ["まだ", yet], ["まだ見ていない", rest]].filter(x => x[1]).map(([t, x]) => h("span", {}, `${t} ${x}`)))));
-    })))].filter(Boolean));
+      return h("a", { class: "mi-unit", href }, h("span", { class: "mi-name" }, h("b", {}, name)), ok + yet > 0 && h("span", { class: "ob-now" }, h("span", { class: "bar ob-bar", "aria-hidden": "true" }, h("i", { style: w(ok) }), h("i", { class: "yet", style: w(yet) })), h("span", { class: "me" }, [["言えた", ok], ["言えなかった", yet], ["まだ見ていない", rest]].filter(x => x[1]).map(([t, x]) => h("span", {}, `${t} ${x}`)))));
   }
   const range = (id, n) => `${(n - 1) * HAKO + 1}〜${(n - 1) * HAKO + size(id, n)}`;
 
-  /* ── 100 枚の一覧 ── */
-  function list(main, box, id, n) {
-    const K = KUMI[id]; document.title = `${K.name}の一覧` + SITE; band(main, "mi-in", crumb(id, true), h("h1", { tabindex: "-1" }, `${K.name} ${range(id, n)}`));
-    ready(main, box, () => load(id, [n]), (bad, held) => {
-      if (bad.length) return false; const C = have(id, n), R = recs(id), body = h("div");
-      const draw = hide => body.replaceChildren(table(id, C.map(c => { const r = rec(R, c.w); return [c, r ? r[1] ? "言えた" : "まだ" : ""]; }), hide));
+  /* ── 100 枚か、1 単元の一覧 ── */
+  function list(main, box, id, n, u) {
+    const K = KUMI[id]; document.title = `${K.name}の一覧` + SITE; band(main, "mi-in", crumb(id, true), h("h1", { tabindex: "-1" }, `${K.name} ${u ? u.name : range(id, n)}`));
+    ready(main, box, () => load(id, u ? nums(id) : [n]), (bad, held) => {
+      if (bad.length) return false; const C = u ? zenbu(id).filter(c => c.p === u.name) : have(id, n), R = recs(id), body = h("div");
+      const draw = hide => body.replaceChildren(table(id, C.map(c => { const r = rec(R, c.w); return [c, r ? r[1] ? "言えた" : "言えなかった" : ""]; }), hide));
       const seg = h("div", { class: "seg", role: "group", "aria-label": what(id) }, [[false, what(id) + "を見せる"], [true, what(id) + "をかくす"]].map(([v, t]) => h("button", { type: "button", "aria-pressed": String(!v), onclick: e => { seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); draw(v); } }, t)));
       draw(false); box.append(h("div", { class: "ob-all" }, seg, body)); if (held) $("h1", main).focus({ preventScroll: true });
     });
@@ -165,8 +172,8 @@ const oboeruPage = (() => {
   /* ── 入口の部品と、画面の切りかえ ── */
   let moved = false; addEventListener("hashchange", () => { moved = true; });
   const page = (main, id, arg) => {
-    const box = h("div", { class: "mi ob" }), n = +arg; main.append(box);
-    if (arg === "kai") kai(main, box, id); else if (nums(id).includes(n)) list(main, box, id, n); else home(main, box, id);
+    const box = h("div", { class: "mi ob" }), n = +arg, u = tan(id).find(u => u.id === arg); main.append(box);
+    if (arg === "kai") kai(main, box, id); else if (nums(id).includes(n)) list(main, box, id, n); else if (u) list(main, box, id, 0, u); else home(main, box, id);
     if (moved && (document.activeElement === document.body || !document.activeElement)) $("h1", main).focus({ preventScroll: true });
   };
   const much = id => tally(id).due.length ? "出し直すカードあり" : "";

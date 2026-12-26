@@ -6,7 +6,7 @@
 .ob-now { display: grid; gap: 2px; align-self: center; } .ob-bar { display: flex; align-items: flex-end; margin: 0; } .ob-bar .yet { height: 3px; } .ob-now .me { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 14px; color: var(--sub); font-variant-numeric: tabular-nums; }
 
 /* 答え */
-.ob .mi-q { font-size: 26px; line-height: 1.7; overflow-wrap: anywhere; } .ob .vh { white-space: nowrap; } .ob-back { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 15.5px; }
+.ob .mi-q { font-size: 26px; line-height: 1.7; overflow-wrap: anywhere; } .ob .vh { white-space: nowrap; } /* 式は箱なので、字の下線（text-decoration）が切れる。線を枠で引く。分数は、線が分母に重なるので前のまま */ .ob .mi-u:has(.katex):not(:has(.mfrac)) { text-decoration: none; border-bottom: 1.5px solid; } .ob-back { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 15.5px; }
 .ob .ob-back h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; font-size: 21px; line-height: 1.6; } .ob-back small { font-size: 14px; font-weight: 500; color: var(--sub); } .ob-back h3 .ob-m { color: var(--noki); } .ob-kotae h3 .ob-m { flex-basis: 100%; }
 .ob [lang="en"] { font-family: var(--en); } .ob-r { display: inline-block; margin-left: 14px; } .ob-foot .btn { min-width: 10em; }
 

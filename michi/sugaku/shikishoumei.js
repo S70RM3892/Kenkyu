@@ -145,7 +145,7 @@ MICHI.add({
         { t: R`$(x+y-1)^2+1$`, why: R`展開すると $2xy$ が出るので、差と同じ式ではありません。$x=y=1$ を入れると 2 ですが、差は 0 です。` },
         { t: R`$(x-1)^2+(y-1)^2+2$`, why: R`$x^2-2x=(x-1)^2-1$ と $y^2-2y=(y-1)^2-1$ から $-2$ が出て、もとの $+2$ と打ち消し合います。` } ] } },
 
-    { name: "相加平均と相乗平均", fig: "shikiHeikin",
+    { name: "相加平均と相乗平均", fig: "shikiHeikin", figAt: 5,
       body: [
         R`$a>0,\ b>0$ のとき、$(\sqrt a-\sqrt b)^2\ge0$ を展開すると $a+b\ge2\sqrt{ab}$ です。2 で割った $\dfrac{a+b}2\ge\sqrt{ab}$ の左辺を**相加平均**、右辺を**相乗平均**といいます。等号は $\sqrt a=\sqrt b$、つまり $a=b$ のときに成り立ちます。`,
         R`掛けると定数になる 2 つの正の数の和で役に立ちます。$x>0$ のとき、$x+\dfrac4x\ge2\sqrt{x\cdot\dfrac4x}=4$ です。`,
@@ -209,7 +209,7 @@ MICHI.add({
         traps: [["-9/2", R`和を $+3$ としています。$\alpha+\beta=-\dfrac62=-3$ です。`], ["13/2", R`積を $+\dfrac52$ としています。積は $\dfrac ca=-\dfrac52$ です。`], ["2", R`$x^2$ の係数の 2 で割っていません。和は $-\dfrac62$、積は $-\dfrac52$ です。`]],
         after: R`$\alpha+\beta=-3,\ \alpha\beta=-\dfrac52$ なので、$\alpha\beta-(\alpha+\beta)+1=-\dfrac52+3+1=\dfrac32$ です。恒等式 $2x^2+6x-5=2(x-\alpha)(x-\beta)$ に $x=1$ を入れて、$3=2(1-\alpha)(1-\beta)$ とする方法もあります。` } },
 
-    { name: "余りと因数定理", fig: "shikiAmari",
+    { name: "余りと因数定理", fig: "shikiAmari", figAt: 5,
       body: [
         R`整式 $P(x)$ を $x-2$ で割ると、余りは定数です。$P(x)=(x-2)Q(x)+r$ と書けます。これは恒等式なので、$x=2$ を入れてもよく、$P(2)=r$ です。割り算をしなくても、余りが分かりました。`,
         R`一般に、$P(x)$ を $x-a$ で割った余りは $P(a)$ です。これを**剰余の定理**といいます。割る式が $2x-1$ なら、0 になる $x=\dfrac12$ を入れて、余りは $P\left(\dfrac12\right)$ です。`,
