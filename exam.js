@@ -155,10 +155,10 @@ const EXAM = (() => {
   }
 
   /* ── 結果 ── */
-  /* 題ごとの時間の棒。goal(id) は目安の分（なければ 0） */
+  /* 題ごとの時間の棒。手をつけた題だけ。goal(id) は目安の分（なければ 0） */
   function bars(x, r, goal) {
-    const st = id => r.st[id] || 0, spent = id => st(id) ? r.ms[id] || 0 : 0, wide = Math.max(MIN, ...x.ids.map(id => Math.max(spent(id), goal(id) * MIN)));
-    return h("div", {}, x.ids.map((id, i) => h("div", { class: "axis" }, h("span", { class: "axis-n" }, `${i + 1} 番`), h("span", { class: "bar ex-bar-t" }, h("i", { style: `width:${100 * spent(id) / wide}%` }), goal(id) > 0 && h("span", { style: `left:${100 * goal(id) * MIN / wide}%` })), h("span", { class: "axis-v" }, spent(id) ? mins(spent(id)) : "—"),
+    const st = id => r.st[id] || 0, spent = id => st(id) ? r.ms[id] || 0 : 0, wide = Math.max(MIN, ...x.ids.filter(st).map(id => Math.max(spent(id), goal(id) * MIN)));
+    return h("div", {}, x.ids.map((id, i) => st(id) > 0 && h("div", { class: "axis" }, h("span", { class: "axis-n" }, `${i + 1} 番`), h("span", { class: "bar ex-bar-t" }, h("i", { style: `width:${100 * spent(id) / wide}%` }), goal(id) > 0 && h("span", { style: `left:${100 * goal(id) * MIN / wide}%` })), h("span", { class: "axis-v" }, spent(id) ? mins(spent(id)) : "—"),
       h("span", { class: "axis-d" }, [goal(id) > 0 && `目安 ${goal(id)} 分`, STATE[st(id)]].filter(Boolean).join("・")))), h("p", { class: "quiet" }, "縦線が目安です。時間は、模試中に押した印から計算しています。"));
   }
   function result(box, x, busy) {
@@ -168,8 +168,11 @@ const EXAM = (() => {
     const low_ = x.ids.filter(id => has(id) && got(x, id) < per), hand = low_.filter(id => st(id) || got(x, id)), worst = (hand.length ? hand : low_).sort((a, b) => got(x, a) - got(x, b))[0]; /* 白紙の題は、手をつけた題に直す所がないときだけすすめる */
 
     const weak = min === top ? h("p", {}, "すべての観点が満点です。") : flat ? h("p", {}, `どの観点も ${top} 点中 ${min} 点でした。点の低い題から解き直してください。`) : low.map(k => h("div", { class: "ex-weak" }, h("p", {}, "いちばん低いのは「", h("b", {}, AXES[k].name), `」で、${top} 点中 ${min} 点でした。${AXES[k].desc}です。`),
-      h("h3", {}, "この観点で点を落とした題"), h("ul", { class: "links" }, x.ids.filter(id => got(x, id) && (x.m[id]?.[k] || 0) < FULL).sort((a, b) => (x.m[a]?.[k] || 0) - (x.m[b]?.[k] || 0)).slice(0, 3).map(id => h("li", {}, titleOf(id), h("span", {}, `${no(id)}・${x.m[id]?.[k] || 0} / ${FULL}`)))),
-      h("h3", {}, "戻るとよい原因"), h("p", { class: "chips" }, Object.keys(CAUSES).filter(c => CAUSES[c].ax === k).map(causeLink))));
+      h("h3", {}, "この観点で点を落とした題"), h("ul", { class: "links" }, x.ids.filter(id => got(x, id) && (x.m[id]?.[k] || 0) < FULL).sort((a, b) => (x.m[a]?.[k] || 0) - (x.m[b]?.[k] || 0)).slice(0, 3).map(id => h("li", {}, titleOf(id), h("span", {}, `${no(id)}・${x.m[id]?.[k] || 0} / ${FULL}`))))));
+    /* 戻るとよい原因。いちばん低い観点で点を落とした題の、その観点の段に付いた原因を、落とした点の多い順に 3 つまで */
+    const dan = { plan: p => p.plan.opts.map(o => o.c), form: p => p.key.opts.map(o => o.c), calc: p => p.calc.flatMap(q => q.traps.map(t => t[2])), logic: p => [p.hole.c] }, omo = {};
+    if (!flat) for (const k of low) for (const id of x.ids) if (has(id) && got(x, id)) { const v = FULL - (x.m[id]?.[k] || 0); if (v > 0) for (const c of new Set(dan[k](PB[id]))) if (Object.hasOwn(CAUSES, c ?? "")) omo[c] = (omo[c] || 0) + v; }
+    const back = Object.keys(omo).sort((a, b) => omo[b] - omo[a]).slice(0, 3);
 
     /* 時間配分 */
     const used = x.ids.some(st), lost = r.idle + x.ids.reduce((s, id) => s + (st(id) ? 0 : r.ms[id] || 0), 0), goal = id => has(id) ? PB[id].min * MIN : 0, says = [];
@@ -189,7 +192,7 @@ const EXAM = (() => {
         h("section", { "aria-labelledby": "h-pts" }, h("h2", { id: "h-pts" }, "題ごとの点"), h("table", { class: "ex-table" }, h("caption", {}, "題名から診断問題へ移れます。"), h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "題"), AX.map(k => h("th", { scope: "col" }, AXES[k].name)), h("th", { scope: "col" }, "計"))),
           h("tbody", {}, x.ids.map((id, i) => h("tr", {}, h("th", { scope: "row" }, h("span", { class: "no" }, String(i + 1)), " ", titleOf(id)), AX.map(k => h("td", {}, String(x.m[id]?.[k] || 0))), h("td", {}, h("b", {}, String(got(x, id))))))),
           h("tfoot", {}, h("tr", {}, h("th", { scope: "row" }, "合計"), AX.map(k => h("td", { class: !flat && low.includes(k) ? "ex-low" : "" }, String(sums[k]))), h("td", {}, h("b", {}, String(total(x)))))))),
-        h("section", { "aria-labelledby": "h-weak" }, h("h2", { id: "h-weak" }, "弱い観点"), weak)),
+        h("section", { "aria-labelledby": "h-weak" }, h("h2", { id: "h-weak" }, "弱い観点"), weak, back.length > 0 && [h("h3", {}, "戻るとよい原因"), h("p", { class: "chips" }, back.map(causeLink))])),
       h("section", { "aria-labelledby": "h-time" }, h("h2", { id: "h-time" }, "時間配分"), h("div", { class: "ex-two" },
         used && bars(x, r, id => has(id) ? PB[id].min : 0),
         h("ul", { class: "tasks" }, says.map(t => h("li", {}, t))))));
@@ -200,5 +203,5 @@ const EXAM = (() => {
     const s = load(), box = h("div", { class: "ex" }), old = t && s.past.find(x => x.t === +t); main.append(box);
     if (old) result(box, old, !!s.cur); else if (s.cur) s.cur.fin ? (grade(box, s.cur), add(box, toshi("sugaku"))) : sit(box, s.cur, bk, `${KINDS[s.cur.kind].name}の模試`, papers); else lobby(box, s);
   }
-  return { page, STATE, MIN, HM, DHM, book, shuffle, tally, clock, mins, when, put, add, show, askBox, sit, bars, toshi, niji };
+  return { page, load, STATE, MIN, HM, DHM, book, shuffle, tally, clock, mins, when, put, add, show, askBox, sit, bars, toshi, niji };
 })();

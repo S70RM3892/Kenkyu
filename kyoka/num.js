@@ -3,6 +3,7 @@
    段のデータ：ans（丸める前の値）, tol（許す相対誤差）, unit, sig（求める有効数字のけた数）, traps: [[値, why, 原因id], …], c（けた・単位の間違いにつける原因 id）。
    sig がなければ tol だけで比べる。unit がなければ単位を求めない。
    画面が入力欄の横に unit を出すので、数だけの答えは正解とする。段に needUnit: true を足すと、画面は unit を出さず、単位の付け忘れを聞き返す。msg には $…$ の数式が入ることがある。NUM.tex(値, sig, unit) は答えを表示するための TeX。
+   unit が「×10³ Pa」のように 10 の累乗で始まるときは、全部まで入れた答え（14.2×10^3、14200）も受け取る。そう読んだときは、返り値の u に 10 の累乗を除いた単位を入れる。
    kind: ok / long（けたが多い）/ zeros（20000 のように、けた数がわからない。2 けたの答えの 30 は ok）/ round（途中の丸め）/ conv（別の単位で正しい）
          read / sig / nounit（ここまで聞き返し）/ trap / unit / pow / expsign / sign / none */
 const NUM = (() => {
@@ -72,7 +73,15 @@ const NUM = (() => {
   /* ── 答えの表示 ── */
   const tex = (v, sig = 3, u = "") => { const n = cut(v, sig), e = n ? Math.floor(Math.log10(Math.abs(n)) + 1e-12) : 0, plain = e >= -2 && e < sig, s = plain ? n.toFixed(Math.max(0, sig - 1 - e)) : (n / 10 ** e).toFixed(sig - 1) + `\\times10^{${e}}`; return s + (u ? `\\ \\mathrm{${u.replace("%", "\\%").replace(/\s+/g, "\\,").replace(/·/g, "\\cdot ")}}` : ""); };
 
+  /* 単位の 10 の累乗。[指数, 残りの単位] か null */
+  const ten = u => { const m = tidy(u).match(/^×\s*10\^\(?(-?\d+)\)?\s*(.+)$/); return m && [+m[1], m[2]]; };
+  /* 書いてあるままの値を先に見る。合わず、書かれた誤答にも当たらないときだけ、全部まで入れた答えとして見る */
   function judge(input, g) {
+    const a = judge1(input, g), T = ten(g.unit); if (!T || a.ok || ["trap", "sig"].includes(a.kind)) return a;
+    const k = 10 ** T[0], b = judge1(input, { ...g, unit: T[1], ans: g.ans * k, traps: (g.traps || []).map(t => [t[0] * k, ...t.slice(1)]) }), wrote = /10\s*(?:\^|\*\*)|\d\s*[eE]\s*[-+]?\d/.test(tidy(input));
+    return b.ok || ["trap", "sig"].includes(b.kind) || a.kind === "read" && b.kind !== "read" && wrote ? { ...b, u: T[1] } : a;
+  }
+  function judge1(input, g) {
     const tol = g.tol ?? .02, sig = g.sig || 0, c = g.c ?? null, out = (ok, kind, msg = "", k = null) => ({ ok, msg, c: ok === false ? k : null, kind }), r = read(input); if (r.ask) return out(null, "read", r.ask);
     const want = g.unit ? unit(g.unit) : null, U = tidy(r.rest).replace(/\s+/g, ""), got = r.rest ? unit(r.rest) : null, show = "$" + tex(g.ans, sig || 3) + "$", need = sig ? `有効数字 ${sig} けた` : "";
     /* 単位：none（なし）/ same（同じ種類）/ other（種類が違う）/ odd（読めない） */

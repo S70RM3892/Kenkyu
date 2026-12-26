@@ -82,11 +82,17 @@ function axisStats() {
   for (const e of Store.S.log) { if (!PB[e.p] || e.s === "ai") continue; const k = e.p + e.r + e.s; if (seen.has(k)) continue; seen.add(k); const a = o[axisOf(e.s)]; a.n++; if (e.ok) a.ok++; }
   return o;
 }
-function weakness() {
+/* 弱点の重さ。どの教科も、これで数える。L は [原因, 時刻, 種類]。種類は 誤り miss・確認問題の正解 ok・確認問題の誤り ng。
+   誤りの重さは 14 日で半分になる。返すのは、重い順の [原因, { v: 重さ, n: 誤りの数 }] */
+function omosa(L) {
   const w = {}, now = Date.now();
-  for (const e of Store.S.log) { if (!e.c || !CAUSES[e.c]) continue; const d = Math.pow(.5, (now - e.t) / (14 * DAY)); w[e.c] ||= { v: 0, n: 0 }; if (e.p === "drill") w[e.c].v += e.ok ? -.5 : .4; else if (!e.ok) { w[e.c].v += d; w[e.c].n++; } w[e.c].v = Math.max(0, w[e.c].v); }
+  for (const [c, t, k] of [...L].sort((a, b) => a[1] - b[1])) { const x = w[c] ||= { v: 0, n: 0 }; if (k === "miss") { x.v += Math.pow(.5, (now - t) / (14 * DAY)); x.n++; } else x.v = Math.max(0, x.v + (k === "ok" ? -.5 : .4)); }
   return Object.entries(w).filter(([, x]) => x.v > .15).sort((a, b) => b[1].v - a[1].v);
 }
+const shurui = e => e.p === "drill" ? (e.ok ? "ok" : "ng") : e.ok ? "" : "miss";
+const weakness = () => omosa(Store.S.log.filter(e => e.c && CAUSES[e.c] && shurui(e)).map(e => [e.c, e.t, shurui(e)]));
+/* 原因の一覧に付ける「いまの弱点」。重いほうから 3 つだけ。W は omosa の返り */
+const imano = (W, cls = "now") => { const o = Object.fromEntries(W.slice(0, 3)); return c => o[c] && h("span", { class: cls }, "いまの弱点" + (o[c].n > 0 ? `（${o[c].n} 回）` : "")); };
 /* 復習日：間違いがあれば 2 日後、なければ 7 日後。くり返すごとに間隔をのばす */
 function reviews() {
   return PROBLEMS.map(p => { let r = Store.run(p.id); if (!finished(p.id, r)) { if (r === 0 || stagesOf(p).some(s => evs(p.id, s, r).length)) return null; r--; if (!finished(p.id, r)) return null; }
@@ -99,7 +105,10 @@ const setDraft = (k, v) => { if (v) drafts[k] = v; else delete drafts[k]; try { 
 function keep(el, key) { el.value = drafts[key] || ""; el.addEventListener("input", () => setDraft(key, el.value)); return el; }
 
 let view = { name: "home" }, cleanup = [], filter = "all"; const peek = new Set(), hiraku = new Set();
-const causeLink = c => h("a", { class: "cause", href: "#c-" + c }, CAUSES[c].name);
+/* 間違えたときに戻る所。原因の id なら原因の頁、合う原因がなくて「単元の id-節の番号」（seisuu-3）なら、その節（英語の eigo/page.js と同じ決め方）。弱点に数えるのは、原因の id だけ */
+const fushi = (sub, c) => { const [, a, n] = /^(\w+)-(\d+)$/.exec(c) || [], u = a && MI.find(u => u.sub === sub && u.id === a), x = u?.lesson[n - 1]; return x && [`${u.name}「${x.name}」`, `#m-${sub}-${a}-hajime-${n}`]; };
+const naranda = (sub, c) => { const f = fushi(sub, c); return f && h("p", { class: "narau" }, "習う節：", h("a", { href: f[1] }, f[0])); };
+const causeLink = c => { const [t, to] = Object.hasOwn(CAUSES, c) ? [CAUSES[c].name, "#c-" + c] : fushi("sugaku", c) || []; return t && h("a", { class: "cause", href: to }, t); };
 
 /* ── 教科。まだ読み込まれていない教科は出さない ── */
 const KY = typeof KYOKA === "undefined" ? [] : KYOKA.list;
@@ -125,6 +134,8 @@ const kirikae = (wake, item, next, dan) => {
   const tabs = many && h("div", { class: "jump", role: "group", "aria-label": "分野を選ぶ" }, wake.map(([t, l], i) => h("button", { type: "button", "aria-pressed": String(t === name), onclick: e => { erabi[key] = t; secs.forEach((s, j) => { s.hidden = i !== j; }); tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === e.currentTarget)); } }, t, h("span", {}, String(l.length)))));
   return [tabs, secs.some(s => $(".marks", s)) && hanrei(dan), h("div", { class: "fields" }, secs)].filter(Boolean);
 };
+/* 解き終えた数の 1 行。mita は、段を解かずに見比べた題か。まだ 1 題もなければ空 */
+const kazu = (P, fin, mita = () => false) => { const n = P.filter(fin).length, m = P.filter(p => !fin(p) && mita(p)).length; return n === P.length ? [h("b", {}, P.length + " 題"), "を、すべて解き終えました"] : n + m > 0 ? [h("b", {}, P.length + " 題"), "のうち ", [n && `${n} 題を解き終え`, m && `${m} 題を見比べ`].filter(Boolean).join("、") + "ました"] : null; };
 const ichiran = (title, wake, item, next, dan) => h("section", { class: "index", "aria-labelledby": "h-ichi" }, h("h2", { id: "h-ichi" }, title), kirikae(wake, item, next, dan));
 /* 一覧の題の右に出す、段の頭文字の印。L は [段の名前, 終えたか, つまずかずに終えたか, 頭文字]。hanrei はその読み方で、印が 1 つでも出るときだけ置く */
 const shirushi = (L, good = "一度で正解") => h("span", { class: "marks" }, L.map(([n, d, ok, c = n[0]]) => { const t = n + (d ? (ok ? "：" + good : "：つまずきあり") : "：まだ"); return h("span", { class: "mk " + (d ? (ok ? "ok" : "ng") : ""), title: t }, h("span", { "aria-hidden": "true" }, c), h("span", { class: "vh" }, t + "。")); }));
@@ -172,6 +183,8 @@ const subNav = id => [units(id) && ["#m-" + id, "単元の道"], ...({
 }[id] || [["#" + id, "二次の問題"], ["#" + id + "-genin", "崩れる原因"], mock(id) && ["#exam-" + id, "模試"]]), KK[id] ? ["#keikou-" + id, "出題傾向"] : id !== "eigo" && ktOf(id) && ["#keikou-kyote-" + ktOf(id), "共テの傾向"]].filter(Boolean);
 /* 数学のほかの模試（exam-kyoka.js）が、その教科で使えるか */
 const mock = id => typeof EXAM2 !== "undefined" && EXAM2.ready(id);
+/* 途中の模試 { href, name, t }。教科の入口（単元の地図）が、「続き」の代わりに出す。二次の模試は時計が動いているあいだ、共テの通しは最後に触れてから 1 日のあいだ。なければ undefined */
+const moshiTsuzuki = id => { const [x, href] = id === "sugaku" ? [EXAM.load().cur, "#exam"] : mock(id) ? [EXAM2.SUB[id].book.load().cur, "#exam-" + id] : []; return x && !x.fin && Date.now() < x.end ? { href, name: "二次の模試", t: "時計が動いています。" } : michiPage.tochu(id); };
 /* いまの画面にあたる項目に印を付けたメニュー。教科ごとの画面も、これを呼ぶ */
 const subMenu = id => { const here = "#" + view.id; return h("nav", { class: "sub", "aria-label": SUBJECTS.find(x => x.id === id).name + "のメニュー" }, subNav(id).map(([a, t]) => h("a", { href: a, "aria-current": a === here || (/keikou/.test(a) && view.name === "keikou") || (a === "#m-" + id && view.name === "m") || (a === "#basics" && view.name === "c") || (a.startsWith("#exam") && view.name === "exam") || (a.endsWith("-genin") && view.id.startsWith(id + "-c-")) ? "page" : null }, t))); };
 function band(id, kids, big) {
@@ -182,10 +195,12 @@ function band(id, kids, big) {
 /* ── 次に解く 1 題 ── */
 function nextUp() {
   const rv = reviews(), due = rv.find(x => x.due <= Date.now()), on = p => !finished(p.id) && stagesOf(p).some(s => evs(p.id, s).length), last = {}; for (const e of Store.S.log) last[e.p] = Math.max(last[e.p] || 0, e.t);
-  const [lead, p] = susume("sugaku", PROBLEMS, p => last[p.id] || 0, on, solved);
+  const [lead, p] = susume("sugaku", PROBLEMS, p => Math.max(last[p.id] || 0, mitaAt(p)), on, solved);
   return due && lead !== "続きから" ? { p: due.p, rv, lead: "復習する" } : { p, rv, lead };
 }
 const solved = p => finished(p.id) || Store.run(p.id) > 0;
+/* 「模範答案と見比べる」を押した題。下書きの欄に、押した時刻を "m-<題の id>" で残す（前からある記録では、添削の結果がある題）。段に手をつけた題は、段の印で見せるので入れない */
+const mitaAt = p => +drafts["m-" + p.id] || Math.max(0, ...Store.S.grades.filter(g => g.p === p.id).map(g => g.t)), mita = p => mitaAt(p) > 0 && !stagesOf(p).some(s => evs(p.id, s).length);
 
 /* ── 表紙。教科を選ぶだけ。段が 1 つずつ上がる ── */
 const entry = s => units(s.id) ? "#m-" + s.id : "#" + s.id;
@@ -207,13 +222,13 @@ const aboutBox = () => h("section", { class: "about" }, h("p", {}, "四つの観
 
 /* ── 数学の入口 ── */
 function sugaku() {
-  document.title = "数学 二次の問題 — 石段"; const nx = nextUp(), any = Store.S.log.length > 0, done = PROBLEMS.filter(solved).length;
-  main.append(band("sugaku", [h("h1", { class: "band-name" }, "数学"), h("p", { class: "band-lead" }, h("b", {}, PROBLEMS.length + " 題"), done > 0 && `のうち ${done} 題を解き終えました`), h("div", { class: "row" }, h("a", { class: "btn primary", href: "#p-" + nx.p.id }, nx.lead + "：" + nx.p.title))], true));
+  document.title = "数学 二次の問題 — 石段"; const nx = nextUp(), any = Store.S.log.length > 0;
+  main.append(band("sugaku", [h("h1", { class: "band-name" }, "数学"), h("p", { class: "band-lead" }, kazu(PROBLEMS, solved, mita) || h("b", {}, PROBLEMS.length + " 題")), h("div", { class: "row" }, h("a", { class: "btn primary", href: "#p-" + nx.p.id }, nx.lead + "：" + nx.p.title))], true));
   if (any) main.append(diagnosis(nx.rv) || "");
   const wake = () => FIELDS.map(f => [f, PROBLEMS.filter(p => p.field === f && !((filter === "both" && p.scope !== "文理共通") || (filter === "past" && !p.src)))]).filter(x => x[1].length), item = p => {
     const r = Store.run(p.id), on = stagesOf(p).some(s => evs(p.id, s, r).length), rr = !on && r > 0 ? r - 1 : r;
     return h("a", { class: "item", href: "#p-" + p.id }, h("span", { class: "ti" }, p.title), h("span", { class: "me" }, `${p.src ? `過去問 ${p.src.match(/令和\d+年度/)?.[0] ?? ""}・` : ""}${tangen("sugaku", p.id) || p.field}・${p.min} 分・${["", "基本", "標準", "やや難"][p.lv]}`),
-      (on || r > 0) && shirushi([["plan", ["plan"]], ["form", ["key"]], ["calc", p.calc.map((_, i) => "c" + i)], ["logic", ["hole"]]].map(([a, ss]) => [AXES[a].name, ss.every(s => doneStage(p.id, s, rr)), ss.every(s => cleanStage(p.id, s, rr))]))); };
+      !(on || r > 0) ? mita(p) && h("span", { class: "mita" }, "見比べた") : shirushi([["plan", ["plan"]], ["form", ["key"]], ["calc", p.calc.map((_, i) => "c" + i)], ["logic", ["hole"]]].map(([a, ss]) => [AXES[a].name, ss.every(s => doneStage(p.id, s, rr)), ss.every(s => cleanStage(p.id, s, rr))]))); };
   const sec = h("section", { class: "index", "aria-labelledby": "h-list" }), drawList = () => { const l = wake(); $("#h-list", sec).textContent = `問題 ${l.reduce((n, x) => n + x[1].length, 0)} 題`; sec.querySelectorAll(".jump, .hanrei, .fields").forEach(e => e.remove()); sec.append(...kirikae(l, item, nx.p, Object.values(AXES).map(a => a.name))); };
   const seg = h("div", { class: "seg", role: "group", "aria-label": "出題範囲" }, [["all", "すべて"], ["both", "文理共通だけ"], ...(PROBLEMS.some(p => p.src) ? [["past", "過去問だけ"]] : [])].map(([v, t]) => h("button", { type: "button", "aria-pressed": String(filter === v), onclick: e => { filter = v; try { localStorage.setItem("kyodai-filter", v); } catch { /* 次回は初期表示になる */ } seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === e.currentTarget)); drawList(); } }, t)));
   sec.append(h("div", { class: "head" }, h("h2", { id: "h-list" }), seg)); drawList(); main.append(sec, aboutBox());
@@ -224,9 +239,10 @@ function problem(p) {
   document.title = p.title + " — 石段";
   const figBox = h("section", { class: "figbox", "aria-label": "動く図" }), stages = h("div", { class: "stages" });
   const steps = h("ol", { class: "steps", "aria-label": "進み具合" }), opened = new Set(), mkey = "m-" + p.id, timing = () => drafts["time-" + p.id]?.[0] === "s";
-  const mine = grader({ key: "ans-" + p.id, p, compare: () => { peek.add(mkey); hiraku.add(p.id); draw(); const t = $(".model h2", stages); t.focus({ preventScroll: true }); t.scrollIntoView({ block: "start" }); } });
+  const mine = grader({ key: "ans-" + p.id, p, compare: () => { peek.add(mkey); hiraku.add(p.id); setDraft(mkey, String(Date.now())); watch.stop(); draw(); const t = $(".model h2", stages); t.focus({ preventScroll: true }); t.scrollIntoView({ block: "start" }); } });
+  const watch = stopwatch(p, () => { if (timing()) { hiraku.delete(p.id); peek.delete(mkey); } draw(); }, () => peek.has(mkey));
   main.append(band("sugaku", [h("nav", { class: "crumb" }, h("a", { href: "#sugaku" }, "数学の問題"), h("span", {}, `${p.field}・${p.scope}・目安 ${p.min} 分・${["", "基本", "標準", "やや難"][p.lv]}`)), h("h1", {}, p.title), steps]),
-    h("div", { class: "work" }, h("div", { class: "left" }, h("article", { class: "exam" }, h("h2", { class: "vh" }, "問題"), rich("p", "stmt", p.st), srcLine(p), stopwatch(p, () => { if (timing()) { hiraku.delete(p.id); peek.delete(mkey); } draw(); })), figBox), h("div", { class: "ky-main" }, mine, stages)));
+    h("div", { class: "work" }, h("div", { class: "left" }, h("article", { class: "exam" }, h("h2", { class: "vh" }, "問題"), rich("p", "stmt", p.st), srcLine(p), watch), figBox), h("div", { class: "ky-main" }, mine, stages)));
   let figOn = false;
   const showFig = () => { if (figOn) return; figOn = true; figBox.replaceChildren(h("h2", {}, "動かして確かめる")); const f = h("div", { class: "fig panel" }); figBox.append(f, h("ul", { class: "tasks" }, FIG_TASKS[p.fig].map(t => h("li", {}, t)))); cleanup.push(FIGS[p.fig](f)); };
   if (doneStage(p.id, "plan") || peek.has(p.id)) showFig(); else figBox.append(h("h2", {}, "動かして確かめる"), h("div", { class: "cover-note" }, h("p", {}, "方針を選ぶと、動く図が開きます。まず頭の中で動かしてみてください。"), h("button", { class: "btn small", type: "button", onclick: () => { peek.add(p.id); showFig(); } }, "先に図を触る")));
@@ -246,7 +262,7 @@ function problem(p) {
     if (shut) { stages.append(shutBox(() => { hiraku.add(p.id); draw(ks.find(s => !doneStage(p.id, s)) || ks[0]); }, begun ? "段を開く" : undefined)); return; }
     if (rest.length) stages.append(h("p", { class: "rest" }, `このあと、「${rest.join("」「")}」${rest.length > 1 ? "の順に" : "が"}開きます。`));
     /* 模範答案、診断、次の問題の順。模範答案は、「見比べる」を押したときだけ開く */
-    if (seen) stages.append(mine.model); if (open) stages.append(summary(p, seen), onward(p));
+    if (seen) stages.append(mine.model); if (open) stages.append(summary(p, !seen && mine.compare)); if (seen || open) stages.append(onward(p, open));
     if (focus) { const t = $("#stage-" + focus, stages); t?.classList.add("fresh"); const n = t && t.classList.contains("done") ? (t.nextElementSibling) : t; if (n) { const b = n.querySelector("h2"); b.tabIndex = -1; b.focus({ preventScroll: true }); } }
   };
   /* 終えた段の説明はその場で読めるように開いておき、前の段はたたむ。たたんだ分だけ画面がずれないようにする */
@@ -255,7 +271,7 @@ function problem(p) {
 }
 
 function log(p, s, ok, c, a) { Store.add({ p: p.id, r: Store.run(p.id), s, ok: ok ? 1 : 0, ...(c ? { c } : {}), ...(a !== undefined ? { a } : {}) }); }
-const feedback = (ok, text, c) => h("div", { class: "fb " + (ok ? "ok" : "ng") }, h("div", {}, rich("p", "", text), !ok && c && h("p", { class: "tag" }, "この間違いの原因：", causeLink(c))));
+const feedback = (ok, text, c) => h("div", { class: "fb " + (ok ? "ok" : "ng") }, h("div", {}, rich("p", "", text), !ok && c && h("p", { class: "tag" }, Object.hasOwn(CAUSES, c) ? "この間違いの原因：" : "戻る節：", causeLink(c))));
 /* 選択肢の並び。同じ種（題と回）なら同じ並びになる。どの選択肢も、どの位置にも同じくらい出る（test/kuse.js で数える） */
 const seeded = (n, seed) => { const a = [...Array(n).keys()]; let x = 2166136261; for (const c of String(seed)) x = Math.imul(x ^ c.charCodeAt(0), 16777619); const next = () => { x = (x + 0x6D2B79F5) | 0; let t = Math.imul(x ^ (x >>> 15), 1 | x); t ^= t + Math.imul(t ^ (t >>> 7), 61 | t); return (t ^ (t >>> 14)) >>> 0; }; for (let i = n - 1; i > 0; i--) { const j = next() % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 /* 答案の行を選ぶ段の 1 行。t は選んだ行か、hit は誤りのある行とわかった後か。選択肢と同じに、選んだ行だけに ○ か × を付ける（説明を見て開いたときは付けない） */
@@ -306,31 +322,36 @@ function holeBody(box, p, s, done, after) {
   box.append(ol); if (!done) box.append(skipBtn(() => { log(p, s, false, d.c, "skip"); after(s); }));
 }
 
-function summary(p, seen) {
+/* compare は、まだ見比べていないときだけ渡る */
+function summary(p, compare) {
   /* 前の記録には、間違い方が見つからなかった計算にも原因が付いている。それは出さない */
   const ss = stagesOf(p), miss = ss.filter(s => !cleanStage(p.id, s)), cs = [...new Set(ss.flatMap(s => evs(p.id, s).filter(e => !e.ok && e.c && (axisOf(s) !== "calc" || trapOf(p.calc[+s.slice(1)], e.a))).map(e => e.c)))];
   return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この問題の診断"), miss.length === 0 && mark(true, true)),
-    h("p", {}, miss.length === 0 ? "すべての段階を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。" : `つまずいたのは「${[...new Set(miss.map(s => AXES[axisOf(s)].name))].join("」「")}」です。${cs.length ? "次の原因に戻ると、同じ崩れ方を防げます。" : ""}`, !seen && "自分の答案を書いたら、その下の「模範答案と見比べる」を押してください。"),
-    cs.length > 0 && h("p", { class: "chips" }, cs.map(causeLink)));
+    h("p", {}, miss.length === 0 ? "すべての段階を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。" : `つまずいたのは「${[...new Set(miss.map(s => AXES[axisOf(s)].name))].join("」「")}」です。${cs.length ? "次の原因に戻ると、同じ崩れ方を防げます。" : ""}`, compare && "自分の答案を書いたら、見比べてください。"),
+    cs.length > 0 && h("p", { class: "chips" }, cs.map(causeLink)), compare && kuraberu(compare));
 }
-/* ページの最後の 1 か所。ここまで来て、次の題へ進む */
-const onward = p => { const nx = tsugi("sugaku", PROBLEMS, p, solved); return h("div", { class: "row", style: "margin-block:24px" }, h("a", { class: "btn primary", href: "#p-" + nx.id }, "次の題：" + nx.title), h("button", { class: "btn", type: "button", onclick: () => { Store.again(p.id); [peek, hiraku].forEach(x => x.delete(p.id)); peek.delete("m-" + p.id); route(); const t = $(".stages h2"); t.tabIndex = -1; t.focus(); } }, "はじめから解き直す")); };
+/* 診断の下に置く「見比べる」。段を先に全部解いた人が、答案の欄まで戻らずに押せるように。5 教科で使う */
+const kuraberu = (compare, what = "模範答案") => h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: compare }, what + "と見比べる"));
+/* ページの最後の 1 か所。ここまで来て、次の題へ進む。all は、段をすべて終えたか */
+const onward = (p, all) => { const nx = tsugi("sugaku", PROBLEMS, p, solved); return h("div", { class: "row", style: "margin-block:24px" }, h("a", { class: "btn primary", href: "#p-" + nx.id }, "次の題：" + nx.title), all && h("button", { class: "btn", type: "button", onclick: () => { Store.again(p.id); [peek, hiraku].forEach(x => x.delete(p.id)); peek.delete("m-" + p.id); route(); const t = $(".stages h2"); t.tabIndex = -1; t.focus(); } }, "はじめから解き直す")); };
 const modelAnswer = p => h("section", { class: "model" }, h("h2", { tabindex: "-1" }, "模範答案"), p.model.map(l => rich("p", "", l)), h("div", { class: "note" }, h("h3", {}, "ひとこと"), rich("p", "", p.note)));
 
 let ticking = 0;
-function stopwatch(p, change) {
+/* seen() は、もう見比べたか。見比べたあとは、かかった時間だけを残し、ボタンは出さない */
+function stopwatch(p, change, seen) {
   const k = "time-" + p.id, out = h("span", { class: "clock" }), b = h("button", { type: "button", class: "btn small" }); const fmt = ms => `${Math.floor(ms / 6e4)}:${String(Math.floor(ms / 1e3) % 60).padStart(2, "0")}`;
-  const draw = () => { const v = drafts[k], run = v && v[0] === "s"; b.textContent = run ? "止める" : v ? "計り直す" : "時間を計って紙で解く"; out.textContent = run ? `${fmt(Date.now() - +v.slice(1))} / 目安 ${p.min} 分` : v ? `かかった時間 ${fmt(+v.slice(1))}（目安 ${p.min} 分）` : ""; };
-  b.onclick = () => { const v = drafts[k]; setDraft(k, v && v[0] === "s" ? "e" + (Date.now() - +v.slice(1)) : "s" + Date.now()); draw(); change(); };
-  clearInterval(ticking); ticking = setInterval(draw, 1000); cleanup.push(() => clearInterval(ticking)); draw(); return h("div", { class: "watch" }, b, out);
+  const draw = () => { const v = drafts[k], run = v && v[0] === "s"; b.hidden = seen(); b.textContent = run ? "止める" : v ? "計り直す" : "時間を計って紙で解く"; out.textContent = run ? `${fmt(Date.now() - +v.slice(1))} / 目安 ${p.min} 分` : v ? `かかった時間 ${fmt(+v.slice(1))}（目安 ${p.min} 分）` : ""; };
+  const stop = () => { const v = drafts[k]; if (v && v[0] === "s") setDraft(k, "e" + (Date.now() - +v.slice(1))); draw(); };
+  b.onclick = () => { if (drafts[k]?.[0] === "s") stop(); else { setDraft(k, "s" + Date.now()); draw(); } change(); };
+  clearInterval(ticking); ticking = setInterval(draw, 1000); cleanup.push(() => clearInterval(ticking)); draw(); return Object.assign(h("div", { class: "watch" }, b, out), { stop });
 }
 
 /* ── 崩れる原因 ── */
+/* その原因を習う節。「この原因が関わる題」は置かない（原因 14 に題 145 で、どの原因でもほぼ同じ題が並ぶため） */
+const NARAU = { mod: "seisuu-5", fix: "seisuu-8", recur: "suuretsu-6", sep: "bibun2-8", slice: "sekibun3-9", trans: "nijikansuu-6", dom: "sankaku-9", init: "suuretsu-1", alg: "sekibun3-1", nec: "shugo-5", case: "suushiki-9", eq: "shikishoumei-5", lim: "kyokugen-4", ground: "shugo-3" };
 function cause(c) {
   const d = CAUSES[c]; document.title = d.name + " — 石段";
-  const uses = rokudai("sugaku", PROBLEMS.filter(p => p.hole.c === c || [...p.plan.opts, ...p.key.opts].some(o => o.c === c) || p.calc.some(k => k.traps.some(t => t[2] === c))), p => "#p-" + p.id, p => Store.run(p.id) > 0 || finished(p.id));
-  main.append(h("nav", { class: "crumb" }, modoru(h("a", { href: "#basics" }, "崩れる原因")), h("span", {}, AXES[d.ax].name)), h("article", { class: "lesson" }, h("h1", {}, d.name), h("p", { class: "lead" }, d.lead), d.body.map(t => rich("p", "", t)), h("h2", {}, "確かめる 2 題"), d.drills.map((q, i) => drill(c, q, i)),
-    uses.length > 0 && [h("h2", {}, "この原因が関わる題"), h("ul", { class: "links" }, uses.map(p => h("li", {}, h("a", { href: "#p-" + p.id }, p.title), h("span", {}, `${p.field}・${NAN[p.lv]}`))))]));
+  main.append(h("nav", { class: "crumb" }, modoru(h("a", { href: "#basics" }, "崩れる原因")), h("span", {}, AXES[d.ax].name)), h("article", { class: "lesson" }, h("h1", {}, d.name), h("p", { class: "lead" }, d.lead), d.body.map(t => rich("p", "", t)), naranda("sugaku", NARAU[c]), h("h2", {}, "確かめる 2 題"), d.drills.map((q, i) => drill(c, q, i))));
 }
 function drill(c, q, i) {
   const box = h("section", { class: "stage cur" }), tried = new Set(); const draw = () => { const done = [...tried].some(j => q.opts[j].ok); box.replaceChildren(rich("p", "q", q.q));
@@ -338,9 +359,9 @@ function drill(c, q, i) {
   draw(); return box;
 }
 function basics() {
-  document.title = "数学の答案が崩れる原因 — 石段"; const w = Object.fromEntries(weakness());
+  document.title = "数学の答案が崩れる原因 — 石段"; const w = imano(weakness());
   main.append(h("h1", {}, "答案が崩れる原因"), h("p", { class: "lead" }, `数学の答案が崩れる原因を ${Object.keys(CAUSES).length} に分けました。どれも短い説明と、確認問題つきです。`),
-    h("div", { class: "basics" }, Object.entries(AXES).map(([a, x]) => h("section", {}, h("h2", {}, x.name), h("p", { class: "quiet" }, x.desc), h("ul", {}, Object.entries(CAUSES).filter(([, c]) => c.ax === a).map(([k, c]) => h("li", {}, causeLink(k), w[k] && h("span", { class: "now" }, "いまの弱点" + (w[k].n > 0 ? `（${w[k].n} 回）` : "")), h("p", {}, c.lead))))))));
+    h("div", { class: "basics" }, Object.entries(AXES).map(([a, x]) => h("section", {}, h("h2", {}, x.name), h("p", { class: "quiet" }, x.desc), h("ul", {}, Object.entries(CAUSES).filter(([, c]) => c.ax === a).map(([k, c]) => h("li", {}, causeLink(k), w(k), h("p", {}, c.lead))))))));
 }
 
 /* ── 添削 ── */
@@ -386,7 +407,7 @@ function grader({ key, p, compare }) {
   if (own) box.append(h("label", { for: "t-name" }, "問題の名前"), name, h("h2", {}, "問題"), pq.el, h("label", { for: "t-q", class: "vh" }, "問題文"), q, h("h2", {}, "自分の答案"));
   box.append(pa.el, h("label", { for: "t-" + key, class: "vh" }, "答案"), a); const ask = [h("div", { class: "row" }, btn, stop), msg, out];
   if (own) box.append(...ask);
-  else { box.append(h("button", { class: "btn", type: "button", onclick: compare }, "模範答案と見比べる")); box.model = h("section", { class: "stage grader" }, modelAnswer(p), lead, ask); }
+  else { box.append(h("button", { class: "btn", type: "button", onclick: compare }, "模範答案と見比べる")); box.compare = compare; box.model = h("section", { class: "stage grader" }, modelAnswer(p), lead, ask); }
   const last = Store.S.grades.filter(g => g.p === (own ? "own" : p.id)).slice(-1)[0]; if (last && !own) out.append(gradeCard(last, true));
   sampleReady.then(() => { fit(); if (!sampleFn) copyGrader(p, q, a, btn, msg); });
   btn.onclick = async () => { msg.textContent = ""; const qi = pq ? pq.files : [], ai = pa.files, qt = own ? q.value.trim() : p.st, at = a.value.trim();

@@ -11,17 +11,18 @@ FIGS.molyukiki = host => {
     { t: "粒の数", per: 6, max: 12, v: (st.n * 6).toFixed(1) + "×10^2^3 個", u: "1 mol で 6.0×10^2^3 個" },
     { t: gas ? "気体の体積（標準状態）" : "気体の体積", per: 22.4, max: 44.8, v: gas ? (st.n * 22.4).toFixed(1) + " L" : "気体ではない", u: gas ? "1 mol で 22.4 L" : "標準状態では固体か液体なので、22.4 L は使えない", off: !gas } ]; };
   const H = 76, L = 12, set = (st, n) => { st.n = Math.max(0, Math.min(2, Math.round(n * 100) / 100)); };
-  return make(host, { id: "molyukiki", label: "物質量、質量、粒の数、気体の体積を表す 4 本のバー。1 本を動かすと、ほかも動く", h: H * 4 + 6, state: { s: "co2", n: .8, k: 0 },
+  /* 値はバーの右に出ているので、図の下の行には出さず、読み上げの名前にだけ入れる */
+  const NAME = "物質量、質量、粒の数、気体の体積を表す 4 本のバー。1 本を動かすと、ほかも動く", say = st => { const [f, M, gas] = SUB[st.s], n = st.n; return `${f} ${n.toFixed(2)} mol、${(n * M).toFixed(1)} g、${(n * 6).toFixed(1)}×10 の 23 乗個` + (gas ? `、標準状態で ${(n * 22.4).toFixed(1)} L` : ""); };
+  return make(host, { id: "molyukiki", label: NAME, h: H * 4 + 6, state: { s: "co2", n: .8, k: 0 },
     drag(st, e) { if (e.start) st.k = Math.max(0, Math.min(3, Math.floor(e.y / H))); const r = rows(st)[st.k]; if (!r.off) set(st, (e.x - L) / (e.w - 2 * L) * r.max / r.per); },
     controls: [{ type: "choice", id: "s", label: "物質", options: Object.entries(SUB).map(([k, v]) => [k, v[0]]) }, { type: "button", label: "1 mol にする", act: st => { st.n = 1; } }, { id: "n", label: "物質量", min: 0, max: 2, step: .01, fmt: v => v.toFixed(2) }],
-    draw(x, w, h, st, c) { rows(st).forEach((r, i) => {
+    draw(x, w, h, st, c) { x.canvas.setAttribute("aria-label", NAME + "。" + say(st)); rows(st).forEach((r, i) => {
       const y = H * i, by = y + 46, W = w - 2 * L, one = L + W * r.per / r.max, at = L + W * Math.min(1, st.n * r.per / r.max), col = i ? c.noki : c.ink;
       txt(x, r.t, [L, y + 14], r.off ? c.sub : c.ink, { b: 1, s: 15 }); txt(x, r.v, [w - L, y + 14], r.off ? c.sub : c.ink, { a: "right", b: !r.off, s: 16 });
       x.fillStyle = c.fill; x.fillRect(L, by - 7, W, 14); if (r.off) { txt(x, r.u, [w / 2, by + 20], c.sub, { a: "center", s: 12 }); return; }
       x.fillStyle = col; x.fillRect(L, by - 7, at - L, 14); seg(x, [one, by - 11], [one, by + 11], c.sub, 1.5, [3, 3]);
       if (r.u) { const right = one > w * .45; txt(x, r.u, [one + (right ? -5 : 5), by + 22], c.sub, { s: 12, a: right ? "right" : "left" }); } else txt(x, "1 mol", [one, by + 22], c.sub, { s: 12, a: "center" });
-      dot(x, [at, by], 11, col, c.paper); }); },
-    read(st) { const [f, M, gas] = SUB[st.s], n = st.n; return `${f} ${n.toFixed(2)} mol ＝ ${(n * M).toFixed(1)} g ＝ ${(n * 6).toFixed(1)}×10^2^3 個` + (gas ? ` ＝ ${(n * 22.4).toFixed(1)} L（標準状態）` : ""); } });
+      dot(x, [at, by], 11, col, c.paper); }); } });
 };
 FIG_TASKS.molyukiki = ["物質量を変えずに物質を切りかえて、長さが変わるバーと変わらないバーを見分ける", "CO₂ の質量のバーを 22 g に合わせて、粒の数と体積を読む"];
 

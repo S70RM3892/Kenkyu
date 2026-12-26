@@ -82,7 +82,7 @@ const kyokaPage = (() => {
 
   /* ── 数値の判定 ── num.js の NUM.judge があれば使う。なければ相対誤差だけで見る */
   function judge(v, g) {
-    if (typeof NUM !== "undefined" && typeof NUM?.judge === "function") try { const r = NUM.judge(v, g); if (r && [true, false, null].includes(r.ok)) return { ok: r.ok, msg: str(r.msg), c: r.c }; } catch { /* 下の簡単な判定を使う */ }
+    if (typeof NUM !== "undefined" && typeof NUM?.judge === "function") try { const r = NUM.judge(v, g); if (r && [true, false, null].includes(r.ok)) return { ok: r.ok, msg: str(r.msg), c: r.c, u: r.u }; } catch { /* 下の簡単な判定を使う */ }
     const m = nk(v).replace(/[−–‐]/g, "-").replace(/,/g, "").trim().match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(?:\s*[x×*]\s*10\s*\^?\s*[({]?\s*([+-]?\d+)\s*[)}]?)?(?![\d./])/i);
     if (!m) return { ok: null, msg: "数値で入力してください。例：0.25、1.8×10^-5" };
     const x = +m[1] * 10 ** (m[2] || 0), near = a => Math.abs(x - a) <= (g.tol || 0) * Math.abs(a) + 1e-9 * (Math.abs(a) || 1);
@@ -182,15 +182,9 @@ const kyokaPage = (() => {
   function subject(S) {
     const C = S.causes, P = S.problems, BY = Object.fromEntries(P.map((p, i) => [p.id, { p, no: i + 1 }])), bk = book(S.id), { load, edit, add } = bk, root = "#" + S.id;
     const link = c => h("a", { class: "cause", href: `${root}-c-${c}` }, C[c].name), hit = e => [e.c].flat().filter(c => own(C, c));
-    /* 原因ごとに、間違えた回数と、確認表で「書けている」以外にした数を足す。確認問題をすべて正解した時より前のものは数えない */
-    function weak(s) {
-      const out = [];
-      for (const c of Object.keys(C)) {
-        const got = new Set(); let t0 = 0; for (const e of s.log) if (e.p === "drill" && e.c === c && e.ok) { got.add(e.s); if (got.size === C[c].drills.length) { t0 = e.t; got.clear(); } }
-        const n = s.log.filter(e => !e.ok && e.t > t0 && hit(e).includes(c)).length + P.reduce((a, p) => { const x = obj(s.self[p.id]); return a + (x.t > t0 ? p.parts.filter((q, i) => causeAt(q, x.t) === c && obj(x.v)[i] > 0).length : 0); }, 0); if (n) out.push([c, n]);
-      }
-      return out.sort((a, b) => b[1] - a[1]);
-    }
+    /* 原因ごとの弱点の重さ（数え方は app.js の omosa）。確認表で「書けている」以外にした印も、誤りとして入れる */
+    const weak = s => omosa([...s.log.filter(shurui).flatMap(e => hit(e).map(c => [c, e.t, shurui(e)])),
+      ...P.flatMap(p => { const x = obj(s.self[p.id]); return x.t > 0 ? p.parts.flatMap((q, i) => own(C, causeAt(q, x.t)) && obj(x.v)[i] > 0 ? [[causeAt(q, x.t), x.t, "miss"]] : []) : []; })]);
 
     /* 部品 */
     const crumb = (...x) => h("nav", { class: "crumb", "aria-label": "いまの場所" }, x);
@@ -251,11 +245,11 @@ const kyokaPage = (() => {
       num(g, x) {
         const full = typeof NUM !== "undefined" && typeof NUM?.judge === "function", unit = g.unit && !(full && g.needUnit) ? tx("span", "ky-unit", g.unit) : null, id = "ky-in-" + x.q;
         const good = x.ev.find(e => e.ok && judge(String(e.a), g).ok), old = !good && x.ev.some(e => e.ok); /* 問を替える前の記録は出さない */
-        const miss = x.ev.filter(e => !old && !e.ok && e.a !== "skip").map(e => { const r = judge(String(e.a), g); return h("div", { class: "miss" }, h("p", { class: "ansline" }, h("s", {}, String(e.a)), mark(false)), fb(false, r.msg || "この値になる、よくある間違い方は見つかりませんでした。途中の式を一行ずつ確かめましょう。", r.c)); });
+        const miss = x.ev.filter(e => !old && !e.ok && e.a !== "skip" && judge(String(e.a), g).ok !== true /* 前の版で誤答とした、いまは正解の書き方 */).map(e => { const r = judge(String(e.a), g); return h("div", { class: "miss" }, h("p", { class: "ansline" }, h("s", {}, String(e.a)), mark(false)), fb(false, r.msg || "この値になる、よくある間違い方は見つかりませんでした。途中の式を一行ずつ確かめましょう。", r.c)); });
         if (x.fin) {
           const r = good ? judge(String(good.a), g) : {}, [m, e] = figure(g.ans).split("^");
           const v = good ? [String(good.a)] : full && typeof NUM.tex === "function" ? [math(NUM.tex(g.ans, g.sig || 3, g.unit || ""))] : [m, e && h("sup", {}, e.replace("-", "−"))];
-          return [...miss, h("p", { class: "ansline" }, h("span", {}, "答え "), h("b", {}, v), good && /^[\d.,\s×xX*^+−⁰¹²³⁴⁵⁶⁷⁸⁹⁻()eE-]+$/.test(good.a) || !good && !full ? g.unit && tx("span", "ky-unit", g.unit) : null, good && mark(true)), r.msg && tx("p", "quiet", r.msg), h("div", { class: "ky-flat" }, fb(true, g.after))];
+          return [...miss, h("p", { class: "ansline" }, h("span", {}, "答え "), h("b", {}, v), good && /^[\d.,\s×xX*^+−⁰¹²³⁴⁵⁶⁷⁸⁹⁻()eE-]+$/.test(good.a) || !good && !full ? g.unit && tx("span", "ky-unit", r.u || g.unit) : null, good && mark(true)), r.msg && tx("p", "quiet", r.msg), h("div", { class: "ky-flat" }, fb(true, g.after))];
         }
         const inp = h("input", { id, type: "text", inputmode: "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false", placeholder: g.unit && !unit ? "数と単位　例：1.5×10^3 J" : "例：0.25、1.8×10^-5", "aria-describedby": "ky-say-" + x.q }), msg = h("p", { class: "msg", role: "alert", id: "ky-say-" + x.q });
         const go = e => {
@@ -284,7 +278,7 @@ const kyokaPage = (() => {
       document.title = S.name + " 二次の問題" + SITE;
       const s = load(), w = weak(s), at = p => Math.max(0, compared(s, p, obj(s.self[p.id]).r) ? s.self[p.id].t : 0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), [lead, next] = susume(S.id, P, at, p => begun(s, p) && !finished(s, p), p => solved(s, p));
       const ax = Object.keys(S.axes).map(k => { let n = 0, ok = 0; for (const p of P) p.stages.forEach((g, i) => { if (g.ax === k) for (let r = 0; r <= run(s, p.id); r++) { const e = evs(s, p.id, "s" + i, r)[0]; if (e) { n++; if (e.ok) ok++; } } }); return [S.axes[k], ok, n]; });
-      band(main, true, h("h1", { class: "band-name" }, S.name), tx("p", "band-lead", S.lead), next && h("div", { class: "row" }, h("a", { class: "btn primary", href: `${root}-${next.id}` }, lead + "：" + plain(next.title))), tabs(""));
+      band(main, true, h("h1", { class: "band-name" }, S.name), (n => n ? h("p", { class: "band-lead" }, n) : tx("p", "band-lead", S.lead))(kazu(P, p => solved(s, p), p => !begun(s, p) && compared(s, p))), next && h("div", { class: "row" }, h("a", { class: "btn primary", href: `${root}-${next.id}` }, lead + "：" + plain(next.title))), tabs(""));
       if (!bk.stored) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と答案は消えます。"));
       fill(box, shindan(S.name, ax, w.slice(0, 3).map(([c]) => link(c))), ichiran(`問題 ${P.length} 題`, wake(), (p, t) => {
           const r = run(s, p.id), rr = !begun(s, p) && r > 0 ? r - 1 : r;
@@ -304,7 +298,7 @@ const kyokaPage = (() => {
       const figOk = p.fig && typeof FIGS !== "undefined" && own(FIGS, p.fig) && typeof FIGS[p.fig] === "function", figBox = figOk && h("section", { class: "figbox", "aria-label": "動く図" }); let figOn = false;
       const showFig = () => { if (!figBox || figOn) return; figOn = true; const f = h("div", { class: "fig panel" }), t = typeof FIG_TASKS !== "undefined" && own(FIG_TASKS, p.fig) ? arr(FIG_TASKS[p.fig]) : []; figBox.replaceChildren(h("h2", {}, "動かして確かめる"), f, h("ul", { class: "tasks" }, t.map(x => tx("li", "", x)))); try { const end = FIGS[p.fig](f); if (typeof end === "function") later(end); } catch { figBox.replaceChildren(h("p", { class: "quiet" }, "図を表示できませんでした。")); } };
       if (figBox && !done(load(), p.id, ks[0]) && !opened.has(p.id)) figBox.append(h("h2", {}, "動かして確かめる"), h("div", { class: "cover-note" }, h("p", {}, "1 段目を終えると、動く図が開きます。まず頭の中で動かしてみてください。"), h("button", { class: "btn small", type: "button", onclick: () => { opened.add(p.id); showFig(); } }, "先に図を触る")));
-      const write = writer(p, area, listen, () => { shown.add(p.id); draw(); const t = $("#ky-model", stages); t.focus({ preventScroll: true }); t.scrollIntoView({ block: "start" }); }); left.append(...(text ? [text.el] : [mondaibun(sheet), ...(figBox ? [figBox] : [])]));
+      const compare = () => { shown.add(p.id); draw(); const t = $("#ky-model", stages); t.focus({ preventScroll: true }); t.scrollIntoView({ block: "start" }); }, write = writer(p, area, listen, compare); left.append(...(text ? [text.el] : [mondaibun(sheet), ...(figBox ? [figBox] : [])]));
       band(main, false, crumb(h("a", { href: root }, S.name + "の問題"), h("span", {}, `${plain(p.topic)}・`, h("span", { class: "ky-nw" }, `目安 ${p.min} 分・`), h("span", { class: "ky-nw" }, LV[p.lv] || ""))), h("h1", {}, bits(p.title)), steps).classList.add("ky-band");
       fill(box, say, h("div", { class: "work" + (text ? " ky-work" : "") }, left, text ? h("div", { class: "ky-main" }, sheet, figBox, write, stages) : h("div", { class: "ky-main" }, write, stages)));
       text?.ready(); if (figBox && !figBox.children.length) showFig();
@@ -340,8 +334,8 @@ const kyokaPage = (() => {
         const miss = p.stages.filter((_, i) => !clean(s, p.id, ks[i])), cs = [...new Set(ks.flatMap(k => evs(s, p.id, k).filter(e => !e.ok).flatMap(hit)))];
         const again = () => { edit(s => { s.runs[p.id] = run(s, p.id) + 1; }); shown.delete(p.id); hiraku.delete(p.id); unfold.clear(); draw(); const t = $("h2", stages); t.tabIndex = -1; t.focus(); };
         return h("section", { class: "stage result" }, h("header", {}, h("h2", {}, "この題の診断"), miss.length === 0 && mark(true, true)),
-          h("p", {}, miss.length ? `つまずいたのは${[...new Set(miss.map(g => quote(g.name)))].join("")}です。${cs.length ? "次の原因に戻ると、同じ間違いを防げます。" : ""}` : "すべての段を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。" + (seen ? "上の確認表で見比べてください。" : ""), seen ? "" : "自分の答案を書いたら、その下の「模範答案と見比べる」を押してください。"),
-          cs.length > 0 && h("p", { class: "chips" }, cs.map(link)),
+          h("p", {}, miss.length ? `つまずいたのは${[...new Set(miss.map(g => quote(g.name)))].join("")}です。${cs.length ? "次の原因に戻ると、同じ間違いを防げます。" : ""}` : "すべての段を一度で通過しました。あとは、自分の言葉で答案を書けるかどうかです。" + (seen ? "上の確認表で見比べてください。" : ""), seen ? "" : "自分の答案を書いたら、見比べてください。"),
+          cs.length > 0 && h("p", { class: "chips" }, cs.map(link)), !seen && kuraberu(compare),
           h("div", { class: "row" }, next, h("button", { class: "btn", type: "button", onclick: again }, "はじめから解き直す")));
       }
       /* 模範答案と、要素ごとの確認表。印は、いま解いている回の分だけを残す */
@@ -400,9 +394,9 @@ ${Object.keys(C).map(c => c + "＝" + C[c].name).join("、")}
 
     /* ── 崩れる原因 ── */
     function causes(main, box) {
-      document.title = S.name + "の答案が崩れる原因" + SITE; const w = Object.fromEntries(weak(load())), ids = Object.keys(C);
+      document.title = S.name + "の答案が崩れる原因" + SITE; const w = imano(weak(load())), ids = Object.keys(C);
       band(main, false, h("p", { class: "band-name" }, S.name), tabs("genin")); box.append(h("h1", {}, "答案が崩れる原因"), h("p", { class: "lead" }, `${S.name}の答案が崩れる原因を ${ids.length} に分けました。どれも短い説明と例、確認問題つきです。`),
-        h("ul", { class: "ky-causes" }, ids.map(c => h("li", {}, h("p", {}, link(c), w[c] && h("span", { class: "now" }, `いまの弱点（${w[c]} 回）`)), tx("p", "ky-lead", C[c].lead)))));
+        h("ul", { class: "ky-causes" }, ids.map(c => h("li", {}, h("p", {}, link(c), w(c)), tx("p", "ky-lead", C[c].lead)))));
     }
     function cause(main, box, c) {
       const d = C[c], x = obj(d.ex), s = load(), uses = rokudai(S.id, P.filter(p => p.parts.some(q => q[2] === c) || p.stages.some(g => g.c === c || arr(g.opts).some(o => o.c === c) || arr(g.traps).some(t => t[2] === c))), p => `${root}-${p.id}`, p => solved(s, p) || compared(s, p)); document.title = d.name + SITE;

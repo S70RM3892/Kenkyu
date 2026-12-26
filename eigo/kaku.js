@@ -36,7 +36,7 @@ EIGO.kaku = (() => {
     document.title = "英語 二次の英作文" + SITE;
     const s = load(), at = p => Math.max(0, marks(s, p, last(s, p)) ? s.self[p.id].t : 0, ...s.log.filter(e => e.p === p.id).map(e => e.t)), [lead, next] = susume("eigo", P, at, p => begun(s, p) && !all(s, p), p => solved(s, p));
     const n = {}; P.forEach(p => Object.entries(reasons(s, p, last(s, p))).forEach(([k, x]) => { n[k] = (n[k] || 0) + x; })); const w = sorted(n);
-    box.append(h("h1", {}, "二次の英作文"), h("p", { class: "lead" }, "和文英訳と自由英作文です。書く前に決めることを 1 つずつ確かめ、自分の英文を書いてから、例と見比べます。"));
+    box.append(h("h1", {}, "二次の英作文"), h("p", { class: "lead" }, kazu(P, p => solved(s, p)) || "和文英訳と自由英作文です。書く前に決めることを 1 つずつ確かめ、自分の英文を書いてから、例と見比べます。"));
     if (!saved()) box.append(h("p", { class: "msg" }, "この環境では記録を保存できません。ページを閉じると、解いた記録と英文は消えます。"));
     box.append(h("div", { class: "row" }, h("a", { class: "btn primary", href: "#eigo-" + next.id }, lead + "：" + next.title)),
       ...Object.entries(KIND).map(([kind, K]) => h("section", { "aria-labelledby": "h-eg-" + kind }, h("h2", { id: "h-eg-" + kind }, `${K.name} ${P.filter(p => p.kind === kind).length} 題`), P.some(p => p.kind === kind && begun(s, p, last(s, p))) && hanrei(K.steps.map(x => x[1])), h("div", { class: "list" }, P.filter(p => p.kind === kind).map(p => {
@@ -60,7 +60,7 @@ EIGO.kaku = (() => {
     const next = h("button", { class: "link", type: "button", onclick: () => { go.add(p.id); draw(G[2][0]); } });
     box.append(back(h("a", { href: "#eigo-kaku" }, "書く"), h("span", {}, `${p.topic}・目安 ${p.min} 分・${LV[p.lv]}`)), say, h("div", { class: "work" },
       h("div", { class: "left" }, h("article", { class: "sheet exam" }, h("header", {}, h("h1", {}, p.title)), sheet(p))), stages));
-    const write = writer(p, F, reflect, () => { peek.add(p.id); draw(); jumpTo($("#eg-self h2", stages)); });
+    const compare = () => { peek.add(p.id); draw(); jumpTo($("#eg-self h2", stages)); }, write = writer(p, F, reflect, compare);
     const put = (k, x, e, t) => { add({ p: p.id, r: run(load(), p.id), s: x, ...e }); draw(k); say.textContent = t; };
     const answer = (k, x, i, o, ok) => put(k, x, { ok: ok ? 1 : 0, a: i, ...(!ok && o.c ? { c: o.c } : {}), ...(!ok && o.k ? { k: o.k } : {}) }, said(ok));
     const why = o => o.k ? { ...o, why: `**${TYPE[o.k][0]}**：${o.why}` } : o;
@@ -110,7 +110,7 @@ EIGO.kaku = (() => {
         sec.className = "stage " + (f ? "done" : open ? "cur" : "lock"); head.replaceChildren(h("span", { class: "sn" }, "4"), $("h2", head) || h("h2", {}, name), ...(f && !bad.length ? [mark(true)] : []));
         sum.replaceChildren(v.every(x => x == null) ? "自分の英文と見比べて、1 つずつ印を付けてください。" : `${K.state.map((t, k) => `${t} ${n(k)}`).join("・")}（全 ${v.length} 項目）`, ...(bad.length ? [h("span", { class: "chips" }, "書き直す所：", bad.map(x => h("span", {}, `「${x[0]}」`)))] : [])); };
       const set = (c, v) => { mine[c] = v; edit(s => { s.self[p.id] = { r, t: Date.now(), v: { ...mine } }; }); paint(); $(".result", stages)?.replaceWith(result(load())); }; paint();
-      if (!open) { sec.append(h("p", { class: "quiet" }, `英文を書いたら、その下の「${K.model}と見比べる」を押すと開きます。`)); return sec; }
+      if (!open) { sec.append(...(all(s, p) ? [h("p", { class: "quiet" }, "自分の英文を書いたら、見比べてください。"), kuraberu(compare, K.model)] : [h("p", { class: "quiet" }, `英文を書いたら、その下の「${K.model}と見比べる」を押すと開きます。`)])); return sec; }
       reflect();
       sec.append(h("h3", {}, "自分の英文"), mirror, ...p.models.flatMap(([t, e]) => [h("h3", {}, t), h("p", { class: "eg-text", lang: "en" }, e)]), ...bad(), h("p", { class: "quiet" }, `書き方は 1 つに決まりません。${K.model}と言い方が違っても、次のことがそろっていれば伝わります。`),
         h("ol", { class: "eg-parts" }, p.parts.map(([e, t, c], i) => h("li", {}, h("fieldset", {}, h("legend", {}, `${i + 1}. ${e}`), h("p", {}, t, own(EIGO.causes, c) && h("small", {}, "原因：", link(c))),

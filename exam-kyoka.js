@@ -146,7 +146,7 @@ const EXAM2 = (() => {
     /* 手をつけた題が 1 つでもあれば、直す所はその中から出す。白紙の題は、手をつけた題が全部そろったときだけ、ボタンですすめる */
     const hand = id => st(id) > 0 || rate(x, id) > 0, some = x.ids.some(hand), miss = some ? low.filter(hand) : low, worst = miss[0] || low[0];
     const w = {}; for (const id of miss) items(d, d.find(id)).forEach(([, , cs], j) => { if (x.m[id][j] > 0) for (const c of new Set(cs)) if (own(C, c)) w[c] = (w[c] || 0) + x.m[id][j]; });
-    const weak = Object.keys(w).sort((a, b) => w[b] - w[a]).slice(0, 4), units = (typeof MICHI === "undefined" ? [] : MICHI.list).filter(u => u.sub === d.id && miss.some(id => arr(u.niji?.ids).includes(id))).slice(0, 4);
+    const weak = Object.keys(w).sort((a, b) => w[b] - w[a]).slice(0, 3), units = (typeof MICHI === "undefined" ? [] : MICHI.list).filter(u => u.sub === d.id && miss.some(id => arr(u.niji?.ids).includes(id))).slice(0, 4);
     const says = [], used = x.ids.some(st), over = x.ids.filter(id => goal(id) && spent(id) > goal(id) * MIN * 1.3).sort((a, b) => spent(b) - goal(b) * MIN - spent(a) + goal(a) * MIN)[0], none = x.ids.filter(id => !st(id) && !rate(x, id));
     if (!used) says.push("印がないので、題ごとの時間は出せません。次の模試では、題を始めるときに「手をつけた」を押してください。");
     if (over) says.push(`${no(over)}は目安より ${mins(spent(over) - goal(over) * MIN)}長くかかりました。手が止まったら一度ほかの題へ移り、残り時間で戻るほうが点になりやすくなります。`);

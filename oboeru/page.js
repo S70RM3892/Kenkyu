@@ -53,7 +53,7 @@ const oboeruPage = (() => {
     const box = nums(id).map(n => { const L = all.filter(([, r]) => r[4] === n), ok = L.filter(([, r]) => r[1]).length; return { n, ok, yet: L.length - ok, rest: Math.max(0, size(id, n) - L.length) }; });
     /* did は今日済んだ枚数。10 枚に届くまでは、残りだけを出す（途中でやめた人が、また 10 枚のはじめに戻らないように） */
     const did = all.filter(([, r]) => r[1] ? r[0] - MA[r[1] - 1] === d : r[0] === d + 1).length, max = did < MAI ? MAI - did : MAI, old = Math.min(max, due.length), fresh = Math.min(max - old, box.reduce((a, b) => a + b.rest, 0));
-    return { due, box, max, old, fresh, n: old + fresh, any: all.length > 0, next: Math.min(...all.map(([, r]) => r[0])) - d, call: did >= MAI ? "もう" : did ? "今日の残り" : "今日の", fin: did >= MAI && !due.length };
+    return { due, box, max, old, fresh, n: old + fresh, any: all.length > 0, next: Math.min(...all.map(([, r]) => r[0])) - d, call: did >= MAI ? "もう" : did ? "今日の残り" : "今日の", sumi: did >= MAI, fin: did >= MAI && !due.length };
   }
 
   /* ── カード ── */
@@ -113,9 +113,11 @@ const oboeruPage = (() => {
   function home(main, box, id) {
     const K = KUMI[id], t = tally(id), tana = h("div"), lead = t.fin ? "今日は済みました。" : !t.n ? `いま出すカードはありません。${when(t.next)}です。` : !t.any ? "忘れたころに、もう一度出します。" : [t.old && `出し直すカード ${t.old} 枚`, t.fresh && `新しいカード ${t.fresh} 枚`].filter(Boolean).join("、"); document.title = K.name + SITE;
     band(main, "mi-door ob-door", crumb(id), h("h1", { class: "xl", tabindex: "-1" }, K.name), h("p", { class: "band-lead" }, lead), t.n > 0 && h("div", { class: "row" }, h("a", { class: t.fin ? "link" : "btn primary", href: at(id, "kai") }, `${t.call} ${t.n} 枚`)));
-    box.append(...[noStore(), K.tani ? tana : sec("100 枚ごと", t.box.map(({ n, ...x }) => gyo(at(id, n), range(id, n), x)))].filter(Boolean));
-    if (K.tani) ready(main, tana, () => load(id, nums(id)), bad => { if (bad.length) return false; const R = recs(id), C = zenbu(id); tana.append(sec("単元ごと", tan(id).flatMap(u => { const L = C.filter(c => c.p === u.name).map(c => rec(R, c.w)), ok = L.filter(r => r?.[1]).length, yet = L.filter(Boolean).length - ok; return L.length ? [gyo(at(id, u.id), u.name, { ok, yet, rest: L.length - ok - yet })] : []; }))); });
+    box.append(...[noStore(), K.tani ? tana : sec("100 枚ごと", tsugiMade(t.box).map(({ n, ...x }) => gyo(at(id, n), range(id, n), x)))].filter(Boolean));
+    if (K.tani) ready(main, tana, () => load(id, nums(id)), bad => { if (bad.length) return false; const R = recs(id), C = zenbu(id); tana.append(sec("単元ごと", tsugiMade(tan(id).flatMap(u => { const L = C.filter(c => c.p === u.name).map(c => rec(R, c.w)), ok = L.filter(r => r?.[1]).length, yet = L.filter(Boolean).length - ok; return L.length ? [{ u, ok, yet, rest: L.length - ok - yet }] : []; }), te(id)).map(({ u, ...x }) => gyo(at(id, u.id), u.name, x)))); });
   }
+  /* まだ 1 枚も見ていない行は、次の 1 つだけにする。手をつけた単元（T）があれば、カードが出るのと同じく、そちらが先 */
+  const tsugiMade = (L, T = []) => { const mada = L.filter(x => !x.ok && !x.yet), nx = mada.find(x => T.includes(x.u?.name)) || mada[0]; return L.filter(x => x.ok || x.yet || x === nx); };
   const sec = (t, L) => h("section", { class: "mi-course", "aria-labelledby": "ob-h" }, h("h2", { id: "ob-h" }, t), h("div", { class: "mi-units" }, L));
   function gyo(href, name, { ok, yet, rest }) {
       const w = x => `width:${100 * x / (ok + yet + rest)}%`;
@@ -180,8 +182,8 @@ const oboeruPage = (() => {
   return Object.assign(page, {
     /* app.js の route() が使う。その組の教科。組がなければ undefined */
     sub: id => own(KUMI, id) ? KUMI[id].sub : undefined,
-    /* 表紙の「今日のカード」。記録のある組は毎日出す。枚数は、押すと始まる回の枚数。今日の分が済んだ組と、出すカードがない組は、入口へ。どの組も記録がなければ null */
-    omote() { const L = Object.keys(KUMI).map(id => [id, tally(id)]).filter(([, t]) => t.any).sort(([, a], [, b]) => (b.n > 0 && !b.fin) - (a.n > 0 && !a.fin)).slice(0, 3); return L.length ? h("p", { class: "ob-omote" }, "今日のカード", L.map(([id, t]) => { const go = t.n > 0 && !t.fin; return h("a", { href: at(id, go && "kai") }, `${KUMI[id].name} ${go ? t.n + " 枚" : t.fin ? "今日は済み" : when(t.next)}`); })) : null; },
+    /* 表紙の「今日のカード」。期限の来たカードがある組、新しいカードだけの組、今日の 10 枚が済んだ組の順に、3 組まで。枚数は、押すと始まる回の枚数。済んだ組と、出すカードがない組は、入口へ。どの組も記録がなければ null */
+    omote() { const mada = t => t.sumi || !t.n ? 0 : t.due.length ? 2 : 1, L = Object.keys(KUMI).map(id => [id, tally(id)]).filter(([, t]) => t.any).sort(([, a], [, b]) => mada(b) - mada(a)).slice(0, 3); return L.length ? h("p", { class: "ob-omote" }, "今日のカード", L.map(([id, t]) => { const go = mada(t) > 0; return h("a", { href: at(id, go && "kai") }, `${KUMI[id].name} ${go ? t.n + " 枚" : t.sumi ? "今日は済み" : when(t.next)}`); })) : null; },
     /* 単元の地図の、その教科の組ごとの 1 行 */
     row(sub) { return Object.keys(KUMI).filter(id => KUMI[id].sub === sub).map(id => h("a", { class: "mi-unit", href: at(id) }, h("span", { class: "mi-name" }, h("b", {}, cards(id))), h("span", { class: "mi-was" }, much(id)))); },
     /* 単元の入口の 1 段 */
